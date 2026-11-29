@@ -29,7 +29,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const [mode, setMode] = useState<Mode>("transfer");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [tour, setTour] = useState("");
+  const [tour, setTour] = useState<string>(ZIYARAT_OPTIONS[0]);
   const [customTour, setCustomTour] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
@@ -90,7 +90,6 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
               <div>
                 <label htmlFor="hq-tour" style={labelStyle}>Ziyarat tour</label>
                 <select id="hq-tour" value={tour} onChange={(e) => setTour(e.target.value)} style={inputStyle}>
-                  <option value="">Select a tour</option>
                   {ZIYARAT_OPTIONS.map((o) => (
                     <option key={o} value={o}>
                       {o}
