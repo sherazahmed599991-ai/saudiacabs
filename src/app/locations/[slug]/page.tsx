@@ -47,7 +47,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       <FAQSchema faqs={loc.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
+        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
@@ -129,7 +129,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
+        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book a Taxi in {loc.name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your pickup, destination and date and we&apos;ll reply with a fixed quote.</p>

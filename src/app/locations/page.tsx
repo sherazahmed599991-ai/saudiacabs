@@ -22,7 +22,7 @@ export default function LocationsPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Locations", url: "/locations/" }]} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
+        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h1 style={{ color: "#fff", marginBottom: "16px" }}>Taxi Service Locations in Saudi Arabia</h1>
             <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "680px", margin: "0 auto 28px", lineHeight: 1.75 }}>
@@ -67,7 +67,7 @@ export default function LocationsPage() {
           );
         })}
 
-        <section className="section-padding" style={{ background: "var(--brand-gradient)" }}>
+        <section className="section-padding" style={{ backgroundColor: "#184A27" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Another City?</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", maxWidth: "560px", margin: "0 auto 28px" }}>

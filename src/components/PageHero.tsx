@@ -11,7 +11,7 @@ export default function PageHero({
   crumbs: { label: string; href?: string }[];
 }) {
   return (
-    <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
+    <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
       <div className="container">
         <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
           <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>

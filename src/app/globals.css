@@ -9,15 +9,15 @@
   --background:      #FCFBEA;   /* off-white cream — page background */
   --surface:         #F4F1C6;   /* warm cream — alternating section bg */
   --foreground:      #17351F;   /* deep green-black body text */
-  --heading:         #064E3B;   /* deep Saudi green — headings */
+  --heading:         #184A27;   /* deep Saudi green — headings */
   --muted:           #5C6B5A;   /* muted sage — secondary text */
   --border:          #E4DEC6;   /* warm gold-tinted border */
 
   /* Brand green — header, hero bands, CTA blocks */
-  --brand:           #064E3B;   /* deep Saudi green (emerald, matches the homepage banner) */
-  --brand-mid:       #047857;   /* medium green */
-  --brand-dark:      #022C22;   /* darkest green (footer) */
-  --brand-border:    #065F46;   /* border on dark green surfaces */
+  --brand:           #184A27;   /* deep Saudi green */
+  --brand-mid:       #2D663A;   /* medium green */
+  --brand-dark:      #0F2A18;   /* darkest green (footer) */
+  --brand-border:    #1F4A2C;   /* border on dark green surfaces */
 
   /* Brand gold — CTAs, links, icon accents */
   --primary:         #B5913D;   /* logo gold */
@@ -26,16 +26,12 @@
   --primary-light:   #D1B969;   /* soft gold */
   --primary-tint:    #F3E9D2;   /* pale gold — icon circle backgrounds */
 
-  /* Same gradient as the homepage banner: page headers, CTA bands */
-  --brand-gradient:  linear-gradient(110deg, #022C22 0%, #064E3B 52%, #047857 100%);
-  --gold-gradient:   linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
-
   /* WhatsApp green (distinct brand, unchanged) */
   --whatsapp:        #25D366;
   --whatsapp-dark:   #1eba57;
 
   /* Link color */
-  --link:            #064E3B;
+  --link:            #184A27;
   --link-hover:      #B5913D;
 }
 
@@ -160,23 +156,22 @@ textarea:focus-visible {
    WCAG AA contrast (4.5:1); the lighter brand gold is for decoration. */
 .btn-primary {
   display: inline-block;
-  background: var(--gold-gradient);
-  color: #022C22;
+  background-color: var(--primary-dark);
+  color: #ffffff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 12px 28px;
   border-radius: 42px;           /* pill — matches live site */
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(201, 162, 75, 0.3);
-  transition: filter 0.2s, box-shadow 0.2s;
+  transition: background-color 0.3s, box-shadow 0.3s;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 6px 20px rgba(201, 162, 75, 0.5);
-  color: #022C22;
+  background-color: #6F551A;
+  box-shadow: 0 4px 16px rgba(181, 145, 61, 0.35);
+  color: #ffffff;
 }
 
 .btn-outline {
@@ -241,7 +236,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 8px;
   background: linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
-  color: #022C22;
+  color: #0B2A14;
   font-size: 16px;
   font-weight: 700;
   padding: 13px 30px;
@@ -255,7 +250,7 @@ textarea:focus-visible {
 .btn-gold:hover {
   filter: brightness(1.08);
   box-shadow: 0 8px 26px rgba(201, 162, 75, 0.5);
-  color: #022C22;
+  color: #0B2A14;
 }
 
 

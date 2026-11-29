@@ -132,7 +132,7 @@ export default function Home() {
         <section
           className="hero-section"
           style={{
-            backgroundColor: "#022C22",
+            backgroundColor: "#06210F",
             color: "#fff",
             padding: "96px 0 72px",
             position: "relative",
@@ -155,7 +155,7 @@ export default function Home() {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(2,44,34,0.82) 0%, rgba(6,78,59,0.62) 45%, rgba(2,44,34,0.9) 100%)",
+                "linear-gradient(180deg, rgba(5,30,15,0.82) 0%, rgba(8,42,22,0.62) 45%, rgba(5,30,15,0.9) 100%)",
             }}
           />
           <div className="container" style={{ position: "relative", textAlign: "center" }}>
@@ -459,7 +459,7 @@ export default function Home() {
         <LinkCloud />
 
         {/* 13. Final CTA */}
-        <section style={{ background: "var(--brand-gradient)", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#184A27", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Ready to Book Your Private Saudi Taxi?</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", maxWidth: "560px", margin: "0 auto 32px", lineHeight: "1.7" }}>

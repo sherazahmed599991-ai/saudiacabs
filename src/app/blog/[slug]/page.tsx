@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog/" }, { name: post.title, url: `/blog/${post.slug}/` }]} />
       <Header />
       <main id="main-content">
-        <section style={{ background: "var(--brand-gradient)", padding: "56px 0 48px" }}>
+        <section style={{ backgroundColor: "#184A27", padding: "56px 0 48px" }}>
           <div className="container" style={{ maxWidth: "760px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px", flexWrap: "wrap" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "13px", textDecoration: "none" }}>Home</Link>
