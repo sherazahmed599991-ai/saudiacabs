@@ -266,6 +266,10 @@ textarea:focus-visible {
   bottom: 0;
   width: 100%;
   height: auto;
+  /* Crop the top ~15% of the photo (sky); the bottom stays anchored. */
+  aspect-ratio: 1752 / 762;
+  object-fit: cover;
+  object-position: center bottom;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
 }
