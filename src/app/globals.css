@@ -253,18 +253,6 @@ textarea:focus-visible {
   color: #0B2A14;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
-  align-items: center;
-}
-.hero-car { max-width: 600px; margin-left: auto; }
-
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-  .hero-car { margin: 0 auto; max-width: 460px; order: 2; }
-}
 
 /* ── Responsive Grid Utilities ─────────────────── */
 .rg-4 { grid-template-columns: repeat(4, 1fr); }
