@@ -190,6 +190,18 @@ export default function Home() {
               Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
             </p>
 
+            {/* Phones only: the photo as its own picture (the background version is hidden there) */}
+            <div className="hero-photo-m">
+              <Image
+                src="/hero-suv.png"
+                alt="Black GMC Yukon Denali SUV in front of the Riyadh skyline at night"
+                width={1752}
+                height={897}
+                sizes="(max-width: 700px) 92vw, 1px"
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </div>
+
             <div style={{ marginTop: "40px" }}>
               <HeroQuote inline />
             </div>

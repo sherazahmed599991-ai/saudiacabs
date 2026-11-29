@@ -301,13 +301,18 @@ textarea:focus-visible {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
 }
+.hero-photo-m { display: none; }
 @media (max-width: 700px) {
-  .hero-bg {
-    height: 100%;
-    object-fit: cover;
-    object-position: 65% center;
-    -webkit-mask-image: none;
-    mask-image: none;
+  /* Phones: the tall banner would crop the photo to a tiny sliver, so hide
+     the background copy and show the whole picture as its own image. */
+  .hero-bg { display: none; }
+  .hero-photo-m {
+    display: block;
+    margin: 28px auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
   }
 }
 
