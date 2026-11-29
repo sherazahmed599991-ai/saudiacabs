@@ -52,7 +52,7 @@ export default function MadinahAirportTransferPage() {
       <Header />
       <main id="main-content">
         {/* Hero */}
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
@@ -147,7 +147,7 @@ export default function MadinahAirportTransferPage() {
         </section>
 
         {/* CTA */}
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Madinah Airport Transfer</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us your flight details and we will confirm your booking in minutes.</p>

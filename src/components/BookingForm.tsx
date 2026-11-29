@@ -122,7 +122,7 @@ export default function BookingForm() {
                 padding: "12px 16px",
                 borderRadius: "6px",
                 backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                color: state.status === "success" ? "#184A27" : "#c0392b",
+                color: state.status === "success" ? "#064E3B" : "#c0392b",
               }}
             >
               {state.message}

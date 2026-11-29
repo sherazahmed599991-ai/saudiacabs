@@ -48,7 +48,7 @@ export default function FleetPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Fleet", url: "/fleet/" }]} />
       <Header />
       <main id="main-content">
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>

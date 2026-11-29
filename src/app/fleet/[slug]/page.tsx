@@ -47,7 +47,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
       <FAQSchema faqs={v.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container rg-2" style={{ display: "grid", gap: "40px", alignItems: "center" }}>
             <div>
               <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>

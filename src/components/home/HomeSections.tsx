@@ -10,7 +10,7 @@ const chip = {
   border: "1px solid #E4DEC6",
   borderRadius: "42px",
   backgroundColor: "#fff",
-  color: "#184A27",
+  color: "#064E3B",
   fontSize: "14px",
   textDecoration: "none",
 } as const;
@@ -97,7 +97,7 @@ export function PartnerSection() {
     "Quotes for repeat and multi-vehicle bookings on request",
   ];
   return (
-    <section className="section-padding" style={{ backgroundColor: "#184A27" }}>
+    <section className="section-padding" style={{ background: "var(--brand-gradient)" }}>
       <div className="container rg-2" style={{ display: "grid", gap: "40px", alignItems: "center" }}>
         <div>
           <h2 style={{ color: "#fff", marginBottom: "14px" }}>Transfers for Travel Agents &amp; Groups</h2>

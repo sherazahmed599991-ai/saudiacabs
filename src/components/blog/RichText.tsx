@@ -44,7 +44,7 @@ export default function RichText({ blocks }: { blocks: ContentBlock[] }) {
       {blocks.map((block, i) => {
         if (block.type === "h2") {
           return (
-            <h2 key={i} style={{ fontSize: "24px", fontWeight: 700, color: "#184A27", marginTop: "36px", marginBottom: "14px" }}>
+            <h2 key={i} style={{ fontSize: "24px", fontWeight: 700, color: "#064E3B", marginTop: "36px", marginBottom: "14px" }}>
               {block.text}
             </h2>
           );

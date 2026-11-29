@@ -52,7 +52,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <FAQSchema faqs={route.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
@@ -139,7 +139,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book {name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with a fixed quote.</p>

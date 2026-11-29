@@ -26,7 +26,7 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "#0F2A18", color: "#FCFBEA", padding: "48px 0 24px" }}>
+    <footer style={{ backgroundColor: "#022C22", color: "#FCFBEA", padding: "48px 0 24px" }}>
       <div className="container">
         <div
           style={{
@@ -166,7 +166,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           style={{
-            borderTop: "1px solid #1F4A2C",
+            borderTop: "1px solid #065F46",
             paddingTop: "24px",
             display: "flex",
             justifyContent: "space-between",
