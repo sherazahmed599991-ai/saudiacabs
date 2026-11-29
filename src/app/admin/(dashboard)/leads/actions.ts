@@ -71,10 +71,15 @@ export async function deleteBooking(id: string) {
   const { supabase } = await requireAdmin();
   if (!isUuid(id)) return;
 
-  const { error } = await supabase.from("booking_requests").delete().eq("id", id);
+  // .select() returns the deleted rows. With row-level security and no DELETE
+  // policy, Postgres deletes nothing and reports no error, so check the count.
+  const { data, error } = await supabase.from("booking_requests").delete().eq("id", id).select("id");
   if (error) {
     console.error("Failed to delete booking:", error.message);
     failTo("/admin/leads", "Could not delete the booking.");
+  }
+  if (!data || data.length === 0) {
+    failTo("/admin/leads", "Nothing was deleted. Run supabase/005 or 006 so admins have delete permission.");
   }
 
   revalidatePath("/admin/leads");

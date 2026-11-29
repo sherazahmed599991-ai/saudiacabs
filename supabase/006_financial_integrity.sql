@@ -109,6 +109,15 @@ revoke all on function public.hit_rate_limit(text, integer, integer) from public
 grant execute on function public.hit_rate_limit(text, integer, integer) to anon, authenticated;
 
 -- ───────────────────────────────────────────────
+-- 3b. Admins must be able to delete leads
+-- ───────────────────────────────────────────────
+-- Without a DELETE policy, row-level security makes the delete button do
+-- nothing (no error, zero rows). Also in 005; repeated so it is never missed.
+drop policy if exists "Admins delete booking requests" on public.booking_requests;
+create policy "Admins delete booking requests" on public.booking_requests
+  for delete to authenticated using (public.is_admin());
+
+-- ───────────────────────────────────────────────
 -- 4. Small hygiene items
 -- ───────────────────────────────────────────────
 -- Defined here too (also in 005) so this file runs even if 005 hasn't been applied.
