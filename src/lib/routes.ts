@@ -78,7 +78,6 @@ export const routes: Route[] = [
     group: "Umrah",
     distance: "≈ 450 km",
     duration: "≈ 4–5 hours",
-    fromPrice: "SAR 450 (private sedan)",
     summary:
       "The classic Umrah intercity journey: a private, air-conditioned transfer between the two holy cities, door to door between your hotels.",
     tips: [
@@ -88,7 +87,7 @@ export const routes: Route[] = [
     ],
     vehicleAdvice: "A sedan carries up to 3 passengers with luggage; families and groups should choose a larger vehicle so everyone has room.",
     faqs: [
-      { q: "How much does a private taxi from Makkah to Madinah cost?", a: "Fares for a private sedan start from around SAR 450. The final price depends on the vehicle and group size, so WhatsApp us for an exact quote." },
+      { q: "How much does a private taxi from Makkah to Madinah cost?", a: "The price depends on the vehicle and group size, so WhatsApp us for a fixed quote." },
       { q: "Is the road journey safe and comfortable?", a: "It is a well-used highway. We recommend an early start and a comfortable vehicle sized for your group and luggage." },
     ],
     locationSlugs: ["makkah", "madinah"],

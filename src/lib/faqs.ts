@@ -27,7 +27,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { q: "Do you offer Ziyarat tours?", a: "Yes. We provide private Ziyarat tours to the major holy sites in Makkah and Madinah." },
       { q: "Can we stop at the Miqat to enter Ihram?", a: "Yes. We can stop at the correct Miqat for your route so you can enter Ihram, then continue to Makkah." },
-      { q: "Do you provide Makkah to Madinah transfers?", a: "Yes. It is roughly 450 km and four to five hours by road. Fares for a private sedan start from around SAR 450; WhatsApp us for an exact quote." },
+      { q: "Do you provide Makkah to Madinah transfers?", a: "Yes. It is roughly 450 km and four to five hours by road. WhatsApp us for a fixed quote." },
     ],
   },
   {
