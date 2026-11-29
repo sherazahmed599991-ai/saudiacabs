@@ -5,6 +5,7 @@ import "@fontsource/roboto/latin-400.css";
 import "@fontsource/roboto/latin-500.css";
 import "@fontsource/roboto/latin-700.css";
 import "./globals.css";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const BASE_URL = "https://saudiacabs.com";
 
@@ -94,6 +95,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );
