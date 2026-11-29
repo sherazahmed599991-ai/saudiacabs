@@ -101,14 +101,14 @@ export default function Header() {
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 4px rgba(0,0,0,0.15)" }}>
       {/* Top bar */}
-      <div className="hidden-mobile" style={{ backgroundColor: "#0F2A18", color: "#EDEAD3", fontSize: "13px" }}>
+      <div className="hidden-mobile" style={{ backgroundColor: "#0A1020", color: "#EDEAD3", fontSize: "13px" }}>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "32px" }}>
           <span>Private transfers across Saudi Arabia · Available 24/7</span>
           <a href="tel:+966598947503" style={{ color: "#EDEAD3" }}>{PHONE_DISPLAY}</a>
         </div>
       </div>
 
-      <div style={{ backgroundColor: "#184A27", borderBottom: "1px solid #0F2A18" }}>
+      <div style={{ background: "var(--brand-gradient)", borderBottom: "1px solid #0A1020" }}>
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "64px" }}>
           {/* Logo */}
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
@@ -171,7 +171,7 @@ export default function Header() {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#17351F", borderRadius: "4px", textDecoration: "none" }}
+                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#1A2236", borderRadius: "4px", textDecoration: "none" }}
                         >
                           {item.label}
                         </Link>
@@ -220,18 +220,18 @@ export default function Header() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div id="mobile-menu" style={{ backgroundColor: "#184A27", borderTop: "1px solid #0F2A18", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
+          <div id="mobile-menu" style={{ background: "var(--brand-gradient)", borderTop: "1px solid #0A1020", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
             <Link
               href="/"
               aria-current={isActive("/") ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive("/") ? "#D1B969" : "#FCFBEA", padding: "12px 0", borderBottom: "1px solid #2D663A", textDecoration: "none" }}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive("/") ? "#D1B969" : "#FCFBEA", padding: "12px 0", borderBottom: "1px solid #1E293B", textDecoration: "none" }}
             >
               Home
             </Link>
             {menus.map((m) => {
               const open = mobileSection === m.label;
               return (
-                <div key={m.label} style={{ borderBottom: "1px solid #2D663A" }}>
+                <div key={m.label} style={{ borderBottom: "1px solid #1E293B" }}>
                   <button
                     type="button"
                     aria-expanded={open}

@@ -86,7 +86,7 @@ export default function ServicesPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Services", url: "/services/" }]} />
       <Header />
       <main id="main-content">
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
@@ -108,11 +108,11 @@ export default function ServicesPage() {
                   <div style={{ width: "52px", height: "52px", backgroundColor: "#F3E9D2", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
                     <Icon size={26} color="#B5913D" />
                   </div>
-                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#17351F" }}>{title}</h2>
-                  <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5C6B5A", marginBottom: "20px" }}>{description}</p>
+                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#1A2236" }}>{title}</h2>
+                  <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5B6577", marginBottom: "20px" }}>{description}</p>
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px 0" }}>
                     {features.map((f) => (
-                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#17351F", marginBottom: "8px" }}>
+                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#1A2236", marginBottom: "8px" }}>
                         <span style={{ width: "6px", height: "6px", backgroundColor: "#8F6F25", borderRadius: "50%", flexShrink: 0 }} />
                         {f}
                       </li>
@@ -130,7 +130,7 @@ export default function ServicesPage() {
         <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Ready to Book?</h2>
-            <p style={{ fontSize: "17px", color: "#5C6B5A", marginBottom: "32px" }}>Contact us now and we will arrange everything for you.</p>
+            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Contact us now and we will arrange everything for you.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 Book Now <ArrowRight size={18} />

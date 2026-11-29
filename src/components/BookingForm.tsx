@@ -10,8 +10,8 @@ import type { BookingFormState } from "@/app/actions";
 
 const initialBookingState: BookingFormState = { status: "idle", message: "" };
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#17351F" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#17351F", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#1A2236" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#1A2236", marginBottom: "8px" };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -56,7 +56,7 @@ export default function BookingForm() {
     <section className="section-padding">
       <div className="container" style={{ maxWidth: "600px" }}>
         <h2 style={{ marginBottom: "8px", fontSize: "28px", textAlign: "center" }}>Send a Booking Request</h2>
-        <p style={{ marginBottom: "32px", fontSize: "15px", color: "#5C6B5A", textAlign: "center" }}>
+        <p style={{ marginBottom: "32px", fontSize: "15px", color: "#5B6577", textAlign: "center" }}>
           We&apos;ll follow up on WhatsApp within minutes, and email you a confirmation if you share your email.
         </p>
         <form ref={formRef} action={formAction} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -122,7 +122,7 @@ export default function BookingForm() {
                 padding: "12px 16px",
                 borderRadius: "6px",
                 backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                color: state.status === "success" ? "#184A27" : "#c0392b",
+                color: state.status === "success" ? "#111B33" : "#c0392b",
               }}
             >
               {state.message}
@@ -130,7 +130,7 @@ export default function BookingForm() {
           )}
 
           <SubmitButton />
-            <p style={{ fontSize: "12.5px", color: "#5C6B5A", textAlign: "center" }}>
+            <p style={{ fontSize: "12.5px", color: "#5B6577", textAlign: "center" }}>
               By sending this form you agree to our <a href="/privacy-policy/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Privacy Policy</a> and <a href="/terms-conditions/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Terms</a>.
             </p>
         </form>

@@ -26,7 +26,7 @@ export default function AboutPage() {
       <main id="main-content">
 
         {/* Page Header */}
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
@@ -62,7 +62,7 @@ export default function AboutPage() {
             </div>
             <div
               style={{
-                backgroundColor: "#184A27",
+                background: "var(--brand-gradient)",
                 borderRadius: "12px",
                 padding: "48px 40px",
                 color: "#fff",
@@ -138,8 +138,8 @@ export default function AboutPage() {
                   >
                     <Icon size={24} color="#B5913D" />
                   </div>
-                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#17351F" }}>{title}</h3>
-                  <p style={{ fontSize: "14px", color: "#5C6B5A", lineHeight: "1.65" }}>{desc}</p>
+                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#1A2236" }}>{title}</h3>
+                  <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
                 </div>
               ))}
             </div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
               ].map((point) => (
                 <div key={point} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <CheckCircle size={18} color="#B5913D" style={{ flexShrink: 0 }} />
-                  <span style={{ fontSize: "15px", color: "#17351F" }}>{point}</span>
+                  <span style={{ fontSize: "15px", color: "#1A2236" }}>{point}</span>
                 </div>
               ))}
             </div>
@@ -171,7 +171,7 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Ready to Travel with Us?</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>

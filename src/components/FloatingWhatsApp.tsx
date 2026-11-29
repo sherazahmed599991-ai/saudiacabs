@@ -68,7 +68,7 @@ export default function FloatingWhatsApp() {
             maxWidth: "100%",
             padding: "14px 36px 14px 16px",
             backgroundColor: "#fff",
-            color: "#17351F",
+            color: "#1A2236",
             borderRadius: "12px 12px 4px 12px",
             boxShadow: "0 8px 28px rgba(0,0,0,0.22)",
             border: "1px solid #E4DEC6",
@@ -82,7 +82,7 @@ export default function FloatingWhatsApp() {
             type="button"
             onClick={dismiss}
             aria-label="Close greeting"
-            style={{ position: "absolute", top: "8px", right: "8px", background: "none", border: "none", cursor: "pointer", color: "#5C6B5A", padding: "2px", display: "flex" }}
+            style={{ position: "absolute", top: "8px", right: "8px", background: "none", border: "none", cursor: "pointer", color: "#5B6577", padding: "2px", display: "flex" }}
           >
             <X size={16} />
           </button>

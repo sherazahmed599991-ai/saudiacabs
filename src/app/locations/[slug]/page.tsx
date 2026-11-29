@@ -47,7 +47,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       <FAQSchema faqs={loc.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
@@ -77,8 +77,8 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               <div style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "20px", backgroundColor: "#F4F1C6", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
                 <Plane size={22} color="#8F6F25" />
                 <div style={{ flex: 1, minWidth: "220px" }}>
-                  <div style={{ fontWeight: 600, color: "#17351F" }}>{loc.airport.name} ({loc.airport.code})</div>
-                  <div style={{ fontSize: "14px", color: "#5C6B5A" }}>Send your flight number and we&apos;ll arrange the pickup.</div>
+                  <div style={{ fontWeight: 600, color: "#1A2236" }}>{loc.airport.name} ({loc.airport.code})</div>
+                  <div style={{ fontSize: "14px", color: "#5B6577" }}>Send your flight number and we&apos;ll arrange the pickup.</div>
                 </div>
                 {loc.airportPage && (
                   <Link href={loc.airportPage} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>
@@ -104,8 +104,8 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "24px" }}>
                   {related.map((r) => (
                     <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
-                      <div style={{ fontWeight: 600, color: "#17351F", marginBottom: "6px" }}>{routeTitle(r)}</div>
-                      <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5C6B5A", flexWrap: "wrap" }}>
+                      <div style={{ fontWeight: 600, color: "#1A2236", marginBottom: "6px" }}>{routeTitle(r)}</div>
+                      <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6577", flexWrap: "wrap" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} color="#8F6F25" /> {r.distance}</span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} color="#8F6F25" /> {r.duration}</span>
                       </div>
@@ -122,14 +122,14 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {loc.faqs.map(({ q, a }) => (
               <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "8px" }}>{q}</h3>
+                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book a Taxi in {loc.name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your pickup, destination and date and we&apos;ll reply with a fixed quote.</p>

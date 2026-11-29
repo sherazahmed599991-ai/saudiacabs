@@ -47,7 +47,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
       <FAQSchema faqs={v.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container rg-2" style={{ display: "grid", gap: "40px", alignItems: "center" }}>
             <div>
               <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
@@ -98,7 +98,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                   {routes.map((r) => (
                     <li key={r.slug}>
                       <Link href={`/routes/${r.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{routeTitle(r)}</Link>
-                      <span style={{ color: "#5C6B5A" }}> — {r.distance}, {r.duration}</span>
+                      <span style={{ color: "#5B6577" }}> — {r.distance}, {r.duration}</span>
                     </li>
                   ))}
                 </ul>
@@ -112,7 +112,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {v.faqs.map(({ q, a }) => (
               <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "8px" }}>{q}</h3>
+                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}

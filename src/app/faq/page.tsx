@@ -35,7 +35,7 @@ export default function FaqPage() {
                 <h2 style={{ fontSize: "26px", marginBottom: "20px" }}>{g.title}</h2>
                 {g.items.map(({ q, a }) => (
                   <div key={q} style={{ marginBottom: "22px", paddingBottom: "22px", borderBottom: "1px solid #E4DEC6" }}>
-                    <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "8px" }}>{q}</h3>
+                    <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
                     <p style={{ fontSize: "15.5px", lineHeight: 1.7 }}>{a}</p>
                   </div>
                 ))}

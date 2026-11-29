@@ -8,16 +8,16 @@
   /* Core palette */
   --background:      #FCFBEA;   /* off-white cream — page background */
   --surface:         #F4F1C6;   /* warm cream — alternating section bg */
-  --foreground:      #17351F;   /* deep green-black body text */
-  --heading:         #184A27;   /* deep Saudi green — headings */
-  --muted:           #5C6B5A;   /* muted sage — secondary text */
+  --foreground:      #1A2236;   /* near-black navy body text */
+  --heading:         #111B33;   /* deep navy — headings */
+  --muted:           #5B6577;   /* muted sage — secondary text */
   --border:          #E4DEC6;   /* warm gold-tinted border */
 
   /* Brand green — header, hero bands, CTA blocks */
-  --brand:           #184A27;   /* deep Saudi green */
-  --brand-mid:       #2D663A;   /* medium green */
-  --brand-dark:      #0F2A18;   /* darkest green (footer) */
-  --brand-border:    #1F4A2C;   /* border on dark green surfaces */
+  --brand:           #111B33;   /* deep navy */
+  --brand-mid:       #1E293B;   /* slate navy */
+  --brand-dark:      #0A1020;   /* darkest navy (footer) */
+  --brand-border:    #263449;   /* border on dark navy surfaces */
 
   /* Brand gold — CTAs, links, icon accents */
   --primary:         #B5913D;   /* logo gold */
@@ -26,12 +26,16 @@
   --primary-light:   #D1B969;   /* soft gold */
   --primary-tint:    #F3E9D2;   /* pale gold — icon circle backgrounds */
 
+  /* Dark navy to charcoal band: page headers, CTA bands (same as the homepage banner) */
+  --brand-gradient:  linear-gradient(110deg, #0A1020 0%, #111B33 52%, #1E293B 100%);
+  --gold-gradient:   linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
+
   /* WhatsApp green (distinct brand, unchanged) */
   --whatsapp:        #25D366;
   --whatsapp-dark:   #1eba57;
 
   /* Link color */
-  --link:            #184A27;
+  --link:            #111B33;
   --link-hover:      #B5913D;
 }
 
@@ -156,22 +160,23 @@ textarea:focus-visible {
    WCAG AA contrast (4.5:1); the lighter brand gold is for decoration. */
 .btn-primary {
   display: inline-block;
-  background-color: var(--primary-dark);
-  color: #ffffff;
+  background: var(--gold-gradient);
+  color: #0A1020;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 700;
   padding: 12px 28px;
   border-radius: 42px;           /* pill — matches live site */
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 14px rgba(201, 162, 75, 0.3);
+  transition: filter 0.2s, box-shadow 0.2s;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  background-color: #6F551A;
-  box-shadow: 0 4px 16px rgba(181, 145, 61, 0.35);
-  color: #ffffff;
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(201, 162, 75, 0.5);
+  color: #0A1020;
 }
 
 .btn-outline {
@@ -256,7 +261,7 @@ textarea:focus-visible {
 
 /* Transparent quote card in the hero */
 .hero-glass ::placeholder { color: rgba(255, 255, 255, 0.7); }
-.hero-glass option { color: #17351F; background: #fff; }
+.hero-glass option { color: #1A2236; background: #fff; }
 
 /* Hero background photo: shown whole (zoomed out) on wide screens, fading
    into the dark green at the top; cropped to fill on phones. */

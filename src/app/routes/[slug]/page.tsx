@@ -52,7 +52,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <FAQSchema faqs={route.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
@@ -86,8 +86,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               ].map(({ Icon, label, value }) => (
                 <div key={label} style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "18px", backgroundColor: "#F4F1C6" }}>
                   <Icon size={18} color="#8F6F25" />
-                  <div style={{ fontSize: "13px", color: "#5C6B5A", margin: "8px 0 2px" }}>{label}</div>
-                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#17351F" }}>{value}</div>
+                  <div style={{ fontSize: "13px", color: "#5B6577", margin: "8px 0 2px" }}>{label}</div>
+                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#1A2236" }}>{value}</div>
                 </div>
               ))}
             </div>
@@ -132,14 +132,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {route.faqs.map(({ q, a }) => (
               <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "8px" }}>{q}</h3>
+                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book {name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with a fixed quote.</p>

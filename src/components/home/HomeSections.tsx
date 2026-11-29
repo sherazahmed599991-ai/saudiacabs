@@ -10,7 +10,7 @@ const chip = {
   border: "1px solid #E4DEC6",
   borderRadius: "42px",
   backgroundColor: "#fff",
-  color: "#184A27",
+  color: "#111B33",
   fontSize: "14px",
   textDecoration: "none",
 } as const;
@@ -30,8 +30,8 @@ export function PopularRoutes() {
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
           {featured.map((r) => (
             <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "16.5px", color: "#17351F", marginBottom: "10px" }}>{routeTitle(r)}</h3>
-              <div style={{ display: "grid", gap: "6px", fontSize: "13.5px", color: "#5C6B5A", marginBottom: "14px" }}>
+              <h3 style={{ fontSize: "16.5px", color: "#1A2236", marginBottom: "10px" }}>{routeTitle(r)}</h3>
+              <div style={{ display: "grid", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "14px" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><MapPin size={14} color="#8F6F25" /> {r.distance}</span>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Clock size={14} color="#8F6F25" /> {r.duration}</span>
               </div>
@@ -64,10 +64,10 @@ export function ExploreLocations() {
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
           {locations.map((l) => (
             <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", backgroundColor: "#F4F1C6", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "6px" }}>{l.name}</h3>
+              <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "6px" }}>{l.name}</h3>
               <p style={{ fontSize: "13.5px", lineHeight: 1.55, marginBottom: "10px" }}>{l.tagline}</p>
               {l.airport && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5C6B5A" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6577" }}>
                   <Plane size={13} color="#8F6F25" /> {l.airport.code}
                 </span>
               )}
@@ -97,7 +97,7 @@ export function PartnerSection() {
     "Quotes for repeat and multi-vehicle bookings on request",
   ];
   return (
-    <section className="section-padding" style={{ backgroundColor: "#184A27" }}>
+    <section className="section-padding" style={{ background: "var(--brand-gradient)" }}>
       <div className="container rg-2" style={{ display: "grid", gap: "40px", alignItems: "center" }}>
         <div>
           <h2 style={{ color: "#fff", marginBottom: "14px" }}>Transfers for Travel Agents &amp; Groups</h2>

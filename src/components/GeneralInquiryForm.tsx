@@ -15,8 +15,8 @@ const contactInfo = [
   { Icon: Clock, label: "Availability", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
 ];
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#17351F" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#17351F", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#1A2236" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#1A2236", marginBottom: "8px" };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -103,7 +103,7 @@ export default function GeneralInquiryForm({
                   padding: "12px 16px",
                   borderRadius: "6px",
                   backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                  color: state.status === "success" ? "#184A27" : "#c0392b",
+                  color: state.status === "success" ? "#111B33" : "#c0392b",
                 }}
               >
                 {state.message}
@@ -111,7 +111,7 @@ export default function GeneralInquiryForm({
             )}
 
             <SubmitButton />
-            <p style={{ fontSize: "12.5px", color: "#5C6B5A", textAlign: "center" }}>
+            <p style={{ fontSize: "12.5px", color: "#5B6577", textAlign: "center" }}>
               By sending this form you agree to our <a href="/privacy-policy/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Privacy Policy</a> and <a href="/terms-conditions/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Terms</a>.
             </p>
           </form>
@@ -127,11 +127,11 @@ export default function GeneralInquiryForm({
                   <Icon size={22} color={color} />
                 </div>
                 <div>
-                  <div style={{ fontSize: "13px", color: "#5C6B5A", marginBottom: "4px" }}>{label}</div>
+                  <div style={{ fontSize: "13px", color: "#5B6577", marginBottom: "4px" }}>{label}</div>
                   {href ? (
-                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ fontSize: "16px", fontWeight: "600", color: "#17351F", textDecoration: "none" }}>{value}</a>
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", textDecoration: "none" }}>{value}</a>
                   ) : (
-                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#17351F" }}>{value}</span>
+                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236" }}>{value}</span>
                   )}
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function GeneralInquiryForm({
           <a href="/book-online/" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
             Looking to book a ride instead?
           </a>
-          <p style={{ fontSize: "13px", color: "#5C6B5A", marginTop: "16px", textAlign: "center" }}>We typically respond within 5 minutes on WhatsApp.</p>
+          <p style={{ fontSize: "13px", color: "#5B6577", marginTop: "16px", textAlign: "center" }}>We typically respond within 5 minutes on WhatsApp.</p>
         </div>
       </div>
     </section>

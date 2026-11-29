@@ -22,7 +22,7 @@ export default function LocationsPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Locations", url: "/locations/" }]} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h1 style={{ color: "#fff", marginBottom: "16px" }}>Taxi Service Locations in Saudi Arabia</h1>
             <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "680px", margin: "0 auto 28px", lineHeight: 1.75 }}>
@@ -49,10 +49,10 @@ export default function LocationsPage() {
                       href={`/locations/${l.slug}/`}
                       style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
-                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#17351F" }}>{l.name}</h3>
+                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#1A2236" }}>{l.name}</h3>
                       <p style={{ fontSize: "14.5px", marginBottom: "12px" }}>{l.tagline}</p>
                       {l.airport && (
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13.5px", color: "#5C6B5A", marginBottom: "10px" }}>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "10px" }}>
                           <Plane size={14} color="#8F6F25" /> {l.airport.code} · {l.airport.name}
                         </div>
                       )}
@@ -67,7 +67,7 @@ export default function LocationsPage() {
           );
         })}
 
-        <section className="section-padding" style={{ backgroundColor: "#184A27" }}>
+        <section className="section-padding" style={{ background: "var(--brand-gradient)" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Another City?</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", maxWidth: "560px", margin: "0 auto 28px" }}>

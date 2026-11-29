@@ -35,7 +35,7 @@ export default function LegalDoc({
                 {s.bullets && (
                   <ul style={{ paddingLeft: "22px", display: "grid", gap: "8px" }}>
                     {s.bullets.map((b) => (
-                      <li key={b} style={{ fontSize: "15.5px", color: "#5C6B5A", lineHeight: 1.7 }}>{b}</li>
+                      <li key={b} style={{ fontSize: "15.5px", color: "#5B6577", lineHeight: 1.7 }}>{b}</li>
                     ))}
                   </ul>
                 )}

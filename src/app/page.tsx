@@ -202,7 +202,7 @@ export default function Home() {
             {stats.map((stat) => (
               <div key={stat.label}>
                 <div style={{ fontSize: "36px", fontWeight: "700", color: "#8F6F25", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
-                <div style={{ fontSize: "15px", color: "#5C6B5A", fontWeight: "500" }}>{stat.label}</div>
+                <div style={{ fontSize: "15px", color: "#5B6577", fontWeight: "500" }}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -213,7 +213,7 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Why Travelers Choose Saudia Cabs</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A", maxWidth: "550px", margin: "0 auto" }}>
+              <p style={{ fontSize: "17px", color: "#5B6577", maxWidth: "550px", margin: "0 auto" }}>
                 We combine years of local experience with a modern fleet to provide the ultimate Umrah travel convenience.
               </p>
             </div>
@@ -223,8 +223,8 @@ export default function Home() {
                   <div style={{ width: "40px", height: "40px", backgroundColor: "#F3E9D2", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
                     <Icon size={20} color="#B5913D" />
                   </div>
-                  <h3 style={{ fontSize: "16px", color: "#17351F", marginBottom: "8px", fontWeight: "600" }}>{title}</h3>
-                  <p style={{ fontSize: "13.5px", color: "#5C6B5A", lineHeight: "1.6" }}>{desc}</p>
+                  <h3 style={{ fontSize: "16px", color: "#1A2236", marginBottom: "8px", fontWeight: "600" }}>{title}</h3>
+                  <p style={{ fontSize: "13.5px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
                 </div>
               ))}
             </div>
@@ -239,7 +239,7 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Private Airport Transfers in Saudi Arabia</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A", maxWidth: "640px", margin: "0 auto" }}>
+              <p style={{ fontSize: "17px", color: "#5B6577", maxWidth: "640px", margin: "0 auto" }}>
                 Arriving in Saudi Arabia? Book a private airport transfer with a dedicated vehicle and driver.
                 We provide door-to-door transfers from Jeddah, Madinah and other major airports to hotels and
                 destinations across the Kingdom.
@@ -251,7 +251,7 @@ export default function Home() {
                   <div style={{ width: "44px", height: "44px", backgroundColor: "#F3E9D2", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
                     <Icon size={22} color="#B5913D" />
                   </div>
-                  <h3 style={{ fontSize: "15px", color: "#17351F", marginBottom: "10px" }}>{name}</h3>
+                  <h3 style={{ fontSize: "15px", color: "#1A2236", marginBottom: "10px" }}>{name}</h3>
                   <span style={{ fontSize: "13px", color: "#8F6F25", fontWeight: "500" }}>View details →</span>
                 </Link>
               ))}
@@ -264,13 +264,13 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Umrah Taxi Services</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A" }}>Everything your Umrah journey needs, in one place.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Everything your Umrah journey needs, in one place.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "20px" }}>
               {umrahServices.map(({ title, desc, href }) => (
                 <Link key={title} href={href} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "24px", textDecoration: "none", display: "block" }}>
-                  <h3 style={{ fontSize: "16px", color: "#17351F", marginBottom: "8px" }}>{title}</h3>
-                  <p style={{ fontSize: "13.5px", color: "#5C6B5A", marginBottom: "14px" }}>{desc}</p>
+                  <h3 style={{ fontSize: "16px", color: "#1A2236", marginBottom: "8px" }}>{title}</h3>
+                  <p style={{ fontSize: "13.5px", color: "#5B6577", marginBottom: "14px" }}>{desc}</p>
                   <span style={{ fontSize: "14px", color: "#8F6F25", fontWeight: "500", display: "flex", alignItems: "center", gap: "4px" }}>
                     Learn more <ArrowRight size={14} />
                   </span>
@@ -285,15 +285,15 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
             </div>
             <div className="table-scroll" style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid #E4DEC6", borderRadius: "8px", overflow: "hidden" }}>
                 <thead>
                   <tr style={{ backgroundColor: "#F4F1C6" }}>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5C6B5A", textTransform: "uppercase", letterSpacing: "0.05em" }}>Vehicle</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5C6B5A", textTransform: "uppercase", letterSpacing: "0.05em" }}>Passengers</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5C6B5A", textTransform: "uppercase", letterSpacing: "0.05em" }}>Best For</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Vehicle</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Passengers</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Best For</th>
                     <th style={{ padding: "14px 16px" }} />
                   </tr>
                 </thead>
@@ -304,12 +304,12 @@ export default function Home() {
                         <div style={{ position: "relative", width: "56px", height: "40px", borderRadius: "4px", overflow: "hidden", flexShrink: 0 }}>
                           <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="56px" />
                         </div>
-                        <span style={{ fontSize: "15px", fontWeight: "600", color: "#17351F" }}>{car.name}</span>
+                        <span style={{ fontSize: "15px", fontWeight: "600", color: "#1A2236" }}>{car.name}</span>
                       </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5C6B5A" }}>
+                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Users size={14} color="#B5913D" /> {car.seats}</span>
                       </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5C6B5A" }}>{car.bestFor}</td>
+                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>{car.bestFor}</td>
                       <td style={{ padding: "16px", whiteSpace: "nowrap" }}>
                         <Link href="/fleet/" style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", textDecoration: "none", marginRight: "16px" }}>View Vehicle →</Link>
                         <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20quote%20for%20${encodeURIComponent(car.name)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", textDecoration: "none" }}>Get Quote →</a>
@@ -331,8 +331,8 @@ export default function Home() {
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {whyUs.map(({ title, desc }) => (
                 <div key={title} style={{ padding: "24px", border: "1px solid #E4DEC6", borderRadius: "8px", backgroundColor: "#fff" }}>
-                  <h3 style={{ fontSize: "16px", color: "#17351F", marginBottom: "8px", fontWeight: "600" }}>{title}</h3>
-                  <p style={{ fontSize: "13.5px", color: "#5C6B5A", lineHeight: "1.6" }}>{desc}</p>
+                  <h3 style={{ fontSize: "16px", color: "#1A2236", marginBottom: "8px", fontWeight: "600" }}>{title}</h3>
+                  <p style={{ fontSize: "13.5px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
                 </div>
               ))}
             </div>
@@ -349,8 +349,8 @@ export default function Home() {
               {bookingSteps.map(({ step, title, desc }) => (
                 <div key={step} style={{ backgroundColor: "#ffffff", padding: "32px", borderRadius: "8px", border: "1px solid #E4DEC6", position: "relative" }}>
                   <span style={{ position: "absolute", top: "24px", right: "24px", fontSize: "36px", fontWeight: "800", color: "rgba(181, 145, 61, 0.15)" }}>{step}</span>
-                  <h3 style={{ fontSize: "18px", color: "#17351F", marginBottom: "12px" }}>{title}</h3>
-                  <p style={{ fontSize: "14.5px", color: "#5C6B5A", lineHeight: "1.6" }}>{desc}</p>
+                  <h3 style={{ fontSize: "18px", color: "#1A2236", marginBottom: "12px" }}>{title}</h3>
+                  <p style={{ fontSize: "14.5px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
                 </div>
               ))}
             </div>
@@ -373,7 +373,7 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>What Our Customers Say About Our Taxi Services</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A" }}>Read testimonials from pilgrims who traveled with Saudia Cabs.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Read testimonials from pilgrims who traveled with Saudia Cabs.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {testimonials.map(({ name, country, text, stars }) => (
@@ -381,10 +381,10 @@ export default function Home() {
                   <div style={{ display: "flex", gap: "2px", marginBottom: "16px" }}>
                     {Array.from({ length: stars }).map((_, i) => <Star key={i} size={16} color="#D1B969" fill="#D1B969" />)}
                   </div>
-                  <p style={{ fontSize: "14.5px", color: "#17351F", lineHeight: "1.6", fontStyle: "italic", marginBottom: "20px" }}>&ldquo;{text}&rdquo;</p>
+                  <p style={{ fontSize: "14.5px", color: "#1A2236", lineHeight: "1.6", fontStyle: "italic", marginBottom: "20px" }}>&ldquo;{text}&rdquo;</p>
                   <div>
-                    <strong style={{ display: "block", fontSize: "15px", color: "#17351F" }}>{name}</strong>
-                    <span style={{ fontSize: "12.5px", color: "#5C6B5A" }}>{country}</span>
+                    <strong style={{ display: "block", fontSize: "15px", color: "#1A2236" }}>{name}</strong>
+                    <span style={{ fontSize: "12.5px", color: "#5B6577" }}>{country}</span>
                   </div>
                 </div>
               ))}
@@ -403,7 +403,7 @@ export default function Home() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Umrah Travel Guides</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A" }}>Helpful recommendations and guidelines for preparing your journey.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Helpful recommendations and guidelines for preparing your journey.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {tips.map(({ title, category, readTime, desc }) => (
@@ -411,10 +411,10 @@ export default function Home() {
                   <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: "600", color: "#8F6F25", marginBottom: "10px" }}>
                       <span>{category}</span>
-                      <span style={{ color: "#5C6B5A" }}>{readTime}</span>
+                      <span style={{ color: "#5B6577" }}>{readTime}</span>
                     </div>
-                    <h3 style={{ fontSize: "18px", color: "#17351F", marginBottom: "10px", fontWeight: "600", lineHeight: "1.4" }}>{title}</h3>
-                    <p style={{ fontSize: "13.5px", color: "#5C6B5A", lineHeight: "1.65", marginBottom: "20px", flex: 1 }}>{desc}</p>
+                    <h3 style={{ fontSize: "18px", color: "#1A2236", marginBottom: "10px", fontWeight: "600", lineHeight: "1.4" }}>{title}</h3>
+                    <p style={{ fontSize: "13.5px", color: "#5B6577", lineHeight: "1.65", marginBottom: "20px", flex: 1 }}>{desc}</p>
                     <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20know%20more%20about:%20${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}>
                       <MessageCircle size={14} /> Ask on WhatsApp <ArrowRight size={14} />
                     </a>
@@ -430,16 +430,16 @@ export default function Home() {
           <div className="container faq-container" style={{ maxWidth: "800px" }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Frequently Asked Questions</h2>
-              <p style={{ fontSize: "17px", color: "#5C6B5A" }}>Find answers to quick questions about our Umrah ride services.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Find answers to quick questions about our Umrah ride services.</p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {faqs.map(({ q, a, related }) => (
                 <details key={q} style={{ border: "1px solid #E4DEC6", borderRadius: "8px", backgroundColor: "#F4F1C6" }}>
-                  <summary style={{ padding: "20px 24px", fontSize: "16px", fontWeight: "600", color: "#17351F", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", listStyle: "none" }}>
+                  <summary style={{ padding: "20px 24px", fontSize: "16px", fontWeight: "600", color: "#1A2236", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", listStyle: "none" }}>
                     <span>{q}</span>
                     <span style={{ fontSize: "20px", color: "#8F6F25" }}>+</span>
                   </summary>
-                  <p style={{ padding: "0 24px 24px", fontSize: "14.5px", color: "#5C6B5A", lineHeight: "1.6" }}>
+                  <p style={{ padding: "0 24px 24px", fontSize: "14.5px", color: "#5B6577", lineHeight: "1.6" }}>
                     {a}
                     {related && (
                       <>
@@ -459,7 +459,7 @@ export default function Home() {
         <LinkCloud />
 
         {/* 13. Final CTA */}
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Ready to Book Your Private Saudi Taxi?</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", maxWidth: "560px", margin: "0 auto 32px", lineHeight: "1.7" }}>

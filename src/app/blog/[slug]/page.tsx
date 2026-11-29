@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog/" }, { name: post.title, url: `/blog/${post.slug}/` }]} />
       <Header />
       <main id="main-content">
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0 48px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0 48px" }}>
           <div className="container" style={{ maxWidth: "760px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px", flexWrap: "wrap" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "13px", textDecoration: "none" }}>Home</Link>
@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {post.relatedServices.length > 0 && (
               <div style={{ backgroundColor: "#F4F1C6", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
-                <h3 style={{ fontSize: "15px", color: "#17351F", marginBottom: "12px" }}>Related Services</h3>
+                <h3 style={{ fontSize: "15px", color: "#1A2236", marginBottom: "12px" }}>Related Services</h3>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                   {post.relatedServices.map((s) => (
                     <Link key={s.href} href={s.href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", border: "1px solid #E4DEC6", color: "#8F6F25", fontSize: "13.5px", fontWeight: 600, padding: "8px 16px", borderRadius: "20px", textDecoration: "none" }}>
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                   >
                     <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#8F6F25", marginBottom: "8px" }}>{r.category}</span>
-                    <h3 style={{ fontSize: "16px", color: "#17351F", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
+                    <h3 style={{ fontSize: "16px", color: "#1A2236", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
                     <span style={{ display: "flex", alignItems: "center", gap: "6px", color: "#8F6F25", fontSize: "13px", fontWeight: 600, marginTop: "auto" }}>
                       Read Guide <ArrowRight size={12} />
                     </span>
@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <section style={{ padding: "56px 0", textAlign: "center" }}>
           <div className="container">
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Ride?</h2>
-            <p style={{ fontSize: "17px", color: "#5C6B5A", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
+            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
             <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
               Book Online <ArrowRight size={18} />
             </Link>

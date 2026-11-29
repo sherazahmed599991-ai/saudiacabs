@@ -27,7 +27,7 @@ export default function BlogIndexPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog/" }]} />
       <Header />
       <main id="main-content">
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
@@ -53,8 +53,8 @@ export default function BlogIndexPage() {
                   <span style={{ display: "inline-block", alignSelf: "flex-start", backgroundColor: "#F3E9D2", color: "#8F6F25", fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", padding: "4px 10px", borderRadius: "20px", marginBottom: "14px" }}>
                     {post.category}
                   </span>
-                  <h2 style={{ fontSize: "19px", color: "#17351F", marginBottom: "10px", lineHeight: "1.4" }}>{post.title}</h2>
-                  <p style={{ fontSize: "14.5px", color: "#5C6B5A", lineHeight: "1.65", marginBottom: "18px", flexGrow: 1 }}>{post.excerpt}</p>
+                  <h2 style={{ fontSize: "19px", color: "#1A2236", marginBottom: "10px", lineHeight: "1.4" }}>{post.title}</h2>
+                  <p style={{ fontSize: "14.5px", color: "#5B6577", lineHeight: "1.65", marginBottom: "18px", flexGrow: 1 }}>{post.excerpt}</p>
                   <div style={{ display: "flex", alignItems: "center", gap: "16px", fontSize: "12.5px", color: "#8A9488", marginBottom: "14px" }}>
                     <span style={{ display: "flex", alignItems: "center", gap: "5px" }}><Calendar size={13} /> {formatDate(post.publishDate)}</span>
                     <span style={{ display: "flex", alignItems: "center", gap: "5px" }}><Clock size={13} /> {post.readTime}</span>
@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
         <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Trip?</h2>
-            <p style={{ fontSize: "17px", color: "#5C6B5A", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
+            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
             <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
               Book Online <ArrowRight size={18} />
             </Link>

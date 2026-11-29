@@ -47,7 +47,7 @@ export default function MakkahMadinahTransferPage() {
       <FAQSchema faqs={faqs} />
       <Header />
       <main id="main-content">
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
@@ -88,10 +88,10 @@ export default function MakkahMadinahTransferPage() {
                 <div key={r.route} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "32px 28px", textAlign: "center" }}>
                   <div style={{ fontSize: "22px", fontWeight: "700", color: "#8F6F25", marginBottom: "16px" }}>{r.route}</div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginBottom: "12px" }}>
-                    <Clock size={16} color="#5C6B5A" />
-                    <span style={{ fontSize: "15px", color: "#5C6B5A" }}>Travel time: {r.time}</span>
+                    <Clock size={16} color="#5B6577" />
+                    <span style={{ fontSize: "15px", color: "#5B6577" }}>Travel time: {r.time}</span>
                   </div>
-                  <div style={{ fontSize: "14px", color: "#5C6B5A" }}>{r.from} → {r.to}</div>
+                  <div style={{ fontSize: "14px", color: "#5B6577" }}>{r.from} → {r.to}</div>
                 </div>
               ))}
             </div>
@@ -109,8 +109,8 @@ export default function MakkahMadinahTransferPage() {
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
                   <CheckCircle size={20} color="#B5913D" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#17351F", marginBottom: "6px" }}>{title}</div>
-                    <p style={{ fontSize: "14px", color: "#5C6B5A", lineHeight: "1.65" }}>{desc}</p>
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", marginBottom: "6px" }}>{title}</div>
+                    <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
                   </div>
                 </div>
               ))}
@@ -124,14 +124,14 @@ export default function MakkahMadinahTransferPage() {
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
               <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#17351F", marginBottom: "10px" }}>{q}</h3>
-                <p style={{ fontSize: "15px", color: "#5C6B5A", lineHeight: "1.7" }}>{a}</p>
+                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "10px" }}>{q}</h3>
+                <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#184A27", padding: "56px 0" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Transfer Now</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>Tell us your travel date, group size and pickup location.</p>

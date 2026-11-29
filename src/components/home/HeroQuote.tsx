@@ -35,11 +35,11 @@ const inputStyle = {
   fontSize: "15px",
   border: "1px solid #E4DEC6",
   borderRadius: "4px",
-  color: "#17351F",
+  color: "#1A2236",
   backgroundColor: "#fff",
 } as const;
 
-const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color: "#17351F", marginBottom: "6px" } as const;
+const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color: "#1A2236", marginBottom: "6px" } as const;
 
 /**
  * Quick-quote bar for the hero. There is no backend: it builds a WhatsApp
@@ -82,7 +82,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
       border: "none",
       borderBottom: active ? `3px solid ${inline ? "#E2C275" : "#8F6F25"}` : "3px solid transparent",
       background: "none",
-      color: inline ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#17351F" : "#5C6B5A",
+      color: inline ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#1A2236" : "#5B6577",
       cursor: "pointer",
       fontFamily: "inherit",
     }) as const;

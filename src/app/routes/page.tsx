@@ -29,7 +29,7 @@ export default function RoutesPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Routes", url: "/routes/" }]} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ backgroundColor: "#184A27", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h1 style={{ color: "#fff", marginBottom: "16px" }}>Private Taxi Routes Across Saudi Arabia</h1>
             <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "680px", margin: "0 auto 28px", lineHeight: 1.75 }}>
@@ -57,8 +57,8 @@ export default function RoutesPage() {
                       href={`/routes/${r.slug}/`}
                       style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
-                      <h3 style={{ fontSize: "18px", marginBottom: "10px", color: "#17351F" }}>{routeTitle(r)}</h3>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5C6B5A", marginBottom: "12px" }}>
+                      <h3 style={{ fontSize: "18px", marginBottom: "10px", color: "#1A2236" }}>{routeTitle(r)}</h3>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5B6577", marginBottom: "12px" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><MapPin size={14} color="#8F6F25" /> {r.distance}</span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Clock size={14} color="#8F6F25" /> {r.duration}</span>
                       </div>
@@ -73,7 +73,7 @@ export default function RoutesPage() {
           );
         })}
 
-        <section className="section-padding" style={{ backgroundColor: "#184A27" }}>
+        <section className="section-padding" style={{ background: "var(--brand-gradient)" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Need a Different Route?</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", maxWidth: "560px", margin: "0 auto 28px" }}>
