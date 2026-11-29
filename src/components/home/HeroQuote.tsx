@@ -6,6 +6,8 @@ import { waUrl } from "@/lib/contact";
 
 type Mode = "transfer" | "daytrip";
 
+const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", "Other / custom tour"] as const;
+
 const inputStyle = {
   width: "100%",
   padding: "11px 12px",
@@ -26,13 +28,14 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const [mode, setMode] = useState<Mode>("transfer");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [tour, setTour] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
 
   const message = (() => {
     const lines = [
       mode === "transfer" ? "Salam, I need a quote for a private transfer." : "Salam, I need a quote for a day trip / Ziyarat tour.",
-      from && (mode === "transfer" ? `From: ${from}` : `City: ${from}`),
+      mode === "transfer" ? from && `From: ${from}` : tour && `Tour: ${tour}`,
       mode === "transfer" && to ? `To: ${to}` : null,
       date ? `Date: ${date}` : null,
       pax ? `Passengers: ${pax}` : null,
@@ -76,10 +79,24 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px", alignItems: "end" }}>
-            <div>
-              <label htmlFor="hq-from" style={labelStyle}>{mode === "transfer" ? "From" : "City"}</label>
-              <input id="hq-from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder={mode === "transfer" ? "e.g. Jeddah Airport" : "e.g. Makkah"} style={inputStyle} maxLength={80} />
-            </div>
+            {mode === "transfer" ? (
+              <div>
+                <label htmlFor="hq-from" style={labelStyle}>From</label>
+                <input id="hq-from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="e.g. Jeddah Airport" style={inputStyle} maxLength={80} />
+              </div>
+            ) : (
+              <div>
+                <label htmlFor="hq-tour" style={labelStyle}>Ziyarat tour</label>
+                <select id="hq-tour" value={tour} onChange={(e) => setTour(e.target.value)} style={inputStyle}>
+                  <option value="">Select a tour</option>
+                  {ZIYARAT_OPTIONS.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             {mode === "transfer" && (
               <div>
                 <label htmlFor="hq-to" style={labelStyle}>To</label>
