@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Plane } from "lucide-react";
+import { ArrowRight, Plane } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema } from "@/components/JsonLd";
@@ -30,7 +31,7 @@ export default function LocationsPage() {
               other cities across the Kingdom. Pick your city to see airport and route details.
             </p>
             <a href={waUrl("Salam, I need a private taxi")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              <MessageCircle size={17} /> Ask for a Quote
+              <WhatsAppIcon size={17} /> Ask for a Quote
             </a>
           </div>
         </section>

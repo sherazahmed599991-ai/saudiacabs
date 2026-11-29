@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle, MessageCircle, Sparkles, Users, Wind } from "lucide-react";
+import { CheckCircle, Sparkles, Users, Wind } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
@@ -66,7 +67,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                  <MessageCircle size={17} /> Get a Fixed Quote
+                  <WhatsAppIcon size={17} /> Get a Fixed Quote
                 </a>
                 <Link href={`/book-online/?vehicle=${encodeURIComponent(v.name)}`} className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
                   Book Online

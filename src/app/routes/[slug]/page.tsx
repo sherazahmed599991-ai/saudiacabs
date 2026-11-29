@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle, Clock, MapPin, MessageCircle, Car } from "lucide-react";
+import { CheckCircle, Clock, MapPin, Car } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
@@ -67,7 +68,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </p>
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
               <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                <MessageCircle size={17} /> Get a Fixed Quote
+                <WhatsAppIcon size={17} /> Get a Fixed Quote
               </a>
               <Link href="/book-online/" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
                 Book Online
@@ -144,7 +145,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book {name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with a fixed quote.</p>
             <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25", display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <MessageCircle size={18} /> WhatsApp +966 59 894 7503
+              <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
             </a>
           </div>
         </section>

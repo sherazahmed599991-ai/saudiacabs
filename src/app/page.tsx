@@ -5,7 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import Image from "next/image";
-import { Car, MapPin, Plane, Users, ArrowRight, Sparkles, Star, Wind, MessageCircle, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
+import { Car, MapPin, Plane, Users, ArrowRight, Sparkles, Star, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
 import HeroQuote from "@/components/home/HeroQuote";
@@ -51,7 +52,7 @@ const trustPoints = [
   { Icon: ShieldCheck, title: "Experienced Drivers", desc: "Drivers familiar with Saudi routes and pilgrim travel, speaking English, Urdu and Arabic." },
   { Icon: Wind, title: "Clean, Comfortable Vehicles", desc: "All vehicles are regularly cleaned and serviced for a comfortable, safe ride." },
   { Icon: DollarSign, title: "Fixed Quotes", desc: "You know the agreed fare before confirming — no meters, no hidden charges." },
-  { Icon: MessageCircle, title: "WhatsApp Booking", desc: "Send your trip details and get a fixed quote back in minutes, no app download needed." },
+  { Icon: WhatsAppIcon, title: "WhatsApp Booking", desc: "Send your trip details and get a fixed quote back in minutes, no app download needed." },
 ];
 
 const airports = [
@@ -183,7 +184,7 @@ export default function Home() {
                 className="btn-outline"
                 style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.7)", display: "inline-flex", alignItems: "center", gap: "8px" }}
               >
-                <MessageCircle size={18} /> Fixed Quote on WhatsApp
+                <WhatsAppIcon size={18} /> Fixed Quote on WhatsApp
               </a>
             </div>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px", letterSpacing: "0.02em" }}>
@@ -374,7 +375,7 @@ export default function Home() {
                 className="btn-primary"
                 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
               >
-                <MessageCircle size={18} /> Get a Quote on WhatsApp
+                <WhatsAppIcon size={18} /> Get a Quote on WhatsApp
               </a>
             </div>
           </div>
@@ -428,7 +429,7 @@ export default function Home() {
                     <h3 style={{ fontSize: "18px", color: "#202A35", marginBottom: "10px", fontWeight: "600", lineHeight: "1.4" }}>{title}</h3>
                     <p style={{ fontSize: "13.5px", color: "#5B6577", lineHeight: "1.65", marginBottom: "20px", flex: 1 }}>{desc}</p>
                     <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20know%20more%20about:%20${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}>
-                      <MessageCircle size={14} /> Ask on WhatsApp <ArrowRight size={14} />
+                      <WhatsAppIcon size={14} /> Ask on WhatsApp <ArrowRight size={14} />
                     </a>
                   </div>
                 </div>
@@ -484,7 +485,7 @@ export default function Home() {
               rel="noopener noreferrer"
               style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}
             >
-              <MessageCircle size={18} /> Get Your Taxi Quote on WhatsApp
+              <WhatsAppIcon size={18} /> Get Your Taxi Quote on WhatsApp
             </a>
             <p style={{ marginTop: "20px" }}>
               <a href="#book" style={{ color: "rgba(255,255,255,0.75)", fontSize: "14px", textDecoration: "underline" }}>

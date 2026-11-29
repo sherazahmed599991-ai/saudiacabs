@@ -2,14 +2,15 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { MessageCircle, Phone, MapPin, Clock, Send } from "lucide-react";
+import { Phone, MapPin, Clock, Send } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest } from "@/app/actions";
 import type { BookingFormState } from "@/app/actions";
 
 const initialState: BookingFormState = { status: "idle", message: "" };
 
 const contactInfo = [
-  { Icon: MessageCircle, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
+  { Icon: WhatsAppIcon, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
   { Icon: Phone, label: "Phone", value: "+966 59 894 7503", href: "tel:+966598947503", color: "#8F6F25" },
   { Icon: MapPin, label: "Service Area", value: "Makkah, Madinah & Jeddah", href: null, color: "#fa7b17" },
   { Icon: Clock, label: "Availability", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
@@ -138,7 +139,7 @@ export default function GeneralInquiryForm({
             ))}
           </div>
           <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none", marginBottom: "12px" }}>
-            <MessageCircle size={22} /> Chat on WhatsApp
+            <WhatsAppIcon size={22} /> Chat on WhatsApp
           </a>
           <a href="/book-online/" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
             Looking to book a ride instead?

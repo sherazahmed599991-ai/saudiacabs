@@ -3,7 +3,8 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { Plane, CheckCircle, Clock, MessageCircle, ArrowRight, MapPin } from "lucide-react";
+import { Plane, CheckCircle, Clock, ArrowRight, MapPin } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
@@ -75,7 +76,7 @@ export default function JeddahAirportTransferPage() {
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
-                <MessageCircle size={17} /> Book on WhatsApp
+                <WhatsAppIcon size={17} /> Book on WhatsApp
               </a>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "15px", fontWeight: "500", padding: "12px 28px", borderRadius: "42px", textDecoration: "none", border: "1px solid rgba(255,255,255,0.4)" }}>
                 Book Online <ArrowRight size={17} />
@@ -154,7 +155,7 @@ export default function JeddahAirportTransferPage() {
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Jeddah Airport Transfer</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us your flight details and we will confirm your booking in minutes.</p>
             <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
-              <MessageCircle size={18} /> +966 59 894 7503
+              <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>
           </div>
         </section>

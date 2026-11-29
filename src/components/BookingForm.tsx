@@ -4,7 +4,8 @@ import { useActionState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { getVehicleByName } from "@/lib/fleet";
 import { useFormStatus } from "react-dom";
-import { MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest } from "@/app/actions";
 import type { BookingFormState } from "@/app/actions";
 
@@ -141,7 +142,7 @@ export default function BookingForm() {
           rel="noopener noreferrer"
           style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "20px", color: "#25D366", fontSize: "14.5px", fontWeight: "600", textDecoration: "none" }}
         >
-          <MessageCircle size={17} /> Prefer WhatsApp? Chat with us directly
+          <WhatsAppIcon size={17} /> Prefer WhatsApp? Chat with us directly
         </a>
       </div>
     </section>

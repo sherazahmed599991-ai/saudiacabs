@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, MessageCircle, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
 import { routes, routeTitle } from "@/lib/routes";
 import { PHONE_DISPLAY, waUrl } from "@/lib/contact";
@@ -201,7 +202,7 @@ export default function Header() {
               rel="noopener noreferrer"
               style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "4px", fontSize: "14px" }}
             >
-              <MessageCircle size={16} /> WhatsApp
+              <WhatsAppIcon size={16} /> WhatsApp
             </a>
           </nav>
 
@@ -258,7 +259,7 @@ export default function Header() {
             })}
             <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
               <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
-                <MessageCircle size={16} /> WhatsApp
+                <WhatsAppIcon size={16} /> WhatsApp
               </a>
               <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <Phone size={16} /> Call Us

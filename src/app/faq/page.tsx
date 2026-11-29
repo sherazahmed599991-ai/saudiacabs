@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -49,7 +49,7 @@ export default function FaqPage() {
             <p style={{ marginBottom: "26px" }}>We usually reply within minutes on WhatsApp.</p>
             <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
               <a href={waUrl("Salam, I have a question")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                <MessageCircle size={17} /> Ask on WhatsApp
+                <WhatsAppIcon size={17} /> Ask on WhatsApp
               </a>
               <Link href="/contact/" className="btn-outline">Contact Us</Link>
             </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema } from "@/components/JsonLd";
@@ -37,7 +38,7 @@ export default function RoutesPage() {
               Don&apos;t see your route? We cover other journeys on request.
             </p>
             <a href={waUrl("Salam, I need a quote for a private transfer")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              <MessageCircle size={17} /> Ask for a Quote
+              <WhatsAppIcon size={17} /> Ask for a Quote
             </a>
           </div>
         </section>

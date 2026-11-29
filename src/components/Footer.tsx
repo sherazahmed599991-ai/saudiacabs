@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { MessageCircle, Phone, MapPin, Heart, ChevronRight } from "lucide-react";
+import { Phone, MapPin, Heart, ChevronRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -82,7 +83,7 @@ export default function Footer() {
                   textDecoration: "none",
                 }}
               >
-                <MessageCircle size={15} />
+                <WhatsAppIcon size={15} />
                 WhatsApp
               </a>
               <a

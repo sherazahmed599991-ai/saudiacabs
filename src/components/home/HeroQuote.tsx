@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { waUrl } from "@/lib/contact";
 
 type Mode = "transfer" | "daytrip";
@@ -174,7 +174,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
               </select>
             </div>
             <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px" }}>
-              <MessageCircle size={18} /> Get Quote on WhatsApp
+              <WhatsAppIcon size={18} /> Get Quote on WhatsApp
             </button>
           </div>
         </form>

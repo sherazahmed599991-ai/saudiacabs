@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, MessageCircle, Plane } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Plane } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
 import { routes, routeTitle } from "@/lib/routes";
 import { waUrl } from "@/lib/contact";
@@ -80,7 +81,7 @@ export function ExploreLocations() {
         <div style={{ textAlign: "center", display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
           <Link href="/locations/" className="btn-outline">View all locations</Link>
           <a href={waUrl("Salam, I need a private taxi")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-            <MessageCircle size={17} /> Ask on WhatsApp
+            <WhatsAppIcon size={17} /> Ask on WhatsApp
           </a>
         </div>
       </div>
@@ -117,7 +118,7 @@ export function PartnerSection() {
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
             <Link href="/services/group-packages/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25" }}>Group Packages</Link>
             <a href={waUrl("Salam, I'm a travel agent / group organiser and need a transport quote")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              <MessageCircle size={17} /> Talk to Us
+              <WhatsAppIcon size={17} /> Talk to Us
             </a>
           </div>
         </div>
