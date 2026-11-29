@@ -147,8 +147,8 @@ export default function Home() {
               Trusted Umrah Transportation Since 2016
             </div>
             <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "52px", fontWeight: "700", marginBottom: "20px", textShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
-              Private Umrah Taxi &amp; Transportation <br />
-              <span style={{ color: "#ffffff" }}>in Saudi Arabia</span>
+              Private Chauffeur, Taxi Service, Airport Transfers, and Transportation{" "}
+              <span style={{ color: "#ffffff" }}>Across Saudi Arabia</span>
             </h1>
             <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "18px", maxWidth: "660px", margin: "0 auto 32px", lineHeight: "1.75" }}>
               Umrah is our specialty — airport transfers, Makkah–Madinah journeys, Ziyarat and Miqat stops. We also provide
