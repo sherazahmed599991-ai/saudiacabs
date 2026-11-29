@@ -254,6 +254,27 @@ textarea:focus-visible {
 }
 
 
+/* Hero background photo: shown whole (zoomed out) on wide screens, fading
+   into the dark green at the top; cropped to fill on phones. */
+.hero-bg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
+}
+@media (max-width: 700px) {
+  .hero-bg {
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* ── Responsive Grid Utilities ─────────────────── */
 .rg-4 { grid-template-columns: repeat(4, 1fr); }
 .rg-3 { grid-template-columns: repeat(3, 1fr); }

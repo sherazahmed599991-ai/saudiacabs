@@ -142,10 +142,11 @@ export default function Home() {
           <Image
             src="/hero-suv.png"
             alt=""
-            fill
+            width={1752}
+            height={897}
             priority
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "65% center" }}
+            className="hero-bg"
           />
           {/* Dark green overlay keeps the text readable over the photo */}
           <div
