@@ -173,7 +173,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
                 <option>17+</option>
               </select>
             </div>
-            <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px" }}>
+            <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
               <WhatsAppIcon size={18} /> Get Quote on WhatsApp
             </button>
           </div>
