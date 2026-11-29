@@ -254,6 +254,10 @@ textarea:focus-visible {
 }
 
 
+/* Transparent quote card in the hero */
+.hero-glass ::placeholder { color: rgba(255, 255, 255, 0.7); }
+.hero-glass option { color: #17351F; background: #fff; }
+
 /* Hero background photo: shown whole (zoomed out) on wide screens, fading
    into the dark green at the top; cropped to fill on phones. */
 .hero-bg {

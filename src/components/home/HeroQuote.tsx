@@ -68,15 +68,21 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
     return lines.filter(Boolean).join("\n");
   })();
 
+  // Inline (hero) mode: a see-through "glass" card so the photo shows behind it.
+  const inp = inline
+    ? ({ ...inputStyle, backgroundColor: "rgba(255,255,255,0.14)", color: "#fff", border: "1px solid rgba(255,255,255,0.45)", colorScheme: "dark" } as const)
+    : inputStyle;
+  const lbl = inline ? ({ ...labelStyle, color: "#fff" } as const) : labelStyle;
+
   const tabStyle = (active: boolean) =>
     ({
       padding: "10px 20px",
       fontSize: "15px",
       fontWeight: 600,
       border: "none",
-      borderBottom: active ? "3px solid #8F6F25" : "3px solid transparent",
+      borderBottom: active ? `3px solid ${inline ? "#E2C275" : "#8F6F25"}` : "3px solid transparent",
       background: "none",
-      color: active ? "#17351F" : "#5C6B5A",
+      color: inline ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#17351F" : "#5C6B5A",
       cursor: "pointer",
       fontFamily: "inherit",
     }) as const;
@@ -88,13 +94,14 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             window.open(waUrl(message), "_blank", "noopener,noreferrer");
           }}
           aria-label="Quick quote"
+          className={inline ? "hero-glass" : undefined}
           style={
             inline
-              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.18)", padding: "8px 24px 24px" }
+              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "rgba(6,33,15,0.28)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
               : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
           }
         >
-          <div role="tablist" aria-label="Trip type" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E4DEC6", marginBottom: "20px" }}>
+          <div role="tablist" aria-label="Trip type" style={{ display: "flex", gap: "4px", borderBottom: inline ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E4DEC6", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
               Transfer
             </button>
@@ -106,8 +113,8 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px", alignItems: "end" }}>
             {mode === "transfer" ? (
               <div>
-                <label htmlFor="hq-from" style={labelStyle}>From</label>
-                <select id="hq-from" value={fromSel} onChange={(e) => setFromSel(e.target.value)} style={inputStyle}>
+                <label htmlFor="hq-from" style={lbl}>From</label>
+                <select id="hq-from" value={fromSel} onChange={(e) => setFromSel(e.target.value)} style={inp}>
                   {PLACE_OPTIONS.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -115,13 +122,13 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
                   ))}
                 </select>
                 {fromSel === OTHER_PLACE && (
-                  <input aria-label="Pickup location" value={fromCustom} onChange={(e) => setFromCustom(e.target.value)} placeholder="Type pickup location" style={{ ...inputStyle, marginTop: "8px" }} maxLength={80} />
+                  <input aria-label="Pickup location" value={fromCustom} onChange={(e) => setFromCustom(e.target.value)} placeholder="Type pickup location" style={{ ...inp, marginTop: "8px" }} maxLength={80} />
                 )}
               </div>
             ) : (
               <div>
-                <label htmlFor="hq-tour" style={labelStyle}>Ziyarat tour</label>
-                <select id="hq-tour" value={tour} onChange={(e) => setTour(e.target.value)} style={inputStyle}>
+                <label htmlFor="hq-tour" style={lbl}>Ziyarat tour</label>
+                <select id="hq-tour" value={tour} onChange={(e) => setTour(e.target.value)} style={inp}>
                   {ZIYARAT_OPTIONS.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -132,14 +139,14 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             )}
             {mode === "daytrip" && tour === CUSTOM_TOUR && (
               <div>
-                <label htmlFor="hq-custom" style={labelStyle}>Your tour / places</label>
-                <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder="e.g. Taif, Jabal Thawr" style={inputStyle} maxLength={120} />
+                <label htmlFor="hq-custom" style={lbl}>Your tour / places</label>
+                <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder="e.g. Taif, Jabal Thawr" style={inp} maxLength={120} />
               </div>
             )}
             {mode === "transfer" && (
               <div>
-                <label htmlFor="hq-to" style={labelStyle}>To</label>
-                <select id="hq-to" value={toSel} onChange={(e) => setToSel(e.target.value)} style={inputStyle}>
+                <label htmlFor="hq-to" style={lbl}>To</label>
+                <select id="hq-to" value={toSel} onChange={(e) => setToSel(e.target.value)} style={inp}>
                   {PLACE_OPTIONS.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -147,17 +154,17 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
                   ))}
                 </select>
                 {toSel === OTHER_PLACE && (
-                  <input aria-label="Drop-off location" value={toCustom} onChange={(e) => setToCustom(e.target.value)} placeholder="Type drop-off location" style={{ ...inputStyle, marginTop: "8px" }} maxLength={80} />
+                  <input aria-label="Drop-off location" value={toCustom} onChange={(e) => setToCustom(e.target.value)} placeholder="Type drop-off location" style={{ ...inp, marginTop: "8px" }} maxLength={80} />
                 )}
               </div>
             )}
             <div>
-              <label htmlFor="hq-date" style={labelStyle}>Date</label>
-              <input id="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inputStyle} />
+              <label htmlFor="hq-date" style={lbl}>Date</label>
+              <input id="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inp} />
             </div>
             <div>
-              <label htmlFor="hq-pax" style={labelStyle}>Passengers</label>
-              <select id="hq-pax" value={pax} onChange={(e) => setPax(e.target.value)} style={inputStyle}>
+              <label htmlFor="hq-pax" style={lbl}>Passengers</label>
+              <select id="hq-pax" value={pax} onChange={(e) => setPax(e.target.value)} style={inp}>
                 <option value="">Select</option>
                 <option>1 – 4</option>
                 <option>5 – 7</option>
