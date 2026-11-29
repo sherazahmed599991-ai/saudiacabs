@@ -34,8 +34,8 @@ export default function FaqPage() {
               <div key={g.title} style={{ marginBottom: "44px" }}>
                 <h2 style={{ fontSize: "26px", marginBottom: "20px" }}>{g.title}</h2>
                 {g.items.map(({ q, a }) => (
-                  <div key={q} style={{ marginBottom: "22px", paddingBottom: "22px", borderBottom: "1px solid #E4DEC6" }}>
-                    <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
+                  <div key={q} style={{ marginBottom: "22px", paddingBottom: "22px", borderBottom: "1px solid #E3E8EE" }}>
+                    <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
                     <p style={{ fontSize: "15.5px", lineHeight: 1.7 }}>{a}</p>
                   </div>
                 ))}
@@ -43,7 +43,7 @@ export default function FaqPage() {
             ))}
           </div>
         </section>
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "56px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "14px" }}>Still Have a Question?</h2>
             <p style={{ marginBottom: "26px" }}>We usually reply within minutes on WhatsApp.</p>

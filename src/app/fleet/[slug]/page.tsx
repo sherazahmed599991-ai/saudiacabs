@@ -73,7 +73,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 </Link>
               </div>
             </div>
-            <div style={{ position: "relative", height: "300px", borderRadius: "10px", overflow: "hidden", backgroundColor: "#F4F1C6" }}>
+            <div style={{ position: "relative", height: "300px", borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
               <Image src={v.src} alt={`${v.name} — ${v.seats} seat vehicle for Umrah transport`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
@@ -107,12 +107,12 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {v.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}

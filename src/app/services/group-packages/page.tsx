@@ -73,7 +73,7 @@ export default function GroupPackagesPage() {
               Special transport packages for <strong style={{ color: "#fff" }}>families and large groups</strong> — airport pickup, Ziyarat tours, intercity transfers, all in one.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
-              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>
                 <MessageCircle size={17} /> Get Group Quote
               </a>
               <Link href="/fleet/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "15px", fontWeight: "500", padding: "12px 28px", borderRadius: "42px", textDecoration: "none", border: "1px solid rgba(255,255,255,0.4)" }}>
@@ -89,9 +89,9 @@ export default function GroupPackagesPage() {
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Group Vehicles</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px", marginBottom: "56px" }}>
               {vehicles.map((v) => (
-                <div key={v.name} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "32px 28px", textAlign: "center" }}>
+                <div key={v.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "32px 28px", textAlign: "center" }}>
                   <div style={{ fontSize: "40px", marginBottom: "16px" }}>{v.icon}</div>
-                  <h3 style={{ fontSize: "20px", color: "#1A2236", marginBottom: "8px" }}>{v.name}</h3>
+                  <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>{v.name}</h3>
                   <div style={{ fontSize: "15px", fontWeight: "600", color: "#8F6F25", marginBottom: "8px" }}>{v.seats}</div>
                   <p style={{ fontSize: "14px", color: "#5B6577" }}>Best for: {v.best}</p>
                 </div>
@@ -109,9 +109,9 @@ export default function GroupPackagesPage() {
                 { title: "Coordinator", desc: "Dedicated support coordinator for groups of 10+ passengers." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
-                  <CheckCircle size={20} color="#B5913D" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", marginBottom: "6px" }}>{title}</div>
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "6px" }}>{title}</div>
                     <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
                   </div>
                 </div>
@@ -121,12 +121,12 @@ export default function GroupPackagesPage() {
         </section>
 
         {/* FAQ */}
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "10px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}

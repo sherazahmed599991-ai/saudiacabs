@@ -67,7 +67,7 @@ export async function sendBookingNotificationEmail(booking: BookingNotification)
       ${rows
         .map(
           ([label, value]) =>
-            `<tr><td style="font-weight:600;border:1px solid #E4DEC6">${label}</td><td style="border:1px solid #E4DEC6">${value}</td></tr>`
+            `<tr><td style="font-weight:600;border:1px solid #E3E8EE">${label}</td><td style="border:1px solid #E3E8EE">${value}</td></tr>`
         )
         .join("")}
     </table>
@@ -100,8 +100,8 @@ export async function sendBookingConfirmationEmail({ to, fullName, serviceType, 
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
     <p>Thank you for your booking request with Saudia Cabs. We've received the details below and will confirm your trip on WhatsApp within minutes:</p>
     <table cellpadding="6" style="border-collapse:collapse">
-      <tr><td style="font-weight:600;border:1px solid #E4DEC6">Service</td><td style="border:1px solid #E4DEC6">${escapeHtml(serviceType)}</td></tr>
-      <tr><td style="font-weight:600;border:1px solid #E4DEC6">Travel Date</td><td style="border:1px solid #E4DEC6">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
+      <tr><td style="font-weight:600;border:1px solid #E3E8EE">Service</td><td style="border:1px solid #E3E8EE">${escapeHtml(serviceType)}</td></tr>
+      <tr><td style="font-weight:600;border:1px solid #E3E8EE">Travel Date</td><td style="border:1px solid #E3E8EE">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
     </table>
     <p>If you need to reach us sooner, WhatsApp us anytime at +966 59 894 7503.</p>
     <p>— Saudia Cabs</p>
@@ -132,7 +132,7 @@ export async function sendBookingConfirmedEmail({ to, fullName, serviceType, tra
     throw new Error("Missing INFO_SMTP_USER/INFO_SMTP_PASS environment variables");
   }
 
-  const cell = "border:1px solid #E4DEC6";
+  const cell = "border:1px solid #E3E8EE";
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
     <p>Your booking with Saudia Cabs is <strong>confirmed</strong>. Here are the details:</p>

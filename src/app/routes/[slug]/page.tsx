@@ -84,10 +84,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 { Icon: Clock, label: "Travel time", value: route.duration },
                 { Icon: Car, label: "Price", value: route.fromPrice ? `From ${route.fromPrice}` : "Fixed quote on WhatsApp" },
               ].map(({ Icon, label, value }) => (
-                <div key={label} style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "18px", backgroundColor: "#F4F1C6" }}>
+                <div key={label} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F3F5F8" }}>
                   <Icon size={18} color="#8F6F25" />
                   <div style={{ fontSize: "13px", color: "#5B6577", margin: "8px 0 2px" }}>{label}</div>
-                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#1A2236" }}>{value}</div>
+                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#202A35" }}>{value}</div>
                 </div>
               ))}
             </div>
@@ -127,12 +127,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {route.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}

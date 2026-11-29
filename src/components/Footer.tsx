@@ -26,7 +26,7 @@ const services = [
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "#0A1020", color: "#FCFBEA", padding: "48px 0 24px" }}>
+    <footer style={{ backgroundColor: "#102A43", color: "#FFFFFF", padding: "48px 0 24px" }}>
       <div className="container">
         <div
           style={{
@@ -52,7 +52,7 @@ export default function Footer() {
               >
                 <Image src="/logo.jpeg" alt="Saudia Cabs logo" fill style={{ objectFit: "cover" }} sizes="40px" />
               </div>
-              <span style={{ fontSize: "18px", fontWeight: "700", color: "#FCFBEA" }}>
+              <span style={{ fontSize: "18px", fontWeight: "700", color: "#FFFFFF" }}>
                 Saudia Cabs
               </span>
             </div>
@@ -73,7 +73,7 @@ export default function Footer() {
                   display: "flex",
                   alignItems: "center",
                   gap: "6px",
-                  backgroundColor: "#0E7A3E",
+                  backgroundColor: "#16866B",
                   color: "#fff",
                   fontSize: "13px",
                   fontWeight: "500",
@@ -91,7 +91,7 @@ export default function Footer() {
                   display: "flex",
                   alignItems: "center",
                   gap: "6px",
-                  backgroundColor: "#8F6F25",
+                  backgroundColor: "#16866B",
                   color: "#fff",
                   fontSize: "13px",
                   fontWeight: "500",
@@ -108,7 +108,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 style={{ color: "#FCFBEA", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
+            <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
               Quick Links
             </h4>
             {quickLinks.map((link) => (
@@ -136,7 +136,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 style={{ color: "#FCFBEA", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
+            <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
               Services
             </h4>
             {services.map((service) => (
@@ -166,7 +166,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           style={{
-            borderTop: "1px solid #263449",
+            borderTop: "1px solid #243B53",
             paddingTop: "24px",
             display: "flex",
             justifyContent: "space-between",

@@ -31,7 +31,7 @@ const cars = fleet.map((f) => ({ ...f, seats: `${f.seats} Seater` }));
 
 const tagColors: Record<string, string> = {
   Economy: "#34a853",
-  Premium: "#B5913D",
+  Premium: "#C6A15B",
   Luxury: "#9334e6",
   Group: "#fa7b17",
   "Large Group": "#e8453c",
@@ -66,23 +66,23 @@ export default function FleetPage() {
           <div className="container">
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {cars.slice(0, 3).map((car) => (
-                <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", overflow: "hidden" }}>
-                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F4F1C6" }}>
+                <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
+                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
                     <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
-                    <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#B5913D", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
+                    <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>
                   </div>
                   <div style={{ padding: "24px" }}>
                     <p style={{ fontSize: "12px", fontWeight: "700", color: "#8F6F25", marginBottom: "4px", textTransform: "uppercase", letterSpacing: "0.8px" }}>{car.name}</p>
-                    <h2 style={{ fontSize: "14px", color: "#1A2236", marginBottom: "10px", fontWeight: "700", lineHeight: "1.45" }}>{car.h2}</h2>
+                    <h2 style={{ fontSize: "14px", color: "#202A35", marginBottom: "10px", fontWeight: "700", lineHeight: "1.45" }}>{car.h2}</h2>
                     <p style={{ fontSize: "13.5px", color: "#5B6577", marginBottom: "16px", lineHeight: "1.65" }}>{car.desc}</p>
                     <div style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#B5913D" /> {car.seats}</span>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#B5913D" /> AC</span>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#B5913D" /> Clean</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#C6A15B" /> AC</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#C6A15B" /> Clean</span>
                     </div>
-                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20book%20the%20${encodeURIComponent(car.name)}%20(${encodeURIComponent(car.seats)})%20for%20Umrah%20transport`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "14px", fontWeight: "600", padding: "10px 22px", borderRadius: "42px", textDecoration: "none" }}>
+                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20book%20the%20${encodeURIComponent(car.name)}%20(${encodeURIComponent(car.seats)})%20for%20Umrah%20transport`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: "600", padding: "10px 22px", borderRadius: "42px", textDecoration: "none" }}>
                       <MessageCircle size={15} /> Book This Car
                     </a>
                     <Link href={`/fleet/${car.slug}/`} style={{ display: "block", textAlign: "center", marginTop: "12px", fontSize: "14px", fontWeight: 600, color: "#8F6F25", textDecoration: "underline" }}>
@@ -94,23 +94,23 @@ export default function FleetPage() {
             </div>
             <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
               {cars.slice(3).map((car) => (
-                <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", overflow: "hidden" }}>
-                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F4F1C6" }}>
+                <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
+                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
                     <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
-                    <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#B5913D", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
+                    <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>
                   </div>
                   <div style={{ padding: "24px" }}>
                     <p style={{ fontSize: "12px", fontWeight: "700", color: "#8F6F25", marginBottom: "4px", textTransform: "uppercase", letterSpacing: "0.8px" }}>{car.name}</p>
-                    <h2 style={{ fontSize: "14px", color: "#1A2236", marginBottom: "10px", fontWeight: "700", lineHeight: "1.45" }}>{car.h2}</h2>
+                    <h2 style={{ fontSize: "14px", color: "#202A35", marginBottom: "10px", fontWeight: "700", lineHeight: "1.45" }}>{car.h2}</h2>
                     <p style={{ fontSize: "13.5px", color: "#5B6577", marginBottom: "16px", lineHeight: "1.65" }}>{car.desc}</p>
                     <div style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#B5913D" /> {car.seats}</span>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#B5913D" /> AC</span>
-                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#B5913D" /> Clean</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#C6A15B" /> AC</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#C6A15B" /> Clean</span>
                     </div>
-                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20book%20the%20${encodeURIComponent(car.name)}%20(${encodeURIComponent(car.seats)})%20for%20Umrah%20transport`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "14px", fontWeight: "600", padding: "10px 22px", borderRadius: "42px", textDecoration: "none" }}>
+                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20book%20the%20${encodeURIComponent(car.name)}%20(${encodeURIComponent(car.seats)})%20for%20Umrah%20transport`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: "600", padding: "10px 22px", borderRadius: "42px", textDecoration: "none" }}>
                       <MessageCircle size={15} /> Book This Car
                     </a>
                     <Link href={`/fleet/${car.slug}/`} style={{ display: "block", textAlign: "center", marginTop: "12px", fontSize: "14px", fontWeight: 600, color: "#8F6F25", textDecoration: "underline" }}>
@@ -123,15 +123,15 @@ export default function FleetPage() {
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Not Sure Which Vehicle to Pick?</h2>
             <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>WhatsApp us and we will recommend the best vehicle for your group size.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="https://wa.me/966598947503?text=Salam,%20I%20need%20help%20choosing%20the%20right%20vehicle%20for%20my%20group" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href="https://wa.me/966598947503?text=Salam,%20I%20need%20help%20choosing%20the%20right%20vehicle%20for%20my%20group" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 <MessageCircle size={18} /> Ask on WhatsApp
               </a>
-              <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+              <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 Book Now <ArrowRight size={18} />
               </Link>
             </div>

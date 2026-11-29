@@ -10,8 +10,8 @@ import type { BookingFormState } from "@/app/actions";
 
 const initialBookingState: BookingFormState = { status: "idle", message: "" };
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#1A2236" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#1A2236", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#202A35", marginBottom: "8px" };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -122,7 +122,7 @@ export default function BookingForm() {
                 padding: "12px 16px",
                 borderRadius: "6px",
                 backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                color: state.status === "success" ? "#111B33" : "#c0392b",
+                color: state.status === "success" ? "#102A43" : "#c0392b",
               }}
             >
               {state.message}

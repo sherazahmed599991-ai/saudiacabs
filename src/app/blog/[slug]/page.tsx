@@ -79,11 +79,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <RichText blocks={post.content} />
 
             {post.relatedServices.length > 0 && (
-              <div style={{ backgroundColor: "#F4F1C6", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
-                <h3 style={{ fontSize: "15px", color: "#1A2236", marginBottom: "12px" }}>Related Services</h3>
+              <div style={{ backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
+                <h3 style={{ fontSize: "15px", color: "#202A35", marginBottom: "12px" }}>Related Services</h3>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                   {post.relatedServices.map((s) => (
-                    <Link key={s.href} href={s.href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", border: "1px solid #E4DEC6", color: "#8F6F25", fontSize: "13.5px", fontWeight: 600, padding: "8px 16px", borderRadius: "20px", textDecoration: "none" }}>
+                    <Link key={s.href} href={s.href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", border: "1px solid #E3E8EE", color: "#8F6F25", fontSize: "13.5px", fontWeight: 600, padding: "8px 16px", borderRadius: "20px", textDecoration: "none" }}>
                       {s.label} <ArrowRight size={13} />
                     </Link>
                   ))}
@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </section>
 
         {related.length > 0 && (
-          <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "56px 0" }}>
+          <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "56px 0" }}>
             <div className="container">
               <h2 style={{ marginBottom: "28px", fontSize: "22px" }}>Related Reading</h2>
               <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
@@ -102,10 +102,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <Link
                     key={r.slug}
                     href={`/blog/${r.slug}/`}
-                    style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
+                    style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                   >
                     <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#8F6F25", marginBottom: "8px" }}>{r.category}</span>
-                    <h3 style={{ fontSize: "16px", color: "#1A2236", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
+                    <h3 style={{ fontSize: "16px", color: "#202A35", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
                     <span style={{ display: "flex", alignItems: "center", gap: "6px", color: "#8F6F25", fontSize: "13px", fontWeight: 600, marginTop: "auto" }}>
                       Read Guide <ArrowRight size={12} />
                     </span>
@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="container">
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Ride?</h2>
             <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
-            <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+            <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
               Book Online <ArrowRight size={18} />
             </Link>
           </div>

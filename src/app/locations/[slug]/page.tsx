@@ -74,10 +74,10 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "900px" }}>
             {loc.airport && (
-              <div style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "20px", backgroundColor: "#F4F1C6", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
+              <div style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px", backgroundColor: "#F3F5F8", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
                 <Plane size={22} color="#8F6F25" />
                 <div style={{ flex: 1, minWidth: "220px" }}>
-                  <div style={{ fontWeight: 600, color: "#1A2236" }}>{loc.airport.name} ({loc.airport.code})</div>
+                  <div style={{ fontWeight: 600, color: "#202A35" }}>{loc.airport.name} ({loc.airport.code})</div>
                   <div style={{ fontSize: "14px", color: "#5B6577" }}>Send your flight number and we&apos;ll arrange the pickup.</div>
                 </div>
                 {loc.airportPage && (
@@ -103,8 +103,8 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Popular routes from {loc.name}</h2>
                 <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "24px" }}>
                   {related.map((r) => (
-                    <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
-                      <div style={{ fontWeight: 600, color: "#1A2236", marginBottom: "6px" }}>{routeTitle(r)}</div>
+                    <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
+                      <div style={{ fontWeight: 600, color: "#202A35", marginBottom: "6px" }}>{routeTitle(r)}</div>
                       <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6577", flexWrap: "wrap" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} color="#8F6F25" /> {r.distance}</span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} color="#8F6F25" /> {r.duration}</span>
@@ -117,12 +117,12 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {loc.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}

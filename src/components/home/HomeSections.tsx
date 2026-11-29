@@ -7,10 +7,10 @@ import { waUrl } from "@/lib/contact";
 const chip = {
   display: "inline-block",
   padding: "8px 16px",
-  border: "1px solid #E4DEC6",
+  border: "1px solid #E3E8EE",
   borderRadius: "42px",
   backgroundColor: "#fff",
-  color: "#111B33",
+  color: "#202A35",
   fontSize: "14px",
   textDecoration: "none",
 } as const;
@@ -19,7 +19,7 @@ const chip = {
 export function PopularRoutes() {
   const featured = routes.filter((r) => r.group !== "GCC").slice(0, 8);
   return (
-    <section className="section-padding" style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", borderBottom: "1px solid #E4DEC6" }}>
+    <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", borderBottom: "1px solid #E3E8EE" }}>
       <div className="container">
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <h2 style={{ marginBottom: "14px" }}>Most Popular Private Transfer Routes</h2>
@@ -29,8 +29,8 @@ export function PopularRoutes() {
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
           {featured.map((r) => (
-            <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "16.5px", color: "#1A2236", marginBottom: "10px" }}>{routeTitle(r)}</h3>
+            <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
+              <h3 style={{ fontSize: "16.5px", color: "#202A35", marginBottom: "10px" }}>{routeTitle(r)}</h3>
               <div style={{ display: "grid", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "14px" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><MapPin size={14} color="#8F6F25" /> {r.distance}</span>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Clock size={14} color="#8F6F25" /> {r.duration}</span>
@@ -63,8 +63,8 @@ export function ExploreLocations() {
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
           {locations.map((l) => (
-            <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", backgroundColor: "#F4F1C6", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "6px" }}>{l.name}</h3>
+            <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", backgroundColor: "#F3F5F8", textDecoration: "none", display: "block" }}>
+              <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "6px" }}>{l.name}</h3>
               <p style={{ fontSize: "13.5px", lineHeight: 1.55, marginBottom: "10px" }}>{l.tagline}</p>
               {l.airport && (
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6577" }}>
@@ -129,7 +129,7 @@ export function PartnerSection() {
 /** SEO-friendly link clouds to every route and city page. */
 export function LinkCloud() {
   return (
-    <section className="section-padding" style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6" }}>
+    <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE" }}>
       <div className="container">
         <h2 style={{ fontSize: "26px", marginBottom: "18px" }}>The most popular transfers</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "36px" }}>

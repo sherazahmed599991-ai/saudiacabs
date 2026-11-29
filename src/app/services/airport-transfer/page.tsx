@@ -77,7 +77,7 @@ export default function AirportTransferPage() {
               Flight tracking, meet &amp; greet, all vehicle sizes.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
-              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
+              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
                 <MessageCircle size={17} /> Book on WhatsApp
               </a>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "15px", fontWeight: "500", padding: "12px 28px", borderRadius: "42px", textDecoration: "none", border: "1px solid rgba(255,255,255,0.4)" }}>
@@ -96,11 +96,11 @@ export default function AirportTransferPage() {
             </p>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {airports.map(({ Icon, name, desc, href }) => (
-                <Link key={name} href={href} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "28px 24px", textDecoration: "none", display: "block" }}>
+                <Link key={name} href={href} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "28px 24px", textDecoration: "none", display: "block" }}>
                   <div style={{ width: "48px", height: "48px", backgroundColor: "#F3E9D2", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
-                    <Icon size={24} color="#B5913D" />
+                    <Icon size={24} color="#C6A15B" />
                   </div>
-                  <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "6px" }}>{name}</h3>
+                  <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "6px" }}>{name}</h3>
                   <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "12px" }}>{desc}</p>
                   <span style={{ fontSize: "14px", color: "#8F6F25", fontWeight: "500", display: "flex", alignItems: "center", gap: "4px" }}>
                     View transfer details <ArrowRight size={14} />
@@ -112,7 +112,7 @@ export default function AirportTransferPage() {
         </section>
 
         {/* Features */}
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container">
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>What is Included</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
@@ -125,9 +125,9 @@ export default function AirportTransferPage() {
                 { title: "Fixed Price", desc: "Price agreed upfront before booking. No meters, no surprises at the end." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
-                  <CheckCircle size={20} color="#B5913D" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", marginBottom: "6px" }}>{title}</div>
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "6px" }}>{title}</div>
                     <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
                   </div>
                 </div>
@@ -141,8 +141,8 @@ export default function AirportTransferPage() {
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "10px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}

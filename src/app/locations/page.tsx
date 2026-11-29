@@ -39,7 +39,7 @@ export default function LocationsPage() {
           const items = locations.filter((l) => l.region === region);
           if (items.length === 0) return null;
           return (
-            <section key={region} className="section-padding" style={{ backgroundColor: i % 2 ? "#F4F1C6" : "#ffffff" }}>
+            <section key={region} className="section-padding" style={{ backgroundColor: i % 2 ? "#F3F5F8" : "#ffffff" }}>
               <div className="container">
                 <h2 style={{ marginBottom: "24px" }}>{region} Region</h2>
                 <div className="rg-3" style={{ display: "grid", gap: "20px" }}>
@@ -47,9 +47,9 @@ export default function LocationsPage() {
                     <Link
                       key={l.slug}
                       href={`/locations/${l.slug}/`}
-                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
+                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
-                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#1A2236" }}>{l.name}</h3>
+                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#202A35" }}>{l.name}</h3>
                       <p style={{ fontSize: "14.5px", marginBottom: "12px" }}>{l.tagline}</p>
                       {l.airport && (
                         <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "10px" }}>

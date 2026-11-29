@@ -104,15 +104,15 @@ export default function ServicesPage() {
           <div className="container">
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {services.map(({ Icon, title, href, description, features }) => (
-                <div key={title} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "32px 28px" }}>
+                <div key={title} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "32px 28px" }}>
                   <div style={{ width: "52px", height: "52px", backgroundColor: "#F3E9D2", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
-                    <Icon size={26} color="#B5913D" />
+                    <Icon size={26} color="#C6A15B" />
                   </div>
-                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#1A2236" }}>{title}</h2>
+                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#202A35" }}>{title}</h2>
                   <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5B6577", marginBottom: "20px" }}>{description}</p>
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px 0" }}>
                     {features.map((f) => (
-                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#1A2236", marginBottom: "8px" }}>
+                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#202A35", marginBottom: "8px" }}>
                         <span style={{ width: "6px", height: "6px", backgroundColor: "#8F6F25", borderRadius: "50%", flexShrink: 0 }} />
                         {f}
                       </li>
@@ -127,15 +127,15 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Ready to Book?</h2>
             <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Contact us now and we will arrange everything for you.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+              <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 Book Now <ArrowRight size={18} />
               </Link>
-              <Link href="/fleet/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "transparent", color: "#8F6F25", fontSize: "16px", fontWeight: "500", padding: "13px 35px", borderRadius: "42px", textDecoration: "none", border: "2px solid #B5913D" }}>
+              <Link href="/fleet/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "transparent", color: "#8F6F25", fontSize: "16px", fontWeight: "500", padding: "13px 35px", borderRadius: "42px", textDecoration: "none", border: "2px solid #C6A15B" }}>
                 View Our Fleet <ArrowRight size={18} />
               </Link>
             </div>

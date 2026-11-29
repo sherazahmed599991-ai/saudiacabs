@@ -101,21 +101,21 @@ export default function Header() {
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 4px rgba(0,0,0,0.15)" }}>
       {/* Top bar */}
-      <div className="hidden-mobile" style={{ backgroundColor: "#0A1020", color: "#EDEAD3", fontSize: "13px" }}>
+      <div className="hidden-mobile" style={{ backgroundColor: "#102A43", color: "#EDEAD3", fontSize: "13px" }}>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "32px" }}>
           <span>Private transfers across Saudi Arabia · Available 24/7</span>
           <a href="tel:+966598947503" style={{ color: "#EDEAD3" }}>{PHONE_DISPLAY}</a>
         </div>
       </div>
 
-      <div style={{ background: "var(--brand-gradient)", borderBottom: "1px solid #0A1020" }}>
+      <div style={{ backgroundColor: "#102A43", borderBottom: "1px solid #102A43" }}>
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "64px" }}>
           {/* Logo */}
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <div style={{ position: "relative", width: "40px", height: "40px", borderRadius: "50%", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.25)" }}>
               <Image src="/logo.jpeg" alt="Saudia Cabs logo" fill style={{ objectFit: "cover" }} sizes="40px" priority />
             </div>
-            <span style={{ fontSize: "20px", fontWeight: 700, color: "#FCFBEA" }}>
+            <span style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF" }}>
               Saudia <span style={{ color: "#D1B969" }}>Cabs</span>
             </span>
           </Link>
@@ -159,7 +159,7 @@ export default function Header() {
                         left: 0,
                         minWidth: "230px",
                         backgroundColor: "#fff",
-                        border: "1px solid #E4DEC6",
+                        border: "1px solid #E3E8EE",
                         borderRadius: "8px",
                         boxShadow: "0 12px 28px rgba(0,0,0,0.18)",
                         padding: "8px",
@@ -171,7 +171,7 @@ export default function Header() {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#1A2236", borderRadius: "4px", textDecoration: "none" }}
+                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#202A35", borderRadius: "4px", textDecoration: "none" }}
                         >
                           {item.label}
                         </Link>
@@ -179,7 +179,7 @@ export default function Header() {
                       <Link
                         href={m.viewAll.href}
                         role="menuitem"
-                        style={{ display: "block", padding: "10px 12px", marginTop: "4px", borderTop: "1px solid #E4DEC6", fontSize: "14.5px", fontWeight: 600, color: "#8F6F25", textDecoration: "none" }}
+                        style={{ display: "block", padding: "10px 12px", marginTop: "4px", borderTop: "1px solid #E3E8EE", fontSize: "14.5px", fontWeight: 600, color: "#8F6F25", textDecoration: "none" }}
                       >
                         {m.viewAll.label} →
                       </Link>
@@ -191,7 +191,7 @@ export default function Header() {
 
             <Link
               href="/book-online/"
-              style={{ ...linkStyle, backgroundColor: "#8F6F25", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "8px" }}
+              style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "8px" }}
             >
               Get a Quote
             </Link>
@@ -199,7 +199,7 @@ export default function Header() {
               href={waUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ ...linkStyle, backgroundColor: "#0E7A3E", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "4px", fontSize: "14px" }}
+              style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "4px", fontSize: "14px" }}
             >
               <MessageCircle size={16} /> WhatsApp
             </a>
@@ -212,7 +212,7 @@ export default function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             className="show-mobile"
-            style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", color: "#FCFBEA", display: "none" }}
+            style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", color: "#FFFFFF", display: "none" }}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -220,23 +220,23 @@ export default function Header() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div id="mobile-menu" style={{ background: "var(--brand-gradient)", borderTop: "1px solid #0A1020", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
+          <div id="mobile-menu" style={{ backgroundColor: "#102A43", borderTop: "1px solid #102A43", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
             <Link
               href="/"
               aria-current={isActive("/") ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive("/") ? "#D1B969" : "#FCFBEA", padding: "12px 0", borderBottom: "1px solid #1E293B", textDecoration: "none" }}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive("/") ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
             >
               Home
             </Link>
             {menus.map((m) => {
               const open = mobileSection === m.label;
               return (
-                <div key={m.label} style={{ borderBottom: "1px solid #1E293B" }}>
+                <div key={m.label} style={{ borderBottom: "1px solid #1B3A5C" }}>
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setMobileSection(open ? null : m.label)}
-                    style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", color: "#FCFBEA", fontSize: "16px", fontWeight: 500, padding: "12px 0", cursor: "pointer", fontFamily: "inherit" }}
+                    style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", color: "#FFFFFF", fontSize: "16px", fontWeight: 500, padding: "12px 0", cursor: "pointer", fontFamily: "inherit" }}
                   >
                     {m.label}
                     <ChevronDown size={18} style={{ transform: open ? "rotate(180deg)" : "none" }} />
@@ -257,10 +257,10 @@ export default function Header() {
               );
             })}
             <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
-              <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <MessageCircle size={16} /> WhatsApp
               </a>
-              <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <Phone size={16} /> Call Us
               </a>
             </div>

@@ -68,10 +68,10 @@ export default function FloatingWhatsApp() {
             maxWidth: "100%",
             padding: "14px 36px 14px 16px",
             backgroundColor: "#fff",
-            color: "#1A2236",
+            color: "#202A35",
             borderRadius: "12px 12px 4px 12px",
             boxShadow: "0 8px 28px rgba(0,0,0,0.22)",
-            border: "1px solid #E4DEC6",
+            border: "1px solid #E3E8EE",
             fontSize: "14px",
             lineHeight: 1.5,
           }}

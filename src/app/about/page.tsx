@@ -104,7 +104,7 @@ export default function AboutPage() {
         </section>
 
         {/* Why Choose Us */}
-        <section className="section-padding" style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6" }}>
+        <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "56px" }}>
               <h2 style={{ marginBottom: "16px" }}>Why Choose Us?</h2>
@@ -118,7 +118,7 @@ export default function AboutPage() {
                   key={title}
                   style={{
                     backgroundColor: "#fff",
-                    border: "1px solid #E4DEC6",
+                    border: "1px solid #E3E8EE",
                     borderRadius: "8px",
                     padding: "28px 24px",
                     textAlign: "center",
@@ -136,9 +136,9 @@ export default function AboutPage() {
                       margin: "0 auto 16px",
                     }}
                   >
-                    <Icon size={24} color="#B5913D" />
+                    <Icon size={24} color="#C6A15B" />
                   </div>
-                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#1A2236" }}>{title}</h3>
+                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#202A35" }}>{title}</h3>
                   <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
                 </div>
               ))}
@@ -162,8 +162,8 @@ export default function AboutPage() {
                 "Child seats available on request",
               ].map((point) => (
                 <div key={point} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <CheckCircle size={18} color="#B5913D" style={{ flexShrink: 0 }} />
-                  <span style={{ fontSize: "15px", color: "#1A2236" }}>{point}</span>
+                  <CheckCircle size={18} color="#C6A15B" style={{ flexShrink: 0 }} />
+                  <span style={{ fontSize: "15px", color: "#202A35" }}>{point}</span>
                 </div>
               ))}
             </div>

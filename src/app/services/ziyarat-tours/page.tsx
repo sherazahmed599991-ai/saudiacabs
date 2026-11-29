@@ -87,7 +87,7 @@ export default function ZiyaratToursPage() {
               {" "}<strong style={{ color: "#fff" }}>Madinah</strong> — with experienced local drivers who know every sacred location.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
-              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>
                 <MessageCircle size={17} /> Book on WhatsApp
               </a>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "15px", fontWeight: "500", padding: "12px 28px", borderRadius: "42px", textDecoration: "none", border: "1px solid rgba(255,255,255,0.4)" }}>
@@ -105,9 +105,9 @@ export default function ZiyaratToursPage() {
                 <h2 style={{ marginBottom: "28px", fontSize: "26px" }}>Ziyarat Sites in Makkah</h2>
                 {makkahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
-                    <CheckCircle size={20} color="#B5913D" style={{ flexShrink: 0, marginTop: "2px" }} />
+                    <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
                     <div>
-                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", marginBottom: "4px" }}>{name}</div>
+                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "4px" }}>{name}</div>
                       <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
                     </div>
                   </div>
@@ -117,9 +117,9 @@ export default function ZiyaratToursPage() {
                 <h2 style={{ marginBottom: "28px", fontSize: "26px" }}>Ziyarat Sites in Madinah</h2>
                 {madinahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
-                    <CheckCircle size={20} color="#B5913D" style={{ flexShrink: 0, marginTop: "2px" }} />
+                    <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
                     <div>
-                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", marginBottom: "4px" }}>{name}</div>
+                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "4px" }}>{name}</div>
                       <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
                     </div>
                   </div>
@@ -130,12 +130,12 @@ export default function ZiyaratToursPage() {
         </section>
 
         {/* FAQ */}
-        <section style={{ backgroundColor: "#F4F1C6", borderTop: "1px solid #E4DEC6", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E4DEC6" }}>
-                <h3 style={{ fontSize: "17px", color: "#1A2236", marginBottom: "10px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}

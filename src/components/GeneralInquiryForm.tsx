@@ -15,8 +15,8 @@ const contactInfo = [
   { Icon: Clock, label: "Availability", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
 ];
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E4DEC6", borderRadius: "4px", color: "#1A2236" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#1A2236", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#202A35", marginBottom: "8px" };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -103,7 +103,7 @@ export default function GeneralInquiryForm({
                   padding: "12px 16px",
                   borderRadius: "6px",
                   backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                  color: state.status === "success" ? "#111B33" : "#c0392b",
+                  color: state.status === "success" ? "#102A43" : "#c0392b",
                 }}
               >
                 {state.message}
@@ -122,25 +122,25 @@ export default function GeneralInquiryForm({
           <h2 style={{ marginBottom: "28px", fontSize: "28px" }}>Reach Us Directly</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "36px" }}>
             {contactInfo.map(({ Icon, label, value, href, color }) => (
-              <div key={label} style={{ backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
+              <div key={label} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
                 <div style={{ width: "44px", height: "44px", backgroundColor: `${color}15`, borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <Icon size={22} color={color} />
                 </div>
                 <div>
                   <div style={{ fontSize: "13px", color: "#5B6577", marginBottom: "4px" }}>{label}</div>
                   {href ? (
-                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236", textDecoration: "none" }}>{value}</a>
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", textDecoration: "none" }}>{value}</a>
                   ) : (
-                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#1A2236" }}>{value}</span>
+                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#202A35" }}>{value}</span>
                   )}
                 </div>
               </div>
             ))}
           </div>
-          <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#0E7A3E", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none", marginBottom: "12px" }}>
+          <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none", marginBottom: "12px" }}>
             <MessageCircle size={22} /> Chat on WhatsApp
           </a>
-          <a href="/book-online/" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#8F6F25", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
+          <a href="/book-online/" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
             Looking to book a ride instead?
           </a>
           <p style={{ fontSize: "13px", color: "#5B6577", marginTop: "16px", textAlign: "center" }}>We typically respond within 5 minutes on WhatsApp.</p>
