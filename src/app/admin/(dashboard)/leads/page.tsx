@@ -5,6 +5,7 @@ import Pagination from "@/components/admin/Pagination";
 import type { BookingRequest } from "@/lib/types";
 import { Download } from "lucide-react";
 import BookingRow from "./BookingRow";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 
 export const metadata = { title: "Leads — Admin", robots: { index: false, follow: false } };
 
@@ -13,9 +14,9 @@ const statuses = ["new", "contacted", "quoted", "booked", "completed", "cancelle
 export default async function LeadsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string; error?: string; notice?: string }>;
 }) {
-  const { q: rawQ, status, page: rawPage } = await searchParams;
+  const { q: rawQ, status, page: rawPage, error: actionError, notice } = await searchParams;
   const q = safeSearchTerm(rawQ);
   const page = parsePage(rawPage);
   const [from, to] = pageRange(page);
@@ -32,6 +33,7 @@ export default async function LeadsPage({
 
   return (
     <div>
+      <ErrorBanner message={actionError} notice={notice} />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-foreground">
           Booking Requests <span className="text-base font-normal text-muted">({total})</span>

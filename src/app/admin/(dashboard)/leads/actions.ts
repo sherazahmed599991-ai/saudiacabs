@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { failTo, noticeTo } from "@/lib/action-error";
+import { sendBookingConfirmedEmail } from "@/lib/mail";
 import { BOOKING_STATUSES, clean, isEmail, isUuid, oneOf } from "@/lib/validation";
 
 export async function updateBookingStatus(id: string, formData: FormData) {
@@ -10,7 +12,10 @@ export async function updateBookingStatus(id: string, formData: FormData) {
   if (!isUuid(id) || !status) return;
 
   const { error } = await supabase.from("booking_requests").update({ status }).eq("id", id);
-  if (error) console.error("Failed to update booking status:", error.message);
+  if (error) {
+    console.error("Failed to update booking status:", error.message);
+    failTo("/admin/leads", "Could not update the booking status.");
+  }
 
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
@@ -67,8 +72,55 @@ export async function deleteBooking(id: string) {
   if (!isUuid(id)) return;
 
   const { error } = await supabase.from("booking_requests").delete().eq("id", id);
-  if (error) console.error("Failed to delete booking:", error.message);
+  if (error) {
+    console.error("Failed to delete booking:", error.message);
+    failTo("/admin/leads", "Could not delete the booking.");
+  }
 
   revalidatePath("/admin/leads");
   revalidatePath("/admin");
+}
+
+const CONFIRMABLE = ["new", "contacted", "quoted"];
+
+/** Marks a lead as booked and emails the customer a confirmation (if they gave an email). */
+export async function confirmBooking(id: string) {
+  const { supabase } = await requireAdmin();
+  if (!isUuid(id)) failTo("/admin/leads", "Invalid booking.");
+
+  const { data: booking } = await supabase.from("booking_requests").select("*").eq("id", id).single();
+  if (!booking) failTo("/admin/leads", "Booking not found.");
+  if (!CONFIRMABLE.includes(booking.status)) {
+    failTo("/admin/leads", `A booking that is "${booking.status}" can't be confirmed.`);
+  }
+
+  const { error } = await supabase.from("booking_requests").update({ status: "booked" }).eq("id", id);
+  if (error) {
+    console.error("Failed to confirm booking:", error.message);
+    failTo("/admin/leads", "Could not confirm the booking.");
+  }
+
+  revalidatePath("/admin/leads");
+  revalidatePath("/admin");
+
+  if (!booking.email) {
+    noticeTo("/admin/leads", `${booking.full_name} is booked. No email on file, so confirm on WhatsApp.`);
+  }
+
+  let emailFailed = false;
+  try {
+    await sendBookingConfirmedEmail({
+      to: booking.email,
+      fullName: booking.full_name,
+      serviceType: booking.service_type,
+      travelDate: booking.travel_date,
+      passengers: booking.passengers,
+    });
+  } catch (err) {
+    console.error("Booking confirmation email failed:", err);
+    emailFailed = true;
+  }
+  if (emailFailed) failTo("/admin/leads", `${booking.full_name} is booked, but the confirmation email failed to send.`);
+
+  noticeTo("/admin/leads", `Confirmed. Email sent to ${booking.email}.`);
 }

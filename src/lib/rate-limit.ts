@@ -1,9 +1,12 @@
 import { headers } from "next/headers";
+import { getSupabaseClient } from "@/lib/supabase";
 
-// Best-effort, per-instance limiter. On serverless each instance has its own
-// memory, so this only blunts casual abuse from a single instance; it is not
-// a hard guarantee. For real protection also enable Vercel's WAF rate
-// limiting (or swap this for Upstash) — the call sites won't need to change.
+// checkRateLimit is a cheap per-instance limiter (first layer only: on
+// serverless each instance has its own memory).
+// checkRateLimitDurable additionally calls the hit_rate_limit() Postgres
+// function (supabase/006_financial_integrity.sql), which is shared across
+// all instances. If the database call fails it falls back to the in-memory
+// result, so a Supabase outage never blocks the booking form or admin login.
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
 export function checkRateLimit(key: string, max: number, windowMs: number): boolean {
@@ -21,6 +24,25 @@ export function checkRateLimit(key: string, max: number, windowMs: number): bool
   if (record.count >= max) return false;
   record.count++;
   return true;
+}
+
+export async function checkRateLimitDurable(key: string, max: number, windowMs: number): Promise<boolean> {
+  if (!checkRateLimit(key, max, windowMs)) return false;
+  try {
+    const { data, error } = await getSupabaseClient().rpc("hit_rate_limit", {
+      p_key: key.slice(0, 200),
+      p_max: max,
+      p_window_seconds: Math.ceil(windowMs / 1000),
+    });
+    if (error) {
+      console.error("Durable rate limit unavailable:", error.message);
+      return true;
+    }
+    return data !== false;
+  } catch (err) {
+    console.error("Durable rate limit failed:", err);
+    return true;
+  }
 }
 
 export async function getClientIp(): Promise<string> {

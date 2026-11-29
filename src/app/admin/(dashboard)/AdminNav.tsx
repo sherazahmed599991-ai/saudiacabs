@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ClipboardList, FileText, Receipt, FileCheck2 } from "lucide-react";
+import { LayoutDashboard, ClipboardList, FileText, Receipt, FileCheck2, CalendarCheck } from "lucide-react";
 
 const links = [
   { label: "Dashboard", href: "/admin", Icon: LayoutDashboard },
   { label: "Leads", href: "/admin/leads", Icon: ClipboardList },
+  { label: "Confirmations", href: "/admin/confirmations", Icon: CalendarCheck },
   { label: "Quotations", href: "/admin/quotations", Icon: FileText },
   { label: "Invoices", href: "/admin/invoices", Icon: FileCheck2 },
   { label: "Receipts", href: "/admin/receipts", Icon: Receipt },

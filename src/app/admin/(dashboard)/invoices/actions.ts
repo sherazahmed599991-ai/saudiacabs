@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
+import { failTo, INVOICE_TRANSITIONS } from "@/lib/action-error";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import { sendInvoiceEmail } from "@/lib/mail";
 import { parseCustomer, parseLineItems, parseOptionalUuid, sumLineItems } from "@/lib/document-input";
@@ -67,11 +68,14 @@ export async function createInvoice(_prevState: InvoiceFormState, formData: Form
 
 export async function sendInvoice(id: string) {
   const { supabase } = await requireAdmin();
-  if (!isUuid(id)) throw new Error("Invalid invoice");
+  if (!isUuid(id)) failTo("/admin/invoices", "Invalid invoice.");
+  const back = `/admin/invoices/${id}`;
 
   const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).single<Invoice>();
-  if (!invoice) throw new Error("Invoice not found");
+  if (!invoice) failTo("/admin/invoices", "Invoice not found.");
 
+  let sendFailed = false;
+  try {
   const pdf = await renderDocumentPDF({
     kind: "Invoice",
     number: invoice.number,
@@ -93,12 +97,17 @@ export async function sendInvoice(id: string) {
     number: invoice.number,
     pdf,
   });
+  } catch (err) {
+    console.error("Invoice email failed:", err);
+    sendFailed = true;
+  }
+  if (sendFailed) failTo(back, "The email could not be sent. Check the SMTP settings and try again.");
 
   // Don't downgrade a paid/cancelled invoice back to "sent" just because it was re-emailed.
   if (invoice.status === "draft") {
     const { error } = await supabase
       .from("invoices")
-      .update({ status: "sent", updated_at: new Date().toISOString() })
+      .update({ status: "sent" })
       .eq("id", id);
     if (error) console.error("Invoice emailed but status update failed:", error.message);
   }
@@ -110,34 +119,17 @@ export async function sendInvoice(id: string) {
 export async function markInvoicePaid(id: string, formData: FormData) {
   const { supabase } = await requireAdmin();
   const paymentMethod = oneOf(String(formData.get("paymentMethod") ?? "cash"), PAYMENT_METHODS);
-  if (!isUuid(id) || !paymentMethod) throw new Error("Invalid request");
+  if (!isUuid(id)) failTo("/admin/invoices", "Invalid invoice.");
+  const back = `/admin/invoices/${id}`;
+  if (!paymentMethod) failTo(back, "Invalid payment method.");
 
-  const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).single<Invoice>();
-  if (!invoice) throw new Error("Invoice not found");
-
-  // Guard against double-submits creating duplicate receipts.
-  if (invoice.status === "paid" || invoice.status === "cancelled") {
-    revalidatePath(`/admin/invoices/${id}`);
-    return;
+  // One atomic database call (supabase/006): locks the invoice, rejects
+  // paid/cancelled ones, inserts the receipt and flips the status together.
+  const { error } = await supabase.rpc("mark_invoice_paid", { p_invoice_id: id, p_method: paymentMethod });
+  if (error) {
+    console.error("mark_invoice_paid failed:", error.message);
+    failTo(back, /already (paid|cancelled)/.test(error.message) ? "This invoice is already paid or cancelled." : "Could not mark the invoice as paid.");
   }
-
-  // Receipt first: if it fails the invoice stays unpaid, instead of ending up
-  // "paid" with no receipt.
-  const { error: receiptError } = await supabase.from("receipts").insert({
-    invoice_id: id,
-    amount_paid: invoice.total,
-    payment_method: paymentMethod,
-  });
-  if (receiptError) {
-    console.error("Failed to create receipt:", receiptError.message);
-    throw new Error("Failed to create receipt");
-  }
-
-  const { error } = await supabase
-    .from("invoices")
-    .update({ status: "paid", updated_at: new Date().toISOString() })
-    .eq("id", id);
-  if (error) console.error("Receipt created but invoice status update failed:", error.message);
 
   revalidatePath(`/admin/invoices/${id}`);
   revalidatePath("/admin/invoices");
@@ -147,13 +139,22 @@ export async function markInvoicePaid(id: string, formData: FormData) {
 export async function updateInvoiceStatus(id: string, formData: FormData) {
   const { supabase } = await requireAdmin();
   const status = oneOf(String(formData.get("status") ?? ""), INVOICE_STATUSES);
-  if (!isUuid(id) || !status) return;
+  if (!isUuid(id) || !status) failTo("/admin/invoices", "Invalid request.");
+  const back = `/admin/invoices/${id}`;
 
-  const { error } = await supabase
-    .from("invoices")
-    .update({ status, updated_at: new Date().toISOString() })
-    .eq("id", id);
-  if (error) console.error("Failed to update invoice status:", error.message);
+  const { data: current } = await supabase.from("invoices").select("status").eq("id", id).single();
+  if (!current) failTo("/admin/invoices", "Invoice not found.");
+  if (current.status === status) return;
+  if (status === "paid") failTo(back, 'Use "Mark as Paid" so a receipt is created.');
+  if (!INVOICE_TRANSITIONS[current.status]?.includes(status)) {
+    failTo(back, `An invoice that is "${current.status}" can't be changed to "${status}".`);
+  }
+
+  const { error } = await supabase.from("invoices").update({ status }).eq("id", id);
+  if (error) {
+    console.error("Failed to update invoice status:", error.message);
+    failTo(back, "Could not update the status.");
+  }
 
   revalidatePath(`/admin/invoices/${id}`);
   revalidatePath("/admin/invoices");
@@ -175,6 +176,12 @@ export async function updateInvoice(id: string, _prevState: InvoiceFormState, fo
 
   const total = sumLineItems(lineItems);
 
+  const { data: current } = await supabase.from("invoices").select("status").eq("id", id).single();
+  if (!current) return { status: "error", message: "Invoice not found." };
+  if (current.status === "paid" || current.status === "cancelled") {
+    return { status: "error", message: `A ${current.status} invoice can't be edited. Duplicate it instead.` };
+  }
+
   const { error } = await supabase
     .from("invoices")
     .update({
@@ -184,7 +191,6 @@ export async function updateInvoice(id: string, _prevState: InvoiceFormState, fo
       line_items: lineItems,
       total,
       due_date: dueDate.value,
-      updated_at: new Date().toISOString(),
     })
     .eq("id", id);
 
@@ -200,9 +206,17 @@ export async function updateInvoice(id: string, _prevState: InvoiceFormState, fo
 
 export async function deleteInvoice(id: string) {
   const { supabase } = await requireAdmin();
-  if (isUuid(id)) {
-    const { error } = await supabase.from("invoices").delete().eq("id", id);
-    if (error) console.error("Failed to delete invoice:", error.message);
+  if (!isUuid(id)) failTo("/admin/invoices", "Invalid invoice.");
+
+  // receipts.invoice_id is ON DELETE RESTRICT (supabase/006): a paid invoice
+  // must have its receipt deleted deliberately first.
+  const { error } = await supabase.from("invoices").delete().eq("id", id);
+  if (error) {
+    console.error("Failed to delete invoice:", error.message);
+    failTo(
+      `/admin/invoices/${id}`,
+      error.code === "23503" ? "This invoice has a receipt. Delete the receipt first." : "Could not delete the invoice."
+    );
   }
 
   revalidatePath("/admin/invoices");
@@ -212,10 +226,10 @@ export async function deleteInvoice(id: string) {
 
 export async function duplicateInvoice(id: string) {
   const { supabase } = await requireAdmin();
-  if (!isUuid(id)) throw new Error("Invalid invoice");
+  if (!isUuid(id)) failTo("/admin/invoices", "Invalid invoice.");
 
   const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).single<Invoice>();
-  if (!invoice) throw new Error("Invoice not found");
+  if (!invoice) failTo("/admin/invoices", "Invoice not found.");
 
   const { data, error } = await supabase
     .from("invoices")
@@ -234,7 +248,7 @@ export async function duplicateInvoice(id: string) {
 
   if (error || !data) {
     console.error("Failed to duplicate invoice:", error?.message);
-    throw new Error("Failed to duplicate invoice");
+    failTo(`/admin/invoices/${id}`, "Could not duplicate the invoice.");
   }
 
   redirect(`/admin/invoices/${data.id}`);

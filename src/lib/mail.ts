@@ -115,6 +115,44 @@ export async function sendBookingConfirmationEmail({ to, fullName, serviceType, 
   });
 }
 
+type BookingConfirmed = {
+  to: string;
+  fullName: string;
+  serviceType: string;
+  travelDate: string | null;
+  passengers: string | null;
+};
+
+/** Sent by an admin pressing "Confirm" on a lead: the trip is now booked. */
+export async function sendBookingConfirmedEmail({ to, fullName, serviceType, travelDate, passengers }: BookingConfirmed) {
+  const user = process.env.INFO_SMTP_USER;
+  const transport = getInfoTransport();
+
+  if (!transport || !user) {
+    throw new Error("Missing INFO_SMTP_USER/INFO_SMTP_PASS environment variables");
+  }
+
+  const cell = "border:1px solid #E4DEC6";
+  const html = `
+    <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
+    <p>Your booking with Saudia Cabs is <strong>confirmed</strong>. Here are the details:</p>
+    <table cellpadding="6" style="border-collapse:collapse">
+      <tr><td style="font-weight:600;${cell}">Service</td><td style="${cell}">${escapeHtml(serviceType)}</td></tr>
+      <tr><td style="font-weight:600;${cell}">Travel Date</td><td style="${cell}">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
+      <tr><td style="font-weight:600;${cell}">Passengers</td><td style="${cell}">${escapeHtml(passengers ?? "—")}</td></tr>
+    </table>
+    <p>We will message you the driver and vehicle details on WhatsApp before your trip. You can also reach us anytime at +966 59 894 7503.</p>
+    <p>— Saudia Cabs</p>
+  `;
+
+  await transport.sendMail({
+    from: `Saudia Cabs <${user}>`,
+    to,
+    subject: "Your booking is confirmed — Saudia Cabs",
+    html,
+  });
+}
+
 type CustomerDocumentEmail = {
   to: string;
   customerName: string;

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { ReceiptWithInvoice } from "@/lib/types";
 import { formatDate } from "@/lib/format";
@@ -7,8 +8,15 @@ import ReceiptActions from "./ReceiptActions";
 
 export const metadata = { title: "Receipt — Admin", robots: { index: false, follow: false } };
 
-export default async function ReceiptDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ReceiptDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
   const { id } = await params;
+  const { error: actionError } = await searchParams;
   const supabase = await createSupabaseServerClient();
   const { data: receipt } = await supabase.from("receipts").select("*, invoice:invoices(*)").eq("id", id).single();
 
@@ -18,6 +26,7 @@ export default async function ReceiptDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div>
+      <ErrorBanner message={actionError} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">{r.number}</h1>
         <p className="text-sm text-muted">Paid {formatDate(r.paid_at)}</p>

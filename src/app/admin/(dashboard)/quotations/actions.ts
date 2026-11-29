@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
+import { failTo, QUOTATION_TRANSITIONS } from "@/lib/action-error";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import { sendQuotationEmail } from "@/lib/mail";
 import { parseCustomer, parseOptionalUuid } from "@/lib/document-input";
@@ -61,13 +62,21 @@ export async function createQuotation(
 export async function updateQuotationStatus(id: string, formData: FormData) {
   const { supabase } = await requireAdmin();
   const status = oneOf(String(formData.get("status") ?? ""), QUOTATION_STATUSES);
-  if (!isUuid(id) || !status) return;
+  if (!isUuid(id) || !status) failTo("/admin/quotations", "Invalid request.");
+  const back = `/admin/quotations/${id}`;
 
-  const { error } = await supabase
-    .from("quotations")
-    .update({ status, updated_at: new Date().toISOString() })
-    .eq("id", id);
-  if (error) console.error("Failed to update quotation status:", error.message);
+  const { data: current } = await supabase.from("quotations").select("status").eq("id", id).single();
+  if (!current) failTo("/admin/quotations", "Quotation not found.");
+  if (current.status === status) return;
+  if (!QUOTATION_TRANSITIONS[current.status]?.includes(status)) {
+    failTo(back, `A quotation that is "${current.status}" can't be changed to "${status}".`);
+  }
+
+  const { error } = await supabase.from("quotations").update({ status }).eq("id", id);
+  if (error) {
+    console.error("Failed to update quotation status:", error.message);
+    failTo(back, "Could not update the status.");
+  }
 
   revalidatePath(`/admin/quotations/${id}`);
   revalidatePath("/admin/quotations");
@@ -75,11 +84,14 @@ export async function updateQuotationStatus(id: string, formData: FormData) {
 
 export async function sendQuotation(id: string) {
   const { supabase } = await requireAdmin();
-  if (!isUuid(id)) throw new Error("Invalid quotation");
+  if (!isUuid(id)) failTo("/admin/quotations", "Invalid quotation.");
+  const back = `/admin/quotations/${id}`;
 
   const { data: quotation } = await supabase.from("quotations").select("*").eq("id", id).single<Quotation>();
-  if (!quotation) throw new Error("Quotation not found");
+  if (!quotation) failTo("/admin/quotations", "Quotation not found.");
 
+  let sendFailed = false;
+  try {
   const pdf = await renderDocumentPDF({
     kind: "Quotation",
     number: quotation.number,
@@ -97,10 +109,15 @@ export async function sendQuotation(id: string) {
     number: quotation.number,
     pdf,
   });
+  } catch (err) {
+    console.error("Quotation email failed:", err);
+    sendFailed = true;
+  }
+  if (sendFailed) failTo(back, "The email could not be sent. Check the SMTP settings and try again.");
 
   const { error } = await supabase
     .from("quotations")
-    .update({ status: "sent", updated_at: new Date().toISOString() })
+    .update({ status: "sent" })
     .eq("id", id);
   if (error) console.error("Quotation emailed but status update failed:", error.message);
 
@@ -128,7 +145,6 @@ export async function updateQuotation(
       service_description: f.serviceDescription,
       amount: f.amount,
       notes: f.notes || null,
-      updated_at: new Date().toISOString(),
     })
     .eq("id", id);
 
@@ -144,9 +160,12 @@ export async function updateQuotation(
 
 export async function deleteQuotation(id: string) {
   const { supabase } = await requireAdmin();
-  if (isUuid(id)) {
-    const { error } = await supabase.from("quotations").delete().eq("id", id);
-    if (error) console.error("Failed to delete quotation:", error.message);
+  if (!isUuid(id)) failTo("/admin/quotations", "Invalid quotation.");
+
+  const { error } = await supabase.from("quotations").delete().eq("id", id);
+  if (error) {
+    console.error("Failed to delete quotation:", error.message);
+    failTo(`/admin/quotations/${id}`, "Could not delete the quotation.");
   }
 
   revalidatePath("/admin/quotations");
@@ -155,10 +174,10 @@ export async function deleteQuotation(id: string) {
 
 export async function duplicateQuotation(id: string) {
   const { supabase } = await requireAdmin();
-  if (!isUuid(id)) throw new Error("Invalid quotation");
+  if (!isUuid(id)) failTo("/admin/quotations", "Invalid quotation.");
 
   const { data: quotation } = await supabase.from("quotations").select("*").eq("id", id).single<Quotation>();
-  if (!quotation) throw new Error("Quotation not found");
+  if (!quotation) failTo("/admin/quotations", "Quotation not found.");
 
   const { data, error } = await supabase
     .from("quotations")
@@ -176,7 +195,7 @@ export async function duplicateQuotation(id: string) {
 
   if (error || !data) {
     console.error("Failed to duplicate quotation:", error?.message);
-    throw new Error("Failed to duplicate quotation");
+    failTo(`/admin/quotations/${id}`, "Could not duplicate the quotation.");
   }
 
   redirect(`/admin/quotations/${data.id}`);
@@ -184,10 +203,10 @@ export async function duplicateQuotation(id: string) {
 
 export async function convertQuotationToInvoice(id: string) {
   const { supabase } = await requireAdmin();
-  if (!isUuid(id)) throw new Error("Invalid quotation");
+  if (!isUuid(id)) failTo("/admin/quotations", "Invalid quotation.");
 
   const { data: quotation } = await supabase.from("quotations").select("*").eq("id", id).single<Quotation>();
-  if (!quotation) throw new Error("Quotation not found");
+  if (!quotation) failTo("/admin/quotations", "Quotation not found.");
 
   const { data: invoice, error } = await supabase
     .from("invoices")
@@ -205,7 +224,7 @@ export async function convertQuotationToInvoice(id: string) {
 
   if (error || !invoice) {
     console.error("Failed to convert quotation:", error?.message);
-    throw new Error("Failed to create invoice from quotation");
+    failTo(`/admin/quotations/${id}`, "Could not create an invoice from this quotation.");
   }
 
   redirect(`/admin/invoices/${invoice.id}`);

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Quotation } from "@/lib/types";
 import { formatDate } from "@/lib/format";
@@ -7,8 +8,15 @@ import QuotationActions from "./QuotationActions";
 
 export const metadata = { title: "Quotation — Admin", robots: { index: false, follow: false } };
 
-export default async function QuotationDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function QuotationDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
   const { id } = await params;
+  const { error: actionError } = await searchParams;
   const supabase = await createSupabaseServerClient();
 
   const [{ data: quotation }, { count: invoiceCount }] = await Promise.all([
@@ -22,6 +30,7 @@ export default async function QuotationDetailPage({ params }: { params: Promise<
 
   return (
     <div>
+      <ErrorBanner message={actionError} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">{q.number}</h1>
         <p className="text-sm text-muted">Created {formatDate(q.created_at)}</p>

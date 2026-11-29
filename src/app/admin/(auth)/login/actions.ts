@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimitDurable, getClientIp } from "@/lib/rate-limit";
 import { clean } from "@/lib/validation";
 import { isAdminEmail } from "@/lib/admin-allowlist";
 
@@ -20,7 +20,7 @@ export async function signIn(_prevState: AuthFormState, formData: FormData): Pro
   }
 
   // Throttle credential stuffing per IP (best-effort; see lib/rate-limit.ts).
-  if (!checkRateLimit(`login:${await getClientIp()}`, 8, 10 * 60_000)) {
+  if (!(await checkRateLimitDurable(`login:${await getClientIp()}`, 8, 10 * 60_000))) {
     return { status: "error", message: "Too many attempts. Please wait a few minutes and try again." };
   }
 
@@ -35,10 +35,8 @@ export async function signIn(_prevState: AuthFormState, formData: FormData): Pro
   // letting the proxy silently bounce them back to this page.
   if (!isAdminEmail(data.user?.email)) {
     await supabase.auth.signOut();
-    return {
-      status: "error",
-      message: "This account is not authorized as an admin. Check that ADMIN_EMAILS is set to this email and the site was redeployed.",
-    };
+    console.warn("Login rejected: signed-in user is not on ADMIN_EMAILS");
+    return { status: "error", message: "Invalid email or password." };
   }
 
   redirect("/admin");

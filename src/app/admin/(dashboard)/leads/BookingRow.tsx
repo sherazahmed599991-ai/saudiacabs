@@ -2,8 +2,8 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, Pencil, Trash2, X } from "lucide-react";
-import { updateBookingStatus, updateBooking, deleteBooking } from "./actions";
+import { Phone, MessageCircle, Pencil, Trash2, X, CheckCircle2 } from "lucide-react";
+import { updateBookingStatus, updateBooking, deleteBooking, confirmBooking } from "./actions";
 import type { BookingEditState } from "./actions";
 import SubmitButton from "@/components/admin/SubmitButton";
 import type { BookingRequest } from "@/lib/types";
@@ -52,6 +52,14 @@ export default function BookingRow({ booking }: { booking: BookingRequest }) {
     await deleteBooking(booking.id);
   }
 
+  async function handleConfirm() {
+    const note = booking.email ? `An email will be sent to ${booking.email}.` : "No email on file, so nothing will be emailed.";
+    if (!confirm(`Confirm booking for ${booking.full_name}? ${note}`)) return;
+    await confirmBooking(booking.id);
+  }
+
+  const canConfirm = ["new", "contacted", "quoted"].includes(booking.status);
+
   if (!editing) {
     return (
       <tr className="border-b border-border last:border-0">
@@ -79,6 +87,11 @@ export default function BookingRow({ booking }: { booking: BookingRequest }) {
             <a href={telHref} title="Call" aria-label={`Call ${booking.full_name}`} className="text-muted hover:text-primary">
               <Phone size={15} />
             </a>
+            {canConfirm && (
+              <button onClick={handleConfirm} title="Confirm booking" aria-label={`Confirm ${booking.full_name}`} className="flex items-center gap-1 text-xs font-medium text-green-700">
+                <CheckCircle2 size={15} /> Confirm
+              </button>
+            )}
             <Link href={`/admin/quotations/new?bookingId=${booking.id}`} className="text-xs font-medium text-primary">
               Quote
             </Link>

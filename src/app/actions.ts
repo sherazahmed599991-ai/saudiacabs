@@ -2,7 +2,7 @@
 
 import { getSupabaseClient } from "@/lib/supabase";
 import { sendBookingNotificationEmail, sendBookingConfirmationEmail } from "@/lib/mail";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimitDurable, getClientIp } from "@/lib/rate-limit";
 import { clean, isEmail } from "@/lib/validation";
 
 export type BookingFormState = {
@@ -24,7 +24,7 @@ export async function submitBookingRequest(
   }
 
   const ip = await getClientIp();
-  if (!checkRateLimit(`booking:${ip}`, 5, 10 * 60_000)) {
+  if (!(await checkRateLimitDurable(`booking:${ip}`, 5, 10 * 60_000))) {
     return { status: "error", message: "Too many requests. Please wait a few minutes or contact us on WhatsApp." };
   }
 
@@ -98,7 +98,9 @@ export async function submitBookingRequest(
     console.error("Booking notification email failed:", err);
   }
 
-  if (email) {
+  // Cap confirmation mail per recipient so the form can't be used to spam a
+  // third party's inbox from many IPs.
+  if (email && (await checkRateLimitDurable(`booking-confirm:${email.toLowerCase()}`, 2, 24 * 60 * 60_000))) {
     try {
       await sendBookingConfirmationEmail({ to: email, fullName, serviceType, travelDate: travelDate || null });
     } catch (err) {
