@@ -230,6 +230,42 @@ textarea:focus-visible {
   padding: 0 24px;
 }
 
+/* ── Home hero ───────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
+  color: #0B2A14;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 13px 30px;
+  border-radius: 42px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(201, 162, 75, 0.35);
+  transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.btn-gold:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 26px rgba(201, 162, 75, 0.5);
+  color: #0B2A14;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero-car { max-width: 600px; margin-left: auto; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-car { margin: 0 auto; max-width: 460px; order: 2; }
+}
+
 /* ── Responsive Grid Utilities ─────────────────── */
 .rg-4 { grid-template-columns: repeat(4, 1fr); }
 .rg-3 { grid-template-columns: repeat(3, 1fr); }

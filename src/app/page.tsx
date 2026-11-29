@@ -132,47 +132,65 @@ export default function Home() {
         <section
           className="hero-section"
           style={{
-            background: "linear-gradient(135deg, #184A27 0%, #2D663A 100%)",
+            background: "linear-gradient(110deg, #06210F 0%, #0B3319 52%, #14502A 100%)",
             color: "#fff",
-            padding: "100px 0 80px",
+            padding: "88px 0 72px",
             position: "relative",
             overflow: "hidden",
           }}
         >
-          <div style={{ position: "absolute", top: "-60px", right: "-80px", width: "400px", height: "400px", backgroundColor: "rgba(255,255,255,0.06)", borderRadius: "50%" }} />
-          <div style={{ position: "absolute", bottom: "-100px", left: "-60px", width: "300px", height: "300px", backgroundColor: "rgba(255,255,255,0.04)", borderRadius: "50%" }} />
-          <div className="container" style={{ position: "relative", textAlign: "center" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "24px" }}>
-              <Sparkles size={15} />
-              Trusted Transportation Since 2016
+          {/* Soft gold glow behind the vehicle */}
+          <div aria-hidden="true" style={{ position: "absolute", top: "-120px", right: "-120px", width: "720px", height: "720px", background: "radial-gradient(circle, rgba(201,162,75,0.22) 0%, rgba(201,162,75,0) 62%)" }} />
+          <div className="container" style={{ position: "relative" }}>
+            <div className="hero-grid">
+              <div>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.55)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
+                  <Sparkles size={15} />
+                  Trusted Transportation Since 2016
+                </div>
+                <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "48px", fontWeight: "700", lineHeight: 1.15, marginBottom: "20px", textShadow: "0 2px 12px rgba(0,0,0,0.35)" }}>
+                  Private Chauffeur &amp; Taxi Services{" "}
+                  <span style={{ color: "#E2C275" }}>Across Saudi Arabia</span>
+                </h1>
+                <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "560px", margin: "0 0 30px", lineHeight: "1.75" }}>
+                  Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
+                  taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
+                  Dammam, GCC Border transport and beyond.
+                </p>
+                <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginBottom: "26px" }}>
+                  <Link href="/book-online/" className="btn-gold">
+                    Book Now <ArrowRight size={18} />
+                  </Link>
+                  <a
+                    href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline"
+                    style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.65)", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                  >
+                    <MessageCircle size={18} /> Fixed Quote on WhatsApp
+                  </a>
+                </div>
+                <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", letterSpacing: "0.02em" }}>
+                  Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
+                </p>
+              </div>
+              <div className="hero-car">
+                <Image
+                  src="/Gmc.webp"
+                  alt="Black GMC Yukon Denali premium SUV for private chauffeur service"
+                  width={680}
+                  height={330}
+                  priority
+                  sizes="(max-width: 900px) 90vw, 560px"
+                  style={{ width: "100%", height: "auto", mixBlendMode: "multiply" }}
+                />
+              </div>
             </div>
-            <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "52px", fontWeight: "700", marginBottom: "20px", textShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
-              Private Chauffeur, Taxi Service, Airport Transfers, and Transportation{" "}
-              <span style={{ color: "#ffffff" }}>Across Saudi Arabia</span>
-            </h1>
-            <HeroQuote inline />
-            <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "18px", maxWidth: "660px", margin: "0 auto 32px", lineHeight: "1.75" }}>
-              Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
-              taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
-              Dammam, GCC Border transport and beyond.
-            </p>
-            <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap", marginBottom: "28px" }}>
-              <a
-                href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-                style={{ backgroundColor: "#ffffff", color: "#8F6F25", boxShadow: "0 4px 16px rgba(0,0,0,0.15)", display: "inline-flex", alignItems: "center", gap: "8px" }}
-              >
-                <MessageCircle size={18} /> Get a Fixed Quote on WhatsApp
-              </a>
-              <Link href="/services/" className="btn-outline" style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.7)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                <MapPin size={18} /> View Taxi Services
-              </Link>
+
+            <div style={{ marginTop: "44px" }}>
+              <HeroQuote inline />
             </div>
-            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "14px", letterSpacing: "0.02em" }}>
-              Umrah Specialists &nbsp;·&nbsp; Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
-            </p>
           </div>
         </section>
 
