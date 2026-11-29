@@ -150,6 +150,7 @@ export default function Home() {
               Private Chauffeur, Taxi Service, Airport Transfers, and Transportation{" "}
               <span style={{ color: "#ffffff" }}>Across Saudi Arabia</span>
             </h1>
+            <HeroQuote inline />
             <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "18px", maxWidth: "660px", margin: "0 auto 32px", lineHeight: "1.75" }}>
               Umrah is our specialty — airport transfers, Makkah–Madinah journeys, Ziyarat and Miqat stops. We also provide
               private taxi and chauffeur service all over Saudi Arabia, including Riyadh, Abha, Tabuk, AlUla and Taif.
@@ -174,8 +175,6 @@ export default function Home() {
             </p>
           </div>
         </section>
-
-        <HeroQuote />
 
         {/* Stats */}
         <section style={{ backgroundColor: "#F4F1C6", padding: "48px 0", borderBottom: "1px solid #E4DEC6" }}>

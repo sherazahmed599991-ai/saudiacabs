@@ -22,7 +22,7 @@ const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color:
  * Quick-quote bar for the hero. There is no backend: it builds a WhatsApp
  * message from the fields and opens the chat, which is how quotes are given.
  */
-export default function HeroQuote() {
+export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const [mode, setMode] = useState<Mode>("transfer");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -53,16 +53,18 @@ export default function HeroQuote() {
       fontFamily: "inherit",
     }) as const;
 
-  return (
-    <section style={{ backgroundColor: "#F4F1C6", padding: "0 0 8px" }}>
-      <div className="container">
+  const form = (
         <form
           onSubmit={(e) => {
             e.preventDefault();
             window.open(waUrl(message), "_blank", "noopener,noreferrer");
           }}
           aria-label="Quick quote"
-          style={{ position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }}
+          style={
+            inline
+              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.18)", padding: "8px 24px 24px" }
+              : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
+          }
         >
           <div role="tablist" aria-label="Trip type" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E4DEC6", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
@@ -104,7 +106,13 @@ export default function HeroQuote() {
             </button>
           </div>
         </form>
-      </div>
+  );
+
+  if (inline) return form;
+
+  return (
+    <section style={{ backgroundColor: "#F4F1C6", padding: "0 0 8px" }}>
+      <div className="container">{form}</div>
     </section>
   );
 }
