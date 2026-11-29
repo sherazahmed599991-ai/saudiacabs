@@ -57,7 +57,7 @@ export default function BookingForm() {
       <div className="container" style={{ maxWidth: "600px" }}>
         <h2 style={{ marginBottom: "8px", fontSize: "28px", textAlign: "center" }}>Send a Booking Request</h2>
         <p style={{ marginBottom: "32px", fontSize: "15px", color: "#5C6B5A", textAlign: "center" }}>
-          We&apos;ll email you a confirmation and follow up on WhatsApp within minutes.
+          We&apos;ll follow up on WhatsApp within minutes, and email you a confirmation if you share your email.
         </p>
         <form ref={formRef} action={formAction} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
@@ -75,8 +75,8 @@ export default function BookingForm() {
             </div>
           </div>
           <div>
-            <label htmlFor="email" style={labelStyle}>Email Address</label>
-            <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" style={inputStyle} />
+            <label htmlFor="email" style={labelStyle}>Email Address (optional)</label>
+            <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" style={inputStyle} />
           </div>
           <div>
             <label htmlFor="passengers" style={labelStyle}>Number of Passengers</label>
