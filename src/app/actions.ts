@@ -69,17 +69,17 @@ export async function submitBookingRequest(
     });
 
     if (error) {
-      console.error("Supabase booking insert failed:", error.message);
+      console.error("Supabase booking insert failed:", error.code, error.message);
       return {
         status: "error",
-        message: "Something went wrong sending your request. Please try WhatsApp instead.",
+        message: `Something went wrong sending your request. Please try WhatsApp instead. (ref: ${error.code || "db"})`,
       };
     }
   } catch (err) {
     console.error("Booking request failed:", err);
     return {
       status: "error",
-      message: "Something went wrong sending your request. Please try WhatsApp instead.",
+      message: "Something went wrong sending your request. Please try WhatsApp instead. (ref: server)",
     };
   }
 
