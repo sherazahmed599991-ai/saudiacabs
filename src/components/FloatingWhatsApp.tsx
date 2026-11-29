@@ -64,7 +64,7 @@ export default function FloatingWhatsApp() {
           aria-label="Chat with Saudia Cabs"
           style={{
             position: "relative",
-            width: "260px",
+            width: "220px",
             maxWidth: "100%",
             padding: "14px 36px 14px 16px",
             backgroundColor: "#fff",
@@ -72,8 +72,8 @@ export default function FloatingWhatsApp() {
             borderRadius: "12px 12px 4px 12px",
             boxShadow: "0 8px 28px rgba(0,0,0,0.22)",
             border: "1px solid #E3E8EE",
-            fontSize: "14px",
-            lineHeight: 1.5,
+            fontSize: "13px",
+            lineHeight: 1.45,
           }}
         >
           <strong style={{ display: "block", marginBottom: "2px" }}>Saudia Cabs</strong>
@@ -99,9 +99,10 @@ export default function FloatingWhatsApp() {
           display: "inline-flex",
           alignItems: "center",
           gap: "10px",
-          height: "58px",
-          padding: "0 22px 0 16px",
-          borderRadius: "29px",
+          width: "48px",
+          height: "48px",
+          justifyContent: "center",
+          borderRadius: "50%",
           backgroundColor: "#25D366",
           color: "#fff",
           fontSize: "16px",
@@ -110,8 +111,7 @@ export default function FloatingWhatsApp() {
           boxShadow: "0 6px 20px rgba(0,0,0,0.28)",
         }}
       >
-        <WhatsAppLogo size={30} />
-        WhatsApp Me
+        <WhatsAppLogo size={26} />
       </a>
     </div>
   );

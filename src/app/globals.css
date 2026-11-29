@@ -235,7 +235,8 @@ textarea:focus-visible {
 }
 
 /* ── Home hero ───────────────────────────────── */
-.btn-gold {
+/* Solid gold (header "Get a Quote", quote-box button) */
+.btn-gold-solid {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -251,10 +252,33 @@ textarea:focus-visible {
   box-shadow: 0 6px 20px rgba(201, 162, 75, 0.35);
   transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.btn-gold:hover {
+.btn-gold-solid:hover {
   filter: brightness(1.08);
   box-shadow: 0 8px 26px rgba(201, 162, 75, 0.5);
   color: #0B2A14;
+}
+
+/* See-through gold (hero "Book Now"): glass fill, gold outline */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(201, 162, 75, 0.14);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #F1DDA0;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 11px 28px;
+  border-radius: 42px;
+  border: 2px solid #C6A15B;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-gold:hover {
+  background-color: rgba(201, 162, 75, 0.32);
+  color: #ffffff;
 }
 
 

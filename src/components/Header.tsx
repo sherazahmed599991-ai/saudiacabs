@@ -191,7 +191,7 @@ export default function Header() {
 
             <Link
               href="/book-online/"
-              style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "8px" }}
+              style={{ ...linkStyle, background: "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)", color: "#102A43", fontWeight: 700, padding: "9px 16px", borderRadius: "42px", marginLeft: "8px" }}
             >
               Get a Quote
             </Link>
@@ -264,7 +264,7 @@ export default function Header() {
                 <Phone size={16} /> Call Us
               </a>
             </div>
-            <Link href="/book-online/" style={{ display: "block", textAlign: "center", marginTop: "12px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "15px", fontWeight: 600, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
+            <Link href="/book-online/" style={{ display: "block", textAlign: "center", marginTop: "12px", background: "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)", color: "#102A43", fontSize: "15px", fontWeight: 700, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
               Get a Quote
             </Link>
           </div>
