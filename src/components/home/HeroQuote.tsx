@@ -97,7 +97,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
           className={inline ? "hero-glass" : undefined}
           style={
             inline
-              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "rgba(6,33,15,0.28)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
+              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
               : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E4DEC6", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
           }
         >

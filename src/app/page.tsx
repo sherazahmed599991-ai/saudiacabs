@@ -132,7 +132,7 @@ export default function Home() {
         <section
           className="hero-section"
           style={{
-            backgroundColor: "#06210F",
+            backgroundColor: "#0A1020",
             color: "#fff",
             padding: "96px 0 72px",
             position: "relative",
@@ -155,7 +155,7 @@ export default function Home() {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(5,30,15,0.82) 0%, rgba(8,42,22,0.62) 45%, rgba(5,30,15,0.9) 100%)",
+                "linear-gradient(180deg, rgba(8,13,26,0.84) 0%, rgba(17,24,39,0.6) 45%, rgba(8,13,26,0.92) 100%)",
             }}
           />
           <div className="container" style={{ position: "relative", textAlign: "center" }}>
