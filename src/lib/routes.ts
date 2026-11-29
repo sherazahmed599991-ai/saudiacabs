@@ -298,6 +298,48 @@ export const routes: Route[] = [
     locationSlugs: ["riyadh"],
     related: [{ label: "Riyadh to Qatar guide", href: "/blog/riyadh-to-qatar-chauffeur-service-guide/" }],
   },
+  {
+    slug: "riyadh-to-bahrain",
+    from: "Riyadh",
+    to: "Bahrain",
+    group: "GCC",
+    distance: "≈ 480–520 km",
+    duration: "≈ 5–6 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Riyadh and Bahrain over the King Fahd Causeway, arranged on request.",
+    tips: [
+      "Check Bahrain and Saudi entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Leave early and avoid weekends and public holidays, when the causeway is busiest.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Which route do you take?", a: "The road link between Saudi Arabia and Bahrain is the King Fahd Causeway, so the trip goes via the Eastern Province and the causeway border." },
+    ],
+    locationSlugs: ["riyadh"],
+  },
+  {
+    slug: "bahrain-to-riyadh",
+    from: "Bahrain",
+    to: "Riyadh",
+    group: "GCC",
+    distance: "≈ 480–520 km",
+    duration: "≈ 5–6 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Riyadh and Bahrain over the King Fahd Causeway, arranged on request.",
+    tips: [
+      "Check Bahrain and Saudi entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Keep passports and travel documents in your hand luggage, not the boot.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Which route do you take?", a: "The road link between Saudi Arabia and Bahrain is the King Fahd Causeway, so the trip goes via the Eastern Province and the causeway border." },
+    ],
+    locationSlugs: ["riyadh"],
+  },
 ];
 
 export const routeGroups: RouteGroup[] = ["Umrah", "Intercity", "Long-distance", "GCC"];

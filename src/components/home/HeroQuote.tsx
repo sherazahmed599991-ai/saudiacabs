@@ -21,6 +21,8 @@ const PLACE_OPTIONS = [
   "Dammam",
   "Taif",
   "AlUla",
+  "Bahrain (Manama)",
+  "Bahrain Airport (BAH)",
   OTHER_PLACE,
 ] as const;
 
