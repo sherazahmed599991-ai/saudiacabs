@@ -6,6 +6,24 @@ import { waUrl } from "@/lib/contact";
 
 type Mode = "transfer" | "daytrip";
 
+const OTHER_PLACE = "Other (write your own)";
+const PLACE_OPTIONS = [
+  "Jeddah Airport (JED)",
+  "Madinah Airport (MED)",
+  "Riyadh Airport (RUH)",
+  "Dammam Airport (DMM)",
+  "Taif Airport (TIF)",
+  "AlUla Airport (ULH)",
+  "Makkah",
+  "Madinah",
+  "Jeddah",
+  "Riyadh",
+  "Dammam",
+  "Taif",
+  "AlUla",
+  OTHER_PLACE,
+] as const;
+
 const CUSTOM_TOUR = "Other / custom tour";
 const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
@@ -27,8 +45,11 @@ const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color:
  */
 export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const [mode, setMode] = useState<Mode>("transfer");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const [fromSel, setFromSel] = useState<string>(PLACE_OPTIONS[0]);
+  const [fromCustom, setFromCustom] = useState("");
+  const [toSel, setToSel] = useState<string>("Makkah");
+  const [toCustom, setToCustom] = useState("");
+  const placeValue = (sel: string, custom: string) => (sel === OTHER_PLACE ? custom.trim() || OTHER_PLACE : sel);
   const [tour, setTour] = useState<string>(ZIYARAT_OPTIONS[0]);
   const [customTour, setCustomTour] = useState("");
   const [date, setDate] = useState("");
@@ -37,8 +58,8 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const message = (() => {
     const lines = [
       mode === "transfer" ? "Salam, I need a quote for a private transfer." : "Salam, I need a quote for a day trip / Ziyarat tour.",
-      mode === "transfer" ? from && `From: ${from}` : tour && `Tour: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tour}`,
-      mode === "transfer" && to ? `To: ${to}` : null,
+      mode === "transfer" ? `From: ${placeValue(fromSel, fromCustom)}` : tour && `Tour: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tour}`,
+      mode === "transfer" ? `To: ${placeValue(toSel, toCustom)}` : null,
       date ? `Date: ${date}` : null,
       pax ? `Passengers: ${pax}` : null,
     ];
@@ -84,7 +105,16 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             {mode === "transfer" ? (
               <div>
                 <label htmlFor="hq-from" style={labelStyle}>From</label>
-                <input id="hq-from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="e.g. Jeddah Airport" style={inputStyle} maxLength={80} />
+                <select id="hq-from" value={fromSel} onChange={(e) => setFromSel(e.target.value)} style={inputStyle}>
+                  {PLACE_OPTIONS.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+                {fromSel === OTHER_PLACE && (
+                  <input aria-label="Pickup location" value={fromCustom} onChange={(e) => setFromCustom(e.target.value)} placeholder="Type pickup location" style={{ ...inputStyle, marginTop: "8px" }} maxLength={80} />
+                )}
               </div>
             ) : (
               <div>
@@ -107,7 +137,16 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             {mode === "transfer" && (
               <div>
                 <label htmlFor="hq-to" style={labelStyle}>To</label>
-                <input id="hq-to" value={to} onChange={(e) => setTo(e.target.value)} placeholder="e.g. Makkah hotel" style={inputStyle} maxLength={80} />
+                <select id="hq-to" value={toSel} onChange={(e) => setToSel(e.target.value)} style={inputStyle}>
+                  {PLACE_OPTIONS.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+                {toSel === OTHER_PLACE && (
+                  <input aria-label="Drop-off location" value={toCustom} onChange={(e) => setToCustom(e.target.value)} placeholder="Type drop-off location" style={{ ...inputStyle, marginTop: "8px" }} maxLength={80} />
+                )}
               </div>
             )}
             <div>
