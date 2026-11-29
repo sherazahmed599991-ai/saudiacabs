@@ -144,7 +144,7 @@ export default function Home() {
           <div className="container" style={{ position: "relative", textAlign: "center" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "24px" }}>
               <Sparkles size={15} />
-              Trusted Umrah Transportation Since 2016
+              Trusted Transportation Since 2016
             </div>
             <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "52px", fontWeight: "700", marginBottom: "20px", textShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
               Private Chauffeur, Taxi Service, Airport Transfers, and Transportation{" "}
