@@ -6,7 +6,8 @@ import { waUrl } from "@/lib/contact";
 
 type Mode = "transfer" | "daytrip";
 
-const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", "Other / custom tour"] as const;
+const CUSTOM_TOUR = "Other / custom tour";
+const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
 const inputStyle = {
   width: "100%",
@@ -29,13 +30,14 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [tour, setTour] = useState("");
+  const [customTour, setCustomTour] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
 
   const message = (() => {
     const lines = [
       mode === "transfer" ? "Salam, I need a quote for a private transfer." : "Salam, I need a quote for a day trip / Ziyarat tour.",
-      mode === "transfer" ? from && `From: ${from}` : tour && `Tour: ${tour}`,
+      mode === "transfer" ? from && `From: ${from}` : tour && `Tour: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tour}`,
       mode === "transfer" && to ? `To: ${to}` : null,
       date ? `Date: ${date}` : null,
       pax ? `Passengers: ${pax}` : null,
@@ -95,6 +97,12 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
                     </option>
                   ))}
                 </select>
+              </div>
+            )}
+            {mode === "daytrip" && tour === CUSTOM_TOUR && (
+              <div>
+                <label htmlFor="hq-custom" style={labelStyle}>Your tour / places</label>
+                <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder="e.g. Taif, Jabal Thawr" style={inputStyle} maxLength={120} />
               </div>
             )}
             {mode === "transfer" && (
