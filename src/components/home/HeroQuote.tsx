@@ -57,7 +57,9 @@ const TXT = {
 
 const inputStyle = {
   width: "100%",
-  padding: "11px 12px",
+  height: "46px",
+  boxSizing: "border-box",
+  padding: "0 12px",
   fontSize: "15px",
   border: "1px solid #E3E8EE",
   borderRadius: "4px",
