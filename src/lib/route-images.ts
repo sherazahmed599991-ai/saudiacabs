@@ -8,17 +8,22 @@ import path from "node:path";
  * Server-only (reads the file system at build time).
  */
 
+type Framing = { position: string; zoom?: number };
+
 /** Which part of the photo stays visible in the (wide, short) header. Default: slightly below centre. */
-const DEFAULT_POSITION = "center 64%";
-// Images with a caption baked into the top need to sit lower so it is cropped out.
-const POSITIONS: Record<string, string> = {
-  "makkah-to-madinah": "center 72%",
+const DEFAULT_FRAMING: Framing = { position: "center 64%" };
+
+// Pictures with a caption or icons baked in need their own framing so that
+// text is cropped out. `zoom` enlarges the picture around its centre.
+const FRAMING: Record<string, Framing> = {
+  "makkah-to-madinah": { position: "center 72%" },
+  "madinah-to-makkah": { position: "center 74%", zoom: 1.33 },
 };
 
-export function routeImage(slug: string): { src: string; position: string } | null {
+export function routeImage(slug: string): { src: string; position: string; zoom?: number } | null {
   for (const ext of ["jpg", "jpeg", "webp", "png"]) {
     if (fs.existsSync(path.join(process.cwd(), "public", "routes", `${slug}.${ext}`))) {
-      return { src: `/routes/${slug}.${ext}`, position: POSITIONS[slug] ?? DEFAULT_POSITION };
+      return { src: `/routes/${slug}.${ext}`, ...(FRAMING[slug] ?? DEFAULT_FRAMING) };
     }
   }
   return null;
