@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AR_PAGES, toArPath, toEnPath } from "@/lib/i18n";
 
 export const SITE_URL = "https://saudiacabs.com";
 const BRAND = "Saudia Cabs";
@@ -31,18 +32,25 @@ type PageMeta = {
  */
 export function buildMetadata({ title, description, path, keywords, absoluteTitle, type = "website" }: PageMeta): Metadata {
   const url = `${SITE_URL}${path}`;
+  const isAr = path === "/ar/" || path.startsWith("/ar/");
+  const enPath = toEnPath(path);
+  // hreflang pair, only for pages that exist in both languages.
+  const languages = AR_PAGES.includes(enPath)
+    ? { en: `${SITE_URL}${enPath}`, ar: `${SITE_URL}${toArPath(enPath)}`, "x-default": `${SITE_URL}${enPath}` }
+    : undefined;
   const socialTitle = absoluteTitle ?? `${title} | ${BRAND}`;
 
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type,
       url,
       siteName: BRAND,
-      locale: "en_US",
+      locale: isAr ? "ar_SA" : "en_US",
+      alternateLocale: isAr ? ["en_US"] : languages ? ["ar_SA"] : undefined,
       title: socialTitle,
       description,
       images: [OG_IMAGE],

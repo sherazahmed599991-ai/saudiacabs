@@ -5,12 +5,15 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { waUrl } from "@/lib/contact";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { UI, langFromPath } from "@/lib/i18n";
 
 const STORAGE_KEY = "wa-greeting-dismissed";
 
 /** Floating "WhatsApp Me" button with a greeting bubble (public pages only). */
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
+  const lang = langFromPath(pathname);
+  const t = UI[lang];
   const [showGreeting, setShowGreeting] = useState(false);
 
   useEffect(() => {
@@ -46,6 +49,7 @@ export default function FloatingWhatsApp() {
     alignItems: "flex-end",
     gap: "10px",
     maxWidth: "calc(100vw - 32px)",
+    ...(lang === "ar" ? { fontFamily: "'Noto Sans Arabic', Roboto, 'Segoe UI', Tahoma, sans-serif" } : {}),
   } as const;
 
   return (
@@ -53,12 +57,14 @@ export default function FloatingWhatsApp() {
       {showGreeting && (
         <div
           role="dialog"
-          aria-label="Chat with Saudia Cabs"
+          dir={lang === "ar" ? "rtl" : "ltr"}
+          aria-label={lang === "ar" ? "تواصل مع سعودية كابس" : "Chat with Saudia Cabs"}
           style={{
             position: "relative",
             width: "220px",
             maxWidth: "100%",
-            padding: "14px 36px 14px 16px",
+            padding: "14px 16px",
+            paddingInlineEnd: "36px",
             backgroundColor: "#fff",
             color: "#202A35",
             borderRadius: "12px 12px 4px 12px",
@@ -68,13 +74,13 @@ export default function FloatingWhatsApp() {
             lineHeight: 1.45,
           }}
         >
-          <strong style={{ display: "block", marginBottom: "2px" }}>Saudia Cabs</strong>
-          Assalamu Alaikum! 👋 How can we help with your ride today? Message us on WhatsApp for a quick, fixed quote.
+          <strong style={{ display: "block", marginBottom: "2px" }}>{lang === "ar" ? "سعودية كابس" : "Saudia Cabs"}</strong>
+          {t.floatGreeting}
           <button
             type="button"
             onClick={dismiss}
-            aria-label="Close greeting"
-            style={{ position: "absolute", top: "8px", right: "8px", background: "none", border: "none", cursor: "pointer", color: "#5B6577", padding: "2px", display: "flex" }}
+            aria-label={t.floatClose}
+            style={{ position: "absolute", top: "8px", insetInlineEnd: "8px", background: "none", border: "none", cursor: "pointer", color: "#5B6577", padding: "2px", display: "flex" }}
           >
             <X size={16} />
           </button>
@@ -82,10 +88,10 @@ export default function FloatingWhatsApp() {
       )}
 
       <a
-        href={waUrl("Salam, I would like to book a ride with Saudia Cabs.")}
+        href={waUrl(t.floatMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp me"
+        aria-label={t.floatLabel}
         title="Chat on WhatsApp"
         style={{
           display: "inline-flex",

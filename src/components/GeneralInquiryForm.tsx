@@ -6,8 +6,32 @@ import { Phone, MapPin, Clock, Send } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest } from "@/app/actions";
 import type { BookingFormState } from "@/app/actions";
+import { hrefFor, type Lang } from "@/lib/i18n";
 
 const initialState: BookingFormState = { status: "idle", message: "" };
+
+const TXT = {
+  en: {
+    honey: "Leave this field empty", name: "Full Name", namePh: "Your full name", phone: "Phone / WhatsApp",
+    send: "Send Message", sending: "Sending...",
+    agree1: "By sending this form you agree to our", privacy: "Privacy Policy", and: "and", terms: "Terms",
+    reach: "Reach Us Directly", chat: "Chat on WhatsApp", bookInstead: "Looking to book a ride instead?",
+    respond: "We typically respond within 5 minutes on WhatsApp.",
+    info: [
+      ["WhatsApp", "+966 59 894 7503"], ["Phone", "+966 59 894 7503"], ["Service Area", "Makkah, Madinah & Jeddah"], ["Availability", "24 hours / 7 days a week"],
+    ],
+  },
+  ar: {
+    honey: "اترك هذا الحقل فارغًا", name: "الاسم الكامل", namePh: "اكتب اسمك الكامل", phone: "الهاتف / واتساب",
+    send: "إرسال الرسالة", sending: "جارٍ الإرسال...",
+    agree1: "بإرسال هذا النموذج فإنك توافق على", privacy: "سياسة الخصوصية", and: "و", terms: "الشروط",
+    reach: "تواصل معنا مباشرة", chat: "تحدث معنا عبر واتساب", bookInstead: "ترغب في حجز رحلة بدلًا من ذلك؟",
+    respond: "نرد عادةً خلال 5 دقائق على واتساب.",
+    info: [
+      ["واتساب", "+966 59 894 7503"], ["الهاتف", "+966 59 894 7503"], ["منطقة الخدمة", "مكة المكرمة والمدينة المنورة وجدة"], ["أوقات العمل", "24 ساعة / 7 أيام في الأسبوع"],
+    ],
+  },
+} as const;
 
 const contactInfo = [
   { Icon: WhatsAppIcon, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
@@ -19,7 +43,7 @@ const contactInfo = [
 const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };
 const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#202A35", marginBottom: "8px" };
 
-function SubmitButton() {
+function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: string }) {
   const { pending } = useFormStatus();
   return (
     <button
@@ -41,7 +65,7 @@ function SubmitButton() {
         width: "100%",
       }}
     >
-      <Send size={17} /> {pending ? "Sending..." : "Send Message"}
+      <Send size={17} /> {pending ? pendingLabel : label}
     </button>
   );
 }
@@ -54,12 +78,15 @@ export default function GeneralInquiryForm({
   heading = "Send Us a Message",
   messageLabel = "Message",
   messagePlaceholder = "How can we help?",
+  lang = "en",
 }: {
   serviceType?: string;
   heading?: string;
   messageLabel?: string;
   messagePlaceholder?: string;
+  lang?: Lang;
 }) {
+  const x = TXT[lang];
   const [state, formAction] = useActionState(submitBookingRequest, initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -77,17 +104,18 @@ export default function GeneralInquiryForm({
           <h2 style={{ marginBottom: "28px", fontSize: "28px" }}>{heading}</h2>
           <form ref={formRef} action={formAction} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             <input type="hidden" name="serviceType" value={serviceType} />
+            <input type="hidden" name="lang" value={lang} />
             <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
-              <label htmlFor="website">Leave this field empty</label>
+              <label htmlFor="website">{x.honey}</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div>
-              <label htmlFor="fullName" style={labelStyle}>Full Name</label>
-              <input id="fullName" name="fullName" type="text" autoComplete="name" required placeholder="Your full name" style={inputStyle} />
+              <label htmlFor="fullName" style={labelStyle}>{x.name}</label>
+              <input id="fullName" name="fullName" type="text" autoComplete="name" required placeholder={x.namePh} style={inputStyle} />
             </div>
             <div>
-              <label htmlFor="phone" style={labelStyle}>Phone / WhatsApp</label>
-              <input id="phone" name="phone" type="tel" autoComplete="tel" required placeholder="+966 xxx xxx xxx" style={inputStyle} />
+              <label htmlFor="phone" style={labelStyle}>{x.phone}</label>
+              <input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" required placeholder="+966 xxx xxx xxx" style={inputStyle} />
             </div>
             <div>
               <label htmlFor="message" style={labelStyle}>{messageLabel}</label>
@@ -111,40 +139,44 @@ export default function GeneralInquiryForm({
               </p>
             )}
 
-            <SubmitButton />
+            <SubmitButton label={x.send} pendingLabel={x.sending} />
             <p style={{ fontSize: "12.5px", color: "#5B6577", textAlign: "center" }}>
-              By sending this form you agree to our <a href="/privacy-policy/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Privacy Policy</a> and <a href="/terms-conditions/" style={{ color: "#8F6F25", textDecoration: "underline" }}>Terms</a>.
+              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.terms}</a>.
             </p>
           </form>
         </div>
 
         {/* Contact Info */}
         <div>
-          <h2 style={{ marginBottom: "28px", fontSize: "28px" }}>Reach Us Directly</h2>
+          <h2 style={{ marginBottom: "28px", fontSize: "28px" }}>{x.reach}</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "36px" }}>
-            {contactInfo.map(({ Icon, label, value, href, color }) => (
-              <div key={label} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
+            {contactInfo.map(({ Icon, href, color }, i) => {
+              const label = x.info[i][0];
+              const value = x.info[i][1];
+              return (
+              <div key={i} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
                 <div style={{ width: "44px", height: "44px", backgroundColor: `${color}15`, borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <Icon size={22} color={color} />
                 </div>
                 <div>
                   <div style={{ fontSize: "13px", color: "#5B6577", marginBottom: "4px" }}>{label}</div>
                   {href ? (
-                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", textDecoration: "none" }}>{value}</a>
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" dir={value.startsWith("+") ? "ltr" : undefined} style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", textDecoration: "none", unicodeBidi: "isolate" }}>{value}</a>
                   ) : (
                     <span style={{ fontSize: "16px", fontWeight: "600", color: "#202A35" }}>{value}</span>
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none", marginBottom: "12px" }}>
-            <WhatsAppIcon size={22} /> Chat on WhatsApp
+            <WhatsAppIcon size={22} /> {x.chat}
           </a>
-          <a href="/book-online/" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
-            Looking to book a ride instead?
+          <a href={hrefFor(lang, "/book-online/")} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
+            {x.bookInstead}
           </a>
-          <p style={{ fontSize: "13px", color: "#5B6577", marginTop: "16px", textAlign: "center" }}>We typically respond within 5 minutes on WhatsApp.</p>
+          <p style={{ fontSize: "13px", color: "#5B6577", marginTop: "16px", textAlign: "center" }}>{x.respond}</p>
         </div>
       </div>
     </section>

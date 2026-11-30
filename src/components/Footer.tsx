@@ -1,31 +1,43 @@
 "use client";
 
 import Image from "next/image";
-import { Phone, MapPin, Heart, ChevronRight } from "lucide-react";
+import { Phone, MapPin, Heart, ChevronRight, ChevronLeft } from "lucide-react";
+import { usePathname } from "next/navigation";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { UI, hrefFor, langFromPath, type Lang } from "@/lib/i18n";
 
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services/" },
-  { label: "Fleet", href: "/fleet/" },
-  { label: "About Us", href: "/about/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Locations", href: "/locations/" },
-  { label: "Routes", href: "/routes/" },
-  { label: "FAQ", href: "/faq/" },
-  { label: "Book Online", href: "/book-online/" },
-  { label: "Contact", href: "/contact/" },
-  { label: "Partners", href: "/partners/" },
-];
-const services = [
-  { label: "Airport Transfer", href: "/services/airport-transfer/" },
-  { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
-  { label: "Makkah ↔ Madinah", href: "/services/makkah-madinah-transfer/" },
-  { label: "Miqat Transfer", href: "/services/miqat-transfer/" },
-  { label: "Group Packages", href: "/services/group-packages/" },
-];
+function links(lang: Lang) {
+  const t = UI[lang];
+  const h = (p: string) => hrefFor(lang, p);
+  return {
+    quick: [
+      { label: t.home, href: h("/") },
+      { label: t.services, href: h("/services/") },
+      { label: t.fleet, href: h("/fleet/") },
+      { label: t.about, href: h("/about/") },
+      { label: t.blog, href: h("/blog/") },
+      { label: t.locations, href: h("/locations/") },
+      { label: t.routes, href: h("/routes/") },
+      { label: t.faq, href: h("/faq/") },
+      { label: t.bookOnline, href: h("/book-online/") },
+      { label: t.contact, href: h("/contact/") },
+      { label: t.partners, href: h("/partners/") },
+    ],
+    services: [
+      { label: t.airportTransfer, href: h("/services/airport-transfer/") },
+      { label: t.ziyaratTours, href: h("/services/ziyarat-tours/") },
+      { label: lang === "ar" ? "مكة ↔ المدينة" : "Makkah ↔ Madinah", href: h("/services/makkah-madinah-transfer/") },
+      { label: t.miqat, href: h("/services/miqat-transfer/") },
+      { label: t.group, href: h("/services/group-packages/") },
+    ],
+  };
+}
 
 export default function Footer() {
+  const lang = langFromPath(usePathname());
+  const t = UI[lang];
+  const { quick: quickLinks, services } = links(lang);
+  const arrow = lang === "ar" ? <ChevronLeft size={14} /> : <ChevronRight size={14} />;
   return (
     <footer style={{ backgroundColor: "#102A43", color: "#FFFFFF", padding: "48px 0 24px" }}>
       <div className="container">
@@ -61,7 +73,7 @@ export default function Footer() {
             <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "12px" }}>
               <MapPin size={16} color="#A9B7A5" style={{ marginTop: "3px", flexShrink: 0 }} />
               <p style={{ fontSize: "14px", color: "#A9B7A5", lineHeight: "1.6" }}>
-                Serving Makkah, Madinah & Jeddah — Kingdom of Saudi Arabia
+                {t.footerServing}
               </p>
             </div>
 
@@ -84,7 +96,7 @@ export default function Footer() {
                 }}
               >
                 <WhatsAppIcon size={15} />
-                WhatsApp
+                {t.whatsapp}
               </a>
               <a
                 href="tel:+966598947503"
@@ -102,7 +114,7 @@ export default function Footer() {
                 }}
               >
                 <Phone size={15} />
-                +966 59 894 7503
+                <span dir="ltr">+966 59 894 7503</span>
               </a>
             </div>
           </div>
@@ -110,7 +122,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
-              Quick Links
+              {t.quickLinks}
             </h4>
             {quickLinks.map((link) => (
               <a
@@ -129,7 +141,7 @@ export default function Footer() {
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#D1B969")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "#A9B7A5")}
               >
-                <ChevronRight size={14} />
+                {arrow}
                 {link.label}
               </a>
             ))}
@@ -138,7 +150,7 @@ export default function Footer() {
           {/* Services */}
           <div>
             <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
-              Services
+              {t.services}
             </h4>
             {services.map((service) => (
               <a
@@ -157,7 +169,7 @@ export default function Footer() {
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#D1B969")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "#A9B7A5")}
               >
-                <ChevronRight size={14} />
+                {arrow}
                 {service.label}
               </a>
             ))}
@@ -177,14 +189,14 @@ export default function Footer() {
           }}
         >
           <p style={{ fontSize: "13px", color: "#A9B7A5" }}>
-            © {new Date().getFullYear()} Saudia Cabs. All rights reserved.
+            © {new Date().getFullYear()} {lang === "ar" ? "سعودية كابس" : "Saudia Cabs"}. {t.rights}
           </p>
           <nav aria-label="Legal" style={{ display: "flex", gap: "18px", fontSize: "13px" }}>
-            <a href="/terms-conditions/" style={{ color: "#A9B7A5" }}>Terms &amp; Conditions</a>
-            <a href="/privacy-policy/" style={{ color: "#A9B7A5" }}>Privacy Policy</a>
+            <a href="/terms-conditions/" style={{ color: "#A9B7A5" }}>{t.terms}</a>
+            <a href="/privacy-policy/" style={{ color: "#A9B7A5" }}>{t.privacy}</a>
           </nav>
           <p style={{ fontSize: "13px", color: "#A9B7A5", display: "flex", alignItems: "center", gap: "4px" }}>
-            Made with <Heart size={13} color="#e8453c" fill="#e8453c" /> for Umrah pilgrims
+            {t.madeFor} <Heart size={13} color="#e8453c" fill="#e8453c" /> {t.madeFor2}
           </p>
         </div>
       </div>

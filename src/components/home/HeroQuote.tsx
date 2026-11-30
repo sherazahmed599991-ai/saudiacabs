@@ -3,6 +3,7 @@
 import { useState } from "react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { waUrl } from "@/lib/contact";
+import { arPlace, type Lang } from "@/lib/i18n";
 
 type Mode = "transfer" | "daytrip";
 
@@ -29,6 +30,31 @@ const PLACE_OPTIONS = [
 const CUSTOM_TOUR = "Other / custom tour";
 const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
+// Interface text. Values (place names, tour names) stay English in state; only
+// what is shown and what goes into the WhatsApp message changes with language.
+const TXT = {
+  en: {
+    transfer: "Transfer", daytrip: "Ziyarat / Day trip", from: "From", to: "To", date: "Date", pax: "Passengers", select: "Select",
+    tour: "Ziyarat tour", yourTour: "Your tour / places", yourTourPh: "e.g. Taif, Jabal Thawr",
+    pickupPh: "Type pickup location", dropPh: "Type drop-off location", pickupAria: "Pickup location", dropAria: "Drop-off location",
+    cta: "Get Quote on WhatsApp", aria: "Quick quote", tripType: "Trip type",
+    msgTransfer: "Salam, I need a quote for a private transfer.", msgTrip: "Salam, I need a quote for a day trip / Ziyarat tour.",
+    mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Passengers",
+    other: "Other (write your own)", customTour: "Other / custom tour",
+    tours: { "Makkah Ziyarats": "Makkah Ziyarats", "Madinah Ziyarats": "Madinah Ziyarats", "Makkah & Madinah Ziyarats": "Makkah & Madinah Ziyarats" } as Record<string, string>,
+  },
+  ar: {
+    transfer: "توصيل", daytrip: "زيارة / رحلة يومية", from: "من", to: "إلى", date: "التاريخ", pax: "عدد الركاب", select: "اختر",
+    tour: "جولة الزيارة", yourTour: "جولتك / الأماكن", yourTourPh: "مثال: الطائف، جبل ثور",
+    pickupPh: "اكتب موقع الانطلاق", dropPh: "اكتب موقع الوصول", pickupAria: "موقع الانطلاق", dropAria: "موقع الوصول",
+    cta: "اطلب عرض سعر عبر واتساب", aria: "عرض سعر سريع", tripType: "نوع الرحلة",
+    msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
+    mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "عدد الركاب",
+    other: "أخرى (اكتب بنفسك)", customTour: "أخرى / جولة مخصصة",
+    tours: { "Makkah Ziyarats": "زيارات مكة المكرمة", "Madinah Ziyarats": "زيارات المدينة المنورة", "Makkah & Madinah Ziyarats": "زيارات مكة المكرمة والمدينة المنورة" } as Record<string, string>,
+  },
+} as const;
+
 const inputStyle = {
   width: "100%",
   padding: "11px 12px",
@@ -45,13 +71,16 @@ const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color:
  * Quick-quote bar for the hero. There is no backend: it builds a WhatsApp
  * message from the fields and opens the chat, which is how quotes are given.
  */
-export default function HeroQuote({ inline = false }: { inline?: boolean }) {
+export default function HeroQuote({ inline = false, lang = "en" }: { inline?: boolean; lang?: Lang }) {
+  const x = TXT[lang];
+  const place = (name: string) => (name === OTHER_PLACE ? x.other : lang === "ar" ? arPlace(name) : name);
+  const tourLabel = (name: string) => (name === CUSTOM_TOUR ? x.customTour : x.tours[name] ?? name);
   const [mode, setMode] = useState<Mode>("transfer");
   const [fromSel, setFromSel] = useState<string>(PLACE_OPTIONS[0]);
   const [fromCustom, setFromCustom] = useState("");
   const [toSel, setToSel] = useState<string>("Makkah");
   const [toCustom, setToCustom] = useState("");
-  const placeValue = (sel: string, custom: string) => (sel === OTHER_PLACE ? custom.trim() || OTHER_PLACE : sel);
+  const placeValue = (sel: string, custom: string) => (sel === OTHER_PLACE ? custom.trim() || x.other : place(sel));
   const [tour, setTour] = useState<string>(ZIYARAT_OPTIONS[0]);
   const [customTour, setCustomTour] = useState("");
   const [date, setDate] = useState("");
@@ -59,11 +88,11 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
 
   const message = (() => {
     const lines = [
-      mode === "transfer" ? "Salam, I need a quote for a private transfer." : "Salam, I need a quote for a day trip / Ziyarat tour.",
-      mode === "transfer" ? `From: ${placeValue(fromSel, fromCustom)}` : tour && `Tour: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tour}`,
-      mode === "transfer" ? `To: ${placeValue(toSel, toCustom)}` : null,
-      date ? `Date: ${date}` : null,
-      pax ? `Passengers: ${pax}` : null,
+      mode === "transfer" ? x.msgTransfer : x.msgTrip,
+      mode === "transfer" ? `${x.mFrom}: ${placeValue(fromSel, fromCustom)}` : tour && `${x.mTour}: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tourLabel(tour)}`,
+      mode === "transfer" ? `${x.mTo}: ${placeValue(toSel, toCustom)}` : null,
+      date ? `${x.mDate}: ${date}` : null,
+      pax ? `${x.mPax}: ${pax}` : null,
     ];
     return lines.filter(Boolean).join("\n");
   })();
@@ -93,45 +122,45 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             e.preventDefault();
             window.open(waUrl(message), "_blank", "noopener,noreferrer");
           }}
-          aria-label="Quick quote"
+          aria-label={x.aria}
           className={inline ? "hero-glass" : undefined}
           style={
             inline
-              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "left", backgroundColor: "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
+              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "start", backgroundColor: "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
               : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
           }
         >
-          <div role="tablist" aria-label="Trip type" style={{ display: "flex", gap: "4px", borderBottom: inline ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
+          <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: inline ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
-              Transfer
+              {x.transfer}
             </button>
             <button type="button" role="tab" aria-selected={mode === "daytrip"} onClick={() => setMode("daytrip")} style={tabStyle(mode === "daytrip")}>
-              Ziyarat / Day trip
+              {x.daytrip}
             </button>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px", alignItems: "end" }}>
             {mode === "transfer" ? (
               <div>
-                <label htmlFor="hq-from" style={lbl}>From</label>
+                <label htmlFor="hq-from" style={lbl}>{x.from}</label>
                 <select id="hq-from" value={fromSel} onChange={(e) => setFromSel(e.target.value)} style={inp}>
                   {PLACE_OPTIONS.map((o) => (
                     <option key={o} value={o}>
-                      {o}
+                      {place(o)}
                     </option>
                   ))}
                 </select>
                 {fromSel === OTHER_PLACE && (
-                  <input aria-label="Pickup location" value={fromCustom} onChange={(e) => setFromCustom(e.target.value)} placeholder="Type pickup location" style={{ ...inp, marginTop: "8px" }} maxLength={80} />
+                  <input aria-label={x.pickupAria} value={fromCustom} onChange={(e) => setFromCustom(e.target.value)} placeholder={x.pickupPh} style={{ ...inp, marginTop: "8px" }} maxLength={80} />
                 )}
               </div>
             ) : (
               <div>
-                <label htmlFor="hq-tour" style={lbl}>Ziyarat tour</label>
+                <label htmlFor="hq-tour" style={lbl}>{x.tour}</label>
                 <select id="hq-tour" value={tour} onChange={(e) => setTour(e.target.value)} style={inp}>
                   {ZIYARAT_OPTIONS.map((o) => (
                     <option key={o} value={o}>
-                      {o}
+                      {tourLabel(o)}
                     </option>
                   ))}
                 </select>
@@ -139,33 +168,33 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
             )}
             {mode === "daytrip" && tour === CUSTOM_TOUR && (
               <div>
-                <label htmlFor="hq-custom" style={lbl}>Your tour / places</label>
-                <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder="e.g. Taif, Jabal Thawr" style={inp} maxLength={120} />
+                <label htmlFor="hq-custom" style={lbl}>{x.yourTour}</label>
+                <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder={x.yourTourPh} style={inp} maxLength={120} />
               </div>
             )}
             {mode === "transfer" && (
               <div>
-                <label htmlFor="hq-to" style={lbl}>To</label>
+                <label htmlFor="hq-to" style={lbl}>{x.to}</label>
                 <select id="hq-to" value={toSel} onChange={(e) => setToSel(e.target.value)} style={inp}>
                   {PLACE_OPTIONS.map((o) => (
                     <option key={o} value={o}>
-                      {o}
+                      {place(o)}
                     </option>
                   ))}
                 </select>
                 {toSel === OTHER_PLACE && (
-                  <input aria-label="Drop-off location" value={toCustom} onChange={(e) => setToCustom(e.target.value)} placeholder="Type drop-off location" style={{ ...inp, marginTop: "8px" }} maxLength={80} />
+                  <input aria-label={x.dropAria} value={toCustom} onChange={(e) => setToCustom(e.target.value)} placeholder={x.dropPh} style={{ ...inp, marginTop: "8px" }} maxLength={80} />
                 )}
               </div>
             )}
             <div>
-              <label htmlFor="hq-date" style={lbl}>Date</label>
+              <label htmlFor="hq-date" style={lbl}>{x.date}</label>
               <input id="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inp} />
             </div>
             <div>
-              <label htmlFor="hq-pax" style={lbl}>Passengers</label>
+              <label htmlFor="hq-pax" style={lbl}>{x.pax}</label>
               <select id="hq-pax" value={pax} onChange={(e) => setPax(e.target.value)} style={inp}>
-                <option value="">Select</option>
+                <option value="">{x.select}</option>
                 <option>1 – 4</option>
                 <option>5 – 7</option>
                 <option>8 – 11</option>
@@ -174,7 +203,7 @@ export default function HeroQuote({ inline = false }: { inline?: boolean }) {
               </select>
             </div>
             <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
-              <WhatsAppIcon size={18} /> Get Quote on WhatsApp
+              <WhatsAppIcon size={18} /> {x.cta}
             </button>
           </div>
         </form>

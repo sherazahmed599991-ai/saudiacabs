@@ -382,3 +382,14 @@ textarea:focus-visible {
     justify-content: center !important;
   }
 }
+
+/* ── Arabic (right-to-left) section ──────────── */
+.ar-root {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  font-family: "Noto Sans Arabic", Roboto, "Segoe UI", Tahoma, sans-serif;
+}
+.ar-root * { font-family: inherit; }
+.ar-root h1, .ar-root h2, .ar-root h3 { line-height: 1.5; }
+.ar-root input, .ar-root select, .ar-root textarea, .ar-root button { font-family: inherit; }

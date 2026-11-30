@@ -17,15 +17,19 @@ export async function submitBookingRequest(
   _prevState: BookingFormState,
   formData: FormData
 ): Promise<BookingFormState> {
+  // Arabic pages send lang=ar so the visitor gets the reply in their language.
+  const ar = formData.get("lang") === "ar";
+  const m = (en: string, arText: string) => (ar ? arText : en);
+
   // Honeypot: real users never see or fill this field. Pretend success so
   // bots get no signal to adapt to.
   if (clean(formData.get("website"), 100)) {
-    return { status: "success", message: "Thanks! We've received your request." };
+    return { status: "success", message: m("Thanks! We've received your request.", "شكرًا لك! لقد استلمنا طلبك.") };
   }
 
   const ip = await getClientIp();
   if (!(await checkRateLimitDurable(`booking:${ip}`, 5, 10 * 60_000))) {
-    return { status: "error", message: "Too many requests. Please wait a few minutes or contact us on WhatsApp." };
+    return { status: "error", message: m("Too many requests. Please wait a few minutes or contact us on WhatsApp.", "طلبات كثيرة جدًا. يرجى الانتظار بضع دقائق أو التواصل معنا عبر واتساب.") };
   }
 
   const fullName = clean(formData.get("fullName"), 100);
@@ -39,20 +43,20 @@ export async function submitBookingRequest(
   if (!fullName || !phone || !serviceType) {
     return {
       status: "error",
-      message: "Please fill in your name, phone number, and service type.",
+      message: m("Please fill in your name, phone number, and service type.", "يرجى إدخال اسمك ورقم هاتفك ونوع الخدمة."),
     };
   }
 
   if (!PHONE_RE.test(phone)) {
-    return { status: "error", message: "Please enter a valid phone number." };
+    return { status: "error", message: m("Please enter a valid phone number.", "يرجى إدخال رقم هاتف صحيح.") };
   }
 
   if (email && !isEmail(email)) {
-    return { status: "error", message: "Please enter a valid email address." };
+    return { status: "error", message: m("Please enter a valid email address.", "يرجى إدخال بريد إلكتروني صحيح.") };
   }
 
   if (travelDate && (!DATE_RE.test(travelDate) || Number.isNaN(Date.parse(travelDate)))) {
-    return { status: "error", message: "Please enter a valid travel date." };
+    return { status: "error", message: m("Please enter a valid travel date.", "يرجى إدخال تاريخ سفر صحيح.") };
   }
 
   try {
@@ -72,14 +76,14 @@ export async function submitBookingRequest(
       console.error("Supabase booking insert failed:", error.code, error.message);
       return {
         status: "error",
-        message: `Something went wrong sending your request. Please try WhatsApp instead. (ref: ${error.code || "db"})`,
+        message: m(`Something went wrong sending your request. Please try WhatsApp instead. (ref: ${error.code || "db"})`, `حدث خطأ أثناء إرسال طلبك. يرجى المحاولة عبر واتساب. (المرجع: ${error.code || "db"})`),
       };
     }
   } catch (err) {
     console.error("Booking request failed:", err);
     return {
       status: "error",
-      message: "Something went wrong sending your request. Please try WhatsApp instead. (ref: server)",
+      message: m("Something went wrong sending your request. Please try WhatsApp instead. (ref: server)", "حدث خطأ أثناء إرسال طلبك. يرجى المحاولة عبر واتساب. (المرجع: server)"),
     };
   }
 
@@ -111,7 +115,7 @@ export async function submitBookingRequest(
   return {
     status: "success",
     message: email
-      ? "Thanks! We've received your request — check your email for confirmation, and we'll follow up on WhatsApp shortly."
-      : "Thanks! We've received your request — we'll get back to you on WhatsApp shortly.",
+      ? m("Thanks! We've received your request — check your email for confirmation, and we'll follow up on WhatsApp shortly.", "شكرًا لك! استلمنا طلبك — تحقق من بريدك الإلكتروني للتأكيد، وسنتواصل معك عبر واتساب قريبًا.")
+      : m("Thanks! We've received your request — we'll get back to you on WhatsApp shortly.", "شكرًا لك! استلمنا طلبك — سنتواصل معك عبر واتساب قريبًا."),
   };
 }

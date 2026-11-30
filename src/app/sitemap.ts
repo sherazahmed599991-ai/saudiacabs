@@ -3,6 +3,7 @@ import { blogPosts } from "@/lib/blog-data";
 import { locations } from "@/lib/locations";
 import { routes } from "@/lib/routes";
 import { fleet } from "@/lib/fleet";
+import { AR_PAGES, toArPath } from "@/lib/i18n";
 
 const BASE_URL = "https://saudiacabs.com";
 
@@ -61,7 +62,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
+  // Arabic pages, each paired with its English twin (hreflang).
+  const arabicEntries: MetadataRoute.Sitemap = AR_PAGES.map((p) => ({
+    url: `${BASE_URL}${toArPath(p)}`,
+    lastModified: SITE_LAST_UPDATED,
+    changeFrequency: "monthly" as const,
+    priority: p === "/" ? 0.9 : 0.6,
+    alternates: { languages: { en: `${BASE_URL}${p}`, ar: `${BASE_URL}${toArPath(p)}` } },
+  }));
+
   return [
+    ...arabicEntries,
     ...blogEntries,
     ...placeEntries,
     ...extraEntries,

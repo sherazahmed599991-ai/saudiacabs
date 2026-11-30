@@ -1,20 +1,23 @@
 import Link from "next/link";
+import { UI, hrefFor, type Lang } from "@/lib/i18n";
 
 /** Green hero band with breadcrumbs, used by the simple content pages. */
 export default function PageHero({
   title,
   intro,
   crumbs,
+  lang = "en",
 }: {
   title: string;
   intro?: string;
   crumbs: { label: string; href?: string }[];
+  lang?: Lang;
 }) {
   return (
     <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
       <div className="container">
         <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
-          <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
+          <Link href={hrefFor(lang, "/")} style={{ color: "rgba(255,255,255,0.75)" }}>{UI[lang].home}</Link>
           {crumbs.map((c) => (
             <span key={c.label} style={{ display: "contents" }}>
               <span style={{ color: "rgba(255,255,255,0.5)" }}>/</span>

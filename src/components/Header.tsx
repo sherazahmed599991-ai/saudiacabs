@@ -4,48 +4,55 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Languages } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
-import { routes, routeTitle } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 import { PHONE_DISPLAY, waUrl } from "@/lib/contact";
+import { UI, hrefFor, langFromPath, placeLabel, routeLabel, switchTarget, type Lang } from "@/lib/i18n";
 
 type NavItem = { label: string; href: string };
 type NavMenu = { label: string; items: NavItem[]; viewAll: NavItem };
 
-const serviceItems: NavItem[] = [
-  { label: "Airport Transfer", href: "/services/airport-transfer/" },
-  { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
-  { label: "Makkah–Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
-  { label: "Miqat Transfer", href: "/services/miqat-transfer/" },
-  { label: "Group Packages", href: "/services/group-packages/" },
-  { label: "Our Fleet", href: "/fleet/" },
-];
-
-const menus: NavMenu[] = [
-  { label: "Services", items: serviceItems, viewAll: { label: "All services", href: "/services/" } },
-  {
-    label: "Locations",
-    items: locations.map((l) => ({ label: l.name, href: `/locations/${l.slug}/` })),
-    viewAll: { label: "All locations", href: "/locations/" },
-  },
-  {
-    label: "Routes",
-    items: routes.slice(0, 7).map((r) => ({ label: routeTitle(r), href: `/routes/${r.slug}/` })),
-    viewAll: { label: "All routes", href: "/routes/" },
-  },
-  {
-    label: "Company",
-    items: [
-      { label: "About Us", href: "/about/" },
-      { label: "Blog", href: "/blog/" },
-      { label: "FAQ", href: "/faq/" },
-      { label: "Partners", href: "/partners/" },
-      { label: "Contact", href: "/contact/" },
-    ],
-    viewAll: { label: "Book Online", href: "/book-online/" },
-  },
-];
+function buildMenus(lang: Lang): NavMenu[] {
+  const t = UI[lang];
+  const h = (p: string) => hrefFor(lang, p);
+  return [
+    {
+      label: t.services,
+      items: [
+        { label: t.airportTransfer, href: h("/services/airport-transfer/") },
+        { label: t.ziyaratTours, href: h("/services/ziyarat-tours/") },
+        { label: t.makkahMadinah, href: h("/services/makkah-madinah-transfer/") },
+        { label: t.miqat, href: h("/services/miqat-transfer/") },
+        { label: t.group, href: h("/services/group-packages/") },
+        { label: t.fleet, href: h("/fleet/") },
+      ],
+      viewAll: { label: t.allServices, href: h("/services/") },
+    },
+    {
+      label: t.locations,
+      items: locations.map((l) => ({ label: placeLabel(lang, l.name), href: h(`/locations/${l.slug}/`) })),
+      viewAll: { label: t.allLocations, href: h("/locations/") },
+    },
+    {
+      label: t.routes,
+      items: routes.slice(0, 7).map((r) => ({ label: routeLabel(lang, r.from, r.to), href: h(`/routes/${r.slug}/`) })),
+      viewAll: { label: t.allRoutes, href: h("/routes/") },
+    },
+    {
+      label: t.company,
+      items: [
+        { label: t.about, href: h("/about/") },
+        { label: t.blog, href: h("/blog/") },
+        { label: t.faq, href: h("/faq/") },
+        { label: t.partners, href: h("/partners/") },
+        { label: t.contact, href: h("/contact/") },
+      ],
+      viewAll: { label: t.bookOnline, href: h("/book-online/") },
+    },
+  ];
+}
 
 const linkStyle = {
   fontSize: "15px",
@@ -62,12 +69,21 @@ const linkStyle = {
   fontFamily: "inherit",
 } as const;
 
+const GOLD = "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)";
+
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
+
+  const lang = langFromPath(pathname);
+  const t = UI[lang];
+  const menus = buildMenus(lang);
+  const homeHref = hrefFor(lang, "/");
+  const bookHref = hrefFor(lang, "/book-online/");
+  const sw = switchTarget(pathname);
 
   // Close menus whenever the page changes (reset during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
@@ -97,26 +113,39 @@ export default function Header() {
 
   const isActive = (href: string) => pathname === href || pathname === href.replace(/\/$/, "");
   const sectionActive = (m: NavMenu) =>
-    [...m.items, m.viewAll].some((i) => pathname.startsWith(i.href) && i.href !== "/");
+    [...m.items, m.viewAll].some((i) => pathname.startsWith(i.href) && i.href !== "/" && i.href !== "/ar/");
+
+  const switcher = (style: React.CSSProperties) => (
+    <Link
+      href={sw.href}
+      hrefLang={sw.lang}
+      lang={sw.lang}
+      title={t.switchTitle}
+      aria-label={t.switchTitle}
+      style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none", fontWeight: 600, borderRadius: "42px", border: "1px solid rgba(255,255,255,0.55)", color: "#fff", ...style }}
+    >
+      <Languages size={15} /> {t.switchLabel}
+    </Link>
+  );
 
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 4px rgba(0,0,0,0.15)" }}>
       {/* Top bar */}
       <div className="hidden-mobile" style={{ backgroundColor: "#102A43", color: "#EDEAD3", fontSize: "13px" }}>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "32px" }}>
-          <span>Private transfers across Saudi Arabia · Available 24/7</span>
-          <a href="tel:+966598947503" style={{ color: "#EDEAD3" }}>{PHONE_DISPLAY}</a>
+          <span>{t.topBar}</span>
+          <a href="tel:+966598947503" dir="ltr" style={{ color: "#EDEAD3" }}>{PHONE_DISPLAY}</a>
         </div>
       </div>
 
       <div style={{ backgroundColor: "#102A43", borderBottom: "1px solid #102A43" }}>
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "64px" }}>
           {/* Logo */}
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+          <Link href={homeHref} style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <div style={{ position: "relative", width: "40px", height: "40px", borderRadius: "50%", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(255,255,255,0.25)" }}>
               <Image src="/logo.jpeg" alt="Saudia Cabs logo" fill style={{ objectFit: "cover" }} sizes="40px" priority />
             </div>
-            <span style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF" }}>
+            <span dir="ltr" style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF" }}>
               Saudia <span style={{ color: "#D1B969" }}>Cabs</span>
             </span>
           </Link>
@@ -124,11 +153,11 @@ export default function Header() {
           {/* Desktop nav */}
           <nav ref={navRef} aria-label="Main" className="hidden-mobile" style={{ display: "flex", alignItems: "center", gap: "2px" }}>
             <Link
-              href="/"
-              aria-current={isActive("/") ? "page" : undefined}
-              style={{ ...linkStyle, color: isActive("/") ? "#D1B969" : "#EDEAD3" }}
+              href={homeHref}
+              aria-current={isActive(homeHref) ? "page" : undefined}
+              style={{ ...linkStyle, color: isActive(homeHref) ? "#D1B969" : "#EDEAD3" }}
             >
-              Home
+              {t.home}
             </Link>
 
             {menus.map((m) => {
@@ -157,7 +186,7 @@ export default function Header() {
                       style={{
                         position: "absolute",
                         top: "100%",
-                        left: 0,
+                        insetInlineStart: 0,
                         minWidth: "230px",
                         backgroundColor: "#fff",
                         border: "1px solid #E3E8EE",
@@ -182,7 +211,7 @@ export default function Header() {
                         role="menuitem"
                         style={{ display: "block", padding: "10px 12px", marginTop: "4px", borderTop: "1px solid #E3E8EE", fontSize: "14.5px", fontWeight: 600, color: "#8F6F25", textDecoration: "none" }}
                       >
-                        {m.viewAll.label} →
+                        {m.viewAll.label} {lang === "ar" ? "←" : "→"}
                       </Link>
                     </div>
                   )}
@@ -190,44 +219,47 @@ export default function Header() {
               );
             })}
 
+            {switcher({ padding: "6px 12px", fontSize: "13.5px", marginInlineStart: "8px" })}
             <Link
-              href="/book-online/"
-              style={{ ...linkStyle, background: "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)", color: "#102A43", fontWeight: 700, padding: "9px 16px", borderRadius: "42px", marginLeft: "8px" }}
+              href={bookHref}
+              style={{ ...linkStyle, background: GOLD, color: "#102A43", fontWeight: 700, padding: "9px 16px", borderRadius: "42px", marginInlineStart: "8px" }}
             >
-              Get a Quote
+              {t.getQuote}
             </Link>
             <a
               href={waUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginLeft: "4px", fontSize: "14px" }}
+              style={{ ...linkStyle, backgroundColor: "#16866B", color: "#fff", padding: "9px 16px", borderRadius: "42px", marginInlineStart: "4px", fontSize: "14px" }}
             >
-              <WhatsAppIcon size={16} /> WhatsApp
+              <WhatsAppIcon size={16} /> {t.whatsapp}
             </a>
           </nav>
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            className="show-mobile"
-            style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", color: "#FFFFFF", display: "none" }}
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile: language switch + hamburger */}
+          <div className="show-mobile" style={{ display: "none", alignItems: "center", gap: "6px" }}>
+            {switcher({ padding: "5px 10px", fontSize: "13px" })}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? t.closeMenu : t.openMenu}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", color: "#FFFFFF" }}
+            >
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
         {mobileOpen && (
           <div id="mobile-menu" style={{ backgroundColor: "#102A43", borderTop: "1px solid #102A43", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
             <Link
-              href="/"
-              aria-current={isActive("/") ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive("/") ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
+              href={homeHref}
+              aria-current={isActive(homeHref) ? "page" : undefined}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(homeHref) ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
             >
-              Home
+              {t.home}
             </Link>
             {menus.map((m) => {
               const open = mobileSection === m.label;
@@ -245,12 +277,12 @@ export default function Header() {
                   {open && (
                     <div style={{ paddingBottom: "10px" }}>
                       {m.items.map((item) => (
-                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "8px 0 8px 14px", fontSize: "15px", color: "#EDEAD3", textDecoration: "none" }}>
+                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", color: "#EDEAD3", textDecoration: "none" }}>
                           {item.label}
                         </Link>
                       ))}
-                      <Link href={m.viewAll.href} style={{ display: "block", padding: "8px 0 8px 14px", fontSize: "15px", fontWeight: 600, color: "#D1B969", textDecoration: "none" }}>
-                        {m.viewAll.label} →
+                      <Link href={m.viewAll.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", fontWeight: 600, color: "#D1B969", textDecoration: "none" }}>
+                        {m.viewAll.label} {lang === "ar" ? "←" : "→"}
                       </Link>
                     </div>
                   )}
@@ -259,14 +291,14 @@ export default function Header() {
             })}
             <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
               <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
-                <WhatsAppIcon size={16} /> WhatsApp
+                <WhatsAppIcon size={16} /> {t.whatsapp}
               </a>
               <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
-                <Phone size={16} /> Call Us
+                <Phone size={16} /> {t.callUs}
               </a>
             </div>
-            <Link href="/book-online/" style={{ display: "block", textAlign: "center", marginTop: "12px", background: "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)", color: "#102A43", fontSize: "15px", fontWeight: 700, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
-              Get a Quote
+            <Link href={bookHref} style={{ display: "block", textAlign: "center", marginTop: "12px", background: GOLD, color: "#102A43", fontSize: "15px", fontWeight: 700, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
+              {t.getQuote}
             </Link>
           </div>
         )}
@@ -275,7 +307,7 @@ export default function Header() {
       <style>{`
         @media (max-width: 900px) {
           .hidden-mobile { display: none !important; }
-          .show-mobile { display: block !important; }
+          .show-mobile { display: flex !important; }
         }
       `}</style>
     </header>
