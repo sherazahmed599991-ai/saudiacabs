@@ -13,12 +13,17 @@ import HeroQuote from "@/components/home/HeroQuote";
 import { PopularRoutes, ExploreLocations, PartnerSection, LinkCloud } from "@/components/home/HomeSections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Saudia Cabs — Umrah Taxi & Transport in Saudi Arabia",
-  absoluteTitle: "Saudia Cabs — Umrah Taxi & Transport in Saudi Arabia",
+  title: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
+  absoluteTitle: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
   description:
-    "Private Umrah taxi in Makkah, Madinah & Jeddah, plus private taxi service across Saudi Arabia: Riyadh, Abha, Tabuk, AlUla, Taif. Fixed quotes, 24/7.",
+    "Private chauffeur, taxi, airport transfers and cross-border rides across Saudi Arabia: Riyadh, Jeddah, Makkah, Madinah, Dammam. Fixed quotes, 24/7.",
   path: "/",
   keywords: [
+    "private chauffeur saudi arabia",
+    "taxi service saudi arabia",
+    "airport transfer saudi arabia",
+    "riyadh chauffeur service",
+    "cross border taxi riyadh bahrain",
     "umrah taxi saudi arabia",
     "private taxi makkah madinah jeddah",
     "airport transfer jeddah to makkah",
@@ -141,11 +146,11 @@ export default function Home() {
           }}
         >
           <Image
-            src="/hero-suv.png"
+            src="/hero-suv.jpg"
             alt=""
             width={1752}
             height={897}
-            priority
+            fetchPriority="high"
             sizes="100vw"
             className="hero-bg"
           />
@@ -194,7 +199,7 @@ export default function Home() {
             {/* Phones only: the photo as its own picture (the background version is hidden there) */}
             <div className="hero-photo-m">
               <Image
-                src="/hero-suv.png"
+                src="/hero-suv.jpg"
                 alt="Black GMC Yukon Denali SUV in front of the Riyadh skyline at night"
                 width={1752}
                 height={897}

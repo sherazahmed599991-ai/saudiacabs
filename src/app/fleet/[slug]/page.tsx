@@ -7,6 +7,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { BookingSteps, RelatedContent } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { fleet, getVehicle } from "@/lib/fleet";
 import { getRoute, routeTitle } from "@/lib/routes";
@@ -105,6 +106,13 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 </ul>
               </>
             )}
+          </div>
+        </section>
+
+        <section style={{ padding: "0 0 48px" }}>
+          <div className="container" style={{ maxWidth: "860px" }}>
+            <BookingSteps />
+            <RelatedContent places={["vehicle", "group"]} />
           </div>
         </section>
 

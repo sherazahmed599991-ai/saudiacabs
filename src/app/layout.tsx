@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 // Self-hosted (no Google fetch at build time, which broke Vercel builds).
 import "@fontsource/roboto/latin-300.css";
 import "@fontsource/roboto/latin-400.css";
@@ -9,15 +9,21 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const BASE_URL = "https://saudiacabs.com";
 
+export const viewport: Viewport = {
+  themeColor: "#102A43",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Saudia Cabs — Umrah Transportation Services in Saudi Arabia",
+    default: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
     template: "%s | Saudia Cabs",
   },
   description:
-    "Umrah taxi in Makkah, Madinah & Jeddah plus private taxi service across Saudi Arabia (Riyadh, Abha, Tabuk). Airport transfers, Ziyarat, 24/7 on WhatsApp.",
+    "Private chauffeur, taxi, airport transfers and cross-border rides across Saudi Arabia: Riyadh, Jeddah, Makkah, Madinah, Dammam. Fixed quotes, 24/7.",
   keywords: [
+    "private chauffeur saudi arabia",
+    "taxi service saudi arabia",
     "umrah ride",
     "umrah transportation",
     "makkah airport transfer",
@@ -44,23 +50,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "Saudia Cabs",
-    title: "Saudia Cabs — Umrah Transportation Services in Saudi Arabia",
+    title: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
     description:
-      "Trusted Umrah transportation in Makkah, Madinah & Jeddah. Airport transfers, Ziyarat tours, Makkah–Madinah transfers. Book on WhatsApp: +966 59 894 7503",
+      "Private chauffeur, taxi and airport transfers across Saudi Arabia, plus Umrah and Ziyarat transport in Makkah and Madinah. Book on WhatsApp: +966 59 894 7503",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Saudia Cabs — Trusted Umrah Transportation",
+        alt: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saudia Cabs — Umrah Transportation Saudi Arabia",
+    title: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
     description:
-      "Airport transfers, Ziyarat tours, Makkah–Madinah transfers. Available 24/7. Book on WhatsApp.",
+      "Private chauffeur, taxi and airport transfers across Saudi Arabia. Available 24/7. Book on WhatsApp.",
     images: ["/og-image.jpg"],
   },
   robots: {

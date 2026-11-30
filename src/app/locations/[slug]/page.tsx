@@ -6,6 +6,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { BookingSteps, RelatedContent } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { getLocation, locations } from "@/lib/locations";
 import { getRoutesForLocation, routeTitle } from "@/lib/routes";
@@ -115,6 +116,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 </div>
               </>
             )}
+          </div>
+        </section>
+
+        <section className="section-padding" style={{ paddingBottom: "24px" }}>
+          <div className="container" style={{ maxWidth: "860px" }}>
+            <BookingSteps />
+            <RelatedContent places={[loc.name]} />
           </div>
         </section>
 

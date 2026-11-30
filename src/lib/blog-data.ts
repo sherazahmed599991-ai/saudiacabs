@@ -27,7 +27,7 @@ export const blogPosts: BlogPost[] = [
     slug: "jeddah-airport-to-makkah-transfer-guide",
     title: "Jeddah Airport to Makkah: Complete Transfer Guide",
     metaDescription:
-      "Everything you need to know about getting from Jeddah's King Abdulaziz International Airport (KAIA) to Makkah — distance, travel time, vehicle options and booking tips.",
+      "Everything about the Jeddah Airport (KAIA) to Makkah transfer: distance, travel time, vehicle options and booking tips for your Umrah arrival.",
     keywords: ["jeddah airport to makkah", "kaia to makkah transfer", "jeddah airport taxi", "umrah airport pickup"],
     category: "Airport Transfers",
     publishDate: "2026-08-18",
@@ -358,7 +358,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "makkah-madinah-distance-transport-compared",
-    title: "Makkah to Madinah: Distance, Time & Transport Options Compared",
+    title: "Makkah to Madinah: Distance, Time & Transport Options",
     metaDescription:
       "Private car, shared shuttle, bus or train — comparing your options for travelling between Makkah and Madinah.",
     keywords: ["makkah madinah transport options", "haramain train vs taxi", "makkah madinah distance"],
@@ -422,7 +422,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "dhul-hulaifah-miqat-guide",
-    title: "Dhul Hulaifah Miqat Guide (for Pilgrims Travelling from Madinah)",
+    title: "Dhul Hulaifah Miqat Guide for Pilgrims from Madinah",
     metaDescription:
       "A practical guide to stopping at Dhul Hulaifah (Abyar Ali), the Miqat for pilgrims travelling from Madinah to Makkah.",
     keywords: ["dhul hulaifah", "abyar ali miqat", "miqat from madinah"],
@@ -486,7 +486,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "umrah-group-travel-guide",
-    title: "Umrah Group Travel: How to Organize Transport for Large Families",
+    title: "Umrah Group Travel: Organizing Transport for Large Families",
     metaDescription:
       "Planning Umrah transport for a large family or group? Here's how to think about vehicle sizing, luggage, and coordinating everyone's schedule.",
     keywords: ["umrah group travel", "family umrah transport", "large group umrah taxi"],
@@ -1109,7 +1109,7 @@ export const blogPosts: BlogPost[] = [
     slug: "dubai-to-riyadh-chauffeur-transfer-guide",
     title: "Dubai to Riyadh Chauffeur Transfer Guide",
     metaDescription:
-      "Travelling from Dubai to Riyadh by road? Distance, travel time, the Ghuwaifat–Batha border crossing, what to prepare for entering Saudi Arabia and how to book a private chauffeur.",
+      "Dubai to Riyadh by road? Distance, travel time, the Ghuwaifat–Batha border crossing, what to prepare and how to book a private chauffeur.",
     keywords: ["dubai to riyadh by road", "dubai to riyadh chauffeur", "dubai to riyadh taxi", "uae to saudi private transfer"],
     category: "Long-Distance Transfers",
     publishDate: "2026-11-29",
@@ -1219,7 +1219,7 @@ export const blogPosts: BlogPost[] = [
     slug: "riyadh-to-abu-dhabi-chauffeur-transfer-guide",
     title: "Riyadh to Abu Dhabi Chauffeur Transfer Guide",
     metaDescription:
-      "Planning a private chauffeur transfer from Riyadh to Abu Dhabi by road? Distance, travel time, the Batha–Ghuwaifat border crossing, what to prepare and how to book.",
+      "Private chauffeur from Riyadh to Abu Dhabi by road: distance, travel time, the Batha–Ghuwaifat border crossing, what to prepare and how to book.",
     keywords: ["riyadh to abu dhabi by road", "riyadh to abu dhabi chauffeur", "riyadh to abu dhabi taxi", "saudi to uae private transfer"],
     category: "Long-Distance Transfers",
     publishDate: "2026-11-29",
@@ -1274,7 +1274,7 @@ export const blogPosts: BlogPost[] = [
     slug: "abu-dhabi-to-riyadh-chauffeur-transfer-guide",
     title: "Abu Dhabi to Riyadh Chauffeur Transfer Guide",
     metaDescription:
-      "Travelling from Abu Dhabi to Riyadh by road? Distance, travel time, the Ghuwaifat–Batha border crossing, what to prepare for entering Saudi Arabia and how to book a private chauffeur.",
+      "Abu Dhabi to Riyadh by road? Distance, travel time, the Ghuwaifat–Batha border crossing, what to prepare and how to book a private chauffeur.",
     keywords: ["abu dhabi to riyadh by road", "abu dhabi to riyadh chauffeur", "abu dhabi to riyadh taxi", "uae to saudi private transfer"],
     category: "Long-Distance Transfers",
     publishDate: "2026-11-29",

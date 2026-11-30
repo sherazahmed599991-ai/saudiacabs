@@ -9,7 +9,7 @@ const BASE_URL = "https://saudiacabs.com";
 // Date the static pages were last meaningfully edited. Update this when page
 // content changes. (It used to be `new Date()`, which claimed every page changed
 // on every deploy and taught Google to ignore lastmod.)
-const SITE_LAST_UPDATED = new Date("2026-11-21");
+const SITE_LAST_UPDATED = new Date("2026-11-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 

@@ -6,6 +6,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { BookingSteps, RelatedContent } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { getRoute, routes, routeTitle } from "@/lib/routes";
 import { getLocation } from "@/lib/locations";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!route) return {};
 
   const name = routeTitle(route);
-  const title = `${name} Private Transfer`;
+  const title = `${name} by Road — Private Transfer`;
   return buildMetadata({
     title,
     // Titles over 46 chars skip the " | Saudia Cabs" suffix to stay near 60.
@@ -112,6 +113,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
             </p>
 
+            <BookingSteps />
+
             {(route.related?.length || cities.length) ? (
               <>
                 <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Related</h2>
@@ -125,6 +128,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 </ul>
               </>
             ) : null}
+
+            <RelatedContent places={[route.from, route.to]} excludeRoute={route.slug} />
           </div>
         </section>
 
