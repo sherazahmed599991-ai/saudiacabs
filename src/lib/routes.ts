@@ -339,6 +339,94 @@ export const routes: Route[] = [
     ],
     locationSlugs: ["riyadh"],
   },
+  {
+    slug: "riyadh-to-abu-dhabi",
+    from: "Riyadh",
+    to: "Abu Dhabi",
+    group: "GCC",
+    distance: "≈ 900–1,000 km",
+    duration: "≈ 9–11 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Riyadh and Abu Dhabi via the Batha–Ghuwaifat crossing, arranged on request.",
+    tips: [
+      "Check UAE entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Leave early and avoid public holidays when the border is busiest.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage on a long road journey.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Where can I read more?", a: "See our full Riyadh to Abu Dhabi chauffeur transfer guide." },
+    ],
+    locationSlugs: ["riyadh"],
+    related: [{ label: "Riyadh to Abu Dhabi chauffeur transfer guide", href: "/blog/riyadh-to-abu-dhabi-chauffeur-transfer-guide/" }],
+  },
+  {
+    slug: "abu-dhabi-to-riyadh",
+    from: "Abu Dhabi",
+    to: "Riyadh",
+    group: "GCC",
+    distance: "≈ 900–1,000 km",
+    duration: "≈ 9–11 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Abu Dhabi and Riyadh via the Ghuwaifat–Batha crossing, arranged on request.",
+    tips: [
+      "Check Saudi entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Keep documents in your hand luggage, not the boot.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage on a long road journey.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Where can I read more?", a: "See our full Abu Dhabi to Riyadh chauffeur transfer guide." },
+    ],
+    locationSlugs: ["riyadh"],
+    related: [{ label: "Abu Dhabi to Riyadh chauffeur transfer guide", href: "/blog/abu-dhabi-to-riyadh-chauffeur-transfer-guide/" }],
+  },
+  {
+    slug: "dubai-to-riyadh",
+    from: "Dubai",
+    to: "Riyadh",
+    group: "GCC",
+    distance: "≈ 1,000 km",
+    duration: "≈ 10–12 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Dubai and Riyadh via the Ghuwaifat–Batha crossing, arranged on request.",
+    tips: [
+      "Check Saudi entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Leave early and avoid public holidays when the border is busiest.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage on a long road journey.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Where can I read more?", a: "See our full Dubai to Riyadh chauffeur transfer guide." },
+    ],
+    locationSlugs: ["riyadh"],
+    related: [{ label: "Dubai to Riyadh chauffeur transfer guide", href: "/blog/dubai-to-riyadh-chauffeur-transfer-guide/" }],
+  },
+  {
+    slug: "doha-to-riyadh",
+    from: "Doha, Qatar",
+    to: "Riyadh",
+    group: "GCC",
+    distance: "≈ 700–800 km",
+    duration: "≈ 7–9 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer between Doha and Riyadh via the Abu Samra–Salwa crossing, arranged on request.",
+    tips: [
+      "Check Saudi entry requirements for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Keep documents in your hand luggage, not the boot.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage on a long road journey.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "Where can I read more?", a: "See our full Doha to Riyadh chauffeur service guide." },
+    ],
+    locationSlugs: ["riyadh"],
+    related: [{ label: "Doha to Riyadh chauffeur service guide", href: "/blog/doha-to-riyadh-chauffeur-service-guide/" }],
+  },
 ];
 
 export const routeGroups: RouteGroup[] = ["Umrah", "Intercity", "Long-distance", "GCC"];

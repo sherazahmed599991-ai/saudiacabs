@@ -51,6 +51,7 @@ const PLACES_AR: Record<string, string> = {
   Tabuk: "تبوك",
   Dammam: "الدمام",
   Dubai: "دبي",
+  "Abu Dhabi": "أبوظبي",
   "Doha, Qatar": "الدوحة، قطر",
   Bahrain: "البحرين",
   "Bahrain (Manama)": "البحرين (المنامة)",
