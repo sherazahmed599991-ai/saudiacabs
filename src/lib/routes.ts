@@ -427,6 +427,32 @@ export const routes: Route[] = [
     locationSlugs: ["riyadh"],
     related: [{ label: "Doha to Riyadh chauffeur service guide", href: "/blog/doha-to-riyadh-chauffeur-service-guide/" }],
   },
+  {
+    slug: "jeddah-hotel-to-jeddah-airport",
+    from: "Jeddah hotel",
+    to: "Jeddah Airport",
+    group: "Intercity",
+    distance: "≈ 20–40 km",
+    duration: "≈ 30–60 min",
+    summary:
+      "A private departure transfer from your Jeddah hotel to King Abdulaziz International Airport, timed for your flight with your luggage handled by the driver.",
+    tips: [
+      "Allow extra time in rush hour, Ramadan and Hajj season, and tell us your flight time when you book.",
+      "Send us your hotel name, area and flight details so the driver can plan the pickup time with you.",
+      "Be ready in the lobby with your luggage a few minutes before the agreed pickup time.",
+    ],
+    vehicleAdvice: "Choose a vehicle with room for all your luggage, which is usually heavier on the way home because of gifts and Zamzam.",
+    faqs: [
+      { q: "How early should I leave my Jeddah hotel for the airport?", a: "It depends on your hotel and the traffic. Tell us your flight time and we will agree a pickup time with enough buffer for check-in, and allow more in busy seasons." },
+      { q: "Can you pick me up from the hotel entrance?", a: "Yes. We pick up from your hotel, or from the nearest accessible point if vehicles cannot reach the door." },
+      { q: "Where can I read more?", a: "See our Jeddah hotel to Jeddah Airport transfer guide." },
+    ],
+    locationSlugs: ["jeddah"],
+    related: [
+      { label: "Jeddah hotel to Jeddah Airport transfer guide", href: "/blog/jeddah-hotel-to-jeddah-airport-transfer-guide/" },
+      { label: "Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" },
+    ],
+  },
 ];
 
 export const routeGroups: RouteGroup[] = ["Umrah", "Intercity", "Long-distance", "GCC"];

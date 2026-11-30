@@ -5,10 +5,19 @@
 // then, links in Arabic pages point to the English page so nothing is broken.
 // Add a path here when you add its Arabic page.
 
+import { fleet } from "@/lib/fleet";
+
 export type Lang = "en" | "ar";
 
 /** English paths that already have an Arabic version at "/ar" + path. */
-export const AR_PAGES: readonly string[] = ["/", "/book-online/", "/contact/", "/faq/"];
+export const AR_PAGES: readonly string[] = [
+  "/",
+  "/book-online/",
+  "/contact/",
+  "/faq/",
+  "/fleet/",
+  ...fleet.map((v) => `/fleet/${v.slug}/`),
+];
 
 export function langFromPath(pathname: string): Lang {
   return pathname === "/ar" || pathname.startsWith("/ar/") ? "ar" : "en";
@@ -44,6 +53,8 @@ const PLACES_AR: Record<string, string> = {
   Makkah: "مكة المكرمة",
   Madinah: "المدينة المنورة",
   Jeddah: "جدة",
+  "Jeddah hotel": "فندق في جدة",
+  "Jeddah Airport": "مطار جدة",
   Riyadh: "الرياض",
   Taif: "الطائف",
   AlUla: "العلا",

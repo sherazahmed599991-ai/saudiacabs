@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
 import HeroQuote from "@/components/home/HeroQuote";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
+import ArUnits from "@/components/ArUnits";
 import { buildMetadata } from "@/lib/seo";
 import { routes } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
@@ -34,24 +35,6 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const h = (p: string) => hrefFor("ar", p);
-
-/** "≈ 80–95 km" / "≈ 4–5 hours plus border" in Arabic, with numbers kept left-to-right so ranges read correctly. */
-function ArUnits({ text }: { text: string }) {
-  const words = text
-    .replace(/≈\s*/g, "نحو ")
-    .replace(/plus border/g, "بالإضافة إلى الحدود")
-    .replace(/\bkm\b/g, "كم")
-    .replace(/\bmin\b/g, "دقيقة")
-    .replace(/\bhours\b/g, "ساعات")
-    .replace(/\bhour\b/g, "ساعة");
-  return (
-    <>
-      {words.split(/(\d[\d,]*(?:[–-]\d[\d,]*)?)/).map((part, i) =>
-        /^\d/.test(part) ? <bdi key={i} dir="ltr">{part}</bdi> : part
-      )}
-    </>
-  );
-}
 
 const stats = [
   { number: "5000+", label: "معتمر سعيد" },

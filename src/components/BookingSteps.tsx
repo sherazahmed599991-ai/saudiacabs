@@ -1,29 +1,35 @@
 import Link from "next/link";
 import { routes, routeTitle } from "@/lib/routes";
 import { blogPosts } from "@/lib/blog-data";
+import { hrefFor, type Lang } from "@/lib/i18n";
 
-const STEPS = [
-  {
-    title: "Send your trip details",
-    text: "Message us on WhatsApp or use the online form with your date, pickup, drop-off, passengers and luggage.",
-  },
-  {
-    title: "Get a fixed quote",
-    text: "We reply with the agreed fare before you confirm. No meters and no hidden charges.",
-  },
-  {
-    title: "Confirm and travel",
-    text: "Your private vehicle takes your group directly to its destination, with no shared shuttle stops.",
-  },
-];
+const STEPS = {
+  en: [
+    { title: "Send your trip details", text: "Message us on WhatsApp or use the online form with your date, pickup, drop-off, passengers and luggage." },
+    { title: "Get a fixed quote", text: "We reply with the agreed fare before you confirm. No meters and no hidden charges." },
+    { title: "Confirm and travel", text: "Your private vehicle takes your group directly to its destination, with no shared shuttle stops." },
+  ],
+  ar: [
+    { title: "أرسل تفاصيل رحلتك", text: "راسلنا عبر واتساب أو استخدم نموذج الحجز مع التاريخ وموقع الانطلاق والوجهة وعدد الركاب والأمتعة." },
+    { title: "احصل على عرض سعر ثابت", text: "نرد عليك بالأجرة المتفق عليها قبل أن تؤكد. بلا عدّاد وبلا رسوم خفية." },
+    { title: "أكّد وسافر", text: "تنقل مركبتك الخاصة مجموعتك مباشرة إلى وجهتها، دون توقفات مشتركة." },
+  ],
+} as const;
+
+const STEPS_TXT = {
+  en: { heading: "How booking works", form: "Open the booking form" },
+  ar: { heading: "كيف يتم الحجز", form: "افتح نموذج الحجز" },
+} as const;
 
 /** "How booking works": the same facts the rest of the site already states. */
-export function BookingSteps() {
+export function BookingSteps({ lang = "en" }: { lang?: Lang }) {
+  const steps = STEPS[lang];
+  const x = STEPS_TXT[lang];
   return (
-    <section style={{ padding: "8px 0 8px" }} aria-label="How booking works">
-      <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>How booking works</h2>
+    <section style={{ padding: "8px 0 8px" }} aria-label={x.heading}>
+      <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>{x.heading}</h2>
       <ol style={{ listStyle: "none", display: "grid", gap: "14px", marginBottom: "36px", padding: 0 }}>
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <li key={s.title} style={{ display: "flex", gap: "14px" }}>
             <span
               aria-hidden="true"
@@ -31,11 +37,11 @@ export function BookingSteps() {
             >
               {i + 1}
             </span>
-            <p style={{ fontSize: "15.5px" }}>
+            <p style={{ fontSize: "15.5px", lineHeight: lang === "ar" ? 1.9 : undefined }}>
               <strong style={{ color: "#202A35" }}>{s.title}.</strong> {s.text}{" "}
               {i === 0 && (
-                <Link href="/book-online/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>
-                  Open the booking form
+                <Link href={hrefFor(lang, "/book-online/")} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>
+                  {x.form}
                 </Link>
               )}
             </p>
