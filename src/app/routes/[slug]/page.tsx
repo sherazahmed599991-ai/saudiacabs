@@ -60,7 +60,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         <section style={{ background: "var(--brand-gradient)", padding: photo ? "96px 0 80px" : "64px 0 56px", position: "relative", overflow: "hidden" }}>
           {photo && (
             <>
-              <Image src={photo} alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 64%" }} />
+              <Image src={photo.src} alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: photo.position }} />
               <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,13,26,0.72) 0%, rgba(16,42,67,0.5) 50%, rgba(8,13,26,0.85) 100%)" }} />
             </>
           )}

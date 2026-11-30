@@ -13,6 +13,12 @@ export type BookingFormState = {
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PHONE_RE = /^[+\d][\d\s().-]{5,24}$/;
 
+// Short, non-sensitive reference shown to the visitor: the Postgres/PostgREST code, plus the column name when one is missing (PGRST204).
+function refOf(error: { code?: string; message?: string }): string {
+  const column = error.code === "PGRST204" ? error.message?.match(/'([a-z_]+)' column/)?.[1] : undefined;
+  return column ? `${error.code}: ${column}` : error.code || "db";
+}
+
 export async function submitBookingRequest(
   _prevState: BookingFormState,
   formData: FormData
@@ -76,7 +82,7 @@ export async function submitBookingRequest(
       console.error("Supabase booking insert failed:", error.code, error.message);
       return {
         status: "error",
-        message: m(`Something went wrong sending your request. Please try WhatsApp instead. (ref: ${error.code || "db"})`, `حدث خطأ أثناء إرسال طلبك. يرجى المحاولة عبر واتساب. (المرجع: ${error.code || "db"})`),
+        message: m(`Something went wrong sending your request. Please try WhatsApp instead. (ref: ${refOf(error)})`, `حدث خطأ أثناء إرسال طلبك. يرجى المحاولة عبر واتساب. (المرجع: ${refOf(error)})`),
       };
     }
   } catch (err) {
