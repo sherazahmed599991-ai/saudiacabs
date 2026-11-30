@@ -18,6 +18,12 @@ const DEFAULT_FRAMING: Framing = { position: "center 64%" };
 const FRAMING: Record<string, Framing> = {
   "makkah-to-madinah": { position: "center 72%" },
   "madinah-to-makkah": { position: "center 74%", zoom: 1.33 },
+  "makkah-to-jeddah-airport": { position: "center 71%", zoom: 1.37 },
+  "makkah-to-taif": { position: "center 71%", zoom: 1.2 },
+  "jeddah-to-taif": { position: "center 68%", zoom: 1.2 },
+  "madinah-to-alula": { position: "center 73%", zoom: 1.24 },
+  "riyadh-to-makkah": { position: "center 73%", zoom: 1.25 },
+  "riyadh-to-jeddah": { position: "center 73%", zoom: 1.25 },
 };
 
 export function routeImage(slug: string): { src: string; position: string; zoom?: number } | null {
