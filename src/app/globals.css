@@ -393,3 +393,8 @@ textarea:focus-visible {
 .ar-root * { font-family: inherit; }
 .ar-root h1, .ar-root h2, .ar-root h3 { line-height: 1.5; }
 .ar-root input, .ar-root select, .ar-root textarea, .ar-root button { font-family: inherit; }
+
+/* Phones: only the small round WhatsApp button, so the greeting never covers forms. */
+@media (max-width: 640px) {
+  .wa-greeting { display: none !important; }
+}

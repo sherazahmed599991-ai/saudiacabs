@@ -57,6 +57,7 @@ export default function FloatingWhatsApp() {
       {showGreeting && (
         <div
           role="dialog"
+          className="wa-greeting"
           dir={lang === "ar" ? "rtl" : "ltr"}
           aria-label={lang === "ar" ? "تواصل مع سعودية كابس" : "Chat with Saudia Cabs"}
           style={{

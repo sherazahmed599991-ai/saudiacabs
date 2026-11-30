@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
+import RequestHelp from "@/components/RequestHelp";
 import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
@@ -38,6 +39,7 @@ export default function ArabicBookOnlinePage() {
         <Suspense fallback={null}>
           <BookingForm lang="ar" />
         </Suspense>
+        <RequestHelp lang="ar" />
       </main>
       <Footer />
     </>

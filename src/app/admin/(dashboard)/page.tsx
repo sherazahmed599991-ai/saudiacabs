@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { BookingRequest, Quotation, Invoice } from "@/lib/types";
 import { formatSAR, formatDate, todayInRiyadh } from "@/lib/format";
 import StatusBadge from "@/components/admin/StatusBadge";
+import SetupCheck from "@/components/admin/SetupCheck";
 
 export const metadata = { title: "Admin Dashboard", robots: { index: false, follow: false } };
 
@@ -112,6 +113,8 @@ export default async function AdminDashboardPage() {
   return (
     <div>
       <h1 className="mb-6 text-2xl font-bold text-foreground">Dashboard</h1>
+
+      <SetupCheck />
 
       {d.staleLeads > 0 && (
         <Link

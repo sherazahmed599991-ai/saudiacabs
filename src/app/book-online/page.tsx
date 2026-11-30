@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import BookingForm from "@/components/BookingForm";
+import RequestHelp from "@/components/RequestHelp";
 import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
@@ -44,6 +45,7 @@ export default function BookOnlinePage() {
         <Suspense fallback={null}>
           <BookingForm />
         </Suspense>
+        <RequestHelp />
       </main>
       <Footer />
     </>

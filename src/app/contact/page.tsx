@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import GeneralInquiryForm from "@/components/GeneralInquiryForm";
+import RequestHelp from "@/components/RequestHelp";
 import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
@@ -40,6 +41,7 @@ export default function ContactPage() {
           </div>
         </section>
         <GeneralInquiryForm />
+        <RequestHelp />
       </main>
       <Footer />
     </>

@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GeneralInquiryForm from "@/components/GeneralInquiryForm";
+import RequestHelp from "@/components/RequestHelp";
 import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
@@ -35,6 +36,7 @@ export default function ArabicContactPage() {
           </div>
         </section>
         <GeneralInquiryForm lang="ar" heading="أرسل لنا رسالة" messageLabel="الرسالة" messagePlaceholder="كيف يمكننا مساعدتك؟" />
+        <RequestHelp lang="ar" />
       </main>
       <Footer />
     </>

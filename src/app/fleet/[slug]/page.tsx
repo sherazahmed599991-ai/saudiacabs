@@ -111,6 +111,16 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
 
         <section style={{ padding: "0 0 48px" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
+            <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Compare with our other vehicles</h2>
+            <ul style={{ paddingLeft: "20px", display: "grid", gap: "8px", marginBottom: "36px" }}>
+              {fleet.filter((o) => o.slug !== v.slug).map((o) => (
+                <li key={o.slug}>
+                  <Link href={`/fleet/${o.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{o.name}</Link>
+                  <span style={{ color: "#5B6577" }}> — {o.seats} seats. Best for: {o.idealFor[0].charAt(0).toLowerCase() + o.idealFor[0].slice(1)}.</span>
+                </li>
+              ))}
+            </ul>
+
             <BookingSteps />
             <RelatedContent places={["vehicle", "group"]} />
           </div>

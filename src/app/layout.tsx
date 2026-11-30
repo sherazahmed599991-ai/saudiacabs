@@ -45,6 +45,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: BASE_URL,
   },
+  // Paste the codes from Google Search Console / Bing Webmaster Tools into these Vercel env vars.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
