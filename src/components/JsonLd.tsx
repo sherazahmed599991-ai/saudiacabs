@@ -1,4 +1,4 @@
-import { FACEBOOK_URL, GOOGLE_BUSINESS_URL } from "@/lib/contact";
+import { FACEBOOK_URL, GOOGLE_BUSINESS_URL, INSTAGRAM_URL } from "@/lib/contact";
 const BASE_URL = "https://saudiacabs.com";
 
 export function LocalBusinessSchema() {
@@ -40,7 +40,7 @@ export function LocalBusinessSchema() {
       opens: "00:00",
       closes: "23:59",
     },
-    sameAs: [`https://wa.me/966598947503`, FACEBOOK_URL, GOOGLE_BUSINESS_URL],
+    sameAs: [`https://wa.me/966598947503`, FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
     hasMap: "https://maps.google.com/?q=Makkah+Saudi+Arabia",
     contactPoint: {
       "@type": "ContactPoint",
