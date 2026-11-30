@@ -27,13 +27,38 @@ export default async function LeadsPage({
   if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%`);
   if (status) query = query.eq("status", status);
 
-  const { data, count } = await query.range(from, to);
+  const [{ data, count, error: queryError }, { data: isAdminInDb, error: adminCheckError }, userResult] = await Promise.all([
+    query.range(from, to),
+    // The database decides what you may see (row-level security). This asks it
+    // whether your login is on the admin_users list, so a missing row is
+    // reported instead of the page just looking empty.
+    supabase.rpc("is_admin"),
+    supabase.auth.getUser(),
+  ]);
+  const loginEmail = userResult.data.user?.email ?? "your admin email";
   const total = count ?? 0;
   const bookings = (data ?? []) as BookingRequest[];
 
   return (
     <div>
       <ErrorBanner message={actionError} notice={notice} />
+      {adminCheckError ? (
+        <div role="alert" className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <strong>Database setup missing.</strong> The <code>is_admin()</code> function was not found, so leads are hidden. Run{" "}
+          <code>supabase/008_booking_requests_full.sql</code> in the Supabase SQL Editor.
+        </div>
+      ) : isAdminInDb === false ? (
+        <div role="alert" className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <strong>Leads are hidden from you.</strong> The database does not list <code>{loginEmail}</code> as an admin, so it returns no
+          bookings even if customers are submitting them. Run this once in the Supabase SQL Editor, then reload:
+          <pre className="mt-2 overflow-x-auto rounded bg-white/70 p-2 text-xs">{`insert into public.admin_users (email) values ('${loginEmail.replace(/'/g, "")}') on conflict do nothing;`}</pre>
+        </div>
+      ) : null}
+      {queryError && (
+        <div role="alert" className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          Could not load bookings: {queryError.message}
+        </div>
+      )}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-foreground">
           Booking Requests <span className="text-base font-normal text-muted">({total})</span>
