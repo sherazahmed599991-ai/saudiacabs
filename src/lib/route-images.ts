@@ -24,6 +24,12 @@ const FRAMING: Record<string, Framing> = {
   "madinah-to-alula": { position: "center 73%", zoom: 1.24 },
   "riyadh-to-makkah": { position: "center 73%", zoom: 1.25 },
   "riyadh-to-jeddah": { position: "center 73%", zoom: 1.25 },
+  "riyadh-to-doha": { position: "center 73%", zoom: 1.25 },
+  "doha-to-riyadh": { position: "center 73%", zoom: 1.25 },
+  "riyadh-to-dubai": { position: "center 73%", zoom: 1.25 },
+  "dubai-to-riyadh": { position: "center 73%", zoom: 1.25 },
+  "riyadh-to-abu-dhabi": { position: "center 73%", zoom: 1.25 },
+  "abu-dhabi-to-riyadh": { position: "center 73%", zoom: 1.25 },
 };
 
 export function routeImage(slug: string): { src: string; position: string; zoom?: number } | null {
