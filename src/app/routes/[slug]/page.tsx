@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckCircle, Clock, MapPin, Car } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -11,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getRoute, routes, routeTitle } from "@/lib/routes";
 import { getLocation } from "@/lib/locations";
 import { waUrl } from "@/lib/contact";
+import { routeImage } from "@/lib/route-images";
 
 export const dynamicParams = false;
 
@@ -41,6 +43,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   if (!route) notFound();
 
   const name = routeTitle(route);
+  const photo = routeImage(route.slug);
   const quoteMsg = `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
   const cities = route.locationSlugs.map(getLocation).filter((l): l is NonNullable<typeof l> => !!l);
 
@@ -54,8 +57,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <FAQSchema faqs={route.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
-        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
-          <div className="container">
+        <section style={{ background: "var(--brand-gradient)", padding: photo ? "96px 0 80px" : "64px 0 56px", position: "relative", overflow: "hidden" }}>
+          {photo && (
+            <>
+              <Image src={photo} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+              <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,13,26,0.78) 0%, rgba(16,42,67,0.62) 50%, rgba(8,13,26,0.88) 100%)" }} />
+            </>
+          )}
+          <div className="container" style={{ position: "relative" }}>
             <div style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", fontSize: "14px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.75)" }}>Home</Link>
               <span style={{ color: "rgba(255,255,255,0.5)" }}>/</span>
