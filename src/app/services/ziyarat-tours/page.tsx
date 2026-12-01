@@ -49,7 +49,7 @@ const faqs = [
   { q: "How long does a Makkah Ziyarat tour take?", a: "A standard Makkah Ziyarat tour takes approximately 4–6 hours depending on the number of sites visited and time spent at each location." },
   { q: "How long does a Madinah Ziyarat tour take?", a: "A standard Madinah Ziyarat tour takes approximately 4–5 hours, covering Jabal Uhud, Masjid Quba, Masjid al-Qiblatayn, Masjid al-Fath and other sites." },
   { q: "Can I customize my Ziyarat tour?", a: "Yes. You can tell us which specific sites you want to visit and we will plan the tour accordingly. All tours are private — just for you and your group." },
-  { q: "Do you provide Ziyarat tours for groups?", a: "Yes. We have vehicles from 4 to 17 seats for group Ziyarat tours. We also offer group discounts." },
+  { q: "Do you provide Ziyarat tours for groups?", a: "Yes. We have vehicles from 4 to 18 seats for group Ziyarat tours. We also offer group discounts." },
 ];
 
 export default function ZiyaratToursPage() {

@@ -121,7 +121,7 @@ export default function AirportTransferPage() {
                 { title: "Flight Tracking", desc: "We monitor your flight in real time. If it is delayed, your driver waits — no extra charge." },
                 { title: "Meet & Greet", desc: "Your driver will be waiting at arrivals and assist with your luggage." },
                 { title: "24/7 Availability", desc: "Early morning, late night, any time — we are always available for your airport transfer." },
-                { title: "All Vehicle Sizes", desc: "From a solo traveller to a group of 17 — we have the right vehicle for you." },
+                { title: "All Vehicle Sizes", desc: "From a solo traveller to a group of 18 — we have the right vehicle for you." },
                 { title: "Direct Route", desc: "No unnecessary stops or detours. We take you directly to your hotel." },
                 { title: "Fixed Price", desc: "Price agreed upfront before booking. No meters, no surprises at the end." },
               ].map(({ title, desc }) => (

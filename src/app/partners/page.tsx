@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
 
 const benefits = [
   "Group transport for Umrah operators and travel agents",
-  "Vehicles from a 4-seat sedan to a 17-seat Coaster, with multiple vehicles for larger groups",
+  "Vehicles from a 4-seat sedan to an 18-seat Coaster, with multiple vehicles for larger groups",
   "A single WhatsApp contact before and during the trip",
   "Quotes for repeat bookings and multi-day itineraries on request",
   "Airport pickups, Makkah–Madinah transfers, Ziyarat and Miqat stops",

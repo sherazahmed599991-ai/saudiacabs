@@ -12,6 +12,7 @@ import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/Json
 import ArUnits from "@/components/ArUnits";
 import { formatFromAr, vehicleFromSar } from "@/lib/pricing";
 import { buildMetadata } from "@/lib/seo";
+import { seatsAr } from "@/lib/fleet.ar";
 import { routes } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
 import { waUrl } from "@/lib/contact";
@@ -75,7 +76,7 @@ const fleet = [
   { src: "/staria.webp", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
   { src: "/Gmc.webp", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
   { src: "/hiace-11-seater.webp", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
-  { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 17, bestFor: "المجموعات الكبيرة" },
+  { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 18, bestFor: "المجموعات الكبيرة" },
 ];
 
 const whyUs = [
@@ -110,7 +111,7 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
   { q: "هل تقدمون رحلات خاصة بين مكة والمدينة؟", a: "نعم. رحلات خاصة ومباشرة بين مكة المكرمة والمدينة المنورة، وتستغرق نحو 4–5 ساعات بالسيارة. راسلنا على واتساب للحصول على عرض سعر ثابت.", related: { label: "خدمة التوصيل بين مكة والمدينة", href: "/services/makkah-madinah-transfer/" } },
   { q: "هل يمكنني حجز سيارة من مطار المدينة المنورة؟", a: "نعم. نوفر التوصيل من مطار الأمير محمد بن عبدالعزيز (AMAA) مباشرة إلى فندقك في المدينة المنورة، ثم إلى مكة المكرمة إن لزم.", related: { label: "اكتشف خدمة التوصيل من مطار المدينة", href: "/services/airport-transfer/madinah/" } },
   { q: "كيف أحجز سيارة أجرة عبر واتساب؟", a: "اضغط على أي زر «اطلب عرض سعر» أو «احجز الآن» في موقعنا لفتح محادثة واتساب مباشرة. أرسل موقع الانطلاق والوجهة وتاريخ السفر والسيارة المفضلة — ونؤكد خلال دقائق. لا حاجة لبطاقة ائتمان.", related: { label: "زر صفحة الحجز", href: "/book-online/" } },
-  { q: "هل يمكنني اختيار السيارة؟", a: "نعم. أخبرنا بعدد الركاب وما تفضله وسنؤكد التوفر — من كامري بأربعة مقاعد إلى كوستر بسبعة عشر مقعدًا.", related: { label: "اطّلع على أسطولنا كاملًا", href: "/fleet/" } },
+  { q: "هل يمكنني اختيار السيارة؟", a: "نعم. أخبرنا بعدد الركاب وما تفضله وسنؤكد التوفر — من كامري بأربعة مقاعد إلى كوستر بثمانية عشر مقعدًا.", related: { label: "اطّلع على أسطولنا كاملًا", href: "/fleet/" } },
   { q: "هل تقدمون جولات زيارة بسيارة أجرة؟", a: "نعم. جولات زيارة خاصة إلى أبرز المعالم الدينية في مكة المكرمة والمدينة المنورة، مع سائقين يعرفون كل موقع.", related: { label: "اكتشف جولات الزيارة", href: "/services/ziyarat-tours/" } },
   { q: "هل تقدمون التوصيل إلى الميقات؟", a: "نعم. نتوقف عند الميقات المناسب لمسارك لتُحرم، ثم نتابع مباشرة إلى مكة المكرمة — دون رسوم إضافية مقابل الانتظار.", related: { label: "تعرّف على التوصيل إلى الميقات", href: "/services/miqat-transfer/" } },
   { q: "كيف ألتقي بالسائق في المطار؟", a: "يتابع السائق موعد وصول رحلتك وينتظرك في منطقة الوصول، ويتواصل معك عبر واتساب فور هبوطك." },
@@ -134,7 +135,7 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
       <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
         <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "6px" }}>{car.name}</h3>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
-          <Users size={15} color="#C6A15B" /> {car.seats} مقاعد
+          <Users size={15} color="#C6A15B" /> {seatsAr(car.seats)}
         </div>
         <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "14px" }}>الأنسب لـ: {car.bestFor}</p>
         <div style={{ fontSize: "12px", color: "#5B6577" }}>السعر يبدأ من</div>

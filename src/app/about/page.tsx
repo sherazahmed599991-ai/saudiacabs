@@ -55,7 +55,7 @@ export default function AboutPage() {
                 transportation seriously so you can focus entirely on your worship.
               </p>
               <p style={{ fontSize: "17px" }}>
-                With a fleet of 50+ vehicles ranging from 4-seater sedans to 17-seater coaches,
+                With a fleet of 50+ vehicles ranging from 4-seater sedans to 18-seater coaches,
                 and experienced drivers who know every corner of Makkah and Madinah, we are ready
                 to serve you.
               </p>

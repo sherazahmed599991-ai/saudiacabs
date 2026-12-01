@@ -10,7 +10,7 @@ import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd"
 export const metadata: Metadata = buildMetadata({
   title: "Group Umrah Transport Packages",
   description:
-    "Umrah transport for families and large groups in Makkah & Madinah. Toyota Hiace (11 seats) and Coaster (17 seats). Book on WhatsApp +966 59 894 7503.",
+    "Umrah transport for families and large groups in Makkah & Madinah. Toyota Hiace (11 seats) and Coaster (18 seats). Book on WhatsApp +966 59 894 7503.",
   path: "/services/group-packages/",
   keywords: [
     "group umrah transport",
@@ -27,12 +27,12 @@ export const metadata: Metadata = buildMetadata({
 
 const vehicles = [
   { name: "Toyota Hiace", seats: "11 Seater", best: "Medium groups & families", icon: "🚐" },
-  { name: "Toyota Coaster", seats: "17 Seater", best: "Large groups & tour parties", icon: "🚌" },
-  { name: "Multiple Vehicles", seats: "17+ Passengers", best: "Very large groups (convoy)", icon: "🚐🚐" },
+  { name: "Toyota Coaster", seats: "18 Seater", best: "Large groups & tour parties", icon: "🚌" },
+  { name: "Multiple Vehicles", seats: "19+ Passengers", best: "Very large groups (convoy)", icon: "🚐🚐" },
 ];
 
 const faqs = [
-  { q: "What vehicles do you have for group Umrah transport?", a: "For groups we have Toyota Hiace (11 seats) and Toyota Coaster (17 seats). For groups larger than 17, we arrange multiple vehicles." },
+  { q: "What vehicles do you have for group Umrah transport?", a: "For groups we have Toyota Hiace (11 seats) and Toyota Coaster (18 seats). For groups larger than 18, we arrange multiple vehicles." },
   { q: "Do you offer group discounts?", a: "Yes. We offer special rates for groups. The larger the group, the better the rate per person. Contact us on WhatsApp for a group quote." },
   { q: "Can a group get a dedicated vehicle for the entire Umrah stay?", a: "Yes. We offer dedicated vehicle packages where the same vehicle and driver are assigned to your group for the duration of your stay in Makkah or Madinah." },
   { q: "Do you provide a coordinator for group tours?", a: "Yes. For larger group packages, we provide a dedicated coordinator to assist with scheduling, site visits, and logistics throughout your journey." },

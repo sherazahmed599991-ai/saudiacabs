@@ -83,7 +83,7 @@ const fleet = [
   { src: "/staria.webp", name: "Hyundai Staria", seats: 7, bestFor: "Families" },
   { src: "/Gmc.webp", name: "GMC Yukon", seats: 7, bestFor: "Premium / luxury" },
   { src: "/hiace-11-seater.webp", name: "Toyota Hiace", seats: 11, bestFor: "Groups" },
-  { src: "/coaster-17-seater.webp", name: "Toyota Coaster", seats: 17, bestFor: "Larger groups" },
+  { src: "/coaster-17-seater.webp", name: "Toyota Coaster", seats: 18, bestFor: "Larger groups" },
 ];
 
 const whyUs = [
@@ -118,7 +118,7 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
   { q: "Do you offer private Makkah to Madinah transfers?", a: "Yes. Direct, private intercity transfers between Makkah and Madinah, around 4–5 hours by road. WhatsApp us for a fixed quote.", related: { label: "See our Makkah–Madinah transfer service", href: "/services/makkah-madinah-transfer/" } },
   { q: "Can I book a taxi from Madinah Airport?", a: "Yes. We provide transfers from Prince Mohammad Bin Abdulaziz Airport (AMAA) directly to your Madinah hotel, and onward to Makkah if needed.", related: { label: "Explore our Madinah Airport transfer", href: "/services/airport-transfer/madinah/" } },
   { q: "How do I book a taxi on WhatsApp?", a: "Click any 'Get Quote' or 'Book Now' button on our site to open a direct WhatsApp chat. Share your pickup location, destination, travel date and preferred vehicle — we confirm within minutes. No credit card required.", related: { label: "Visit our booking page", href: "/book-online/" } },
-  { q: "Can I choose my vehicle?", a: "Yes. Tell us your group size and preference and we'll confirm availability — from a 4-seater Camry to a 17-seater Coaster.", related: { label: "See our full fleet", href: "/fleet/" } },
+  { q: "Can I choose my vehicle?", a: "Yes. Tell us your group size and preference and we'll confirm availability — from a 4-seater Camry to an 18-seater Coaster.", related: { label: "See our full fleet", href: "/fleet/" } },
   { q: "Do you provide Ziyarat taxi services?", a: "Yes. Private guided Ziyarat tours to the major holy sites in both Makkah and Madinah, with drivers who know every location.", related: { label: "Explore our Ziyarat tours", href: "/services/ziyarat-tours/" } },
   { q: "Do you provide Miqat transfers?", a: "Yes. We stop at the correct Miqat boundary point for your route so you can enter Ihram, then continue directly to Makkah — no extra charge for the wait.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
   { q: "How do I meet my driver at the airport?", a: "Your driver tracks your flight arrival time and waits at the arrivals area, coordinating with you by WhatsApp as soon as you land." },

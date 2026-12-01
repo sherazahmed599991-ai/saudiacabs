@@ -11,7 +11,7 @@ import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 import { BookingSteps } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { fleet, getVehicle } from "@/lib/fleet";
-import { fleetAr } from "@/lib/fleet.ar";
+import { fleetAr, seatsAr } from "@/lib/fleet.ar";
 import { getRoute } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
 import { waUrl } from "@/lib/contact";
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = fleetAr[slug];
   if (!v || !a) return {};
   return buildMetadata({
-    title: `${a.name} (${v.seats} مقاعد) للإيجار`,
-    absoluteTitle: `${a.name} (${v.seats} مقاعد) للإيجار مع سائق | سعودية كابس`,
-    description: `${a.name} خاصة بـ ${v.seats} مقاعد للعمرة والتنقل في السعودية. مكيفة ونظيفة والسائق مشمول. اطلب عرض سعر ثابت عبر واتساب.`,
+    title: `${a.name} (${seatsAr(v.seats)}) للإيجار`,
+    absoluteTitle: `${a.name} (${seatsAr(v.seats)}) للإيجار مع سائق | سعودية كابس`,
+    description: `${a.name} خاصة بـ ${seatsAr(v.seats)} للعمرة والتنقل في السعودية. مكيفة ونظيفة والسائق مشمول. اطلب عرض سعر ثابت عبر واتساب.`,
     path: `/ar/fleet/${v.slug}/`,
   });
 }
@@ -43,7 +43,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
   const a = fleetAr[slug];
   if (!v || !a) notFound();
 
-  const quoteMsg = `السلام عليكم، أرغب في عرض سعر لـ ${a.name} (${v.seats} مقاعد).`;
+  const quoteMsg = `السلام عليكم، أرغب في عرض سعر لـ ${a.name} (${seatsAr(v.seats)}).`;
   const routes = v.routeSlugs.map(getRoute).filter((r): r is NonNullable<typeof r> => !!r);
 
   return (
@@ -66,10 +66,10 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
                 <span style={{ color: "rgba(255,255,255,0.5)" }}>/</span>
                 <span style={{ color: "#fff" }}>{a.name}</span>
               </div>
-              <h1 style={{ color: "#fff", marginBottom: "14px" }}>{a.name} — {v.seats} مقاعد</h1>
+              <h1 style={{ color: "#fff", marginBottom: "14px" }}>{a.name} — {seatsAr(v.seats)}</h1>
               <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", lineHeight: 1.9, marginBottom: "22px" }}>{a.desc}</p>
               <div style={{ display: "flex", gap: "18px", color: "#EDEAD3", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {v.seats} مقاعد</span>
+                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {seatsAr(v.seats)}</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> مكيفة</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> نظيفة وتُصان بانتظام</span>
               </div>
@@ -83,7 +83,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               </div>
             </div>
             <div style={{ position: "relative", height: "300px", borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
-              <Image src={v.src} alt={`${a.name} — سيارة ${v.seats} مقاعد لنقل العمرة`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
+              <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} لنقل العمرة`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
         </section>
@@ -122,7 +122,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               {fleet.filter((o) => o.slug !== v.slug).map((o) => (
                 <li key={o.slug}>
                   <Link href={`/ar/fleet/${o.slug}/`} style={link}>{fleetAr[o.slug].name}</Link>
-                  <span style={{ color: "#5B6577" }}> — {o.seats} مقاعد. الأنسب لـ: {fleetAr[o.slug].idealFor[0]}.</span>
+                  <span style={{ color: "#5B6577" }}> — {seatsAr(o.seats)}. الأنسب لـ: {fleetAr[o.slug].idealFor[0]}.</span>
                 </li>
               ))}
             </ul>

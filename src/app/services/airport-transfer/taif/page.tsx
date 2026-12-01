@@ -23,7 +23,7 @@ export const metadata: Metadata = buildMetadata({
 const faqs = [
   { q: "Do you provide taxi service from Taif Airport?", a: "Yes. We provide private transfers from Taif Airport to your hotel or destination in the city. WhatsApp us your flight details and passenger count for a fixed quote." },
   { q: "How do I book a Taif Airport transfer?", a: "WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers and destination — we confirm within minutes." },
-  { q: "What vehicles are available in Taif?", a: "We offer the same fleet available across our other cities — from a 4-seater sedan to a 17-seater coaster — depending on your group size." },
+  { q: "What vehicles are available in Taif?", a: "We offer the same fleet available across our other cities — from a 4-seater sedan to an 18-seater coaster — depending on your group size." },
   { q: "Are your Taif Airport prices fixed?", a: "Yes. We agree the price with you upfront on WhatsApp before booking — no meters, no hidden charges." },
 ];
 
@@ -84,7 +84,7 @@ export default function TaifAirportTransferPage() {
                 { title: "Flight Tracking", desc: "We monitor your flight in real time. If it is delayed, your driver waits — no extra charge." },
                 { title: "Meet & Greet", desc: "Your driver will be waiting at arrivals and assist with your luggage." },
                 { title: "24/7 Availability", desc: "Early morning, late night, any time — we are always available for your airport transfer." },
-                { title: "All Vehicle Sizes", desc: "From a solo traveller to a group of 17 — we have the right vehicle for you." },
+                { title: "All Vehicle Sizes", desc: "From a solo traveller to a group of 18 — we have the right vehicle for you." },
                 { title: "Direct Route", desc: "No unnecessary stops or detours. We take you directly to your destination." },
                 { title: "Fixed Price", desc: "Price agreed upfront on WhatsApp before booking. No meters, no surprises." },
               ].map(({ title, desc }) => (

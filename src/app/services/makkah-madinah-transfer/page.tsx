@@ -10,7 +10,7 @@ import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd"
 export const metadata: Metadata = buildMetadata({
   title: "Makkah to Madinah Private Transfer",
   description:
-    "Direct private transfer between Makkah and Madinah: 4–5 hours in AC vehicles for 1 to 17 passengers. Book on WhatsApp +966 59 894 7503.",
+    "Direct private transfer between Makkah and Madinah: 4–5 hours in AC vehicles for 1 to 18 passengers. Book on WhatsApp +966 59 894 7503.",
   path: "/services/makkah-madinah-transfer/",
   keywords: [
     "makkah to madinah transfer",
@@ -28,7 +28,7 @@ const faqs = [
   { q: "How long does it take to travel from Makkah to Madinah?", a: "The journey from Makkah to Madinah takes approximately 4–5 hours by road depending on traffic. We take the most direct route with no unnecessary stops." },
   { q: "Do you offer direct transfer without stops?", a: "Yes. All our Makkah–Madinah transfers are direct private transfers. We only stop if you request it." },
   { q: "Can you pick me up from my hotel in Makkah?", a: "Yes. We pick up and drop off directly at your hotel or accommodation in both Makkah and Madinah." },
-  { q: "What vehicles are available for Makkah–Madinah transfer?", a: "We offer Toyota Camry (4 seats), Hyundai Staria (7 seats), GMC Yukon (7 seats), Toyota Hiace (11 seats), and Toyota Coaster (17 seats)." },
+  { q: "What vehicles are available for Makkah–Madinah transfer?", a: "We offer Toyota Camry (4 seats), Hyundai Staria (7 seats), GMC Yukon (7 seats), Toyota Hiace (11 seats), and Toyota Coaster (18 seats)." },
   { q: "How do I book a Makkah to Madinah transfer?", a: "WhatsApp us at +966 59 894 7503 with your travel date, pickup location, number of passengers, and preferred vehicle. We will confirm and provide a fixed price." },
 ];
 
@@ -37,7 +37,7 @@ export default function MakkahMadinahTransferPage() {
     <>
       <ServiceSchema
         name="Makkah to Madinah Intercity Transfer"
-        description="Private direct transfer between Makkah and Madinah for Umrah pilgrims. 4–5 hour journey with AC vehicles for 1 to 17 passengers."
+        description="Private direct transfer between Makkah and Madinah for Umrah pilgrims. 4–5 hour journey with AC vehicles for 1 to 18 passengers."
         url="/services/makkah-madinah-transfer/"
       />
       <BreadcrumbSchema items={[
@@ -65,7 +65,7 @@ export default function MakkahMadinahTransferPage() {
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
               Private, direct intercity transfers between <strong style={{ color: "#fff" }}>Makkah Al-Mukarramah</strong> and
-              {" "}<strong style={{ color: "#fff" }}>Madinah Al-Munawwarah</strong> — for 1 to 17 passengers.
+              {" "}<strong style={{ color: "#fff" }}>Madinah Al-Munawwarah</strong> — for 1 to 18 passengers.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>

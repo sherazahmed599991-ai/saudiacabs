@@ -33,9 +33,9 @@ export const faqGroups: FaqGroup[] = [
   {
     title: "Vehicles",
     items: [
-      { q: "Which vehicles do you have?", a: "Toyota Camry (4 seats), Hyundai Staria (7), GMC Yukon (7), Toyota Hiace (11) and Toyota Coaster (17), all air-conditioned." },
+      { q: "Which vehicles do you have?", a: "Toyota Camry (4 seats), Hyundai Staria (7), GMC Yukon (7), Toyota Hiace (11) and Toyota Coaster (18), all air-conditioned." },
       { q: "Can I choose my vehicle?", a: "Yes. Tell us your group size and luggage and we'll confirm availability, or ask us to recommend the best fit." },
-      { q: "What if my group is larger than 17?", a: "We can arrange more than one vehicle. See our group packages." },
+      { q: "What if my group is larger than 18?", a: "We can arrange more than one vehicle. See our group packages." },
     ],
   },
   {

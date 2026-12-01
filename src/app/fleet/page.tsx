@@ -12,7 +12,7 @@ import { fleet } from "@/lib/fleet";
 export const metadata: Metadata = buildMetadata({
   title: "Umrah Vehicle Fleet — Camry to Coaster",
   description:
-    "Clean AC vehicles for Umrah: Toyota Camry (4 seats), Hyundai Staria and GMC Yukon (7), Toyota Hiace (11), Toyota Coaster (17). Get a quote on WhatsApp.",
+    "Clean AC vehicles for Umrah: Toyota Camry (4 seats), Hyundai Staria and GMC Yukon (7), Toyota Hiace (11), Toyota Coaster (18). Get a quote on WhatsApp.",
   path: "/fleet/",
   keywords: [
     "umrah car rental makkah",
@@ -23,7 +23,7 @@ export const metadata: Metadata = buildMetadata({
     "camry airport transfer makkah",
     "staria umrah madinah",
     "11 seater makkah transport",
-    "17 seater group umrah vehicle",
+    "18 seater group umrah vehicle",
   ],
 });
 
@@ -43,7 +43,7 @@ export default function FleetPage() {
     <>
       <ServiceSchema
         name="Umrah Vehicle Fleet"
-        description="Clean AC vehicles from 4 to 17 seats for Umrah pilgrims — Toyota Camry, Hyundai Staria, GMC Yukon, Toyota Hiace, Toyota Coaster."
+        description="Clean AC vehicles from 4 to 18 seats for Umrah pilgrims — Toyota Camry, Hyundai Staria, GMC Yukon, Toyota Hiace, Toyota Coaster."
         url="/fleet/"
       />
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Fleet", url: "/fleet/" }]} />
@@ -58,7 +58,7 @@ export default function FleetPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Our Umrah Vehicle Fleet</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "580px", lineHeight: "1.7" }}>
-              Toyota Camry, Staria, GMC, Hiace & Coaster — clean AC vehicles from 4 to 17 seats for every group size.
+              Toyota Camry, Staria, GMC, Hiace & Coaster — clean AC vehicles from 4 to 18 seats for every group size.
             </p>
           </div>
         </section>

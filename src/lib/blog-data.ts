@@ -535,7 +535,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "8-11 passengers" },
       { type: "p", text: "Larger vans like the extended Toyota Hiace work well for bigger families or small groups travelling together with a moderate amount of luggage." },
       { type: "h2", text: "12+ passengers" },
-      { type: "p", text: "For larger delegations, a Toyota Coaster (up to 17 seats) or full-size bus (up to 25 seats) keeps the whole group together in one vehicle with a single driver, which is far easier to coordinate than multiple cars — see our [full group travel guide](/blog/umrah-group-travel-guide/) for coordinating a group this size." },
+      { type: "p", text: "For larger delegations, a Toyota Coaster (up to 18 seats) or full-size bus (up to 25 seats) keeps the whole group together in one vehicle with a single driver, which is far easier to coordinate than multiple cars — see our [full group travel guide](/blog/umrah-group-travel-guide/) for coordinating a group this size." },
       { type: "h2", text: "Don't forget luggage capacity" },
       { type: "p", text: "Seating capacity and luggage capacity aren't the same thing, and it's the second one people underestimate. A van that seats 7 comfortably might only have room for 4-5 full-size suitcases before the trunk is genuinely full — always tell us your expected luggage count, including any large bags for Umrah-specific items, not just your headcount." },
       { type: "p", text: "Not sure which fits your situation? See the [full fleet](/fleet/) with exact seating and luggage capacity, or [tell us your group size](/book-online/) and we'll recommend the right option." },
@@ -1029,7 +1029,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and reach Dubai in daylight",
@@ -1085,7 +1085,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "On a journey of several hours, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "On a journey of several hours, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and reach Doha in daylight",
@@ -1141,7 +1141,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and arrive in daylight",
@@ -1196,7 +1196,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and arrive in daylight",
@@ -1251,7 +1251,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and arrive in daylight",
@@ -1306,7 +1306,7 @@ export const blogPosts: BlogPost[] = [
         "Wanting to stop along the way at your own pace",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (17 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
+      { type: "p", text: "For a journey this long, space and comfort matter more than anything. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are most comfortable in a Hyundai Staria or a GMC Yukon, and larger groups can take a Toyota Hiace (11 seats) or a Toyota Coaster (18 seats). See the [full fleet](/fleet/) and tell us your group size and luggage so we can recommend the right one." },
       { type: "h2", text: "Tips for a smoother journey" },
       { type: "ul", items: [
         "Leave early in the morning so you cross the border and arrive in daylight",
@@ -1350,7 +1350,7 @@ export const blogPosts: BlogPost[] = [
         "A WhatsApp number that works in Saudi Arabia, so the driver can reach you at the hotel",
       ] },
       { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "Luggage matters more than people on the way home, because bags are usually heavier after Umrah or shopping. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are more comfortable in a Hyundai Staria or a GMC Yukon, groups of up to eleven can take a Toyota Hiace, and larger groups a Toyota Coaster with 17 seats. See the [full fleet](/fleet/) and tell us your luggage so we can recommend the best fit." },
+      { type: "p", text: "Luggage matters more than people on the way home, because bags are usually heavier after Umrah or shopping. A sedan like the Toyota Camry suits one to three passengers. Families of up to seven are more comfortable in a Hyundai Staria or a GMC Yukon, groups of up to eleven can take a Toyota Hiace, and larger groups a Toyota Coaster with 18 seats. See the [full fleet](/fleet/) and tell us your luggage so we can recommend the best fit." },
       { type: "h2", text: "Tips for a smooth hotel pickup" },
       { type: "ul", items: [
         "Check out and settle your bill before the driver arrives, so you can leave straight away",

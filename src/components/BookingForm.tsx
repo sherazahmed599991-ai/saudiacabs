@@ -47,8 +47,8 @@ const PAX_OPTIONS: [string, string][] = [
   ["1 – 4 Passengers", "1 – 4 ركاب"],
   ["5 – 7 Passengers", "5 – 7 ركاب"],
   ["8 – 11 Passengers", "8 – 11 راكبًا"],
-  ["12 – 17 Passengers", "12 – 17 راكبًا"],
-  ["17+ Passengers (multiple vehicles)", "أكثر من 17 راكبًا (عدة مركبات)"],
+  ["12 – 18 Passengers", "12 – 18 راكبًا"],
+  ["19+ Passengers (multiple vehicles)", "أكثر من 18 راكبًا (عدة مركبات)"],
 ];
 const SERVICE_OPTIONS: [string, string][] = [
   ["Airport Transfer — Jeddah (KAIA)", "التوصيل من/إلى مطار جدة (KAIA)"],

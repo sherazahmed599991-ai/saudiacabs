@@ -64,7 +64,7 @@ const services = [
     title: "Group Packages",
     href: "/services/group-packages/",
     description: "Special packages for families and groups with spacious vehicles and a dedicated coordinator for the whole journey.",
-    features: ["Up to 17 passengers", "Dedicated coordinator", "Group discounts", "Custom itinerary"],
+    features: ["Up to 18 passengers", "Dedicated coordinator", "Group discounts", "Custom itinerary"],
   },
   {
     Icon: BadgeDollarSign,

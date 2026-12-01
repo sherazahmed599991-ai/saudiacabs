@@ -8,14 +8,14 @@ import Footer from "@/components/Footer";
 import { ServiceSchema, BreadcrumbSchema } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { fleet } from "@/lib/fleet";
-import { fleetAr } from "@/lib/fleet.ar";
+import { fleetAr, seatsAr } from "@/lib/fleet.ar";
 import { waUrl } from "@/lib/contact";
 
 export const metadata: Metadata = buildMetadata({
   title: "أسطول سيارات العمرة",
   absoluteTitle: "أسطول سيارات العمرة — من كامري إلى كوستر | سعودية كابس",
   description:
-    "سيارات نظيفة ومكيفة للعمرة: تويوتا كامري (4 مقاعد)، هيونداي ستاريا وجي إم سي يوكن (7)، تويوتا هايس (11)، تويوتا كوستر (17). اطلب عرض سعر عبر واتساب.",
+    "سيارات نظيفة ومكيفة للعمرة: تويوتا كامري (4 مقاعد)، هيونداي ستاريا وجي إم سي يوكن (7)، تويوتا هايس (11)، تويوتا كوستر (18). اطلب عرض سعر عبر واتساب.",
   path: "/ar/fleet/",
 });
 
@@ -33,7 +33,7 @@ function Card({ slug }: { slug: string }) {
   return (
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
       <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-        <Image src={v.src} alt={`${a.name} — سيارة ${v.seats} مقاعد للعمرة`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} للعمرة`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
         <div style={{ position: "absolute", top: "12px", insetInlineStart: "12px", backgroundColor: tagColors[v.tag.toLowerCase()] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
           {a.tag}
         </div>
@@ -43,12 +43,12 @@ function Card({ slug }: { slug: string }) {
         <h2 style={{ fontSize: "15px", color: "#202A35", marginBottom: "10px", fontWeight: "700", lineHeight: "1.7" }}>{a.h2}</h2>
         <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "16px", lineHeight: "1.8" }}>{a.desc}</p>
         <div style={{ display: "flex", gap: "16px", marginBottom: "20px", flexWrap: "wrap" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {v.seats} مقاعد</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {seatsAr(v.seats)}</span>
           <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#C6A15B" /> مكيفة</span>
           <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#C6A15B" /> نظيفة</span>
         </div>
         <a
-          href={waUrl(`السلام عليكم، أرغب في حجز ${a.name} (${v.seats} مقاعد) لنقل العمرة`)}
+          href={waUrl(`السلام عليكم، أرغب في حجز ${a.name} (${seatsAr(v.seats)}) لنقل العمرة`)}
           target="_blank"
           rel="noopener noreferrer"
           style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: "600", padding: "10px 22px", borderRadius: "42px", textDecoration: "none" }}
@@ -70,7 +70,7 @@ export default function ArabicFleetPage() {
     <>
       <ServiceSchema
         name="أسطول سيارات العمرة"
-        description="سيارات نظيفة ومكيفة من 4 إلى 17 مقعدًا للمعتمرين — تويوتا كامري وهيونداي ستاريا وجي إم سي يوكن وتويوتا هايس وتويوتا كوستر."
+        description="سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا للمعتمرين — تويوتا كامري وهيونداي ستاريا وجي إم سي يوكن وتويوتا هايس وتويوتا كوستر."
         url="/ar/fleet/"
       />
       <BreadcrumbSchema items={[{ name: "الرئيسية", url: "/ar/" }, { name: "الأسطول", url: "/ar/fleet/" }]} />
@@ -85,7 +85,7 @@ export default function ArabicFleetPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>أسطول سيارات العمرة</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "620px", lineHeight: "1.9" }}>
-              تويوتا كامري وستاريا وجي إم سي وهايس وكوستر — سيارات نظيفة ومكيفة من 4 إلى 17 مقعدًا تناسب كل حجم مجموعة.
+              تويوتا كامري وستاريا وجي إم سي وهايس وكوستر — سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا تناسب كل حجم مجموعة.
             </p>
           </div>
         </section>

@@ -93,7 +93,7 @@ export function ExploreLocations() {
 export function PartnerSection() {
   const points = [
     "Group transport for Umrah operators and travel agents",
-    "Vehicles from a 4-seat sedan to a 17-seat Coaster",
+    "Vehicles from a 4-seat sedan to an 18-seat Coaster",
     "One point of contact on WhatsApp before and during the trip",
     "Quotes for repeat and multi-vehicle bookings on request",
   ];
