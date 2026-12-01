@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle, Sparkles, Users, Wind } from "lucide-react";
+import { CheckCircle, Luggage, Sparkles, Users, Wind } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -65,6 +65,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {v.seats} seats</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> Air-conditioned</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> Clean &amp; serviced</span>
+                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Luggage size={16} /> Luggage: {v.luggage} bags</span>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">

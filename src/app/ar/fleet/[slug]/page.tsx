@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle, Clock, MapPin, Sparkles, Users, Wind } from "lucide-react";
+import { CheckCircle, Clock, Luggage, MapPin, Sparkles, Users, Wind } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,7 +11,7 @@ import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 import { BookingSteps } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { fleet, getVehicle } from "@/lib/fleet";
-import { fleetAr, seatsAr } from "@/lib/fleet.ar";
+import { fleetAr, seatsAr, luggageAr } from "@/lib/fleet.ar";
 import { getRoute } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
 import { waUrl } from "@/lib/contact";
@@ -72,6 +72,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {seatsAr(v.seats)}</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> مكيفة</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> نظيفة وتُصان بانتظام</span>
+                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Luggage size={16} /> {luggageAr(v.luggage)}</span>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">

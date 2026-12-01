@@ -72,3 +72,9 @@ export const fleetAr: Record<string, VehicleAr> = {
 export function seatsAr(n: number): string {
   return n <= 10 ? `${n} مقاعد` : `${n} مقعدًا`;
 }
+
+/** "الأمتعة: حقيبتان" / "الأمتعة: 8 حقائب" / "الأمتعة: 12 حقيبة" */
+export function luggageAr(n: number): string {
+  const count = n === 1 ? "حقيبة" : n === 2 ? "حقيبتان" : n <= 10 ? `${n} حقائب` : `${n} حقيبة`;
+  return `الأمتعة: ${count}`;
+}

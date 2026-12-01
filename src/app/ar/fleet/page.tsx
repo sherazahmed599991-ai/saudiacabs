@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Wind, Sparkles, ArrowLeft } from "lucide-react";
+import { Users, Wind, Sparkles, Luggage, ArrowLeft } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ServiceSchema, BreadcrumbSchema } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { fleet } from "@/lib/fleet";
-import { fleetAr, seatsAr } from "@/lib/fleet.ar";
+import { fleetAr, seatsAr, luggageAr } from "@/lib/fleet.ar";
 import { waUrl } from "@/lib/contact";
 
 export const metadata: Metadata = buildMetadata({
@@ -46,6 +46,7 @@ function Card({ slug }: { slug: string }) {
           <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {seatsAr(v.seats)}</span>
           <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#C6A15B" /> مكيفة</span>
           <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#C6A15B" /> نظيفة</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Luggage size={14} color="#C6A15B" /> {luggageAr(v.luggage)}</span>
         </div>
         <a
           href={waUrl(`السلام عليكم، أرغب في حجز ${a.name} (${seatsAr(v.seats)}) لنقل العمرة`)}

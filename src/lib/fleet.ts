@@ -7,6 +7,8 @@ export type Vehicle = {
   name: string;
   src: string;
   seats: number;
+  /** Pieces of luggage the vehicle takes (confirmed by the business). */
+  luggage: number;
   tag: string;
   /** Heading used on the fleet index card. */
   h2: string;
@@ -23,6 +25,7 @@ export const fleet: Vehicle[] = [
     name: "Toyota Camry",
     src: "/camry.webp",
     seats: 4,
+    luggage: 2,
     tag: "Economy",
     h2: "Book 4-seater Camry for Umrah Taxi Service in Saudi Arabia",
     desc: "Perfect for individuals or couples. Comfortable, fuel-efficient, and easy to navigate through the holy city.",
@@ -38,6 +41,7 @@ export const fleet: Vehicle[] = [
     name: "Hyundai Staria",
     src: "/staria.webp",
     seats: 7,
+    luggage: 8,
     tag: "Premium",
     h2: "Book 7-seater Staria for Umrah Taxi Service in Saudi Arabia",
     desc: "Spacious premium MPV ideal for small families. Modern interior with wide seats and ample legroom.",
@@ -53,6 +57,7 @@ export const fleet: Vehicle[] = [
     name: "GMC Yukon",
     src: "/Gmc.webp",
     seats: 7,
+    luggage: 4,
     tag: "Luxury",
     h2: "Book 7-seater GMC for Umrah Taxi Service in Saudi Arabia",
     desc: "Full-size luxury SUV for those who want a premium experience with extra comfort and style.",
@@ -68,6 +73,7 @@ export const fleet: Vehicle[] = [
     name: "Toyota Hiace",
     src: "/hiace-11-seater.webp",
     seats: 11,
+    luggage: 12,
     tag: "Group",
     h2: "Book 11-seater Hiace for Umrah Taxi Service in Saudi Arabia",
     desc: "Popular choice for medium-sized groups. Reliable, spacious, and great for Ziyarat tours.",
@@ -83,6 +89,7 @@ export const fleet: Vehicle[] = [
     name: "Toyota Coaster",
     src: "/coaster-17-seater.webp",
     seats: 18,
+    luggage: 20,
     tag: "Large Group",
     h2: "Book 18-seater Coaster for Umrah Taxi Service in Saudi Arabia",
     desc: "Best for large families or group packages. Comfortable bus-style seating with AC throughout.",

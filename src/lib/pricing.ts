@@ -30,7 +30,7 @@ const VEHICLE_FROM_SAR: Record<string, number | undefined> = {
 export const vehiclePrices: PriceRow[] = fleet.map((v) => ({
   key: v.slug,
   label: v.name,
-  detail: `${v.seats} seats, air-conditioned. Best for: ${v.idealFor[0].charAt(0).toLowerCase()}${v.idealFor[0].slice(1)}.`,
+  detail: `${v.seats} seats, ${v.luggage} bags of luggage, air-conditioned. Best for: ${v.idealFor[0].charAt(0).toLowerCase()}${v.idealFor[0].slice(1)}.`,
   fromSar: VEHICLE_FROM_SAR[v.slug],
   href: `/fleet/${v.slug}/`,
   image: v.src,

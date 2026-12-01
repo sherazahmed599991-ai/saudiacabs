@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Car, MapPin, Plane, Users, ArrowLeft, Sparkles, Star, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
+import { Luggage, Car, MapPin, Plane, Users, ArrowLeft, Sparkles, Star, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,7 +12,8 @@ import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/Json
 import ArUnits from "@/components/ArUnits";
 import { formatFromAr, vehicleFromSar } from "@/lib/pricing";
 import { buildMetadata } from "@/lib/seo";
-import { seatsAr } from "@/lib/fleet.ar";
+import { luggageAr, seatsAr } from "@/lib/fleet.ar";
+import { getVehicleByName } from "@/lib/fleet";
 import { routes } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
 import { waUrl } from "@/lib/contact";
@@ -125,6 +126,7 @@ const gold = { color: "#8F6F25", fontWeight: 600 } as const;
 
 function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
   const price = formatFromAr(vehicleFromSar(car.en));
+  const luggage = getVehicleByName(car.en)?.luggage;
   return (
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
       <Link href={h("/fleet/")} aria-label={`تفاصيل ${car.name}`} style={{ display: "block" }}>
@@ -137,6 +139,11 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
           <Users size={15} color="#C6A15B" /> {seatsAr(car.seats)}
         </div>
+        {luggage !== undefined && (
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
+            <Luggage size={15} color="#C6A15B" /> {luggageAr(luggage)}
+          </div>
+        )}
         <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "14px" }}>الأنسب لـ: {car.bestFor}</p>
         <div style={{ fontSize: "12px", color: "#5B6577" }}>السعر يبدأ من</div>
         <div style={{ fontSize: "22px", fontWeight: 700, color: "#8F6F25", marginBottom: "18px" }}>{price ?? "اطلب عرض سعر"}</div>

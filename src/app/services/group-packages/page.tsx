@@ -26,8 +26,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const vehicles = [
-  { name: "Toyota Hiace", seats: "11 Seater", best: "Medium groups & families", icon: "🚐" },
-  { name: "Toyota Coaster", seats: "18 Seater", best: "Large groups & tour parties", icon: "🚌" },
+  { name: "Toyota Hiace", seats: "11 Seater · 12 bags", best: "Medium groups & families", icon: "🚐" },
+  { name: "Toyota Coaster", seats: "18 Seater · 20 bags", best: "Large groups & tour parties", icon: "🚌" },
   { name: "Multiple Vehicles", seats: "19+ Passengers", best: "Very large groups (convoy)", icon: "🚐🚐" },
 ];
 
