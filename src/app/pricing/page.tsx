@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
@@ -26,11 +27,20 @@ function Row({ row }: { row: PriceRow }) {
   const from = formatFrom(row.fromSar);
   return (
     <div style={{ display: "flex", gap: "16px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "20px 24px", borderBottom: "1px solid #E3E8EE" }}>
-      <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-        <Link href={row.href} style={{ fontSize: "17px", fontWeight: 600, color: "#202A35", textDecoration: "none" }}>
-          {row.label}
-        </Link>
-        <p style={{ fontSize: "14px", color: "#5B6577", marginTop: "4px", lineHeight: 1.6 }}>{row.detail}</p>
+      <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: "16px" }}>
+        {row.image && (
+          <Link href={row.href} aria-hidden="true" tabIndex={-1} style={{ flexShrink: 0 }}>
+            <div style={{ position: "relative", width: "132px", height: "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE" }}>
+              <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: "cover" }} />
+            </div>
+          </Link>
+        )}
+        <div style={{ minWidth: 0 }}>
+          <Link href={row.href} style={{ fontSize: "17px", fontWeight: 600, color: "#202A35", textDecoration: "none" }}>
+            {row.label}
+          </Link>
+          <p style={{ fontSize: "14px", color: "#5B6577", marginTop: "4px", lineHeight: 1.6 }}>{row.detail}</p>
+        </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
         <span style={{ fontSize: "18px", fontWeight: 700, color: from ? "#8F6F25" : "#5B6577", whiteSpace: "nowrap" }}>
