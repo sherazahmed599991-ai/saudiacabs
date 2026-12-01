@@ -10,6 +10,7 @@ import BookingForm from "@/components/BookingForm";
 import HeroQuote from "@/components/home/HeroQuote";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import ArUnits from "@/components/ArUnits";
+import { formatFromAr, vehicleFromSar } from "@/lib/pricing";
 import { buildMetadata } from "@/lib/seo";
 import { routes } from "@/lib/routes";
 import { hrefFor, routeLabel } from "@/lib/i18n";
@@ -70,11 +71,11 @@ const umrahServices = [
 ];
 
 const fleet = [
-  { src: "/camry.webp", name: "تويوتا كامري", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
-  { src: "/staria.webp", name: "هيونداي ستاريا", seats: 7, bestFor: "العائلات" },
-  { src: "/Gmc.webp", name: "جي إم سي يوكن", seats: 7, bestFor: "فاخرة / VIP" },
-  { src: "/hiace-11-seater.webp", name: "تويوتا هايس", seats: 11, bestFor: "المجموعات" },
-  { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", seats: 17, bestFor: "المجموعات الكبيرة" },
+  { src: "/camry.webp", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
+  { src: "/staria.webp", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
+  { src: "/Gmc.webp", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
+  { src: "/hiace-11-seater.webp", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
+  { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 17, bestFor: "المجموعات الكبيرة" },
 ];
 
 const whyUs = [
@@ -306,7 +307,7 @@ export default function ArabicHome() {
               <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
                 <thead>
                   <tr style={{ backgroundColor: "#F3F5F8" }}>
-                    {["السيارة", "الركاب", "الأنسب لـ"].map((c) => (
+                    {["السيارة", "الركاب", "الأنسب لـ", "السعر يبدأ من"].map((c) => (
                       <th key={c} style={{ textAlign: "start", padding: "14px 16px", fontSize: "13px", color: "#5B6577" }}>{c}</th>
                     ))}
                     <th style={{ padding: "14px 16px" }} />
@@ -315,9 +316,9 @@ export default function ArabicHome() {
                 <tbody>
                   {fleet.map((car, i) => (
                     <tr key={car.name} style={{ borderTop: "1px solid #E3E8EE", backgroundColor: i % 2 === 0 ? "#fff" : "#fafaf9" }}>
-                      <td style={{ padding: "16px", display: "flex", alignItems: "center", gap: "12px" }}>
-                        <div style={{ position: "relative", width: "56px", height: "40px", borderRadius: "4px", overflow: "hidden", flexShrink: 0 }}>
-                          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="56px" />
+                      <td style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: "16px", minWidth: "260px" }}>
+                        <div style={{ position: "relative", width: "140px", height: "90px", borderRadius: "8px", overflow: "hidden", flexShrink: 0, backgroundColor: "#F3F5F8" }}>
+                          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="140px" />
                         </div>
                         <span style={{ fontSize: "15px", fontWeight: "600", color: "#202A35" }}>{car.name}</span>
                       </td>
@@ -325,6 +326,9 @@ export default function ArabicHome() {
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
                       </td>
                       <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>{car.bestFor}</td>
+                      <td style={{ padding: "16px", fontSize: "15px", fontWeight: 700, color: "#8F6F25", whiteSpace: "nowrap" }}>
+                        {formatFromAr(vehicleFromSar(car.en)) ?? "اطلب عرض سعر"}
+                      </td>
                       <td style={{ padding: "16px", whiteSpace: "nowrap" }}>
                         <Link href={h("/fleet/")} style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", textDecoration: "none", marginInlineEnd: "16px" }}>عرض السيارة ←</Link>
                         <a href={waUrl(`السلام عليكم، أرغب في عرض سعر لـ ${car.name}`)} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", textDecoration: "none" }}>اطلب عرض سعر ←</a>

@@ -161,6 +161,14 @@ export default function Header() {
               {t.home}
             </Link>
 
+            <Link
+              href={pricingHref}
+              aria-current={isActive(pricingHref) ? "page" : undefined}
+              style={{ ...linkStyle, color: isActive(pricingHref) ? "#D1B969" : "#EDEAD3" }}
+            >
+              {t.pricing}
+            </Link>
+
             {menus.map((m) => {
               const open = openMenu === m.label;
               const active = sectionActive(m);
@@ -220,14 +228,6 @@ export default function Header() {
               );
             })}
 
-            <Link
-              href={pricingHref}
-              aria-current={isActive(pricingHref) ? "page" : undefined}
-              style={{ ...linkStyle, color: isActive(pricingHref) ? "#D1B969" : "#EDEAD3" }}
-            >
-              {t.pricing}
-            </Link>
-
             {switcher({ padding: "6px 12px", fontSize: "13.5px", marginInlineStart: "8px" })}
             <Link
               href={bookHref}
@@ -270,6 +270,14 @@ export default function Header() {
             >
               {t.home}
             </Link>
+
+            <Link
+              href={pricingHref}
+              aria-current={isActive(pricingHref) ? "page" : undefined}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(pricingHref) ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
+            >
+              {t.pricing}
+            </Link>
             {menus.map((m) => {
               const open = mobileSection === m.label;
               return (
@@ -298,13 +306,6 @@ export default function Header() {
                 </div>
               );
             })}
-            <Link
-              href={pricingHref}
-              aria-current={isActive(pricingHref) ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(pricingHref) ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
-            >
-              {t.pricing}
-            </Link>
             <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
               <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <WhatsAppIcon size={16} /> {t.whatsapp}

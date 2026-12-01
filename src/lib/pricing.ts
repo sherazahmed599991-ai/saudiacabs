@@ -51,3 +51,12 @@ export const tripPrices: PriceRow[] = [
 export function formatFrom(sar?: number): string | null {
   return typeof sar === "number" && sar > 0 ? `From SAR ${sar.toLocaleString("en-US")}` : null;
 }
+
+export function formatFromAr(sar?: number): string | null {
+  return typeof sar === "number" && sar > 0 ? `ابتداءً من ${sar.toLocaleString("en-US")} ر.س` : null;
+}
+
+/** Starting price (SAR) for a vehicle, by its English name as used on the fleet page. */
+export function vehicleFromSar(name: string): number | undefined {
+  return vehiclePrices.find((v) => v.label === name)?.fromSar;
+}

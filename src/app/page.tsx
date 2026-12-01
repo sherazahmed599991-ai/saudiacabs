@@ -10,6 +10,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
 import HeroQuote from "@/components/home/HeroQuote";
+import { formatFrom, vehicleFromSar } from "@/lib/pricing";
 import { PopularRoutes, ExploreLocations, PartnerSection, LinkCloud } from "@/components/home/HomeSections";
 
 export const metadata: Metadata = buildMetadata({
@@ -312,15 +313,16 @@ export default function Home() {
                     <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Vehicle</th>
                     <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Passengers</th>
                     <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Best For</th>
+                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Starting Price</th>
                     <th style={{ padding: "14px 16px" }} />
                   </tr>
                 </thead>
                 <tbody>
                   {fleet.map((car, i) => (
                     <tr key={car.name} style={{ borderTop: "1px solid #E3E8EE", backgroundColor: i % 2 === 0 ? "#fff" : "#fafaf9" }}>
-                      <td style={{ padding: "16px", display: "flex", alignItems: "center", gap: "12px" }}>
-                        <div style={{ position: "relative", width: "56px", height: "40px", borderRadius: "4px", overflow: "hidden", flexShrink: 0 }}>
-                          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="56px" />
+                      <td style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: "16px", minWidth: "260px" }}>
+                        <div style={{ position: "relative", width: "140px", height: "90px", borderRadius: "8px", overflow: "hidden", flexShrink: 0, backgroundColor: "#F3F5F8" }}>
+                          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="140px" />
                         </div>
                         <span style={{ fontSize: "15px", fontWeight: "600", color: "#202A35" }}>{car.name}</span>
                       </td>
@@ -328,6 +330,9 @@ export default function Home() {
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
                       </td>
                       <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>{car.bestFor}</td>
+                      <td style={{ padding: "16px", fontSize: "15px", fontWeight: 700, color: "#8F6F25", whiteSpace: "nowrap" }}>
+                        {formatFrom(vehicleFromSar(car.name)) ?? "Get a quote"}
+                      </td>
                       <td style={{ padding: "16px", whiteSpace: "nowrap" }}>
                         <Link href="/fleet/" style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", textDecoration: "none", marginRight: "16px" }}>View Vehicle →</Link>
                         <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20quote%20for%20${encodeURIComponent(car.name)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", textDecoration: "none" }}>Get Quote →</a>
