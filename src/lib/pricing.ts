@@ -21,7 +21,7 @@ const VEHICLE_FROM_SAR: Record<string, number | undefined> = {
   "toyota-camry": 100,
   "hyundai-staria": 150,
   "gmc-yukon": 250,
-  "toyota-hiace": 195,
+  "toyota-hiace": 200,
   "toyota-coaster": 300,
 };
 
