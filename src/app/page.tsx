@@ -126,6 +126,41 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
   { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. We handle transfers from Jeddah (KAIA), Madinah (AMAA), Riyadh, AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
 ];
 
+
+function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
+  const price = formatFrom(vehicleFromSar(car.name));
+  return (
+    <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
+      <Link href="/fleet/" aria-label={`${car.name} details`} style={{ display: "block" }}>
+        <div style={{ position: "relative", height: "250px", backgroundColor: "#F3F5F8" }}>
+          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        </div>
+      </Link>
+      <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "6px" }}>{car.name}</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
+          <Users size={15} color="#C6A15B" /> {car.seats} seats
+        </div>
+        <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "14px" }}>Best for: {car.bestFor}</p>
+        <div style={{ fontSize: "12px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Starting price</div>
+        <div style={{ fontSize: "24px", fontWeight: 700, color: "#8F6F25", marginBottom: "18px" }}>{price ?? "Get a quote"}</div>
+        <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginTop: "auto" }}>
+          <a
+            href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20quote%20for%20${encodeURIComponent(car.name)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp"
+            style={{ padding: "10px 20px", fontSize: "14px" }}
+          >
+            <WhatsAppIcon size={15} /> Get Quote
+          </a>
+          <Link href="/fleet/" style={{ fontSize: "14px", color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>View vehicle</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -306,41 +341,11 @@ export default function Home() {
               <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
               <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
             </div>
-            <div className="table-scroll" style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
-                <thead>
-                  <tr style={{ backgroundColor: "#F3F5F8" }}>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Vehicle</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Passengers</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Best For</th>
-                    <th style={{ textAlign: "left", padding: "14px 16px", fontSize: "13px", color: "#5B6577", textTransform: "uppercase", letterSpacing: "0.05em" }}>Starting Price</th>
-                    <th style={{ padding: "14px 16px" }} />
-                  </tr>
-                </thead>
-                <tbody>
-                  {fleet.map((car, i) => (
-                    <tr key={car.name} style={{ borderTop: "1px solid #E3E8EE", backgroundColor: i % 2 === 0 ? "#fff" : "#fafaf9" }}>
-                      <td style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: "16px", minWidth: "260px" }}>
-                        <div style={{ position: "relative", width: "140px", height: "90px", borderRadius: "8px", overflow: "hidden", flexShrink: 0, backgroundColor: "#F3F5F8" }}>
-                          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="140px" />
-                        </div>
-                        <span style={{ fontSize: "15px", fontWeight: "600", color: "#202A35" }}>{car.name}</span>
-                      </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
-                      </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>{car.bestFor}</td>
-                      <td style={{ padding: "16px", fontSize: "15px", fontWeight: 700, color: "#8F6F25", whiteSpace: "nowrap" }}>
-                        {formatFrom(vehicleFromSar(car.name)) ?? "Get a quote"}
-                      </td>
-                      <td style={{ padding: "16px", whiteSpace: "nowrap" }}>
-                        <Link href="/fleet/" style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", textDecoration: "none", marginRight: "16px" }}>View Vehicle →</Link>
-                        <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20quote%20for%20${encodeURIComponent(car.name)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", textDecoration: "none" }}>Get Quote →</a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
+              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
         </section>

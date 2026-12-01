@@ -121,6 +121,41 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
 const cardLink = { textDecoration: "none", display: "block" } as const;
 const gold = { color: "#8F6F25", fontWeight: 600 } as const;
 
+
+function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
+  const price = formatFromAr(vehicleFromSar(car.en));
+  return (
+    <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
+      <Link href={h("/fleet/")} aria-label={`تفاصيل ${car.name}`} style={{ display: "block" }}>
+        <div style={{ position: "relative", height: "250px", backgroundColor: "#F3F5F8" }}>
+          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        </div>
+      </Link>
+      <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "6px" }}>{car.name}</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
+          <Users size={15} color="#C6A15B" /> {car.seats} مقاعد
+        </div>
+        <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "14px" }}>الأنسب لـ: {car.bestFor}</p>
+        <div style={{ fontSize: "12px", color: "#5B6577" }}>السعر يبدأ من</div>
+        <div style={{ fontSize: "22px", fontWeight: 700, color: "#8F6F25", marginBottom: "18px" }}>{price ?? "اطلب عرض سعر"}</div>
+        <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginTop: "auto" }}>
+          <a
+            href={waUrl(`السلام عليكم، أرغب في عرض سعر لـ ${car.name}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp"
+            style={{ padding: "10px 20px", fontSize: "14px" }}
+          >
+            <WhatsAppIcon size={15} /> اطلب عرض سعر
+          </a>
+          <Link href={h("/fleet/")} style={{ fontSize: "14px", color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>عرض السيارة</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function ArabicHome() {
   const featuredRoutes = routes.filter((r) => r.group !== "GCC").slice(0, 8);
 
@@ -303,40 +338,11 @@ export default function ArabicHome() {
               <h2 style={{ marginBottom: "14px" }}>اختر السيارة المناسبة لرحلتك</h2>
               <p style={{ fontSize: "17px", color: "#5B6577" }}>اختر السيارة النظيفة والمكيفة بالكامل التي تناسب حجم مجموعتك.</p>
             </div>
-            <div className="table-scroll" style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
-                <thead>
-                  <tr style={{ backgroundColor: "#F3F5F8" }}>
-                    {["السيارة", "الركاب", "الأنسب لـ", "السعر يبدأ من"].map((c) => (
-                      <th key={c} style={{ textAlign: "start", padding: "14px 16px", fontSize: "13px", color: "#5B6577" }}>{c}</th>
-                    ))}
-                    <th style={{ padding: "14px 16px" }} />
-                  </tr>
-                </thead>
-                <tbody>
-                  {fleet.map((car, i) => (
-                    <tr key={car.name} style={{ borderTop: "1px solid #E3E8EE", backgroundColor: i % 2 === 0 ? "#fff" : "#fafaf9" }}>
-                      <td style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: "16px", minWidth: "260px" }}>
-                        <div style={{ position: "relative", width: "140px", height: "90px", borderRadius: "8px", overflow: "hidden", flexShrink: 0, backgroundColor: "#F3F5F8" }}>
-                          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="140px" />
-                        </div>
-                        <span style={{ fontSize: "15px", fontWeight: "600", color: "#202A35" }}>{car.name}</span>
-                      </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Users size={14} color="#C6A15B" /> {car.seats}</span>
-                      </td>
-                      <td style={{ padding: "16px", fontSize: "14px", color: "#5B6577" }}>{car.bestFor}</td>
-                      <td style={{ padding: "16px", fontSize: "15px", fontWeight: 700, color: "#8F6F25", whiteSpace: "nowrap" }}>
-                        {formatFromAr(vehicleFromSar(car.en)) ?? "اطلب عرض سعر"}
-                      </td>
-                      <td style={{ padding: "16px", whiteSpace: "nowrap" }}>
-                        <Link href={h("/fleet/")} style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", textDecoration: "none", marginInlineEnd: "16px" }}>عرض السيارة ←</Link>
-                        <a href={waUrl(`السلام عليكم، أرغب في عرض سعر لـ ${car.name}`)} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", textDecoration: "none" }}>اطلب عرض سعر ←</a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
+              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
         </section>

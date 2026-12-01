@@ -27,6 +27,15 @@ const PLACE_OPTIONS = [
   OTHER_PLACE,
 ] as const;
 
+// Vehicle choice instead of a passenger count. [value sent to WhatsApp, Arabic label]
+const VEHICLE_OPTIONS: [string, string][] = [
+  ["Toyota Camry (1–4 passengers)", "تويوتا كامري (1–4 ركاب)"],
+  ["Hyundai Staria (5–7 passengers)", "هيونداي ستاريا (5–7 ركاب)"],
+  ["GMC Yukon (6 seats)", "جي إم سي يوكن (6 مقاعد)"],
+  ["Toyota Hiace (7–11 passengers)", "تويوتا هايس (7–11 راكبًا)"],
+  ["Toyota Coaster (11–17 passengers)", "تويوتا كوستر (11–17 راكبًا)"],
+];
+
 const CUSTOM_TOUR = "Other / custom tour";
 const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
@@ -34,22 +43,22 @@ const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madina
 // what is shown and what goes into the WhatsApp message changes with language.
 const TXT = {
   en: {
-    transfer: "Transfer", daytrip: "Ziyarat / Day trip", from: "From", to: "To", date: "Date", pax: "Passengers", select: "Select",
+    transfer: "Transfer", daytrip: "Ziyarat / Day trip", from: "From", to: "To", date: "Date", pax: "Vehicle type", select: "Select",
     tour: "Ziyarat tour", yourTour: "Your tour / places", yourTourPh: "e.g. Taif, Jabal Thawr",
     pickupPh: "Type pickup location", dropPh: "Type drop-off location", pickupAria: "Pickup location", dropAria: "Drop-off location",
     cta: "Get Quote on WhatsApp", aria: "Quick quote", tripType: "Trip type",
     msgTransfer: "Salam, I need a quote for a private transfer.", msgTrip: "Salam, I need a quote for a day trip / Ziyarat tour.",
-    mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Passengers",
+    mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Vehicle",
     other: "Other (write your own)", customTour: "Other / custom tour",
     tours: { "Makkah Ziyarats": "Makkah Ziyarats", "Madinah Ziyarats": "Madinah Ziyarats", "Makkah & Madinah Ziyarats": "Makkah & Madinah Ziyarats" } as Record<string, string>,
   },
   ar: {
-    transfer: "توصيل", daytrip: "زيارة / رحلة يومية", from: "من", to: "إلى", date: "التاريخ", pax: "عدد الركاب", select: "اختر",
+    transfer: "توصيل", daytrip: "زيارة / رحلة يومية", from: "من", to: "إلى", date: "التاريخ", pax: "نوع السيارة", select: "اختر",
     tour: "جولة الزيارة", yourTour: "جولتك / الأماكن", yourTourPh: "مثال: الطائف، جبل ثور",
     pickupPh: "اكتب موقع الانطلاق", dropPh: "اكتب موقع الوصول", pickupAria: "موقع الانطلاق", dropAria: "موقع الوصول",
     cta: "اطلب عرض سعر عبر واتساب", aria: "عرض سعر سريع", tripType: "نوع الرحلة",
     msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
-    mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "عدد الركاب",
+    mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "السيارة",
     other: "أخرى (اكتب بنفسك)", customTour: "أخرى / جولة مخصصة",
     tours: { "Makkah Ziyarats": "زيارات مكة المكرمة", "Madinah Ziyarats": "زيارات المدينة المنورة", "Makkah & Madinah Ziyarats": "زيارات مكة المكرمة والمدينة المنورة" } as Record<string, string>,
   },
@@ -94,7 +103,7 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
       mode === "transfer" ? `${x.mFrom}: ${placeValue(fromSel, fromCustom)}` : tour && `${x.mTour}: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tourLabel(tour)}`,
       mode === "transfer" ? `${x.mTo}: ${placeValue(toSel, toCustom)}` : null,
       date ? `${x.mDate}: ${date}` : null,
-      pax ? `${x.mPax}: ${pax}` : null,
+      pax ? `${x.mPax}: ${lang === "ar" ? VEHICLE_OPTIONS.find(([v]) => v === pax)?.[1] ?? pax : pax}` : null,
     ];
     return lines.filter(Boolean).join("\n");
   })();
@@ -197,11 +206,11 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
               <label htmlFor="hq-pax" style={lbl}>{x.pax}</label>
               <select id="hq-pax" value={pax} onChange={(e) => setPax(e.target.value)} style={inp}>
                 <option value="">{x.select}</option>
-                <option>1 – 4</option>
-                <option>5 – 7</option>
-                <option>8 – 11</option>
-                <option>12 – 17</option>
-                <option>17+</option>
+                {VEHICLE_OPTIONS.map(([v, ar]) => (
+                  <option key={v} value={v}>
+                    {lang === "ar" ? ar : v}
+                  </option>
+                ))}
               </select>
             </div>
             <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
