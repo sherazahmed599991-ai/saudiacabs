@@ -149,6 +149,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/pricing/`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/fleet/`,
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly",

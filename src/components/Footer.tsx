@@ -15,6 +15,7 @@ function links(lang: Lang) {
       { label: t.home, href: h("/") },
       { label: t.services, href: h("/services/") },
       { label: t.fleet, href: h("/fleet/") },
+      { label: t.pricing, href: h("/pricing/") },
       { label: t.about, href: h("/about/") },
       { label: t.blog, href: h("/blog/") },
       { label: t.locations, href: h("/locations/") },

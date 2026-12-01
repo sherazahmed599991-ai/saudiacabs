@@ -46,6 +46,7 @@ function buildMenus(lang: Lang): NavMenu[] {
         { label: t.about, href: h("/about/") },
         { label: t.blog, href: h("/blog/") },
         { label: t.faq, href: h("/faq/") },
+        { label: t.pricing, href: h("/pricing/") },
         { label: t.partners, href: h("/partners/") },
         { label: t.contact, href: h("/contact/") },
       ],
