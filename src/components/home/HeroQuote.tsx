@@ -31,7 +31,7 @@ const PLACE_OPTIONS = [
 const VEHICLE_OPTIONS: [string, string][] = [
   ["Toyota Camry (1–4 passengers)", "تويوتا كامري (1–4 ركاب)"],
   ["Hyundai Staria (5–7 passengers)", "هيونداي ستاريا (5–7 ركاب)"],
-  ["GMC Yukon (6 seats)", "جي إم سي يوكن (6 مقاعد)"],
+  ["GMC Yukon (7 seats)", "جي إم سي يوكن (7 مقاعد)"],
   ["Toyota Hiace (7–11 passengers)", "تويوتا هايس (7–11 راكبًا)"],
   ["Toyota Coaster (11–17 passengers)", "تويوتا كوستر (11–17 راكبًا)"],
 ];
