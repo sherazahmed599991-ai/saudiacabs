@@ -36,6 +36,7 @@ const VEHICLE_OPTIONS: [string, string][] = [
   ["Toyota Coaster (11–17 passengers)", "تويوتا كوستر (11–17 راكبًا)"],
 ];
 
+const OTHER_VEHICLE = "Other vehicle request";
 const CUSTOM_TOUR = "Other / custom tour";
 const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
@@ -50,6 +51,7 @@ const TXT = {
     msgTransfer: "Salam, I need a quote for a private transfer.", msgTrip: "Salam, I need a quote for a day trip / Ziyarat tour.",
     mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Vehicle",
     other: "Other (write your own)", customTour: "Other / custom tour",
+    otherVehicle: "Other (write your request)", vehiclePh: "Tell us the vehicle or group size you need", vehicleAria: "Your vehicle request",
     tours: { "Makkah Ziyarats": "Makkah Ziyarats", "Madinah Ziyarats": "Madinah Ziyarats", "Makkah & Madinah Ziyarats": "Makkah & Madinah Ziyarats" } as Record<string, string>,
   },
   ar: {
@@ -60,6 +62,7 @@ const TXT = {
     msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
     mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "السيارة",
     other: "أخرى (اكتب بنفسك)", customTour: "أخرى / جولة مخصصة",
+    otherVehicle: "أخرى (اكتب طلبك)", vehiclePh: "اكتب السيارة أو حجم المجموعة المطلوب", vehicleAria: "طلبك للسيارة",
     tours: { "Makkah Ziyarats": "زيارات مكة المكرمة", "Madinah Ziyarats": "زيارات المدينة المنورة", "Makkah & Madinah Ziyarats": "زيارات مكة المكرمة والمدينة المنورة" } as Record<string, string>,
   },
 } as const;
@@ -96,6 +99,7 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
   const [customTour, setCustomTour] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
+  const [customVehicle, setCustomVehicle] = useState("");
 
   const message = (() => {
     const lines = [
@@ -103,7 +107,15 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
       mode === "transfer" ? `${x.mFrom}: ${placeValue(fromSel, fromCustom)}` : tour && `${x.mTour}: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tourLabel(tour)}`,
       mode === "transfer" ? `${x.mTo}: ${placeValue(toSel, toCustom)}` : null,
       date ? `${x.mDate}: ${date}` : null,
-      pax ? `${x.mPax}: ${lang === "ar" ? VEHICLE_OPTIONS.find(([v]) => v === pax)?.[1] ?? pax : pax}` : null,
+      pax
+        ? `${x.mPax}: ${
+            pax === OTHER_VEHICLE
+              ? customVehicle.trim() || x.otherVehicle
+              : lang === "ar"
+                ? VEHICLE_OPTIONS.find(([v]) => v === pax)?.[1] ?? pax
+                : pax
+          }`
+        : null,
     ];
     return lines.filter(Boolean).join("\n");
   })();
@@ -211,7 +223,18 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
                     {lang === "ar" ? ar : v}
                   </option>
                 ))}
+                <option value={OTHER_VEHICLE}>{x.otherVehicle}</option>
               </select>
+              {pax === OTHER_VEHICLE && (
+                <input
+                  aria-label={x.vehicleAria}
+                  value={customVehicle}
+                  onChange={(e) => setCustomVehicle(e.target.value)}
+                  placeholder={x.vehiclePh}
+                  style={{ ...inp, marginTop: "8px" }}
+                  maxLength={120}
+                />
+              )}
             </div>
             <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
               <WhatsAppIcon size={18} /> {x.cta}
