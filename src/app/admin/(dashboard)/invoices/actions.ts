@@ -128,7 +128,17 @@ export async function markInvoicePaid(id: string, formData: FormData) {
   const { error } = await supabase.rpc("mark_invoice_paid", { p_invoice_id: id, p_method: paymentMethod });
   if (error) {
     console.error("mark_invoice_paid failed:", error.message);
-    failTo(back, /already (paid|cancelled)/.test(error.message) ? "This invoice is already paid or cancelled." : "Could not mark the invoice as paid.");
+    const msg = error.message ?? "";
+    failTo(
+      back,
+      /already (paid|cancelled)/.test(msg)
+        ? "This invoice is already paid or cancelled."
+        : /could not find the function|does not exist|PGRST202/i.test(msg + (error.code ?? ""))
+          ? "The payment function is missing in the database. Run supabase/009_mark_invoice_paid.sql in the Supabase SQL Editor."
+          : /invoice not found/.test(msg)
+            ? "The database could not see this invoice. Make sure your login email is in the admin_users table."
+            : `Could not mark the invoice as paid. (ref: ${error.code || "db"})`
+    );
   }
 
   revalidatePath(`/admin/invoices/${id}`);
