@@ -416,3 +416,21 @@ textarea:focus-visible {
   main li > a, footer a { display: inline-block; padding-top: 6px; padding-bottom: 6px; }
   footer a { display: flex; }
 }
+
+/* Quote box date field: phones draw native date inputs with their own height, width and
+   centred text. Force it to look and size exactly like the other fields. */
+input.hq-date {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 46px;
+  min-height: 46px;
+  line-height: 44px;
+  margin: 0;
+  text-align: start;
+}
+input.hq-date::-webkit-date-and-time-value { text-align: start; min-height: 0; margin: 0; }
+input.hq-date::-webkit-datetime-edit { padding: 0; }

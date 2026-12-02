@@ -221,7 +221,7 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
             )}
             <div>
               <label htmlFor="hq-date" style={lbl}>{x.date}</label>
-              <input id="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inp} />
+              <input id="hq-date" className="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inp} />
             </div>
             <div>
               <label htmlFor="hq-pax" style={lbl}>{x.pax}</label>
