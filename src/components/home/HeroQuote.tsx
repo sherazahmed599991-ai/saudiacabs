@@ -51,6 +51,7 @@ const TXT = {
     msgTransfer: "Salam, I need a quote for a private transfer.", msgTrip: "Salam, I need a quote for a day trip / Ziyarat tour.",
     mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Vehicle",
     other: "Other (write your own)", customTour: "Other / custom tour",
+    dayPickup: "Pickup (hotel / area)", dayPickupPh: "e.g. Makkah hotel or area", mPickup: "Pickup",
     otherVehicle: "Other (write your request)", vehiclePh: "Tell us the vehicle or group size you need", vehicleAria: "Your vehicle request",
     tours: { "Makkah Ziyarats": "Makkah Ziyarats", "Madinah Ziyarats": "Madinah Ziyarats", "Makkah & Madinah Ziyarats": "Makkah & Madinah Ziyarats" } as Record<string, string>,
   },
@@ -62,6 +63,7 @@ const TXT = {
     msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
     mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "السيارة",
     other: "أخرى (اكتب بنفسك)", customTour: "أخرى / جولة مخصصة",
+    dayPickup: "موقع الاستقبال (فندق / منطقة)", dayPickupPh: "مثال: فندق أو حي في مكة", mPickup: "الاستقبال",
     otherVehicle: "أخرى (اكتب طلبك)", vehiclePh: "اكتب السيارة أو حجم المجموعة المطلوب", vehicleAria: "طلبك للسيارة",
     tours: { "Makkah Ziyarats": "زيارات مكة المكرمة", "Madinah Ziyarats": "زيارات المدينة المنورة", "Makkah & Madinah Ziyarats": "زيارات مكة المكرمة والمدينة المنورة" } as Record<string, string>,
   },
@@ -97,6 +99,7 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
   const placeValue = (sel: string, custom: string) => (sel === OTHER_PLACE ? custom.trim() || x.other : place(sel));
   const [tour, setTour] = useState<string>(ZIYARAT_OPTIONS[0]);
   const [customTour, setCustomTour] = useState("");
+  const [pickup, setPickup] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
   const [customVehicle, setCustomVehicle] = useState("");
@@ -105,7 +108,7 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
     const lines = [
       mode === "transfer" ? x.msgTransfer : x.msgTrip,
       mode === "transfer" ? `${x.mFrom}: ${placeValue(fromSel, fromCustom)}` : tour && `${x.mTour}: ${tour === CUSTOM_TOUR && customTour.trim() ? customTour.trim() : tourLabel(tour)}`,
-      mode === "transfer" ? `${x.mTo}: ${placeValue(toSel, toCustom)}` : null,
+      mode === "transfer" ? `${x.mTo}: ${placeValue(toSel, toCustom)}` : pickup.trim() ? `${x.mPickup}: ${pickup.trim()}` : null,
       date ? `${x.mDate}: ${date}` : null,
       pax
         ? `${x.mPax}: ${
@@ -193,6 +196,12 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
               <div>
                 <label htmlFor="hq-custom" style={lbl}>{x.yourTour}</label>
                 <input id="hq-custom" value={customTour} onChange={(e) => setCustomTour(e.target.value)} placeholder={x.yourTourPh} style={inp} maxLength={120} />
+              </div>
+            )}
+            {mode === "daytrip" && (
+              <div>
+                <label htmlFor="hq-pickup" style={lbl}>{x.dayPickup}</label>
+                <input id="hq-pickup" value={pickup} onChange={(e) => setPickup(e.target.value)} placeholder={x.dayPickupPh} style={inp} maxLength={100} />
               </div>
             )}
             {mode === "transfer" && (
