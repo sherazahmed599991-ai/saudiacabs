@@ -84,7 +84,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               </div>
             </div>
             <div style={{ position: "relative", height: "300px", borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
-              <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} لنقل العمرة`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
+              <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} لنقل العمرة`} fill priority style={{ objectFit: ["/Gmc.webp", "/camry.webp"].includes(v.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
         </section>

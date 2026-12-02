@@ -69,7 +69,7 @@ export default function FleetPage() {
               {cars.slice(0, 3).map((car) => (
                 <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
                   <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: ["/Gmc.webp", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
                     <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>
@@ -98,7 +98,7 @@ export default function FleetPage() {
               {cars.slice(3).map((car) => (
                 <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
                   <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
+                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: ["/Gmc.webp", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
                     <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>

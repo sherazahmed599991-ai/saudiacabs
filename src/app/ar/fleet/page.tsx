@@ -33,7 +33,7 @@ function Card({ slug }: { slug: string }) {
   return (
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
       <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-        <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} للعمرة`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} للعمرة`} fill style={{ objectFit: ["/Gmc.webp", "/camry.webp"].includes(v.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
         <div style={{ position: "absolute", top: "12px", insetInlineStart: "12px", backgroundColor: tagColors[v.tag.toLowerCase()] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
           {a.tag}
         </div>
