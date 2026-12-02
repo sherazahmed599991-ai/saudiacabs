@@ -245,8 +245,24 @@ export default function ArabicHome() {
           </div>
         </section>
 
-        {/* Trust */}
+        {/* Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "48px" }}>
+              <h2 style={{ marginBottom: "14px" }}>اختر السيارة المناسبة لرحلتك</h2>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>اختر السيارة النظيفة والمكيفة بالكامل التي تناسب حجم مجموعتك.</p>
+            </div>
+            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
+              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+          </div>
+        </section>
+
+        {/* Trust */}
+        <section className="section-padding" style={{ backgroundColor: "#ffffff", borderTop: "1px solid #E3E8EE" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>لماذا يختار المسافرون سعودية كابس</h2>
@@ -335,22 +351,6 @@ export default function ArabicHome() {
                   </span>
                 </Link>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Fleet */}
-        <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ marginBottom: "14px" }}>اختر السيارة المناسبة لرحلتك</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>اختر السيارة النظيفة والمكيفة بالكامل التي تناسب حجم مجموعتك.</p>
-            </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
-            </div>
-            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
-              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
         </section>

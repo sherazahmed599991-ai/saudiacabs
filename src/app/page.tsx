@@ -269,8 +269,24 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 2. Trust / Service Benefits */}
+        {/* 6. Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "48px" }}>
+              <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
+            </div>
+            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
+              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Trust / Service Benefits */}
+        <section className="section-padding" style={{ backgroundColor: "#ffffff", borderTop: "1px solid #E3E8EE" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Why Travelers Choose Saudia Cabs</h2>
@@ -337,22 +353,6 @@ export default function Home() {
                   </span>
                 </Link>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Fleet */}
-        <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
-            </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
-            </div>
-            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
-              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
         </section>
