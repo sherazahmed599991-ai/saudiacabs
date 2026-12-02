@@ -131,7 +131,7 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
       <Link href={h("/fleet/")} aria-label={`تفاصيل ${car.name}`} style={{ display: "block" }}>
         <div style={{ position: "relative", height: "250px", backgroundColor: "#F3F5F8" }}>
-          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: car.src === "/Gmc.webp" ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
         </div>
       </Link>
       <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
