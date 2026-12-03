@@ -12,6 +12,12 @@ import { clean, escapeHtml } from "@/lib/validation";
  */
 
 const SMTP_HOST = process.env.SMTP_HOST || "smtp.improvmx.com";
+
+// The visible sender. With ImprovMX/Gmail the SMTP login is itself the address, so it is
+// the default. With Resend the SMTP login is the word "resend" (the password is the API
+// key), so set BOOKING_FROM / INFO_FROM to an address on your verified domain.
+const bookingFrom = () => process.env.BOOKING_FROM || process.env.BOOKING_SMTP_USER;
+const infoFrom = () => process.env.INFO_FROM || process.env.INFO_SMTP_USER;
 const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
 
 function createTransport(user: string | undefined, pass: string | undefined) {
@@ -44,7 +50,7 @@ type BookingNotification = {
 };
 
 export async function sendBookingNotificationEmail(booking: BookingNotification) {
-  const user = process.env.BOOKING_SMTP_USER;
+  const user = bookingFrom();
   const to = process.env.BOOKING_NOTIFY_TO || user;
   const transport = getBookingTransport();
 
@@ -89,7 +95,7 @@ type BookingConfirmation = {
 };
 
 export async function sendBookingConfirmationEmail({ to, fullName, serviceType, travelDate }: BookingConfirmation) {
-  const user = process.env.INFO_SMTP_USER;
+  const user = infoFrom();
   const transport = getInfoTransport();
 
   if (!transport || !user) {
@@ -125,7 +131,7 @@ type BookingConfirmed = {
 
 /** Sent by an admin pressing "Confirm" on a lead: the trip is now booked. */
 export async function sendBookingConfirmedEmail({ to, fullName, serviceType, travelDate, passengers }: BookingConfirmed) {
-  const user = process.env.INFO_SMTP_USER;
+  const user = infoFrom();
   const transport = getInfoTransport();
 
   if (!transport || !user) {
@@ -163,7 +169,7 @@ type CustomerDocumentEmail = {
 };
 
 async function sendCustomerDocumentEmail({ to, customerName, kind, number, pdf, intro }: CustomerDocumentEmail) {
-  const user = process.env.INFO_SMTP_USER;
+  const user = infoFrom();
   const transport = getInfoTransport();
 
   if (!transport || !user) {

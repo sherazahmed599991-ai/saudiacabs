@@ -28,7 +28,7 @@ const PLACE_OPTIONS = [
 ] as const;
 
 // Vehicle choice instead of a passenger count. [value sent to WhatsApp, Arabic label]
-const VEHICLE_OPTIONS: [string, string][] = [
+export const VEHICLE_OPTIONS: [string, string][] = [
   ["Toyota Camry (1–4 passengers, luggage 2)", "تويوتا كامري (1–4 ركاب، الأمتعة: حقيبتان)"],
   ["Hyundai Staria (1–7 passengers, luggage 8)", "هيونداي ستاريا (1–7 ركاب، الأمتعة: 8 حقائب)"],
   ["GMC Yukon (1–7 passengers, luggage 4)", "جي إم سي يوكن (1–7 ركاب، الأمتعة: 4 حقائب)"],

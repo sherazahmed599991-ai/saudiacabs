@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { getVehicleByName } from "@/lib/fleet";
 import { useFormStatus } from "react-dom";
@@ -9,6 +9,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest } from "@/app/actions";
 import type { BookingFormState } from "@/app/actions";
 import { hrefFor, type Lang } from "@/lib/i18n";
+import { VEHICLE_OPTIONS } from "@/components/home/HeroQuote";
 
 const initialBookingState: BookingFormState = { status: "idle", message: "" };
 
@@ -18,7 +19,7 @@ const TXT = {
     sub: "We'll follow up on WhatsApp within minutes, and email you a confirmation if you share your email.",
     honey: "Leave this field empty",
     name: "Full Name", namePh: "Your full name", phone: "Phone / WhatsApp", email: "Email Address (optional)",
-    pax: "Number of Passengers", paxSel: "Select passengers",
+    pax: "Vehicle type", paxSel: "Select", otherVehicle: "Other (write your request)", vehiclePh: "Tell us the vehicle or group size you need",
     service: "Service Type", serviceSel: "Select a service",
     date: "Travel Date", message: "Message (optional)", messagePh: "Pickup location, flight number, special requests...",
     vehicle: "Preferred vehicle",
@@ -31,7 +32,7 @@ const TXT = {
     sub: "سنتواصل معك عبر واتساب خلال دقائق، وسنرسل لك تأكيدًا على بريدك الإلكتروني إذا كتبته.",
     honey: "اترك هذا الحقل فارغًا",
     name: "الاسم الكامل", namePh: "اكتب اسمك الكامل", phone: "الهاتف / واتساب", email: "البريد الإلكتروني (اختياري)",
-    pax: "عدد الركاب", paxSel: "اختر عدد الركاب",
+    pax: "نوع السيارة", paxSel: "اختر", otherVehicle: "أخرى (اكتب طلبك)", vehiclePh: "اكتب السيارة أو حجم المجموعة المطلوب",
     service: "نوع الخدمة", serviceSel: "اختر الخدمة",
     date: "تاريخ السفر", message: "رسالة (اختياري)", messagePh: "موقع الانطلاق، رقم الرحلة، طلبات خاصة...",
     vehicle: "السيارة المفضلة",
@@ -43,13 +44,7 @@ const TXT = {
 
 // Option values stay English (that is what the admin Leads page and emails
 // show); only the visible label changes.
-const PAX_OPTIONS: [string, string][] = [
-  ["1 – 4 Passengers", "1 – 4 ركاب"],
-  ["5 – 7 Passengers", "5 – 7 ركاب"],
-  ["8 – 11 Passengers", "8 – 11 راكبًا"],
-  ["12 – 18 Passengers", "12 – 18 راكبًا"],
-  ["19+ Passengers (multiple vehicles)", "أكثر من 18 راكبًا (عدة مركبات)"],
-];
+const OTHER_VEHICLE = "Other vehicle request";
 const SERVICE_OPTIONS: [string, string][] = [
   ["Airport Transfer — Jeddah (KAIA)", "التوصيل من/إلى مطار جدة (KAIA)"],
   ["Airport Transfer — Madinah (AMAA)", "التوصيل من/إلى مطار المدينة المنورة (AMAA)"],
@@ -96,10 +91,18 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   const vehicle = getVehicleByName(useSearchParams().get("vehicle") ?? "")?.name;
   const [state, formAction] = useActionState(submitBookingRequest, initialBookingState);
   const formRef = useRef<HTMLFormElement>(null);
+  const [veh, setVeh] = useState("");
+  const [vehCustom, setVehCustom] = useState("");
+  // What gets saved in the "passengers" column (max 60 characters).
+  const vehValue = veh === OTHER_VEHICLE ? `Other: ${vehCustom.trim() || "(not specified)"}`.slice(0, 60) : veh;
 
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
+      // Clearing the controlled vehicle fields after a successful send.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setVeh("");
+      setVehCustom("");
     }
   }, [state.status]);
 
@@ -132,12 +135,17 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
           </div>
           <div>
             <label htmlFor="passengers" style={labelStyle}>{x.pax}</label>
-            <select id="passengers" name="passengers" style={{ ...inputStyle, backgroundColor: "#fff" }}>
+            <select id="passengers" value={veh} onChange={(e) => setVeh(e.target.value)} style={{ ...inputStyle, backgroundColor: "#fff" }}>
               <option value="">{x.paxSel}</option>
-              {PAX_OPTIONS.map(([v, ar]) => (
+              {VEHICLE_OPTIONS.map(([v, ar]) => (
                 <option key={v} value={v}>{lang === "ar" ? ar : v}</option>
               ))}
+              <option value={OTHER_VEHICLE}>{x.otherVehicle}</option>
             </select>
+            <input type="hidden" name="passengers" value={vehValue} />
+            {veh === OTHER_VEHICLE && (
+              <input aria-label={x.pax} value={vehCustom} onChange={(e) => setVehCustom(e.target.value)} placeholder={x.vehiclePh} maxLength={50} style={{ ...inputStyle, marginTop: "8px" }} />
+            )}
           </div>
           <div>
             <label htmlFor="serviceType" style={labelStyle}>{x.service}</label>
