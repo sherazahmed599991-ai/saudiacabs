@@ -11,13 +11,17 @@ import { clean, escapeHtml } from "@/lib/validation";
  * fields come from an unauthenticated public form.
  */
 
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.improvmx.com";
+const SMTP_HOST = process.env.SMTP_HOST || (process.env.RESEND_API_KEY ? "smtp.resend.com" : "smtp.improvmx.com");
 
 // The visible sender. With ImprovMX/Gmail the SMTP login is itself the address, so it is
 // the default. With Resend the SMTP login is the word "resend" (the password is the API
 // key), so set BOOKING_FROM / INFO_FROM to an address on your verified domain.
+// RESEND_API_KEY alone is enough: it becomes the SMTP password and the login is "resend".
+const RESEND_KEY = process.env.RESEND_API_KEY;
 const bookingFrom = () => process.env.BOOKING_FROM || process.env.BOOKING_SMTP_USER;
 const infoFrom = () => process.env.INFO_FROM || process.env.INFO_SMTP_USER;
+const smtpUser = (v: string | undefined) => v || (RESEND_KEY ? "resend" : undefined);
+const smtpPass = (v: string | undefined) => v || RESEND_KEY;
 const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
 
 function createTransport(user: string | undefined, pass: string | undefined) {
@@ -36,9 +40,9 @@ function createTransport(user: string | undefined, pass: string | undefined) {
 let bookingTransport: ReturnType<typeof createTransport> | undefined;
 let infoTransport: ReturnType<typeof createTransport> | undefined;
 const getBookingTransport = () =>
-  (bookingTransport ??= createTransport(process.env.BOOKING_SMTP_USER, process.env.BOOKING_SMTP_PASS));
+  (bookingTransport ??= createTransport(smtpUser(process.env.BOOKING_SMTP_USER), smtpPass(process.env.BOOKING_SMTP_PASS)));
 const getInfoTransport = () =>
-  (infoTransport ??= createTransport(process.env.INFO_SMTP_USER, process.env.INFO_SMTP_PASS));
+  (infoTransport ??= createTransport(smtpUser(process.env.INFO_SMTP_USER), smtpPass(process.env.INFO_SMTP_PASS)));
 
 type BookingNotification = {
   fullName: string;
