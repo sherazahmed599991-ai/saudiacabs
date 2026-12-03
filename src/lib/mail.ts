@@ -11,18 +11,19 @@ import { clean, escapeHtml } from "@/lib/validation";
  * fields come from an unauthenticated public form.
  */
 
-const SMTP_HOST = process.env.SMTP_HOST || (process.env.RESEND_API_KEY ? "smtp.resend.com" : "smtp.improvmx.com");
+// When RESEND_API_KEY is set it wins over any older SMTP_* / *_SMTP_USER / *_SMTP_PASS values left over from Gmail or ImprovMX.
+const SMTP_HOST = process.env.RESEND_API_KEY ? "smtp.resend.com" : process.env.SMTP_HOST || "smtp.improvmx.com";
 
 // The visible sender. With ImprovMX/Gmail the SMTP login is itself the address, so it is
 // the default. With Resend the SMTP login is the word "resend" (the password is the API
 // key), so set BOOKING_FROM / INFO_FROM to an address on your verified domain.
 // RESEND_API_KEY alone is enough: it becomes the SMTP password and the login is "resend".
 const RESEND_KEY = process.env.RESEND_API_KEY;
-const bookingFrom = () => process.env.BOOKING_FROM || process.env.BOOKING_SMTP_USER;
-const infoFrom = () => process.env.INFO_FROM || process.env.INFO_SMTP_USER;
-const smtpUser = (v: string | undefined) => v || (RESEND_KEY ? "resend" : undefined);
-const smtpPass = (v: string | undefined) => v || RESEND_KEY;
-const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const bookingFrom = () => process.env.BOOKING_FROM || (RESEND_KEY ? undefined : process.env.BOOKING_SMTP_USER);
+const infoFrom = () => process.env.INFO_FROM || (RESEND_KEY ? undefined : process.env.INFO_SMTP_USER);
+const smtpUser = (v: string | undefined) => (RESEND_KEY ? "resend" : v);
+const smtpPass = (v: string | undefined) => RESEND_KEY || v;
+const SMTP_PORT = process.env.RESEND_API_KEY ? 587 : Number(process.env.SMTP_PORT || 587);
 
 function createTransport(user: string | undefined, pass: string | undefined) {
   if (!user || !pass) return null;
