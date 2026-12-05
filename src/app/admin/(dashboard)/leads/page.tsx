@@ -3,6 +3,7 @@ import { safeSearchTerm } from "@/lib/validation";
 import { parsePage, pageRange } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
 import type { BookingRequest } from "@/lib/types";
+import Link from "next/link";
 import { Download } from "lucide-react";
 import BookingRow from "./BookingRow";
 import ErrorBanner from "@/components/admin/ErrorBanner";
@@ -24,18 +25,24 @@ export default async function LeadsPage({
   const supabase = await createSupabaseServerClient();
   let query = supabase.from("booking_requests").select("*", { count: "exact" }).order("created_at", { ascending: false });
 
-  if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%`);
+  if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%,email.ilike.%${q}%,service_type.ilike.%${q}%,passengers.ilike.%${q}%`);
   if (status) query = query.eq("status", status);
 
-  const [{ data, count, error: queryError }, { data: isAdminInDb, error: adminCheckError }, userResult] = await Promise.all([
+  const countFor = (s: string) => supabase.from("booking_requests").select("id", { count: "exact", head: true }).eq("status", s);
+
+  const [{ data, count, error: queryError }, { data: isAdminInDb, error: adminCheckError }, userResult, ...statusCounts] = await Promise.all([
     query.range(from, to),
     // The database decides what you may see (row-level security). This asks it
     // whether your login is on the admin_users list, so a missing row is
     // reported instead of the page just looking empty.
     supabase.rpc("is_admin"),
     supabase.auth.getUser(),
+    ...statuses.map(countFor),
   ]);
+  const counts = Object.fromEntries(statuses.map((s, i) => [s, statusCounts[i].count ?? 0]));
+  const allCount = statuses.reduce((n, s) => n + (counts[s] ?? 0), 0);
   const loginEmail = userResult.data.user?.email ?? "your admin email";
+  const nowMs = new Date().getTime();
   const total = count ?? 0;
   const bookings = (data ?? []) as BookingRequest[];
 
@@ -71,13 +78,32 @@ export default async function LeadsPage({
         </a>
       </div>
 
+      <div className="mb-4 flex flex-wrap gap-2" aria-label="Filter by status">
+        {[{ key: "", label: "All", n: allCount }, ...statuses.map((s) => ({ key: s, label: s, n: counts[s] ?? 0 }))].map((c) => {
+          const active = (status ?? "") === c.key;
+          const params = new URLSearchParams({ ...(q ? { q } : {}), ...(c.key ? { status: c.key } : {}) }).toString();
+          return (
+            <Link
+              key={c.key || "all"}
+              href={`/admin/leads/${params ? `?${params}` : ""}`}
+              aria-current={active ? "page" : undefined}
+              className={`rounded-full border px-3 py-1 text-xs font-medium capitalize ${
+                active ? "border-primary bg-primary/10 text-primary-dark" : "border-border bg-white text-muted hover:bg-surface"
+              } ${c.key === "new" && c.n > 0 && !active ? "border-amber-300 bg-amber-50 text-amber-800" : ""}`}
+            >
+              {c.label} <span className="opacity-70">{c.n}</span>
+            </Link>
+          );
+        })}
+      </div>
+
       <form className="mb-4 flex flex-wrap gap-3">
         <input
           type="text"
           name="q"
           defaultValue={q}
-          placeholder="Search name or phone..."
-          className="w-64 rounded-md border border-border px-3 py-2 text-sm outline-none focus:border-primary"
+          placeholder="Search name, phone, email, service, vehicle..."
+          className="w-full max-w-sm rounded-md border border-border px-3 py-2 text-sm outline-none focus:border-primary"
         />
         <select
           name="status"
@@ -100,12 +126,13 @@ export default async function LeadsPage({
         {bookings.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-muted">No booking requests match.</p>
         ) : (
-          <table className="w-full min-w-[640px] text-sm">
+          <table className="w-full min-w-[820px] text-sm">
             <thead>
               <tr className="border-b border-border bg-surface text-left text-xs uppercase text-muted">
                 <th className="px-5 py-3 font-medium">Name</th>
                 <th className="px-5 py-3 font-medium">Phone</th>
                 <th className="px-5 py-3 font-medium">Service</th>
+                <th className="px-5 py-3 font-medium">Vehicle</th>
                 <th className="px-5 py-3 font-medium">Travel Date</th>
                 <th className="px-5 py-3 font-medium">Status</th>
                 <th className="px-5 py-3 font-medium">Received</th>
@@ -114,7 +141,11 @@ export default async function LeadsPage({
             </thead>
             <tbody>
               {bookings.map((b) => (
-                <BookingRow key={b.id} booking={b} />
+                <BookingRow
+                  key={b.id}
+                  booking={b}
+                  waitingDays={b.status === "new" ? Math.floor((nowMs - new Date(b.created_at).getTime()) / 86_400_000) : 0}
+                />
               ))}
             </tbody>
           </table>

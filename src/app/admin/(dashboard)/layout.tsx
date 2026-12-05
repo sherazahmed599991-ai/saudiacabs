@@ -4,7 +4,8 @@ import AdminNav from "./AdminNav";
 import { LogOut } from "lucide-react";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { user } = await requireAdmin();
+  const { user, supabase } = await requireAdmin();
+  const { count: newLeads } = await supabase.from("booking_requests").select("id", { count: "exact", head: true }).eq("status", "new");
 
   return (
     <div className="min-h-screen bg-surface">
@@ -16,7 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </div>
             <div className="text-xs text-muted">Admin Panel</div>
           </div>
-          <AdminNav />
+          <AdminNav newLeads={newLeads ?? 0} />
           <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 md:mt-8 md:block md:pt-4">
             <div className="truncate text-xs text-muted md:mb-2" title={user.email}>
               {user.email}

@@ -25,6 +25,7 @@ async function getDashboardData() {
     sentInvoices,
     monthReceipts,
     recentBookings,
+    upcoming,
     recentQuotations,
     recentInvoices,
   ] = await Promise.all([
@@ -39,6 +40,13 @@ async function getDashboardData() {
       .select("id, full_name, phone, service_type, status, created_at")
       .order("created_at", { ascending: false })
       .limit(5),
+    supabase
+      .from("booking_requests")
+      .select("id, full_name, phone, service_type, passengers, travel_date")
+      .eq("status", "booked")
+      .gte("travel_date", today)
+      .order("travel_date", { ascending: true })
+      .limit(8),
     supabase.from("quotations").select("*").order("created_at", { ascending: false }).limit(5),
     supabase.from("invoices").select("*").order("created_at", { ascending: false }).limit(5),
   ]);
@@ -66,6 +74,7 @@ async function getDashboardData() {
       BookingRequest,
       "id" | "full_name" | "phone" | "service_type" | "status" | "created_at"
     >[],
+    upcoming: (upcoming.data ?? []) as { id: string; full_name: string; phone: string; service_type: string; passengers: string | null; travel_date: string }[],
     recentQuotations: (recentQuotations.data ?? []) as Quotation[],
     recentInvoices: (recentInvoices.data ?? []) as Invoice[],
   };
@@ -142,6 +151,18 @@ export default async function AdminDashboardPage() {
           </Link>
         ))}
       </div>
+
+      <Panel title="Upcoming confirmed trips" href="/admin/leads?status=booked" empty={d.upcoming.length === 0 ? "No confirmed trips with a future travel date." : null}>
+        {d.upcoming.map((t) => (
+          <tr key={t.id} className="border-b border-border last:border-0">
+            <td className="px-5 py-3 font-medium text-foreground">{formatDate(t.travel_date)}</td>
+            <td className="px-5 py-3 text-foreground">{t.full_name}</td>
+            <td className="px-5 py-3 text-muted">{t.phone}</td>
+            <td className="px-5 py-3 text-muted">{t.service_type}</td>
+            <td className="px-5 py-3 text-right text-muted">{t.passengers ?? "—"}</td>
+          </tr>
+        ))}
+      </Panel>
 
       <Panel title="Recent Booking Requests" href="/admin/leads" empty={d.recentBookings.length === 0 ? "No booking requests yet." : null}>
         {d.recentBookings.map((b) => (

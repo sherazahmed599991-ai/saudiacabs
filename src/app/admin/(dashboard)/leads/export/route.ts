@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     .select("*")
     .order("created_at", { ascending: false })
     .limit(MAX_ROWS);
-  if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%`);
+  if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%,email.ilike.%${q}%,service_type.ilike.%${q}%,passengers.ilike.%${q}%`);
   if (status) query = query.eq("status", status);
 
   const { data, error } = await query;
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse("Export failed", { status: 500 });
   }
 
-  const header = ["Received", "Name", "Phone", "Email", "Service", "Passengers", "Travel date", "Status", "Message"];
+  const header = ["Received", "Name", "Phone", "Email", "Service", "Vehicle type", "Travel date", "Status", "Message"];
   const rows = (data ?? []).map((b) =>
     [b.created_at, b.full_name, b.phone, b.email, b.service_type, b.passengers, b.travel_date, b.status, b.message]
       .map(csvCell)

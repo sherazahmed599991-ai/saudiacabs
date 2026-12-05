@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { Fragment, useActionState, useState } from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, Pencil, Trash2, X, CheckCircle2 } from "lucide-react";
+import { Phone, MessageCircle, Pencil, Trash2, X, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { updateBookingStatus, updateBooking, deleteBooking, confirmBooking } from "./actions";
 import type { BookingEditState } from "./actions";
 import SubmitButton from "@/components/admin/SubmitButton";
@@ -32,8 +32,9 @@ function StatusSelect({ id, status }: { id: string; status: string }) {
   );
 }
 
-export default function BookingRow({ booking }: { booking: BookingRequest }) {
+export default function BookingRow({ booking, waitingDays = 0 }: { booking: BookingRequest; waitingDays?: number }) {
   const [editing, setEditing] = useState(false);
+  const [open, setOpen] = useState(false);
   const updateWithId = updateBooking.bind(null, booking.id);
   const [state, formAction] = useActionState(updateWithId, initialEditState);
 
@@ -60,25 +61,37 @@ export default function BookingRow({ booking }: { booking: BookingRequest }) {
 
   const canConfirm = ["new", "contacted", "quoted"].includes(booking.status);
 
+  const received = new Date(booking.created_at);
+  const when = received.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" });
+  const hasMore = Boolean(booking.message) || Boolean(booking.email);
+
   if (!editing) {
     return (
-      <tr className="border-b border-border last:border-0">
+      <Fragment>
+      <tr className={`border-b border-border last:border-0 ${booking.status === "new" ? "bg-amber-50/40" : ""}`}>
         <td className="px-5 py-3">
-          <div className="font-medium text-foreground">{booking.full_name}</div>
+          <div className="flex items-center gap-2">
+            {booking.status === "new" && <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" title="New" aria-label="New" />}
+            <span className="font-medium text-foreground">{booking.full_name}</span>
+          </div>
           {booking.email && <div className="text-xs text-muted">{booking.email}</div>}
-          {booking.message && (
-            <div className="mt-0.5 max-w-xs truncate text-xs text-muted" title={booking.message}>
-              “{booking.message}”
-            </div>
+          {hasMore && (
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-1 flex items-center gap-1 text-xs text-primary-dark">
+              {open ? <ChevronUp size={13} /> : <ChevronDown size={13} />} {open ? "Hide details" : booking.message ? "Show message" : "Details"}
+            </button>
           )}
         </td>
         <td className="px-5 py-3 text-muted">{booking.phone}</td>
         <td className="px-5 py-3 text-muted">{booking.service_type}</td>
+        <td className="px-5 py-3 text-muted">{booking.passengers ?? "—"}</td>
         <td className="px-5 py-3 text-muted">{booking.travel_date ?? "—"}</td>
         <td className="px-5 py-3">
           <StatusSelect id={booking.id} status={booking.status} />
         </td>
-        <td className="px-5 py-3 text-muted">{new Date(booking.created_at).toLocaleDateString()}</td>
+        <td className="px-5 py-3 text-muted">
+          <div>{when}</div>
+          {waitingDays > 0 && <div className="text-xs font-medium text-amber-700">waiting {waitingDays}d+</div>}
+        </td>
         <td className="px-5 py-3">
           <div className="flex items-center justify-end gap-3">
             <a href={waHref} target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label={`WhatsApp ${booking.full_name}`} className="text-muted hover:text-primary">
@@ -104,17 +117,26 @@ export default function BookingRow({ booking }: { booking: BookingRequest }) {
           </div>
         </td>
       </tr>
+      {open && (
+        <tr className="border-b border-border bg-surface/60">
+          <td colSpan={8} className="px-5 py-3 text-sm text-foreground">
+            {booking.email && <div className="mb-1 text-xs text-muted">Email: {booking.email}</div>}
+            {booking.message ? <p className="whitespace-pre-wrap break-words">{booking.message}</p> : <p className="text-muted">No message.</p>}
+          </td>
+        </tr>
+      )}
+      </Fragment>
     );
   }
 
   return (
     <tr className="border-b border-border last:border-0 bg-surface">
-      <td colSpan={7} className="px-5 py-4">
+      <td colSpan={8} className="px-5 py-4">
         <form action={formAction} className="grid grid-cols-2 gap-3 md:grid-cols-3">
           <input name="fullName" defaultValue={booking.full_name} placeholder="Full name" className={inputClass} required />
           <input name="phone" defaultValue={booking.phone} placeholder="Phone" className={inputClass} required />
           <input name="email" type="email" defaultValue={booking.email ?? ""} placeholder="Email" className={inputClass} />
-          <input name="passengers" defaultValue={booking.passengers ?? ""} placeholder="Passengers" className={inputClass} />
+          <input name="passengers" defaultValue={booking.passengers ?? ""} placeholder="Vehicle type" className={inputClass} />
           <input name="serviceType" defaultValue={booking.service_type} placeholder="Service type" className={inputClass} required />
           <input name="travelDate" type="date" defaultValue={booking.travel_date ?? ""} className={inputClass} />
           <input name="message" defaultValue={booking.message ?? ""} placeholder="Message" className={`col-span-2 md:col-span-1 ${inputClass}`} />

@@ -13,7 +13,7 @@ const links = [
   { label: "Receipts", href: "/admin/receipts", Icon: Receipt },
 ];
 
-export default function AdminNav() {
+export default function AdminNav({ newLeads = 0 }: { newLeads?: number }) {
   const pathname = usePathname();
 
   return (
@@ -31,6 +31,11 @@ export default function AdminNav() {
           >
             <Icon size={17} />
             {label}
+            {href === "/admin/leads" && newLeads > 0 && (
+              <span className="ml-auto rounded-full bg-amber-500 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white" aria-label={`${newLeads} new`}>
+                {newLeads}
+              </span>
+            )}
           </Link>
         );
       })}
