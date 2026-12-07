@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { cityImage } from "@/lib/city-images";
 import { ArrowRight, Clock, MapPin, Plane } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
@@ -63,17 +65,27 @@ export function ExploreLocations() {
           </p>
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
-          {locations.map((l) => (
-            <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", backgroundColor: "#F3F5F8", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "6px" }}>{l.name}</h3>
-              <p style={{ fontSize: "13.5px", lineHeight: 1.55, marginBottom: "10px" }}>{l.tagline}</p>
-              {l.airport && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6577" }}>
-                  <Plane size={13} color="#8F6F25" /> {l.airport.code}
-                </span>
-              )}
-            </Link>
-          ))}
+          {locations.map((l) => {
+            const photo = cityImage(l.slug);
+            return (
+              <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", textDecoration: "none", display: "block" }}>
+                {photo && (
+                  <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
+                    <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
+                  </div>
+                )}
+                <div style={{ padding: "22px" }}>
+                  <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "6px" }}>{l.name}</h3>
+                  <p style={{ fontSize: "13.5px", lineHeight: 1.55, marginBottom: "10px" }}>{l.tagline}</p>
+                  {l.airport && (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6577" }}>
+                      <Plane size={13} color="#8F6F25" /> {l.airport.code}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
         </div>
         <p style={{ textAlign: "center", fontSize: "15px", marginBottom: "20px" }}>
           Another city? Tell us your pickup and destination anywhere in Saudi Arabia and we&apos;ll send a fixed quote on WhatsApp.
