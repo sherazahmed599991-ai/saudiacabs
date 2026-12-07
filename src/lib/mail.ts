@@ -1,52 +1,64 @@
-import nodemailer from "nodemailer";
+
 import { clean, escapeHtml } from "@/lib/validation";
 
-/**
- * Sends via ImprovMX SMTP. ImprovMX ties SMTP credentials to a specific
- * alias, so there are two separate transports: the "booking" alias for
- * internal new-booking notifications, and the "info" alias as the outgoing
- * identity for customer-facing documents.
- *
- * Everything interpolated into HTML goes through escapeHtml — booking
- * fields come from an unauthenticated public form.
- */
+const RESEND_API_URL = "https://api.resend.com/emails";
 
-// When RESEND_API_KEY is set it wins over any older SMTP_* / *_SMTP_USER / *_SMTP_PASS values left over from Gmail or ImprovMX.
-const SMTP_HOST = process.env.RESEND_API_KEY ? "smtp.resend.com" : process.env.SMTP_HOST || "smtp.improvmx.com";
-
-// The visible sender. With ImprovMX/Gmail the SMTP login is itself the address, so it is
-// the default. With Resend the SMTP login is the word "resend" (the password is the API
-// key), so set BOOKING_FROM / INFO_FROM to an address on your verified domain.
-// RESEND_API_KEY alone is enough: it becomes the SMTP password and the login is "resend".
-const RESEND_KEY = process.env.RESEND_API_KEY;
-const bookingFrom = () => process.env.BOOKING_FROM || (RESEND_KEY ? undefined : process.env.BOOKING_SMTP_USER);
-const infoFrom = () => process.env.INFO_FROM || (RESEND_KEY ? undefined : process.env.INFO_SMTP_USER);
-const smtpUser = (v: string | undefined) => (RESEND_KEY ? "resend" : v);
-const smtpPass = (v: string | undefined) => RESEND_KEY || v;
-const SMTP_PORT = process.env.RESEND_API_KEY ? 587 : Number(process.env.SMTP_PORT || 587);
-
-function createTransport(user: string | undefined, pass: string | undefined) {
-  if (!user || !pass) return null;
-  return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: SMTP_PORT,
-    secure: SMTP_PORT === 465,
-    requireTLS: SMTP_PORT !== 465,
-    auth: { user, pass },
-  });
+function getApiKey() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error("Missing RESEND_API_KEY environment variable");
+  return key;
 }
 
-// Created lazily so a missing env var fails the one send that needs it, not
-// module import (which would break every page importing this file).
-let bookingTransport: ReturnType<typeof createTransport> | undefined;
-let infoTransport: ReturnType<typeof createTransport> | undefined;
-const getBookingTransport = () =>
-  (bookingTransport ??= createTransport(smtpUser(process.env.BOOKING_SMTP_USER), smtpPass(process.env.BOOKING_SMTP_PASS)));
-const getInfoTransport = () =>
-  (infoTransport ??= createTransport(smtpUser(process.env.INFO_SMTP_USER), smtpPass(process.env.INFO_SMTP_PASS)));
+function getBookingFrom() {
+  const from = process.env.BOOKING_FROM;
+  if (!from) throw new Error("Missing BOOKING_FROM environment variable");
+  return from;
+}
 
-// The "passengers" column now stores the chosen vehicle type; older leads hold a passenger count.
-const vehicleLabel = (value: string | null) => (value && /^\d+(\s*[-–+]\s*\d*)?$/.test(value.trim()) ? "Passengers" : "Vehicle");
+function getInfoFrom() {
+  const from = process.env.INFO_FROM;
+  if (!from) throw new Error("Missing INFO_FROM environment variable");
+  return from;
+}
+
+type EmailAttachment = {
+  filename: string;
+  content: string;
+};
+
+type EmailPayload = {
+  from: string;
+  to: string;
+  subject: string;
+  html: string;
+  reply_to?: string;
+  attachments?: EmailAttachment[];
+};
+
+async function sendEmail(payload: EmailPayload) {
+  const response = await fetch(RESEND_API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${getApiKey()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`Resend email failed (${response.status}): ${error}`);
+  }
+
+  return response.json();
+}
+
+// Older leads may contain a passenger count rather than a vehicle type.
+const vehicleLabel = (value: string | null) =>
+  value && /^\d+(\s*[-–+]\s*\d*)?$/.test(value.trim())
+    ? "Passengers"
+    : "Vehicle";
 
 type BookingNotification = {
   fullName: string;
@@ -58,23 +70,23 @@ type BookingNotification = {
   message: string | null;
 };
 
-export async function sendBookingNotificationEmail(booking: BookingNotification) {
-  const user = bookingFrom();
-  const to = process.env.BOOKING_NOTIFY_TO || user;
-  const transport = getBookingTransport();
-
-  if (!transport || !user || !to) {
-    throw new Error("Missing BOOKING_SMTP_USER/BOOKING_SMTP_PASS environment variables");
-  }
-
+export async function sendBookingNotificationEmail(
+  booking: BookingNotification
+) {
   const rows = [
     ["Name", escapeHtml(booking.fullName)],
     ["Phone", escapeHtml(booking.phone)],
     ["Email", escapeHtml(booking.email ?? "—")],
     ["Service", escapeHtml(booking.serviceType)],
-    [vehicleLabel(booking.passengers), escapeHtml(booking.passengers ?? "—")],
+    [
+      vehicleLabel(booking.passengers),
+      escapeHtml(booking.passengers ?? "—"),
+    ],
     ["Travel Date", escapeHtml(booking.travelDate ?? "—")],
-    ["Message", escapeHtml(booking.message ?? "—").replace(/\r?\n/g, "<br/>")],
+    [
+      "Message",
+      escapeHtml(booking.message ?? "—").replace(/\r?\n/g, "<br/>"),
+    ],
   ];
 
   const html = `
@@ -89,11 +101,10 @@ export async function sendBookingNotificationEmail(booking: BookingNotification)
     </table>
   `;
 
-  await transport.sendMail({
-    from: `Saudia Cabs <${user}>`,
-    to,
-    // "Reply" in the inbox answers the customer directly.
-    ...(booking.email ? { replyTo: booking.email } : {}),
+  await sendEmail({
+    from: getBookingFrom(),
+    to: process.env.BOOKING_NOTIFY_TO || getBookingFrom(),
+    ...(booking.email ? { reply_to: booking.email } : {}),
     subject: `New Booking Request from ${clean(booking.fullName, 80)}`,
     html,
   });
@@ -106,14 +117,12 @@ type BookingConfirmation = {
   travelDate: string | null;
 };
 
-export async function sendBookingConfirmationEmail({ to, fullName, serviceType, travelDate }: BookingConfirmation) {
-  const user = infoFrom();
-  const transport = getInfoTransport();
-
-  if (!transport || !user) {
-    throw new Error("Missing INFO_SMTP_USER/INFO_SMTP_PASS environment variables");
-  }
-
+export async function sendBookingConfirmationEmail({
+  to,
+  fullName,
+  serviceType,
+  travelDate,
+}: BookingConfirmation) {
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
     <p>Thank you for your booking request with Saudia Cabs. We've received the details below and will confirm your trip on WhatsApp within minutes:</p>
@@ -125,10 +134,10 @@ export async function sendBookingConfirmationEmail({ to, fullName, serviceType, 
     <p>— Saudia Cabs</p>
   `;
 
-  await transport.sendMail({
-    from: `Saudia Cabs <${user}>`,
+  await sendEmail({
+    from: getInfoFrom(),
     to,
-    subject: `We've received your booking request — Saudia Cabs`,
+    subject: "We've received your booking request — Saudia Cabs",
     html,
   });
 }
@@ -141,16 +150,16 @@ type BookingConfirmed = {
   passengers: string | null;
 };
 
-/** Sent by an admin pressing "Confirm" on a lead: the trip is now booked. */
-export async function sendBookingConfirmedEmail({ to, fullName, serviceType, travelDate, passengers }: BookingConfirmed) {
-  const user = infoFrom();
-  const transport = getInfoTransport();
-
-  if (!transport || !user) {
-    throw new Error("Missing INFO_SMTP_USER/INFO_SMTP_PASS environment variables");
-  }
-
+/** Sent by an admin pressing Confirm on a lead. */
+export async function sendBookingConfirmedEmail({
+  to,
+  fullName,
+  serviceType,
+  travelDate,
+  passengers,
+}: BookingConfirmed) {
   const cell = "border:1px solid #E3E8EE";
+
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
     <p>Your booking with Saudia Cabs is <strong>confirmed</strong>. Here are the details:</p>
@@ -163,8 +172,8 @@ export async function sendBookingConfirmedEmail({ to, fullName, serviceType, tra
     <p>— Saudia Cabs</p>
   `;
 
-  await transport.sendMail({
-    from: `Saudia Cabs <${user}>`,
+  await sendEmail({
+    from: getInfoFrom(),
     to,
     subject: "Your booking is confirmed — Saudia Cabs",
     html,
@@ -180,14 +189,14 @@ type CustomerDocumentEmail = {
   intro: string;
 };
 
-async function sendCustomerDocumentEmail({ to, customerName, kind, number, pdf, intro }: CustomerDocumentEmail) {
-  const user = infoFrom();
-  const transport = getInfoTransport();
-
-  if (!transport || !user) {
-    throw new Error("Missing INFO_SMTP_USER/INFO_SMTP_PASS environment variables");
-  }
-
+async function sendCustomerDocumentEmail({
+  to,
+  customerName,
+  kind,
+  number,
+  pdf,
+  intro,
+}: CustomerDocumentEmail) {
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(customerName)},</p>
     <p>${intro}</p>
@@ -198,24 +207,40 @@ async function sendCustomerDocumentEmail({ to, customerName, kind, number, pdf, 
 
   const safeNumber = number.replace(/[^A-Za-z0-9_-]/g, "");
 
-  await transport.sendMail({
-    from: `Saudia Cabs <${user}>`,
+  await sendEmail({
+    from: getInfoFrom(),
     to,
     subject: `${kind} ${safeNumber} — Saudia Cabs`,
     html,
-    attachments: [{ filename: `${safeNumber}.pdf`, content: pdf }],
+    attachments: [
+      {
+        filename: `${safeNumber}.pdf`,
+        content: pdf.toString("base64"),
+      },
+    ],
   });
 }
 
-export function sendQuotationEmail(args: { to: string; customerName: string; number: string; pdf: Buffer }) {
+export function sendQuotationEmail(args: {
+  to: string;
+  customerName: string;
+  number: string;
+  pdf: Buffer;
+}) {
   return sendCustomerDocumentEmail({
     ...args,
     kind: "Quotation",
-    intro: "Thank you for your interest in Saudia Cabs. Here is your price quotation for the requested service.",
+    intro:
+      "Thank you for your interest in Saudia Cabs. Here is your price quotation for the requested service.",
   });
 }
 
-export function sendInvoiceEmail(args: { to: string; customerName: string; number: string; pdf: Buffer }) {
+export function sendInvoiceEmail(args: {
+  to: string;
+  customerName: string;
+  number: string;
+  pdf: Buffer;
+}) {
   return sendCustomerDocumentEmail({
     ...args,
     kind: "Invoice",
@@ -223,7 +248,12 @@ export function sendInvoiceEmail(args: { to: string; customerName: string; numbe
   });
 }
 
-export function sendReceiptEmail(args: { to: string; customerName: string; number: string; pdf: Buffer }) {
+export function sendReceiptEmail(args: {
+  to: string;
+  customerName: string;
+  number: string;
+  pdf: Buffer;
+}) {
   return sendCustomerDocumentEmail({
     ...args,
     kind: "Receipt",
