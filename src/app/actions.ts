@@ -99,6 +99,7 @@ export async function submitBookingRequest(
     await sendBookingNotificationEmail({
       fullName,
       phone,
+      email: email || null,
       passengers: passengers || null,
       serviceType,
       travelDate: travelDate || null,

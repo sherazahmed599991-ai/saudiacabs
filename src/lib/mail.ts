@@ -45,9 +45,13 @@ const getBookingTransport = () =>
 const getInfoTransport = () =>
   (infoTransport ??= createTransport(smtpUser(process.env.INFO_SMTP_USER), smtpPass(process.env.INFO_SMTP_PASS)));
 
+// The "passengers" column now stores the chosen vehicle type; older leads hold a passenger count.
+const vehicleLabel = (value: string | null) => (value && /^\d+(\s*[-–+]\s*\d*)?$/.test(value.trim()) ? "Passengers" : "Vehicle");
+
 type BookingNotification = {
   fullName: string;
   phone: string;
+  email: string | null;
   passengers: string | null;
   serviceType: string;
   travelDate: string | null;
@@ -66,8 +70,9 @@ export async function sendBookingNotificationEmail(booking: BookingNotification)
   const rows = [
     ["Name", escapeHtml(booking.fullName)],
     ["Phone", escapeHtml(booking.phone)],
+    ["Email", escapeHtml(booking.email ?? "—")],
     ["Service", escapeHtml(booking.serviceType)],
-    ["Passengers", escapeHtml(booking.passengers ?? "—")],
+    [vehicleLabel(booking.passengers), escapeHtml(booking.passengers ?? "—")],
     ["Travel Date", escapeHtml(booking.travelDate ?? "—")],
     ["Message", escapeHtml(booking.message ?? "—").replace(/\r?\n/g, "<br/>")],
   ];
@@ -87,6 +92,8 @@ export async function sendBookingNotificationEmail(booking: BookingNotification)
   await transport.sendMail({
     from: `Saudia Cabs <${user}>`,
     to,
+    // "Reply" in the inbox answers the customer directly.
+    ...(booking.email ? { replyTo: booking.email } : {}),
     subject: `New Booking Request from ${clean(booking.fullName, 80)}`,
     html,
   });
@@ -150,7 +157,7 @@ export async function sendBookingConfirmedEmail({ to, fullName, serviceType, tra
     <table cellpadding="6" style="border-collapse:collapse">
       <tr><td style="font-weight:600;${cell}">Service</td><td style="${cell}">${escapeHtml(serviceType)}</td></tr>
       <tr><td style="font-weight:600;${cell}">Travel Date</td><td style="${cell}">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
-      <tr><td style="font-weight:600;${cell}">Passengers</td><td style="${cell}">${escapeHtml(passengers ?? "—")}</td></tr>
+      <tr><td style="font-weight:600;${cell}">${vehicleLabel(passengers)}</td><td style="${cell}">${escapeHtml(passengers ?? "—")}</td></tr>
     </table>
     <p>We will message you the driver and vehicle details on WhatsApp before your trip. You can also reach us anytime at +966 59 894 7503.</p>
     <p>— Saudia Cabs</p>
