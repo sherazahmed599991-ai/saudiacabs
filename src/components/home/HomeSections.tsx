@@ -58,10 +58,11 @@ export function ExploreLocations() {
     <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
       <div className="container">
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <h2 style={{ marginBottom: "14px" }}>Mainly Umrah — and Taxi Service All Over Saudi Arabia</h2>
+          <h2 style={{ marginBottom: "14px" }}>Taxi Service All Over Saudi Arabia – Umrah &amp; Ziyarat Specialists</h2>
           <p style={{ fontSize: "17px", maxWidth: "700px", margin: "0 auto" }}>
-            Umrah and Ziyarat transport in Makkah, Madinah and Jeddah is what we do most. We also drive pilgrims,
-            tourists, business travelers and locals to other cities across the Kingdom, available 24/7.
+            We provide reliable, comfortable, and professional taxi services across the Kingdom of Saudi Arabia. Whether you
+            need transportation between cities, airport transfers, business trips, sightseeing, or local travel, we&apos;re
+            available 24/7 to serve you.
           </p>
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
