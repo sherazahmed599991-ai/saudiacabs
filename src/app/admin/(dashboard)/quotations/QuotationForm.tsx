@@ -14,6 +14,7 @@ export default function QuotationForm({
   defaultValues?: {
     customerName?: string;
     customerPhone?: string;
+    customerEmail?: string;
     serviceDescription?: string;
     bookingRequestId?: string;
   };
@@ -27,7 +28,7 @@ export default function QuotationForm({
       )}
       <TextField label="Customer Name" name="customerName" defaultValue={defaultValues?.customerName} required />
       <TextField label="Phone / WhatsApp" name="customerPhone" defaultValue={defaultValues?.customerPhone} required />
-      <TextField label="Email" name="customerEmail" type="email" required />
+      <TextField label="Email" name="customerEmail" defaultValue={defaultValues?.customerEmail} type="email" required />
       <TextAreaField
         label="Service Description"
         name="serviceDescription"

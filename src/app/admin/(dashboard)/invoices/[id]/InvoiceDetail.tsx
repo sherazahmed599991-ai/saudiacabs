@@ -67,7 +67,7 @@ export default function InvoiceDetail({ invoice }: { invoice: Invoice }) {
   return (
     <div className="mb-6 rounded-lg border border-border bg-white p-6">
       <div className="mb-6 flex items-start justify-between">
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid min-w-0 gap-6 break-words sm:grid-cols-2">
           <div>
             <div className="mb-1 text-xs uppercase text-muted">Customer</div>
             <div className="font-medium text-foreground">{invoice.customer_name}</div>
@@ -81,12 +81,15 @@ export default function InvoiceDetail({ invoice }: { invoice: Invoice }) {
             </div>
           )}
         </div>
-        <button onClick={() => setEditing(true)} className="flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground">
-          <Pencil size={14} /> Edit
-        </button>
+        {(invoice.status === "draft" || invoice.status === "sent") && (
+          <button onClick={() => setEditing(true)} className="flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground">
+            <Pencil size={14} /> Edit
+          </button>
+        )}
       </div>
 
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[420px] text-sm">
         <thead>
           <tr className="border-b border-border text-left text-xs uppercase text-muted">
             <th className="py-2 font-medium">Description</th>
@@ -106,6 +109,7 @@ export default function InvoiceDetail({ invoice }: { invoice: Invoice }) {
           ))}
         </tbody>
       </table>
+      </div>
 
       <div className="mt-4 flex justify-end text-lg font-bold text-foreground">Total: {formatSAR(invoice.total)}</div>
     </div>

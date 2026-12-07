@@ -14,7 +14,7 @@ const links = [
 ];
 
 export default function AdminNav({ newLeads = 0 }: { newLeads?: number }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1"); // trailingSlash is on
 
   return (
     <nav aria-label="Admin" className="flex gap-1 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0">

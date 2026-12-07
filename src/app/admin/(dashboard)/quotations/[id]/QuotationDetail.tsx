@@ -62,7 +62,7 @@ export default function QuotationDetail({ quotation }: { quotation: Quotation })
   return (
     <div className="mb-6 rounded-lg border border-border bg-white p-6">
       <div className="mb-6 flex items-start justify-between">
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid min-w-0 gap-6 break-words sm:grid-cols-2">
           <div>
             <div className="mb-1 text-xs uppercase text-muted">Customer</div>
             <div className="font-medium text-foreground">{quotation.customer_name}</div>

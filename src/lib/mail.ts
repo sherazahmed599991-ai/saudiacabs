@@ -1,5 +1,6 @@
 
 import { clean, escapeHtml } from "@/lib/validation";
+import { vehicleLabel } from "@/lib/format";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 
@@ -53,12 +54,6 @@ async function sendEmail(payload: EmailPayload) {
 
   return response.json();
 }
-
-// Older leads may contain a passenger count rather than a vehicle type.
-const vehicleLabel = (value: string | null) =>
-  value && /^\d+(\s*[-–+]\s*\d*)?$/.test(value.trim())
-    ? "Passengers"
-    : "Vehicle";
 
 type BookingNotification = {
   fullName: string;

@@ -6,11 +6,18 @@ import ErrorBanner from "@/components/admin/ErrorBanner";
 import SubmitButton from "@/components/admin/SubmitButton";
 import type { BookingRequest } from "@/lib/types";
 import { MessageCircle, Mail } from "lucide-react";
-import { resendConfirmation } from "./actions";
+import { markCompleted, resendConfirmation } from "./actions";
+import Link from "next/link";
+import StatusBadge from "@/components/admin/StatusBadge";
+import { formatDate, todayInRiyadh, vehicleLabel, waNumber } from "@/lib/format";
 
 export const metadata = { title: "Booking Confirmations — Admin", robots: { index: false, follow: false } };
 
-const STATUSES = ["booked", "completed"] as const;
+const VIEWS = [
+  { key: "upcoming", label: "Upcoming" },
+  { key: "past", label: "Past, not closed" },
+  { key: "completed", label: "Completed" },
+] as const;
 
 function whatsappHref(b: BookingRequest) {
   const lines = [
@@ -18,20 +25,21 @@ function whatsappHref(b: BookingRequest) {
     `Your Saudia Cabs booking is confirmed.`,
     `Service: ${b.service_type}`,
     `Travel date: ${b.travel_date ?? "to be confirmed"}`,
-    b.passengers ? `Passengers: ${b.passengers}` : "",
+    b.passengers ? `${vehicleLabel(b.passengers)}: ${b.passengers}` : "",
     `We will send the driver and vehicle details before your trip.`,
   ].filter(Boolean);
-  return `https://wa.me/${b.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `https://wa.me/${waNumber(b.phone)}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export default async function ConfirmationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string; error?: string; notice?: string }>;
+  searchParams: Promise<{ q?: string; view?: string; page?: string; error?: string; notice?: string }>;
 }) {
-  const { q: rawQ, status: rawStatus, page: rawPage, error: actionError, notice } = await searchParams;
+  const { q: rawQ, view: rawView, page: rawPage, error: actionError, notice } = await searchParams;
   const q = safeSearchTerm(rawQ);
-  const status = oneOf(rawStatus ?? "", STATUSES);
+  const view = oneOf(rawView ?? "", VIEWS.map((v) => v.key)) ?? "upcoming";
+  const today = todayInRiyadh();
   const page = parsePage(rawPage);
   const [from, to] = pageRange(page);
 
@@ -39,49 +47,61 @@ export default async function ConfirmationsPage({
   let query = supabase
     .from("booking_requests")
     .select("*", { count: "exact" })
-    .in("status", status ? [status] : [...STATUSES])
-    .order("travel_date", { ascending: true, nullsFirst: false })
+    .eq("status", view === "completed" ? "completed" : "booked")
+    // Next trip first; history newest first.
+    .order("travel_date", { ascending: view === "upcoming", nullsFirst: false })
     .order("created_at", { ascending: false });
+  if (view === "past") query = query.lt("travel_date", today);
+  if (view === "upcoming") query = query.or(`travel_date.gte.${today},travel_date.is.null`);
   if (q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%`);
 
-  const { data, count } = await query.range(from, to);
+  const { data, count, error: queryError } = await query.range(from, to);
   const total = count ?? 0;
   const bookings = (data ?? []) as BookingRequest[];
 
   return (
     <div>
-      <ErrorBanner message={actionError} notice={notice} />
+      <ErrorBanner message={actionError ?? (queryError ? "Could not load bookings. Reload to try again." : undefined)} notice={notice} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">
           Booking Confirmations <span className="text-base font-normal text-muted">({total})</span>
         </h1>
-        <p className="text-sm text-muted">Confirmed trips, soonest first. Confirm new requests from the Leads page.</p>
+        <p className="text-sm text-muted">Confirm new requests from the Leads page. Mark trips completed once they are done.</p>
+      </div>
+
+      <div className="mb-4 flex flex-wrap gap-2">
+        {VIEWS.map((v) => (
+          <Link
+            key={v.key}
+            href={`/admin/confirmations/?view=${v.key}`}
+            aria-current={view === v.key ? "page" : undefined}
+            className={`rounded-full border px-3 py-1 text-xs font-medium ${
+              view === v.key ? "border-primary bg-primary/10 text-primary-dark" : "border-border bg-white text-muted hover:bg-surface"
+            }`}
+          >
+            {v.label}
+          </Link>
+        ))}
       </div>
 
       <form className="mb-4 flex flex-wrap gap-3">
+        <input type="hidden" name="view" value={view} />
         <input
           type="text"
           name="q"
+          aria-label="Search name or phone"
           defaultValue={q}
           placeholder="Search name or phone..."
           className="w-64 rounded-md border border-border px-3 py-2 text-sm outline-none focus:border-primary"
         />
-        <select name="status" defaultValue={status ?? ""} className="rounded-md border border-border px-3 py-2 text-sm text-foreground">
-          <option value="">Booked and completed</option>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
         <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white">
-          Filter
+          Search
         </button>
       </form>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-white">
         {bookings.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-muted">No confirmed bookings yet.</p>
+          <p className="px-5 py-8 text-center text-sm text-muted">No trips in this view.</p>
         ) : (
           <table className="w-full min-w-[720px] text-sm">
             <thead>
@@ -89,7 +109,7 @@ export default async function ConfirmationsPage({
                 <th className="px-5 py-3 font-medium">Customer</th>
                 <th className="px-5 py-3 font-medium">Service</th>
                 <th className="px-5 py-3 font-medium">Travel Date</th>
-                <th className="px-5 py-3 font-medium">Passengers</th>
+                <th className="px-5 py-3 font-medium">Vehicle</th>
                 <th className="px-5 py-3 font-medium">Status</th>
                 <th className="px-5 py-3 font-medium"></th>
               </tr>
@@ -103,16 +123,10 @@ export default async function ConfirmationsPage({
                     <div className="text-xs text-muted">{b.email ?? "No email"}</div>
                   </td>
                   <td className="px-5 py-3 text-muted">{b.service_type}</td>
-                  <td className="px-5 py-3 text-muted">{b.travel_date ?? "—"}</td>
+                  <td className="px-5 py-3 text-muted">{b.travel_date ? formatDate(b.travel_date) : "—"}</td>
                   <td className="px-5 py-3 text-muted">{b.passengers ?? "—"}</td>
                   <td className="px-5 py-3">
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                        b.status === "completed" ? "bg-surface text-muted" : "bg-green-50 text-green-700"
-                      }`}
-                    >
-                      {b.status}
-                    </span>
+                    <StatusBadge status={b.status} />
                   </td>
                   <td className="px-5 py-3">
                     <div className="flex items-center justify-end gap-3">
@@ -124,6 +138,13 @@ export default async function ConfirmationsPage({
                       >
                         <MessageCircle size={14} /> WhatsApp
                       </a>
+                      {b.status === "booked" && (
+                        <form action={markCompleted.bind(null, b.id)}>
+                          <SubmitButton pendingText="Saving..." className="text-xs font-medium text-green-700 disabled:opacity-60">
+                            Mark completed
+                          </SubmitButton>
+                        </form>
+                      )}
                       {b.email && (
                         <form action={resendConfirmation.bind(null, b.id)}>
                           <SubmitButton
@@ -143,7 +164,7 @@ export default async function ConfirmationsPage({
         )}
       </div>
 
-      <Pagination page={page} total={total} basePath="/admin/confirmations/" params={{ q, status: status ?? undefined }} />
+      <Pagination page={page} total={total} basePath="/admin/confirmations/" params={{ q, view }} />
     </div>
   );
 }

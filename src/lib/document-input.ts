@@ -50,6 +50,21 @@ export function parseLineItems(raw: FormDataEntryValue | null): LineItem[] {
   }
 }
 
+/**
+ * True when a filled-in row did not survive validation. Saving anyway would
+ * silently drop it and change the total the customer is billed.
+ */
+export function hasRejectedLines(raw: FormDataEntryValue | null, accepted: LineItem[]): boolean {
+  try {
+    const rows = JSON.parse(String(raw)) as { description?: string; unitPrice?: string }[];
+    const text = (v: unknown) => String(v ?? "").trim();
+    const filled = rows.filter((r) => text(r?.description) || text(r?.unitPrice));
+    return filled.length !== accepted.length || filled.some((r) => !text(r.unitPrice));
+  } catch {
+    return true;
+  }
+}
+
 export function sumLineItems(items: LineItem[]): number {
   return Math.round(items.reduce((sum, i) => sum + i.quantity * i.unit_price, 0) * 100) / 100;
 }

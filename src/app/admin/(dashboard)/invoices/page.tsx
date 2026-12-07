@@ -3,20 +3,21 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeSearchTerm } from "@/lib/validation";
 import { parsePage, pageRange } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 import StatusBadge from "@/components/admin/StatusBadge";
 import type { Invoice } from "@/lib/types";
-import { formatSAR, formatDate, isOverdue } from "@/lib/format";
+import { formatSAR, formatDate, isOverdue, todayInRiyadh } from "@/lib/format";
 
 export const metadata = { title: "Invoices — Admin", robots: { index: false, follow: false } };
 
-const statuses = ["draft", "sent", "paid", "cancelled"];
+const statuses = ["draft", "sent", "overdue", "paid", "cancelled"];
 
 export default async function InvoicesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string; error?: string }>;
 }) {
-  const { q: rawQ, status, page: rawPage } = await searchParams;
+  const { q: rawQ, status, page: rawPage, error: actionError } = await searchParams;
   const q = safeSearchTerm(rawQ);
   const page = parsePage(rawPage);
   const [from, to] = pageRange(page);
@@ -25,14 +26,16 @@ export default async function InvoicesPage({
   let query = supabase.from("invoices").select("*", { count: "exact" }).order("created_at", { ascending: false });
 
   if (q) query = query.or(`customer_name.ilike.%${q}%,number.ilike.%${q}%`);
-  if (status) query = query.eq("status", status);
+  if (status === "overdue") query = query.eq("status", "sent").lt("due_date", todayInRiyadh());
+  else if (status) query = query.eq("status", status);
 
-  const { data, count } = await query.range(from, to);
+  const { data, count, error: queryError } = await query.range(from, to);
   const total = count ?? 0;
   const invoices = (data ?? []) as Invoice[];
 
   return (
     <div>
+      <ErrorBanner message={actionError ?? (queryError ? "Could not load this list. Reload the page to try again." : undefined)} />
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-foreground">Invoices</h1>
         <Link href="/admin/invoices/new" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white">

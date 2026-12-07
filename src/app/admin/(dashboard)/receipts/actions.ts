@@ -3,11 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { failTo } from "@/lib/action-error";
+import { failTo, noticeTo } from "@/lib/action-error";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import { sendReceiptEmail } from "@/lib/mail";
 import { PAYMENT_METHODS, isUuid, oneOf, parseAmount } from "@/lib/validation";
 import type { ReceiptWithInvoice } from "@/lib/types";
+import { formatDate, humanize } from "@/lib/format";
 
 export type ReceiptEditState = { status: "idle" | "success" | "error"; message: string };
 
@@ -31,14 +32,14 @@ export async function sendReceipt(id: string) {
   const pdf = await renderDocumentPDF({
     kind: "Receipt",
     number: receipt.number,
-    date: new Date(receipt.paid_at).toLocaleDateString(),
+    date: formatDate(receipt.paid_at),
     customer: { name: invoice.customer_name, phone: invoice.customer_phone, email: invoice.customer_email },
     lineItems: [
       { description: `Payment for Invoice ${invoice.number}`, quantity: 1, unitPrice: receipt.amount_paid },
     ],
     total: receipt.amount_paid,
     extraFields: [
-      { label: "Payment Method", value: receipt.payment_method },
+      { label: "Payment Method", value: humanize(receipt.payment_method) },
       { label: "Invoice", value: invoice.number },
     ],
   });
@@ -53,9 +54,10 @@ export async function sendReceipt(id: string) {
     console.error("Receipt email failed:", err);
     sendFailed = true;
   }
-  if (sendFailed) failTo(back, "The email could not be sent. Check the SMTP settings and try again.");
+  if (sendFailed) failTo(back, "The email could not be sent. Check the Resend settings and try again.");
 
   revalidatePath(`/admin/receipts/${id}`);
+  noticeTo(back, `Receipt emailed to ${invoice.customer_email}.`);
 }
 
 export async function updateReceipt(
@@ -68,7 +70,8 @@ export async function updateReceipt(
   const amountPaid = parseAmount(formData.get("amountPaid"));
   const paymentMethod = oneOf(String(formData.get("paymentMethod") ?? ""), PAYMENT_METHODS);
   const paidAtRaw = String(formData.get("paidAt") ?? "").trim();
-  const paidAtMs = Date.parse(paidAtRaw);
+  // The date field means a Saudi calendar day; noon keeps it on that day.
+  const paidAtMs = /^\d{4}-\d{2}-\d{2}$/.test(paidAtRaw) ? Date.parse(`${paidAtRaw}T12:00:00+03:00`) : NaN;
 
   if (!isUuid(id)) return { status: "error", message: "Invalid receipt." };
   if (!amountPaid || !paymentMethod || !paidAtRaw || Number.isNaN(paidAtMs)) {

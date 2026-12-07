@@ -13,10 +13,10 @@ export default async function InvoiceDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
   const { id } = await params;
-  const { error: actionError } = await searchParams;
+  const { error: actionError, notice } = await searchParams;
   const supabase = await createSupabaseServerClient();
   const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).single();
 
@@ -26,7 +26,7 @@ export default async function InvoiceDetailPage({
 
   return (
     <div>
-      <ErrorBanner message={actionError} />
+      <ErrorBanner message={actionError} notice={notice} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">{inv.number}</h1>
         <p className="text-sm text-muted">Created {formatDate(inv.created_at)}</p>

@@ -7,6 +7,7 @@ import { updateBookingStatus, updateBooking, deleteBooking, confirmBooking } fro
 import type { BookingEditState } from "./actions";
 import SubmitButton from "@/components/admin/SubmitButton";
 import type { BookingRequest } from "@/lib/types";
+import { waNumber } from "@/lib/format";
 
 const statuses = ["new", "contacted", "quoted", "booked", "completed", "cancelled"];
 const initialEditState: BookingEditState = { status: "idle", message: "" };
@@ -17,6 +18,8 @@ function StatusSelect({ id, status }: { id: string; status: string }) {
   return (
     <form action={updateWithId}>
       <select
+        key={status}
+        aria-label="Booking status"
         name="status"
         defaultValue={status}
         onChange={(e) => e.currentTarget.form?.requestSubmit()}
@@ -45,7 +48,7 @@ export default function BookingRow({ booking, waitingDays = 0 }: { booking: Book
   }
 
   const waText = encodeURIComponent(`Assalamu Alaikum ${booking.full_name}, this is Saudia Cabs regarding your ${booking.service_type} request.`);
-  const waHref = `https://wa.me/${booking.phone.replace(/[^0-9]/g, "")}?text=${waText}`;
+  const waHref = `https://wa.me/${waNumber(booking.phone)}?text=${waText}`;
   const telHref = `tel:${booking.phone}`;
 
   async function handleDelete() {

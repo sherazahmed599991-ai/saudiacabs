@@ -23,7 +23,12 @@ export default function QuotationActions({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <form action={sendWithId}>
+      <form
+        action={sendWithId}
+        onSubmit={(e) => {
+          if (!confirm("Email this quotation to the customer?")) e.preventDefault();
+        }}
+      >
         <SubmitButton
           pendingText="Sending..."
           className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
@@ -63,6 +68,8 @@ export default function QuotationActions({
 
       <form action={updateStatusWithId}>
         <select
+          key={status}
+          aria-label="Quotation status"
           name="status"
           defaultValue={status}
           onChange={(e) => e.currentTarget.form?.requestSubmit()}

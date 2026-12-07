@@ -1,6 +1,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { BookingRequest } from "@/lib/types";
 import QuotationForm from "../QuotationForm";
+import { formatDate } from "@/lib/format";
 
 export const metadata = { title: "New Quotation — Admin", robots: { index: false, follow: false } };
 
@@ -27,7 +28,10 @@ export default async function NewQuotationPage({
             ? {
                 customerName: booking.full_name,
                 customerPhone: booking.phone,
-                serviceDescription: booking.service_type,
+                customerEmail: booking.email ?? "",
+                serviceDescription: [booking.service_type, booking.passengers, booking.travel_date && `travel date ${formatDate(booking.travel_date)}`]
+                  .filter(Boolean)
+                  .join(", "),
                 bookingRequestId: booking.id,
               }
             : undefined

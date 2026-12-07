@@ -2,6 +2,7 @@
 
 import { sendInvoice, markInvoicePaid, updateInvoiceStatus, deleteInvoice, duplicateInvoice } from "../actions";
 import SubmitButton from "@/components/admin/SubmitButton";
+import { humanize } from "@/lib/format";
 import type { InvoiceStatus, PaymentMethod } from "@/lib/types";
 
 const editableStatuses: InvoiceStatus[] = ["draft", "sent", "cancelled"];
@@ -16,7 +17,13 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <form action={sendWithId}>
+      {status !== "cancelled" && (
+      <form
+        action={sendWithId}
+        onSubmit={(e) => {
+          if (!confirm("Email this invoice to the customer?")) e.preventDefault();
+        }}
+      >
         <SubmitButton
           pendingText="Sending..."
           className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
@@ -24,6 +31,7 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
           Send Email
         </SubmitButton>
       </form>
+      )}
 
       <a
         href={`/admin/invoices/${id}/pdf`}
@@ -38,15 +46,23 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
         <span className="rounded-full bg-green-50 px-3 py-1.5 text-sm font-semibold text-green-700">✓ Paid</span>
       ) : (
         <>
-          <form action={markPaidWithId} className="flex items-center gap-2">
+          {status !== "cancelled" && (
+          <form
+            action={markPaidWithId}
+            onSubmit={(e) => {
+              if (!confirm("Mark this invoice as paid and create a receipt?")) e.preventDefault();
+            }}
+            className="flex items-center gap-2"
+          >
             <select
+              aria-label="Payment method"
               name="paymentMethod"
               defaultValue="cash"
               className="rounded-md border border-border px-2 py-2 text-sm text-foreground"
             >
               {paymentMethods.map((m) => (
                 <option key={m} value={m}>
-                  {m}
+                  {humanize(m)}
                 </option>
               ))}
             </select>
@@ -57,9 +73,12 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
               Mark as Paid
             </SubmitButton>
           </form>
+          )}
 
           <form action={updateStatusWithId}>
             <select
+              key={status}
+              aria-label="Invoice status"
               name="status"
               defaultValue={status}
               onChange={(e) => e.currentTarget.form?.requestSubmit()}
@@ -84,14 +103,11 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
         </SubmitButton>
       </form>
 
+      {status !== "paid" && (
       <form
         action={deleteWithId}
         onSubmit={(e) => {
-          const msg =
-            status === "paid"
-              ? "This invoice is paid and has a receipt — deleting it will also delete that receipt. Continue?"
-              : "Delete this invoice? This cannot be undone.";
-          if (!confirm(msg)) e.preventDefault();
+          if (!confirm("Delete this invoice? This cannot be undone.")) e.preventDefault();
         }}
       >
         <SubmitButton
@@ -101,6 +117,7 @@ export default function InvoiceActions({ id, status }: { id: string; status: Inv
           Delete
         </SubmitButton>
       </form>
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { updateReceipt } from "../actions";
 import type { ReceiptEditState } from "../actions";
 import { TextField } from "@/components/admin/FormField";
 import SubmitButton from "@/components/admin/SubmitButton";
-import { formatSAR, formatDate } from "@/lib/format";
+import { formatSAR, formatDate, humanize, riyadhDate } from "@/lib/format";
 import type { ReceiptWithInvoice, PaymentMethod } from "@/lib/types";
 
 const initialState: ReceiptEditState = { status: "idle", message: "" };
@@ -37,12 +37,12 @@ export default function ReceiptDetail({ receipt }: { receipt: ReceiptWithInvoice
             >
               {paymentMethods.map((m) => (
                 <option key={m} value={m}>
-                  {m}
+                  {humanize(m)}
                 </option>
               ))}
             </select>
           </div>
-          <TextField label="Paid At" name="paidAt" type="date" defaultValue={receipt.paid_at.slice(0, 10)} required />
+          <TextField label="Paid At" name="paidAt" type="date" defaultValue={riyadhDate(receipt.paid_at)} required />
 
           {state.status === "error" && (
             <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -73,7 +73,7 @@ export default function ReceiptDetail({ receipt }: { receipt: ReceiptWithInvoice
   return (
     <div className="mb-6 rounded-lg border border-border bg-white p-6">
       <div className="mb-6 flex items-start justify-between">
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid min-w-0 gap-6 break-words sm:grid-cols-2">
           <div>
             <div className="mb-1 text-xs uppercase text-muted">Customer</div>
             <div className="font-medium text-foreground">{receipt.invoice.customer_name}</div>
@@ -90,14 +90,14 @@ export default function ReceiptDetail({ receipt }: { receipt: ReceiptWithInvoice
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid gap-6 sm:grid-cols-3">
         <div>
           <div className="mb-1 text-xs uppercase text-muted">Invoice</div>
           <div className="text-sm text-foreground">{receipt.invoice.number}</div>
         </div>
         <div>
           <div className="mb-1 text-xs uppercase text-muted">Payment Method</div>
-          <div className="text-sm text-foreground">{receipt.payment_method}</div>
+          <div className="text-sm text-foreground">{humanize(receipt.payment_method)}</div>
         </div>
         <div>
           <div className="mb-1 text-xs uppercase text-muted">Paid At</div>

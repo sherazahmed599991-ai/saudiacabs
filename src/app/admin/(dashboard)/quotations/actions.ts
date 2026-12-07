@@ -3,12 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { failTo, QUOTATION_TRANSITIONS } from "@/lib/action-error";
+import { failTo, noticeTo, QUOTATION_TRANSITIONS } from "@/lib/action-error";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import { sendQuotationEmail } from "@/lib/mail";
 import { parseCustomer, parseOptionalUuid } from "@/lib/document-input";
 import { QUOTATION_STATUSES, clean, isUuid, oneOf, parseAmount } from "@/lib/validation";
 import type { Quotation } from "@/lib/types";
+import { formatDate } from "@/lib/format";
 
 export type QuotationFormState = { status: "idle" | "success" | "error"; message: string };
 
@@ -95,7 +96,7 @@ export async function sendQuotation(id: string) {
   const pdf = await renderDocumentPDF({
     kind: "Quotation",
     number: quotation.number,
-    date: new Date(quotation.created_at).toLocaleDateString(),
+    date: formatDate(quotation.created_at),
     status: "sent",
     customer: { name: quotation.customer_name, phone: quotation.customer_phone, email: quotation.customer_email },
     lineItems: [{ description: quotation.service_description, quantity: 1, unitPrice: quotation.amount }],
@@ -113,16 +114,20 @@ export async function sendQuotation(id: string) {
     console.error("Quotation email failed:", err);
     sendFailed = true;
   }
-  if (sendFailed) failTo(back, "The email could not be sent. Check the SMTP settings and try again.");
+  if (sendFailed) failTo(back, "The email could not be sent. Check the Resend settings and try again.");
 
-  const { error } = await supabase
-    .from("quotations")
-    .update({ status: "sent" })
-    .eq("id", id);
+  // Re-sending must not downgrade an accepted or declined quotation.
+  const { error } = await supabase.from("quotations").update({ status: "sent" }).eq("id", id).in("status", ["draft", "expired"]);
   if (error) console.error("Quotation emailed but status update failed:", error.message);
+
+  if (quotation.booking_request_id) {
+    await supabase.from("booking_requests").update({ status: "quoted" }).eq("id", quotation.booking_request_id).in("status", ["new", "contacted"]);
+    revalidatePath("/admin/leads");
+  }
 
   revalidatePath(`/admin/quotations/${id}`);
   revalidatePath("/admin/quotations");
+  noticeTo(back, `Quotation emailed to ${quotation.customer_email}.`);
 }
 
 export async function updateQuotation(
@@ -207,6 +212,9 @@ export async function convertQuotationToInvoice(id: string) {
 
   const { data: quotation } = await supabase.from("quotations").select("*").eq("id", id).single<Quotation>();
   if (!quotation) failTo("/admin/quotations", "Quotation not found.");
+
+  const { data: existing } = await supabase.from("invoices").select("id").eq("quotation_id", id).neq("status", "cancelled").limit(1);
+  if (existing?.length) redirect(`/admin/invoices/${existing[0].id}`);
 
   const { data: invoice, error } = await supabase
     .from("invoices")

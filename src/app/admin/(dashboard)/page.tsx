@@ -2,9 +2,10 @@ import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { BookingRequest, Quotation, Invoice } from "@/lib/types";
-import { formatSAR, formatDate, todayInRiyadh } from "@/lib/format";
+import { formatSAR, formatDate, todayInRiyadh, riyadhDate, waNumber } from "@/lib/format";
 import StatusBadge from "@/components/admin/StatusBadge";
 import SetupCheck from "@/components/admin/SetupCheck";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 
 export const metadata = { title: "Admin Dashboard", robots: { index: false, follow: false } };
 
@@ -21,20 +22,21 @@ async function getDashboardData() {
     newLeads,
     staleLeads,
     openQuotations,
-    unpaidInvoices,
+    draftInvoices,
     sentInvoices,
     monthReceipts,
     recentBookings,
     upcoming,
     recentQuotations,
     recentInvoices,
+    pastOpenTrips,
   ] = await Promise.all([
     supabase.from("booking_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
     supabase.from("booking_requests").select("id", { count: "exact", head: true }).eq("status", "new").lt("created_at", dayAgo),
     supabase.from("quotations").select("id", { count: "exact", head: true }).in("status", ["draft", "sent"]),
-    supabase.from("invoices").select("id", { count: "exact", head: true }).in("status", ["draft", "sent"]),
+    supabase.from("invoices").select("id", { count: "exact", head: true }).eq("status", "draft"),
     supabase.from("invoices").select("total, due_date").eq("status", "sent").limit(MAX_ROWS),
-    supabase.from("receipts").select("amount_paid").gte("paid_at", monthStart).limit(MAX_ROWS),
+    supabase.from("receipts").select("amount_paid").gte("paid_at", `${monthStart}T00:00:00+03:00`).limit(MAX_ROWS),
     supabase
       .from("booking_requests")
       .select("id, full_name, phone, service_type, status, created_at")
@@ -49,7 +51,10 @@ async function getDashboardData() {
       .limit(8),
     supabase.from("quotations").select("*").order("created_at", { ascending: false }).limit(5),
     supabase.from("invoices").select("*").order("created_at", { ascending: false }).limit(5),
+    supabase.from("booking_requests").select("id", { count: "exact", head: true }).eq("status", "booked").lt("travel_date", today),
   ]);
+
+  const failed = [newLeads, staleLeads, openQuotations, draftInvoices, sentInvoices, monthReceipts, recentBookings, upcoming, recentQuotations, recentInvoices, pastOpenTrips].some((r) => r.error);
 
   const sent = (sentInvoices.data ?? []) as { total: number; due_date: string | null }[];
   const awaitingAmount = sent.reduce((sum, i) => sum + Number(i.total), 0);
@@ -64,7 +69,12 @@ async function getDashboardData() {
     newLeads: newLeads.count ?? 0,
     staleLeads: staleLeads.count ?? 0,
     openQuotations: openQuotations.count ?? 0,
-    unpaidInvoices: unpaidInvoices.count ?? 0,
+    failed,
+    today,
+    tomorrow: riyadhDate(Date.now() + 24 * 60 * 60 * 1000),
+    pastOpenTrips: pastOpenTrips.count ?? 0,
+    draftInvoices: draftInvoices.count ?? 0,
+    unpaidInvoices: sent.length,
     awaitingAmount,
     overdueCount: overdue.length,
     overdueAmount,
@@ -108,12 +118,12 @@ export default async function AdminDashboardPage() {
   const stats = [
     { label: "New Booking Requests", value: String(d.newLeads), href: "/admin/leads?status=new", tone: "text-primary" },
     { label: "Open Quotations", value: String(d.openQuotations), href: "/admin/quotations", tone: "text-primary" },
-    { label: "Unpaid Invoices", value: String(d.unpaidInvoices), sub: `${formatSAR(d.awaitingAmount)} awaiting payment`, href: "/admin/invoices", tone: "text-primary" },
+    { label: "Unpaid Invoices", value: String(d.unpaidInvoices), sub: `${formatSAR(d.awaitingAmount)} awaiting payment${d.draftInvoices ? `, ${d.draftInvoices} still draft` : ""}`, href: "/admin/invoices?status=sent", tone: "text-primary" },
     {
       label: "Overdue Invoices",
       value: String(d.overdueCount),
       sub: d.overdueCount > 0 ? `${formatSAR(d.overdueAmount)} overdue` : "Nothing overdue",
-      href: "/admin/invoices?status=sent",
+      href: "/admin/invoices?status=overdue",
       tone: d.overdueCount > 0 ? "text-red-600" : "text-primary",
     },
     { label: `Collected in ${d.monthLabel}`, value: formatSAR(d.collectedThisMonth), href: "/admin/receipts", tone: "text-green-700" },
@@ -124,6 +134,17 @@ export default async function AdminDashboardPage() {
       <h1 className="mb-6 text-2xl font-bold text-foreground">Dashboard</h1>
 
       <SetupCheck />
+
+      <ErrorBanner message={d.failed ? "Some figures could not be loaded, so totals below may be incomplete. Reload to try again." : undefined} />
+
+      {d.pastOpenTrips > 0 && (
+        <Link href="/admin/confirmations?view=past" className="mb-3 flex items-center gap-3 rounded-lg border border-border bg-white px-5 py-3 text-sm text-foreground">
+          <AlertTriangle size={18} className="shrink-0 text-amber-600" />
+          <span>
+            <strong>{d.pastOpenTrips}</strong> past trip{d.pastOpenTrips === 1 ? " is" : "s are"} still marked booked. Mark {d.pastOpenTrips === 1 ? "it" : "them"} completed.
+          </span>
+        </Link>
+      )}
 
       {d.staleLeads > 0 && (
         <Link
@@ -152,12 +173,18 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <Panel title="Upcoming confirmed trips" href="/admin/leads?status=booked" empty={d.upcoming.length === 0 ? "No confirmed trips with a future travel date." : null}>
+      <Panel title="Upcoming confirmed trips" href="/admin/confirmations" empty={d.upcoming.length === 0 ? "No confirmed trips with a future travel date." : null}>
         {d.upcoming.map((t) => (
           <tr key={t.id} className="border-b border-border last:border-0">
-            <td className="px-5 py-3 font-medium text-foreground">{formatDate(t.travel_date)}</td>
+            <td className="px-5 py-3 font-medium text-foreground">
+              {t.travel_date === d.today ? <span className="text-red-600">Today</span> : t.travel_date === d.tomorrow ? <span className="text-amber-700">Tomorrow</span> : formatDate(t.travel_date)}
+            </td>
             <td className="px-5 py-3 text-foreground">{t.full_name}</td>
-            <td className="px-5 py-3 text-muted">{t.phone}</td>
+            <td className="px-5 py-3">
+              <a href={`https://wa.me/${waNumber(t.phone)}`} target="_blank" rel="noopener noreferrer" className="text-primary-dark underline">
+                {t.phone}
+              </a>
+            </td>
             <td className="px-5 py-3 text-muted">{t.service_type}</td>
             <td className="px-5 py-3 text-right text-muted">{t.passengers ?? "—"}</td>
           </tr>

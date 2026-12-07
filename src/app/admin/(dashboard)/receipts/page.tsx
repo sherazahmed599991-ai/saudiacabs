@@ -3,8 +3,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeSearchTerm } from "@/lib/validation";
 import { parsePage, pageRange } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 import type { ReceiptWithInvoice, PaymentMethod } from "@/lib/types";
-import { formatSAR, formatDate } from "@/lib/format";
+import { formatSAR, formatDate, humanize } from "@/lib/format";
 
 export const metadata = { title: "Receipts — Admin", robots: { index: false, follow: false } };
 
@@ -13,9 +14,9 @@ const paymentMethods: PaymentMethod[] = ["cash", "card", "bank_transfer", "other
 export default async function ReceiptsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; method?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; method?: string; page?: string; error?: string }>;
 }) {
-  const { q: rawQ, method, page: rawPage } = await searchParams;
+  const { q: rawQ, method, page: rawPage, error: actionError } = await searchParams;
   const q = safeSearchTerm(rawQ);
   const page = parsePage(rawPage);
   const [from, to] = pageRange(page);
@@ -40,12 +41,13 @@ export default async function ReceiptsPage({
   }
   if (method) query = query.eq("payment_method", method);
 
-  const { data, count } = await query.range(from, to);
+  const { data, count, error: queryError } = await query.range(from, to);
   const total = count ?? 0;
   const receipts = (data ?? []) as ReceiptWithInvoice[];
 
   return (
     <div>
+      <ErrorBanner message={actionError ?? (queryError ? "Could not load this list. Reload the page to try again." : undefined)} />
       <h1 className="mb-6 text-2xl font-bold text-foreground">Receipts</h1>
 
       <form className="mb-4 flex flex-wrap gap-3">
@@ -60,7 +62,7 @@ export default async function ReceiptsPage({
           <option value="">All payment methods</option>
           {paymentMethods.map((m) => (
             <option key={m} value={m}>
-              {m}
+              {humanize(m)}
             </option>
           ))}
         </select>
@@ -97,7 +99,7 @@ export default async function ReceiptsPage({
                   <td className="px-5 py-3 text-foreground">{r.invoice?.customer_name}</td>
                   <td className="px-5 py-3 text-muted">{r.invoice?.number}</td>
                   <td className="px-5 py-3 text-muted">{formatSAR(r.amount_paid)}</td>
-                  <td className="px-5 py-3 text-muted">{r.payment_method}</td>
+                  <td className="px-5 py-3 text-muted">{humanize(r.payment_method)}</td>
                   <td className="px-5 py-3 text-muted">{formatDate(r.paid_at)}</td>
                 </tr>
               ))}

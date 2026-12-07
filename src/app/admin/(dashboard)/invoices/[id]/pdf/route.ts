@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdmin } from "@/lib/auth";
 import { isUuid } from "@/lib/validation";
+import { formatDate } from "@/lib/format";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import type { Invoice } from "@/lib/types";
 
@@ -21,7 +22,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const pdf = await renderDocumentPDF({
     kind: "Invoice",
     number: inv.number,
-    date: new Date(inv.created_at).toLocaleDateString(),
+    date: formatDate(inv.created_at),
     status: inv.status,
     customer: { name: inv.customer_name, phone: inv.customer_phone, email: inv.customer_email },
     lineItems: inv.line_items.map((i) => ({ description: i.description, quantity: i.quantity, unitPrice: i.unit_price })),

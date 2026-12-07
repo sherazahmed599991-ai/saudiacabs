@@ -27,6 +27,7 @@ export default async function NewInvoicePage({
             ? {
                 customerName: booking.full_name,
                 customerPhone: booking.phone,
+                customerEmail: booking.email ?? "",
                 bookingRequestId: booking.id,
               }
             : undefined

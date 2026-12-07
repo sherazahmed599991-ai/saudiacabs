@@ -3,12 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { failTo, INVOICE_TRANSITIONS } from "@/lib/action-error";
+import { failTo, noticeTo, INVOICE_TRANSITIONS } from "@/lib/action-error";
 import { renderDocumentPDF } from "@/lib/pdf/render";
 import { sendInvoiceEmail } from "@/lib/mail";
-import { parseCustomer, parseLineItems, parseOptionalUuid, sumLineItems } from "@/lib/document-input";
+import { hasRejectedLines, parseCustomer, parseLineItems, parseOptionalUuid, sumLineItems } from "@/lib/document-input";
 import { INVOICE_STATUSES, PAYMENT_METHODS, clean, isUuid, oneOf } from "@/lib/validation";
 import type { Invoice } from "@/lib/types";
+import { formatDate } from "@/lib/format";
 
 export type InvoiceFormState = { status: "idle" | "success" | "error"; message: string };
 
@@ -37,6 +38,9 @@ export async function createInvoice(_prevState: InvoiceFormState, formData: Form
   }
   if (lineItems.length === 0) {
     return { status: "error", message: "Please add at least one valid line item." };
+  }
+  if (hasRejectedLines(formData.get("lineItems"), lineItems)) {
+    return { status: "error", message: "A line item is incomplete. Each needs a description, a quantity above 0 and a unit price." };
   }
 
   // Total is always computed server-side from the validated line items.
@@ -73,14 +77,15 @@ export async function sendInvoice(id: string) {
 
   const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).single<Invoice>();
   if (!invoice) failTo("/admin/invoices", "Invoice not found.");
+  if (invoice.status === "cancelled") failTo(back, "A cancelled invoice can't be emailed.");
 
   let sendFailed = false;
   try {
   const pdf = await renderDocumentPDF({
     kind: "Invoice",
     number: invoice.number,
-    date: new Date(invoice.created_at).toLocaleDateString(),
-    status: "sent",
+    date: formatDate(invoice.created_at),
+    status: invoice.status === "draft" ? "sent" : invoice.status,
     customer: { name: invoice.customer_name, phone: invoice.customer_phone, email: invoice.customer_email },
     lineItems: invoice.line_items.map((i) => ({
       description: i.description,
@@ -101,7 +106,7 @@ export async function sendInvoice(id: string) {
     console.error("Invoice email failed:", err);
     sendFailed = true;
   }
-  if (sendFailed) failTo(back, "The email could not be sent. Check the SMTP settings and try again.");
+  if (sendFailed) failTo(back, "The email could not be sent. Check the Resend settings and try again.");
 
   // Don't downgrade a paid/cancelled invoice back to "sent" just because it was re-emailed.
   if (invoice.status === "draft") {
@@ -114,6 +119,7 @@ export async function sendInvoice(id: string) {
 
   revalidatePath(`/admin/invoices/${id}`);
   revalidatePath("/admin/invoices");
+  noticeTo(back, `Invoice emailed to ${invoice.customer_email}.`);
 }
 
 export async function markInvoicePaid(id: string, formData: FormData) {
@@ -144,6 +150,7 @@ export async function markInvoicePaid(id: string, formData: FormData) {
   revalidatePath(`/admin/invoices/${id}`);
   revalidatePath("/admin/invoices");
   revalidatePath("/admin/receipts");
+  noticeTo(back, "Marked as paid. The receipt is in Receipts.");
 }
 
 export async function updateInvoiceStatus(id: string, formData: FormData) {
@@ -182,6 +189,9 @@ export async function updateInvoice(id: string, _prevState: InvoiceFormState, fo
   if (dueDate.error) return { status: "error", message: dueDate.error };
   if (lineItems.length === 0) {
     return { status: "error", message: "Please add at least one valid line item." };
+  }
+  if (hasRejectedLines(formData.get("lineItems"), lineItems)) {
+    return { status: "error", message: "A line item is incomplete. Each needs a description, a quantity above 0 and a unit price." };
   }
 
   const total = sumLineItems(lineItems);

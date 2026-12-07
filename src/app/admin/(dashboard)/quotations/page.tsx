@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeSearchTerm } from "@/lib/validation";
 import { parsePage, pageRange } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import ErrorBanner from "@/components/admin/ErrorBanner";
 import StatusBadge from "@/components/admin/StatusBadge";
 import type { Quotation } from "@/lib/types";
 import { formatSAR, formatDate } from "@/lib/format";
@@ -14,9 +15,9 @@ const statuses = ["draft", "sent", "accepted", "declined", "expired"];
 export default async function QuotationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; page?: string; error?: string }>;
 }) {
-  const { q: rawQ, status, page: rawPage } = await searchParams;
+  const { q: rawQ, status, page: rawPage, error: actionError } = await searchParams;
   const q = safeSearchTerm(rawQ);
   const page = parsePage(rawPage);
   const [from, to] = pageRange(page);
@@ -27,12 +28,13 @@ export default async function QuotationsPage({
   if (q) query = query.or(`customer_name.ilike.%${q}%,number.ilike.%${q}%`);
   if (status) query = query.eq("status", status);
 
-  const { data, count } = await query.range(from, to);
+  const { data, count, error: queryError } = await query.range(from, to);
   const total = count ?? 0;
   const quotations = (data ?? []) as Quotation[];
 
   return (
     <div>
+      <ErrorBanner message={actionError ?? (queryError ? "Could not load this list. Reload the page to try again." : undefined)} />
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-foreground">Quotations</h1>
         <Link href="/admin/quotations/new" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white">

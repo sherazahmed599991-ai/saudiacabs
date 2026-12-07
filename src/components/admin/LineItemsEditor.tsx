@@ -24,16 +24,19 @@ export default function LineItemsEditor({ rows, onChange }: { rows: LineItemRow[
       <label className="mb-1.5 block text-sm font-medium text-foreground">Line Items</label>
       <div className="space-y-2">
         {rows.map((row, i) => (
-          <div key={i} className="flex gap-2">
+          <div key={i} className="flex flex-wrap gap-2">
             <input
+              aria-label={`Line ${i + 1} description`}
               placeholder="Description"
               value={row.description}
               onChange={(e) => updateRow(i, "description", e.target.value)}
-              className={`flex-1 ${inputClass}`}
+              className={`min-w-[12rem] flex-1 ${inputClass}`}
             />
             <input
               type="number"
-              min="1"
+              min="0"
+              step="any"
+              aria-label={`Line ${i + 1} quantity`}
               placeholder="Qty"
               value={row.quantity}
               onChange={(e) => updateRow(i, "quantity", e.target.value)}
@@ -42,6 +45,8 @@ export default function LineItemsEditor({ rows, onChange }: { rows: LineItemRow[
             <input
               type="number"
               step="0.01"
+              min="0"
+              aria-label={`Line ${i + 1} unit price`}
               placeholder="Unit Price"
               value={row.unitPrice}
               onChange={(e) => updateRow(i, "unitPrice", e.target.value)}

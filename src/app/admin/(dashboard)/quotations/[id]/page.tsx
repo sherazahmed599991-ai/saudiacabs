@@ -13,15 +13,15 @@ export default async function QuotationDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
   const { id } = await params;
-  const { error: actionError } = await searchParams;
+  const { error: actionError, notice } = await searchParams;
   const supabase = await createSupabaseServerClient();
 
   const [{ data: quotation }, { count: invoiceCount }] = await Promise.all([
     supabase.from("quotations").select("*").eq("id", id).single(),
-    supabase.from("invoices").select("id", { count: "exact", head: true }).eq("quotation_id", id),
+    supabase.from("invoices").select("id", { count: "exact", head: true }).eq("quotation_id", id).neq("status", "cancelled"),
   ]);
 
   if (!quotation) notFound();
@@ -30,7 +30,7 @@ export default async function QuotationDetailPage({
 
   return (
     <div>
-      <ErrorBanner message={actionError} />
+      <ErrorBanner message={actionError} notice={notice} />
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">{q.number}</h1>
         <p className="text-sm text-muted">Created {formatDate(q.created_at)}</p>
