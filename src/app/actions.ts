@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { getSupabaseClient } from "@/lib/supabase";
 import { sendBookingNotificationEmail, sendBookingConfirmationEmail } from "@/lib/mail";
 import { checkRateLimitDurable, getClientIp } from "@/lib/rate-limit";
@@ -105,31 +106,33 @@ export async function submitBookingRequest(
     };
   }
 
-  // Booking is already saved in Supabase at this point — both emails
-  // below are best-effort, so a failure here must not fail the request.
-  try {
-    await sendBookingNotificationEmail({
-      fullName,
-      phone,
-      email: email || null,
-      passengers: passengers || null,
-      serviceType,
-      travelDate: travelDate || null,
-      message: message || null,
-    });
-  } catch (err) {
-    console.error("Booking notification email failed:", err);
-  }
-
-  // Cap confirmation mail per recipient so the form can't be used to spam a
-  // third party's inbox from many IPs.
-  if (email && (await checkRateLimitDurable(`booking-confirm:${email.toLowerCase()}`, 2, 24 * 60 * 60_000))) {
+  // Booking is already saved in Supabase at this point. The emails are sent after
+  // the visitor has their reply, so retries never slow the form or fail it.
+  after(async () => {
     try {
-      await sendBookingConfirmationEmail({ to: email, fullName, serviceType, travelDate: travelDate || null });
+      await sendBookingNotificationEmail({
+        fullName,
+        phone,
+        email: email || null,
+        passengers: passengers || null,
+        serviceType,
+        travelDate: travelDate || null,
+        message: message || null,
+      });
     } catch (err) {
-      console.error("Booking confirmation email failed:", err);
+      console.error("Booking notification email failed (the lead is saved in Admin Leads):", err);
     }
-  }
+
+    // Cap confirmation mail per recipient so the form can't be used to spam a
+    // third party's inbox from many IPs.
+    if (email && (await checkRateLimitDurable(`booking-confirm:${email.toLowerCase()}`, 2, 24 * 60 * 60_000))) {
+      try {
+        await sendBookingConfirmationEmail({ to: email, fullName, serviceType, travelDate: travelDate || null });
+      } catch (err) {
+        console.error("Booking confirmation email failed:", err);
+      }
+    }
+  });
 
   return {
     status: "success",

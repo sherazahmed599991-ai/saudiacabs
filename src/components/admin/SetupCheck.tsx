@@ -10,7 +10,9 @@ export default function SetupCheck() {
   const checks: { label: string; ok: boolean; fix: string }[] = [
     { label: "Admin login list (ADMIN_EMAILS)", ok: has("ADMIN_EMAILS"), fix: "Set ADMIN_EMAILS in Vercel to your admin email(s)." },
     { label: "Supabase connection", ok: has("NEXT_PUBLIC_SUPABASE_URL") && has("NEXT_PUBLIC_SUPABASE_ANON_KEY"), fix: "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY." },
-    { label: "New-booking alert emails", ok: has("RESEND_API_KEY") && has("BOOKING_FROM"), fix: "Set RESEND_API_KEY, BOOKING_FROM and BOOKING_NOTIFY_TO." },
+    { label: "New-booking alert emails", ok: has("RESEND_API_KEY") && has("BOOKING_FROM"), fix: "Set RESEND_API_KEY and BOOKING_FROM." },
+    // Mail for the site's own domain does not reach an ordinary inbox, so the alert needs an outside address.
+    { label: "Booking alert recipient (BOOKING_NOTIFY_TO)", ok: has("BOOKING_NOTIFY_TO") && !/@saudiacabs\.com/i.test(process.env.BOOKING_NOTIFY_TO!), fix: "Set BOOKING_NOTIFY_TO to an inbox you read, such as your Gmail address." },
     { label: "Customer emails (quotes, invoices, confirmations)", ok: has("RESEND_API_KEY") && has("INFO_FROM"), fix: "Set RESEND_API_KEY and INFO_FROM." },
     { label: "Daily keep-alive (CRON_SECRET)", ok: has("CRON_SECRET"), fix: "Set CRON_SECRET so the Supabase keep-alive job is allowed to run." },
   ];

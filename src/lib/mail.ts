@@ -1,5 +1,6 @@
 
-import { clean, escapeHtml } from "@/lib/validation";
+import { createHash } from "node:crypto";
+import { escapeHtml } from "@/lib/validation";
 import { vehicleLabel } from "@/lib/format";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
@@ -29,30 +30,54 @@ type EmailAttachment = {
 
 type EmailPayload = {
   from: string;
-  to: string;
+  to: string | string[];
   subject: string;
   html: string;
   reply_to?: string;
   attachments?: EmailAttachment[];
 };
 
-async function sendEmail(payload: EmailPayload) {
-  const response = await fetch(RESEND_API_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${getApiKey()}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  });
+// Waits before the 2nd and 3rd attempt.
+const RETRY_DELAYS_MS = [1_000, 5_000];
 
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`Resend email failed (${response.status}): ${error}`);
+// With an idempotency key, Resend delivers the same message only once (for 24h),
+// so retrying or a double submit cannot send duplicates. Only keyed sends retry.
+async function sendEmail(payload: EmailPayload, idempotencyKey?: string) {
+  const attempts = idempotencyKey ? RETRY_DELAYS_MS.length + 1 : 1;
+
+  for (let attempt = 1; ; attempt++) {
+    let failure: Error;
+    let retryable = true;
+
+    try {
+      const response = await fetch(RESEND_API_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${getApiKey()}`,
+          "Content-Type": "application/json",
+          ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (response.ok) return response.json();
+
+      retryable = response.status === 409 || response.status === 429 || response.status >= 500;
+      failure = new Error(`Resend email failed (${response.status}): ${await response.text()}`);
+    } catch (err) {
+      failure = err instanceof Error ? err : new Error(String(err));
+    }
+
+    if (!retryable || attempt >= attempts) throw failure;
+    console.warn(`Email attempt ${attempt} of ${attempts} failed, retrying: ${failure.message}`);
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt - 1]));
   }
+}
 
-  return response.json();
+/** Same content gives the same key. */
+function emailKey(kind: string, content: object) {
+  return `${kind}-${createHash("sha256").update(JSON.stringify(content)).digest("hex")}`;
 }
 
 type BookingNotification = {
@@ -65,23 +90,42 @@ type BookingNotification = {
   message: string | null;
 };
 
+// Both booking forms save the trip details as labelled lines inside the message.
+const DETAIL_LINE = /^(Passengers|Luggage|Pickup|Destination|Pickup time|Flight): *(.*)$/;
+
+function splitMessage(message: string | null) {
+  const details: Record<string, string> = {};
+  const notes: string[] = [];
+  for (const line of (message ?? "").split(/\r?\n/)) {
+    // The first line may hold two details: "Passengers: 3 | Luggage: 2".
+    const parts = /^(Passengers|Luggage): \d+( \| Luggage: \d+)?$/.test(line) ? line.split(" | ") : [line];
+    for (const part of parts) {
+      const match = DETAIL_LINE.exec(part);
+      if (match && !(match[1] in details)) details[match[1]] = match[2];
+      else if (part) notes.push(part);
+    }
+  }
+  return { details, notes: notes.join("\n") };
+}
+
 export async function sendBookingNotificationEmail(
   booking: BookingNotification
 ) {
-  const rows = [
-    ["Name", escapeHtml(booking.fullName)],
-    ["Phone", escapeHtml(booking.phone)],
-    ["Email", escapeHtml(booking.email ?? "—")],
-    ["Service", escapeHtml(booking.serviceType)],
-    [
-      vehicleLabel(booking.passengers),
-      escapeHtml(booking.passengers ?? "—"),
-    ],
-    ["Travel Date", escapeHtml(booking.travelDate ?? "—")],
-    [
-      "Message",
-      escapeHtml(booking.message ?? "—").replace(/\r?\n/g, "<br/>"),
-    ],
+  const { details, notes } = splitMessage(booking.message);
+  const rows: [string, string | null | undefined][] = [
+    ["Name", booking.fullName],
+    ["Phone", booking.phone],
+    ["Email", booking.email],
+    ["Service type", booking.serviceType],
+    ["Pickup location", details["Pickup"]],
+    ["Destination", details["Destination"]],
+    ["Travel date", booking.travelDate],
+    ["Pickup time", details["Pickup time"]],
+    ["Passengers", details["Passengers"]],
+    ["Luggage", details["Luggage"]],
+    [vehicleLabel(booking.passengers), booking.passengers],
+    ["Flight number", details["Flight"]],
+    ["Notes", notes],
   ];
 
   const html = `
@@ -90,19 +134,30 @@ export async function sendBookingNotificationEmail(
       ${rows
         .map(
           ([label, value]) =>
-            `<tr><td style="font-weight:600;border:1px solid #E3E8EE">${label}</td><td style="border:1px solid #E3E8EE">${value}</td></tr>`
+            `<tr><td style="font-weight:600;border:1px solid #E3E8EE">${label}</td><td style="border:1px solid #E3E8EE">${escapeHtml(value || "—").replace(/\r?\n/g, "<br/>")}</td></tr>`
         )
         .join("")}
     </table>
+    <p>This request is also saved in Admin Leads.</p>
   `;
 
-  await sendEmail({
-    from: getBookingFrom(),
-    to: process.env.BOOKING_NOTIFY_TO || getBookingFrom(),
-    ...(booking.email ? { reply_to: booking.email } : {}),
-    subject: `New Booking Request from ${clean(booking.fullName, 80)}`,
-    html,
-  });
+  const to = (process.env.BOOKING_NOTIFY_TO || getBookingFrom())
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+
+  const result = await sendEmail(
+    {
+      from: getBookingFrom(),
+      to,
+      ...(booking.email ? { reply_to: booking.email } : {}),
+      subject: "NEW BOOKING REQUEST – SAUDIA CABS",
+      html,
+    },
+    emailKey("booking-alert", { to, booking })
+  );
+  // The Resend id lets a delivery be traced in the Resend dashboard.
+  console.info(`Booking notification accepted by Resend: ${result?.id}`);
 }
 
 type BookingConfirmation = {
@@ -135,7 +190,7 @@ export async function sendBookingConfirmationEmail({
     to,
     subject: "We've received your booking request — Saudia Cabs",
     html,
-  });
+  }, emailKey("booking-copy", { to, serviceType, travelDate }));
 }
 
 type BookingConfirmed = {
