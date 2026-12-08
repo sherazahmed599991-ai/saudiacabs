@@ -32,7 +32,7 @@ export default function ArabicBookOnlinePage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>احجز رحلتك</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "560px", lineHeight: "1.9" }}>
-              املأ تفاصيل رحلتك أدناه وسنؤكد لك عبر واتساب خلال دقائق — لا حاجة للدفع عبر الإنترنت.
+              املأ تفاصيل رحلتك أدناه وسنتواصل معك عبر واتساب — لا حاجة للدفع عبر الإنترنت.
             </p>
           </div>
         </section>

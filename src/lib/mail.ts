@@ -120,7 +120,8 @@ export async function sendBookingConfirmationEmail({
 }: BookingConfirmation) {
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>
-    <p>Thank you for your booking request with Saudia Cabs. We've received the details below and will confirm your trip on WhatsApp within minutes:</p>
+    <p>Thank you for your booking request with Saudia Cabs. We've received the details below and will follow up on WhatsApp.</p>
+    <p><strong>This is a booking request only. Your booking is not confirmed until we approve it.</strong></p>
     <table cellpadding="6" style="border-collapse:collapse">
       <tr><td style="font-weight:600;border:1px solid #E3E8EE">Service</td><td style="border:1px solid #E3E8EE">${escapeHtml(serviceType)}</td></tr>
       <tr><td style="font-weight:600;border:1px solid #E3E8EE">Travel Date</td><td style="border:1px solid #E3E8EE">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>

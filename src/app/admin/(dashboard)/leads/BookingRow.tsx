@@ -142,7 +142,7 @@ export default function BookingRow({ booking, waitingDays = 0 }: { booking: Book
           <input name="passengers" defaultValue={booking.passengers ?? ""} placeholder="Vehicle type" className={inputClass} />
           <input name="serviceType" defaultValue={booking.service_type} placeholder="Service type" className={inputClass} required />
           <input name="travelDate" type="date" defaultValue={booking.travel_date ?? ""} className={inputClass} />
-          <input name="message" defaultValue={booking.message ?? ""} placeholder="Message" className={`col-span-2 md:col-span-1 ${inputClass}`} />
+          <textarea name="message" rows={4} defaultValue={booking.message ?? ""} placeholder="Message" className={`col-span-2 md:col-span-3 ${inputClass}`} />
 
           {state.status === "error" && (
             <p className="col-span-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600 md:col-span-3">{state.message}</p>

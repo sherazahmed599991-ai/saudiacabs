@@ -24,6 +24,9 @@ const PLACE_OPTIONS = [
   "AlUla",
   "Bahrain (Manama)",
   "Bahrain Airport (BAH)",
+  "Doha, Qatar",
+  "Dubai",
+  "Abu Dhabi",
   OTHER_PLACE,
 ] as const;
 
@@ -37,6 +40,12 @@ export const VEHICLE_OPTIONS: [string, string][] = [
 ];
 
 const OTHER_VEHICLE = "Other vehicle request";
+
+/** Seats and bags, read from the option text above so there is one source. */
+export function vehicleCapacity(option: string): { passengers: number; luggage: number } | null {
+  const m = option.match(/1–(\d+) passengers, luggage (\d+)/);
+  return m ? { passengers: Number(m[1]), luggage: Number(m[2]) } : null;
+}
 const CUSTOM_TOUR = "Other / custom tour";
 const ZIYARAT_OPTIONS = ["Makkah Ziyarats", "Madinah Ziyarats", "Makkah & Madinah Ziyarats", CUSTOM_TOUR] as const;
 
@@ -47,6 +56,7 @@ const TXT = {
     transfer: "Transfer", daytrip: "Ziyarat / Day trip", from: "From", to: "To", date: "Date", pax: "Vehicle type", select: "Select",
     tour: "Ziyarat tour", yourTour: "Your tour / places", yourTourPh: "e.g. Taif, Jabal Thawr",
     pickupPh: "Type pickup location", dropPh: "Type drop-off location", pickupAria: "Pickup location", dropAria: "Drop-off location",
+    paxCount: "Passengers", bags: "Luggage bags",
     cta: "Get Quote on WhatsApp", aria: "Quick quote", tripType: "Trip type",
     msgTransfer: "Salam, I need a quote for a private transfer.", msgTrip: "Salam, I need a quote for a day trip / Ziyarat tour.",
     mFrom: "From", mTo: "To", mTour: "Tour", mDate: "Date", mPax: "Vehicle",
@@ -59,6 +69,7 @@ const TXT = {
     transfer: "توصيل", daytrip: "زيارة / رحلة يومية", from: "من", to: "إلى", date: "التاريخ", pax: "نوع السيارة", select: "اختر",
     tour: "جولة الزيارة", yourTour: "جولتك / الأماكن", yourTourPh: "مثال: الطائف، جبل ثور",
     pickupPh: "اكتب موقع الانطلاق", dropPh: "اكتب موقع الوصول", pickupAria: "موقع الانطلاق", dropAria: "موقع الوصول",
+    paxCount: "عدد الركاب", bags: "عدد الحقائب",
     cta: "اطلب عرض سعر عبر واتساب", aria: "عرض سعر سريع", tripType: "نوع الرحلة",
     msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
     mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "السيارة",
@@ -102,6 +113,8 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
   const [pickup, setPickup] = useState("");
   const [date, setDate] = useState("");
   const [pax, setPax] = useState("");
+  const [people, setPeople] = useState("");
+  const [bags, setBags] = useState("");
   const [customVehicle, setCustomVehicle] = useState("");
 
   const message = (() => {
@@ -119,6 +132,8 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
                 : pax
           }`
         : null,
+      people ? `${x.paxCount}: ${people}` : null,
+      bags ? `${x.bags}: ${bags}` : null,
     ];
     return lines.filter(Boolean).join("\n");
   })();
@@ -244,6 +259,14 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
                   maxLength={120}
                 />
               )}
+            </div>
+            <div>
+              <label htmlFor="hq-people" style={lbl}>{x.paxCount}</label>
+              <input id="hq-people" type="number" inputMode="numeric" min={1} max={999} value={people} onChange={(e) => setPeople(e.target.value)} style={inp} />
+            </div>
+            <div>
+              <label htmlFor="hq-bags" style={lbl}>{x.bags}</label>
+              <input id="hq-bags" type="number" inputMode="numeric" min={0} max={999} value={bags} onChange={(e) => setBags(e.target.value)} style={inp} />
             </div>
             <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
               <WhatsAppIcon size={18} /> {x.cta}

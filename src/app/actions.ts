@@ -44,7 +44,19 @@ export async function submitBookingRequest(
   const passengers = clean(formData.get("passengers"), 60);
   const serviceType = clean(formData.get("serviceType"), 100);
   const travelDate = clean(formData.get("travelDate"), 10);
-  const message = clean(formData.get("message"), 2000, false);
+  const count = (key: string) => clean(formData.get(key), 3);
+  const passengerCount = count("passengerCount");
+  const luggageCount = count("luggageCount");
+  // The counts are saved at the top of the message, so no database change is
+  // needed and they show in the admin, the CSV export and the alert email.
+  const trip = [
+    /^[1-9]\d{0,2}$/.test(passengerCount) ? `Passengers: ${passengerCount}` : "",
+    /^\d{1,3}$/.test(luggageCount) ? `Luggage: ${luggageCount}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+  const note = clean(formData.get("message"), 1900, false);
+  const message = [trip, note].filter(Boolean).join("\n");
 
   if (!fullName || !phone || !serviceType) {
     return {
@@ -122,7 +134,7 @@ export async function submitBookingRequest(
   return {
     status: "success",
     message: email
-      ? m("Thanks! We've received your request — check your email for confirmation, and we'll follow up on WhatsApp shortly.", "شكرًا لك! استلمنا طلبك — تحقق من بريدك الإلكتروني للتأكيد، وسنتواصل معك عبر واتساب قريبًا.")
-      : m("Thanks! We've received your request — we'll get back to you on WhatsApp shortly.", "شكرًا لك! استلمنا طلبك — سنتواصل معك عبر واتساب قريبًا."),
+      ? m("Thanks! We've received your booking request. It is not confirmed yet: your booking is confirmed only after we approve it. We've emailed you a copy and will follow up on WhatsApp.", "شكرًا لك! استلمنا طلب الحجز. الحجز غير مؤكد بعد، ولا يصبح مؤكدًا إلا بعد موافقتنا عليه. أرسلنا لك نسخة بالبريد الإلكتروني وسنتواصل معك عبر واتساب.")
+      : m("Thanks! We've received your booking request. It is not confirmed yet: your booking is confirmed only after we approve it. We'll follow up on WhatsApp.", "شكرًا لك! استلمنا طلب الحجز. الحجز غير مؤكد بعد، ولا يصبح مؤكدًا إلا بعد موافقتنا عليه. سنتواصل معك عبر واتساب."),
   };
 }

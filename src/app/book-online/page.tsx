@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import BookingForm from "@/components/BookingForm";
+import BookingExperience from "@/components/booking/BookingExperience";
 import RequestHelp from "@/components/RequestHelp";
 import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
@@ -29,21 +29,21 @@ export default function BookOnlinePage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Book Online", url: "/book-online/" }]} />
       <Header />
       <main id="main-content">
-        <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
+        <section style={{ background: "var(--brand-gradient)", padding: "32px 0 28px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
               <Link href="/" style={{ color: "rgba(255,255,255,0.7)", fontSize: "14px", textDecoration: "none" }}>Home</Link>
               <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "14px" }}>/</span>
               <span style={{ color: "#fff", fontSize: "14px" }}>Book Online</span>
             </div>
-            <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Book Your Ride</h1>
+            <h1 style={{ color: "#fff", fontSize: "36px", fontWeight: "700", marginBottom: "8px" }}>Book Your Ride</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "560px", lineHeight: "1.7" }}>
-              Fill in your trip details below and we&apos;ll confirm on WhatsApp within minutes — no payment needed online.
+              Tell us about your trip and we&apos;ll send your quote on WhatsApp. No payment needed online.
             </p>
           </div>
         </section>
         <Suspense fallback={null}>
-          <BookingForm />
+          <BookingExperience />
         </Suspense>
         <RequestHelp />
       </main>

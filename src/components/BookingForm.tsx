@@ -9,18 +9,19 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest } from "@/app/actions";
 import type { BookingFormState } from "@/app/actions";
 import { hrefFor, type Lang } from "@/lib/i18n";
-import { VEHICLE_OPTIONS } from "@/components/home/HeroQuote";
+import { VEHICLE_OPTIONS, vehicleCapacity } from "@/components/home/HeroQuote";
 
 const initialBookingState: BookingFormState = { status: "idle", message: "" };
 
 const TXT = {
   en: {
     heading: "Send a Booking Request",
-    sub: "We'll follow up on WhatsApp within minutes, and email you a confirmation if you share your email.",
+    sub: "This is a booking request: it is not confirmed until we approve it. We'll follow up on WhatsApp.",
     honey: "Leave this field empty",
     name: "Full Name", namePh: "Your full name", phone: "Phone / WhatsApp", email: "Email Address (optional)",
     pax: "Vehicle type", paxSel: "Select", otherVehicle: "Other (write your request)", vehiclePh: "Tell us the vehicle or group size you need",
     service: "Service Type", serviceSel: "Select a service",
+    paxCount: "Number of passengers", bags: "Number of luggage bags", over: "This vehicle takes up to {p} passengers and {l} bags. Choose a larger one, or tell us in the message.",
     date: "Travel Date", message: "Message (optional)", messagePh: "Pickup location, flight number, special requests...",
     vehicle: "Preferred vehicle",
     send: "Send Booking Request", sending: "Sending...",
@@ -29,11 +30,12 @@ const TXT = {
   },
   ar: {
     heading: "أرسل طلب حجز",
-    sub: "سنتواصل معك عبر واتساب خلال دقائق، وسنرسل لك تأكيدًا على بريدك الإلكتروني إذا كتبته.",
+    sub: "هذا طلب حجز، ولا يصبح مؤكدًا إلا بعد موافقتنا عليه. سنتواصل معك عبر واتساب.",
     honey: "اترك هذا الحقل فارغًا",
     name: "الاسم الكامل", namePh: "اكتب اسمك الكامل", phone: "الهاتف / واتساب", email: "البريد الإلكتروني (اختياري)",
     pax: "نوع السيارة", paxSel: "اختر", otherVehicle: "أخرى (اكتب طلبك)", vehiclePh: "اكتب السيارة أو حجم المجموعة المطلوب",
     service: "نوع الخدمة", serviceSel: "اختر الخدمة",
+    paxCount: "عدد الركاب", bags: "عدد الحقائب", over: "تتسع هذه السيارة حتى {p} ركاب و{l} حقائب. اختر سيارة أكبر أو اكتب لنا في الرسالة.",
     date: "تاريخ السفر", message: "رسالة (اختياري)", messagePh: "موقع الانطلاق، رقم الرحلة، طلبات خاصة...",
     vehicle: "السيارة المفضلة",
     send: "إرسال طلب الحجز", sending: "جارٍ الإرسال...",
@@ -52,6 +54,10 @@ const SERVICE_OPTIONS: [string, string][] = [
   ["Ziyarat Tour — Madinah", "جولة زيارة — المدينة المنورة"],
   ["Makkah to Madinah", "من مكة المكرمة إلى المدينة المنورة"],
   ["Madinah to Makkah", "من المدينة المنورة إلى مكة المكرمة"],
+  ["Riyadh to Doha (Qatar)", "من الرياض إلى الدوحة (قطر)"],
+  ["Riyadh to Bahrain", "من الرياض إلى البحرين"],
+  ["Riyadh to Dubai (UAE)", "من الرياض إلى دبي (الإمارات)"],
+  ["Riyadh to Abu Dhabi (UAE)", "من الرياض إلى أبوظبي (الإمارات)"],
   ["Group Package", "باقة مجموعات"],
 ];
 
@@ -93,6 +99,10 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [veh, setVeh] = useState("");
   const [vehCustom, setVehCustom] = useState("");
+  const [pax, setPax] = useState("");
+  const [bags, setBags] = useState("");
+  const capacity = vehicleCapacity(veh);
+  const overCapacity = capacity && (Number(pax) > capacity.passengers || Number(bags) > capacity.luggage);
   // What gets saved in the "passengers" column (max 60 characters).
   const vehValue = veh === OTHER_VEHICLE ? `Other: ${vehCustom.trim() || "(not specified)"}`.slice(0, 60) : veh;
 
@@ -103,6 +113,8 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setVeh("");
       setVehCustom("");
+      setPax("");
+      setBags("");
     }
   }, [state.status]);
 
@@ -147,6 +159,21 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
               <input aria-label={x.pax} value={vehCustom} onChange={(e) => setVehCustom(e.target.value)} placeholder={x.vehiclePh} maxLength={50} style={{ ...inputStyle, marginTop: "8px" }} />
             )}
           </div>
+          <div className="rg-2" style={{ display: "grid", gap: "20px" }}>
+            <div>
+              <label htmlFor="passengerCount" style={labelStyle}>{x.paxCount}</label>
+              <input id="passengerCount" name="passengerCount" type="number" inputMode="numeric" min={1} max={999} required value={pax} onChange={(e) => setPax(e.target.value)} style={inputStyle} />
+            </div>
+            <div>
+              <label htmlFor="luggageCount" style={labelStyle}>{x.bags}</label>
+              <input id="luggageCount" name="luggageCount" type="number" inputMode="numeric" min={0} max={999} required value={bags} onChange={(e) => setBags(e.target.value)} style={inputStyle} />
+            </div>
+          </div>
+          {overCapacity && (
+            <p role="status" style={{ fontSize: "13.5px", color: "#8F6F25", marginTop: "-10px" }}>
+              {x.over.replace("{p}", String(capacity.passengers)).replace("{l}", String(capacity.luggage))}
+            </p>
+          )}
           <div>
             <label htmlFor="serviceType" style={labelStyle}>{x.service}</label>
             <select id="serviceType" name="serviceType" required defaultValue="" style={{ ...inputStyle, backgroundColor: "#fff" }}>
