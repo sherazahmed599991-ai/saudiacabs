@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { escapeHtml } from "@/lib/validation";
 import { vehicleLabel } from "@/lib/format";
+import { getAdminAllowlist } from "@/lib/admin-allowlist";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 
@@ -108,6 +109,29 @@ function splitMessage(message: string | null) {
   return { details, notes: notes.join("\n") };
 }
 
+// The alert must never be addressed to its own sender: no inbox receives that.
+// Without a usable BOOKING_NOTIFY_TO it goes to the admin login address(es).
+function notificationRecipients() {
+  const from = getBookingFrom();
+  const sender = (/<([^>]+)>/.exec(from)?.[1] ?? from).trim().toLowerCase();
+
+  const configured = (process.env.BOOKING_NOTIFY_TO ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter((address) => address && address.toLowerCase() !== sender);
+  if (configured.length) {
+    console.info("Booking alert recipient taken from BOOKING_NOTIFY_TO");
+    return configured;
+  }
+
+  const admins = getAdminAllowlist().filter((address) => address !== sender);
+  if (!admins.length) throw new Error("No booking alert recipient: set BOOKING_NOTIFY_TO");
+  console.warn(
+    `BOOKING_NOTIFY_TO is ${process.env.BOOKING_NOTIFY_TO?.trim() ? "set to the sender address" : "not set"}; booking alert sent to ADMIN_EMAILS instead`
+  );
+  return admins;
+}
+
 export async function sendBookingNotificationEmail(
   booking: BookingNotification
 ) {
@@ -141,10 +165,7 @@ export async function sendBookingNotificationEmail(
     <p>This request is also saved in Admin Leads.</p>
   `;
 
-  const to = (process.env.BOOKING_NOTIFY_TO || getBookingFrom())
-    .split(",")
-    .map((address) => address.trim())
-    .filter(Boolean);
+  const to = notificationRecipients();
 
   const result = await sendEmail(
     {
