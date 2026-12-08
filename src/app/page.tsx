@@ -9,6 +9,7 @@ import { Luggage, Car, MapPin, Plane, Users, ArrowRight, Sparkles, Star, Wind, C
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
+import AlertBanner from "@/components/home/AlertBanner";
 import HeroQuote from "@/components/home/HeroQuote";
 import { formatFrom, vehicleFromSar } from "@/lib/pricing";
 import { getVehicleByName } from "@/lib/fleet";
@@ -176,6 +177,8 @@ export default function Home() {
       <FAQSchema faqs={faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
+
+        <AlertBanner />
 
         {/* 1. Hero */}
         <section
