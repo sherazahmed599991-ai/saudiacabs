@@ -5,12 +5,12 @@ import { routes } from "@/lib/routes";
 import { fleet } from "@/lib/fleet";
 import { AR_PAGES, toArPath } from "@/lib/i18n";
 
-const BASE_URL = "https://saudiacabs.com";
+const BASE_URL = "https://www.saudiacabs.com";
 
 // Date the static pages were last meaningfully edited. Update this when page
 // content changes. (It used to be `new Date()`, which claimed every page changed
 // on every deploy and taught Google to ignore lastmod.)
-const SITE_LAST_UPDATED = new Date("2026-11-30");
+const SITE_LAST_UPDATED = new Date("2026-12-08");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 

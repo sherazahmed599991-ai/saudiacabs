@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AR_PAGES, toArPath, toEnPath } from "@/lib/i18n";
 
-export const SITE_URL = "https://saudiacabs.com";
+export const SITE_URL = "https://www.saudiacabs.com";
 const BRAND = "Saudia Cabs";
 
 export const OG_IMAGE = {

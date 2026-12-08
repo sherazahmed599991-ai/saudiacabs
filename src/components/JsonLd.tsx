@@ -1,5 +1,5 @@
 import { FACEBOOK_URL, GOOGLE_BUSINESS_URL, INSTAGRAM_URL } from "@/lib/contact";
-const BASE_URL = "https://saudiacabs.com";
+const BASE_URL = "https://www.saudiacabs.com";
 
 export function LocalBusinessSchema() {
   const schema = {

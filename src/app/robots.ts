@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/", "/api/"],
     },
-    sitemap: "https://saudiacabs.com/sitemap.xml",
-    host: "https://saudiacabs.com",
+    sitemap: "https://www.saudiacabs.com/sitemap.xml",
+    host: "https://www.saudiacabs.com",
   };
 }

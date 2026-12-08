@@ -7,7 +7,7 @@ import "@fontsource/roboto/latin-700.css";
 import "./globals.css";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
-const BASE_URL = "https://saudiacabs.com";
+const BASE_URL = "https://www.saudiacabs.com";
 
 export const viewport: Viewport = {
   themeColor: "#102A43",
