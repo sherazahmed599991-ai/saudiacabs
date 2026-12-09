@@ -16,6 +16,8 @@ const DEFAULT_FRAMING: Framing = { position: "center 64%" };
 // Pictures with a caption or icons baked in need their own framing so that
 // text is cropped out. `zoom` enlarges the picture around its centre.
 const FRAMING: Record<string, Framing> = {
+  "jeddah-to-madinah": { position: "center 76%", zoom: 1.2 },
+  "madinah-to-jeddah": { position: "center 76%", zoom: 1.2 },
   "makkah-to-madinah": { position: "center 72%" },
   "madinah-to-makkah": { position: "center 74%", zoom: 1.33 },
   "makkah-to-jeddah-airport": { position: "center 71%", zoom: 1.37 },

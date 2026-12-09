@@ -16,14 +16,14 @@ export type RouteOffer = { slug: string; from: string; to: string; fromAr: strin
 export const ROUTE_OFFERS: RouteOffer[] = [
   { slug: "makkah-to-madinah", from: "Makkah", to: "Madinah", fromAr: "مكة المكرمة", toAr: "المدينة المنورة" },
   { slug: "madinah-to-makkah", from: "Madinah", to: "Makkah", fromAr: "المدينة المنورة", toAr: "مكة المكرمة" },
-  { slug: "jeddah-to-madinah", from: "Jeddah or Jeddah Airport", to: "Madinah", fromAr: "جدة أو مطار جدة", toAr: "المدينة المنورة" },
-  { slug: "madinah-to-jeddah", from: "Madinah", to: "Jeddah or Jeddah Airport", fromAr: "المدينة المنورة", toAr: "جدة أو مطار جدة" },
+  { slug: "jeddah-to-madinah", from: "Jeddah", to: "Madinah", fromAr: "جدة", toAr: "المدينة المنورة" },
+  { slug: "madinah-to-jeddah", from: "Madinah", to: "Jeddah", fromAr: "المدينة المنورة", toAr: "جدة" },
 ];
 
 /** Offer for a route page, if that page has one. */
 export function offerFor(slug: string): RouteOffer | undefined {
   if (!OFFER_ON) return undefined;
-  // The airport page is the same offer as "Jeddah or Jeddah Airport to Madinah".
+  // The airport page is the same offer as "Jeddah to Madinah".
   const key = slug === "jeddah-airport-to-madinah" ? "jeddah-to-madinah" : slug;
   return ROUTE_OFFERS.find((o) => o.slug === key);
 }
