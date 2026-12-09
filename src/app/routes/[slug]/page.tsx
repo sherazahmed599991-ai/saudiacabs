@@ -13,6 +13,8 @@ import { getRoute, routes, routeTitle } from "@/lib/routes";
 import { getLocation } from "@/lib/locations";
 import { waUrl } from "@/lib/contact";
 import { routeImage } from "@/lib/route-images";
+import { RouteOfferBanner } from "@/components/offers/OfferBanner";
+import { offerFor, offerFromSar } from "@/lib/offers";
 
 export const dynamicParams = false;
 
@@ -44,6 +46,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
   const name = routeTitle(route);
   const photo = routeImage(route.slug);
+  const offer = offerFor(route.slug);
   const quoteMsg = `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
   const cities = route.locationSlugs.map(getLocation).filter((l): l is NonNullable<typeof l> => !!l);
 
@@ -57,6 +60,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <FAQSchema faqs={route.faqs} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
+        {offer && <RouteOfferBanner offer={offer} />}
         <section style={{ background: "var(--brand-gradient)", padding: photo ? "96px 0 80px" : "64px 0 56px", position: "relative", overflow: "hidden" }}>
           {photo && (
             <>
@@ -93,7 +97,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               {[
                 { Icon: MapPin, label: "Distance", value: route.distance },
                 { Icon: Clock, label: "Travel time", value: route.duration },
-                { Icon: Car, label: "Price", value: route.fromPrice ? `From ${route.fromPrice}` : "Fixed quote on WhatsApp" },
+                { Icon: Car, label: "Price", value: offer ? `Offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : "Fixed quote on WhatsApp" },
               ].map(({ Icon, label, value }) => (
                 <div key={label} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F3F5F8" }}>
                   <Icon size={18} color="#8F6F25" />

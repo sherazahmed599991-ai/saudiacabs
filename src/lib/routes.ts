@@ -122,6 +122,49 @@ export const routes: Route[] = [
     ],
   },
   {
+    slug: "jeddah-to-madinah",
+    from: "Jeddah",
+    to: "Madinah",
+    group: "Umrah",
+    distance: "≈ 400–430 km",
+    duration: "≈ 4–5 hours",
+    summary:
+      "A private transfer from anywhere in Jeddah, including your hotel, home or King Abdulaziz Airport, straight to your Madinah hotel.",
+    tips: [
+      "Tell us your exact pickup point: hotel, home address or airport terminal.",
+      "Arriving by air? Share your flight number so the pickup follows your arrival.",
+      "Plan for a prayer or rest stop on the way.",
+    ],
+    vehicleAdvice: "A Camry suits small groups with light luggage. Families and travellers with more bags should choose the Staria.",
+    faqs: [
+      { q: "Can you pick us up from a hotel in Jeddah?", a: "Yes. We collect from hotels, homes and Jeddah Airport." },
+      { q: "How long is the drive from Jeddah to Madinah?", a: "About four to five hours, depending on traffic and stops." },
+    ],
+    locationSlugs: ["jeddah", "madinah"],
+    related: [{ label: "Jeddah Airport to Madinah", href: "/routes/jeddah-airport-to-madinah/" }],
+  },
+  {
+    slug: "madinah-to-jeddah",
+    from: "Madinah",
+    to: "Jeddah",
+    group: "Umrah",
+    distance: "≈ 400–430 km",
+    duration: "≈ 4–5 hours",
+    summary:
+      "A private transfer from your Madinah hotel to anywhere in Jeddah, including King Abdulaziz Airport for your flight home.",
+    tips: [
+      "Flying out? Tell us your flight time so we can set a safe pickup time.",
+      "Allow extra time for traffic and a prayer stop before an international flight.",
+      "Tell us how many bags you have, especially if you are carrying Zamzam.",
+    ],
+    vehicleAdvice: "A Camry suits small groups with light luggage. Families and travellers with more bags should choose the Staria.",
+    faqs: [
+      { q: "Can you drop us at Jeddah Airport?", a: "Yes. We drop off at Jeddah Airport or at any address in Jeddah." },
+      { q: "How early should we leave Madinah for a flight?", a: "The drive takes about four to five hours. Tell us your flight time and we will suggest a pickup time with a margin." },
+    ],
+    locationSlugs: ["madinah", "jeddah"],
+  },
+  {
     slug: "makkah-to-jeddah-airport",
     from: "Makkah",
     to: "Jeddah Airport (KAIA)",

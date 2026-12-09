@@ -1,3 +1,4 @@
+import { HomeOffers } from "@/components/offers/OfferBanner";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -232,6 +233,8 @@ export default function ArabicHome() {
             </div>
           </div>
         </section>
+
+        <HomeOffers lang="ar" />
 
         {/* Stats */}
         <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>

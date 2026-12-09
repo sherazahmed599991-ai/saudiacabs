@@ -10,6 +10,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
 import AlertBanner from "@/components/home/AlertBanner";
+import { HomeOffers } from "@/components/offers/OfferBanner";
 import HeroQuote from "@/components/home/HeroQuote";
 import { formatFrom, vehicleFromSar } from "@/lib/pricing";
 import { getVehicleByName } from "@/lib/fleet";
@@ -259,6 +260,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <HomeOffers />
 
         {/* Stats */}
         <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>
