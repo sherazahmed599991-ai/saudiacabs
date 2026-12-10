@@ -179,8 +179,6 @@ export default function Home() {
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
 
-        <AlertBanner />
-
         {/* 1. Hero */}
         <section
           className="hero-section"
@@ -242,6 +240,8 @@ export default function Home() {
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px", letterSpacing: "0.02em" }}>
               Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
             </p>
+
+            <AlertBanner />
 
             {/* Phones only: the photo as its own picture (the background version is hidden there) */}
             <div className="hero-photo-m">

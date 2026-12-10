@@ -6,7 +6,7 @@ const destinations = [
   ["AE", "UAE"],
 ];
 
-/** Homepage announcement under the header. To take it down, remove <AlertBanner /> from app/page.tsx. */
+/** Homepage announcement inside the hero, under the booking buttons. To take it down, remove <AlertBanner /> from app/page.tsx. */
 export default function AlertBanner() {
   return (
     <aside className="alert-banner" aria-label="Travel announcement">
