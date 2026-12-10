@@ -185,7 +185,7 @@ export default function Home() {
           style={{
             backgroundColor: "#102A43",
             color: "#fff",
-            padding: "96px 0 72px",
+            padding: "36px 0 72px",
             position: "relative",
             overflow: "hidden",
           }}

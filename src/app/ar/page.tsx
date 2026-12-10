@@ -178,7 +178,7 @@ export default function ArabicHome() {
         {/* 1. Hero */}
         <section
           className="hero-section"
-          style={{ backgroundColor: "#0A1020", color: "#fff", padding: "96px 0 72px", position: "relative", overflow: "hidden" }}
+          style={{ backgroundColor: "#0A1020", color: "#fff", padding: "36px 0 72px", position: "relative", overflow: "hidden" }}
         >
           <Image src="/hero-suv.jpg" alt="" width={1752} height={897} fetchPriority="high" sizes="100vw" className="hero-bg" />
           <div
