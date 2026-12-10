@@ -60,8 +60,14 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
   return (
     <section className="offer-home" aria-labelledby="offers-heading">
       <div className="container">
-        <p className="offer-tag">{ar ? "عرض خاص" : "SPECIAL OFFER"}</p>
-        <h2 id="offers-heading">{ar ? "أسعار خاصة بين جدة ومكة والمدينة" : "Private transfers to and from Madinah"}</h2>
+        <h2 id="offers-heading">
+          {ar ? "عروض خاصة للتنقل إلى المدينة المنورة – سيارات خاصة من المدينة وإليها" : "Special Madinah Transfer Offers – Private Taxi Services to and from Madinah"}
+        </h2>
+        <p className="offer-intro">
+          {ar
+            ? "استمتع بتنقل خاص مريح وموثوق وبأسعار مناسبة بين المدينة المنورة وجدة ومكة المكرمة ووجهات في أنحاء المملكة. احجز سيارتك الخاصة تويوتا كامري أو هيونداي ستاريا اليوم."
+            : "Enjoy comfortable, reliable and affordable private transfers between Madinah and Jeddah, Makkah and destinations across Saudi Arabia. Book your private Toyota Camry or Hyundai Staria today."}
+        </p>
         <div className="offer-grid">
           {ROUTE_OFFERS.map((o) => (
             <div key={o.slug} className="offer-card">
