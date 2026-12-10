@@ -65,6 +65,7 @@ const PLACES_AR: Record<string, string> = {
   "Abu Dhabi": "أبوظبي",
   "Doha, Qatar": "الدوحة، قطر",
   Bahrain: "البحرين",
+  Kuwait: "الكويت",
   "Bahrain (Manama)": "البحرين (المنامة)",
   "Bahrain Airport (BAH)": "مطار البحرين (BAH)",
   "Jeddah Airport (KAIA)": "مطار جدة (KAIA)",

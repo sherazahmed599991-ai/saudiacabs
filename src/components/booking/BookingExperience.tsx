@@ -15,7 +15,7 @@ import s from "./booking.module.css";
 
 const SERVICES = [
   { value: "Airport Transfer", Icon: Plane, from: "e.g. Riyadh Airport (RUH), Terminal 1", to: "e.g. hotel name or area" },
-  { value: "Intercity Transfer", Icon: Route, from: "e.g. Riyadh", to: "e.g. Doha, Bahrain, Dubai or Makkah" },
+  { value: "Intercity Transfer", Icon: Route, from: "e.g. Riyadh", to: "e.g. Doha, Bahrain, Kuwait, Dubai or Makkah" },
   { value: "Private Chauffeur", Icon: UserRound, from: "e.g. hotel or office address", to: "Areas to visit, or number of hours" },
   { value: "Group Transport", Icon: Users, from: "e.g. Jeddah Airport", to: "e.g. Makkah hotel" },
 ];
@@ -23,7 +23,7 @@ const SERVICES = [
 const RECOMMEND = "Recommend a vehicle";
 const PLACES = [
   "Riyadh Airport (RUH)", "Jeddah Airport (JED)", "Madinah Airport (MED)", "Dammam Airport (DMM)", "Taif Airport (TIF)", "AlUla Airport (ULH)",
-  "Riyadh", "Jeddah", "Makkah", "Madinah", "Dammam", "Taif", "AlUla", "Abha", "Tabuk", "Doha, Qatar", "Bahrain", "Dubai", "Abu Dhabi",
+  "Riyadh", "Jeddah", "Makkah", "Madinah", "Dammam", "Taif", "AlUla", "Abha", "Tabuk", "Doha, Qatar", "Bahrain", "Dubai", "Abu Dhabi", "Kuwait",
 ];
 
 const initial: BookingFormState = { status: "idle", message: "" };

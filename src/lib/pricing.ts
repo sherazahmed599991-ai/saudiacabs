@@ -45,7 +45,7 @@ export const tripPrices: PriceRow[] = [
   { key: "riyadh-jeddah", label: "Riyadh to Jeddah", detail: "A private road transfer between the capital and Jeddah.", fromSar: 1099, href: "/routes/riyadh-to-jeddah/" },
   { key: "riyadh-madinah", label: "Riyadh to Madinah", detail: "A private road transfer from Riyadh to Madinah.", fromSar: 999, href: "/routes/" },
   { key: "intercity", label: "Other intercity routes", detail: "Taif, AlUla and other cities across Saudi Arabia.", fromSar: undefined, href: "/routes/" },
-  { key: "gcc", label: "Cross-border trips", detail: "UAE, Qatar and Bahrain by road, arranged on request.", fromSar: undefined, href: "/routes/" },
+  { key: "gcc", label: "Cross-border trips", detail: "UAE, Qatar, Bahrain and Kuwait by road, arranged on request.", fromSar: undefined, href: "/routes/" },
 ];
 
 export function formatFrom(sar?: number): string | null {

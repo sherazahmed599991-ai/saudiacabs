@@ -362,6 +362,27 @@ export const routes: Route[] = [
     locationSlugs: ["riyadh"],
   },
   {
+    slug: "riyadh-to-kuwait",
+    from: "Riyadh",
+    to: "Kuwait",
+    group: "GCC",
+    distance: "≈ 600–650 km",
+    duration: "≈ 6–7 hours plus border",
+    summary:
+      "A cross-border private chauffeur transfer by road from Riyadh to Kuwait, arranged on request.",
+    tips: [
+      "Check Kuwait entry requirements and visa rules for your nationality before you travel.",
+      "Send passport details in advance so the paperwork can be arranged.",
+      "Keep documents in your hand luggage, not the boot.",
+    ],
+    vehicleAdvice: "Choose a comfortable vehicle with enough room for your group and luggage on a long road journey.",
+    faqs: [
+      { q: "Is this a regular service?", a: "Cross-border trips are arranged on request. Contact us on WhatsApp with your dates and passenger details." },
+      { q: "How long is the drive from Riyadh to Kuwait?", a: "Usually about six to seven hours on the road, plus the time needed at the border, which varies by day and season." },
+    ],
+    locationSlugs: ["riyadh"],
+  },
+  {
     slug: "bahrain-to-riyadh",
     from: "Bahrain",
     to: "Riyadh",

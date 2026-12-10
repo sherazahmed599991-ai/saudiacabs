@@ -56,6 +56,7 @@ const SERVICE_OPTIONS: [string, string][] = [
   ["Madinah to Makkah", "من المدينة المنورة إلى مكة المكرمة"],
   ["Riyadh to Doha (Qatar)", "من الرياض إلى الدوحة (قطر)"],
   ["Riyadh to Bahrain", "من الرياض إلى البحرين"],
+  ["Riyadh to Kuwait", "من الرياض إلى الكويت"],
   ["Riyadh to Dubai (UAE)", "من الرياض إلى دبي (الإمارات)"],
   ["Riyadh to Abu Dhabi (UAE)", "من الرياض إلى أبوظبي (الإمارات)"],
   ["Group Package", "باقة مجموعات"],

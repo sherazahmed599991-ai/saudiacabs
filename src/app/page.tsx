@@ -241,8 +241,6 @@ export default function Home() {
               Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
             </p>
 
-            <AlertBanner />
-
             {/* Phones only: the photo as its own picture (the background version is hidden there) */}
             <div className="hero-photo-m">
               <Image
@@ -258,6 +256,8 @@ export default function Home() {
             <div style={{ marginTop: "40px" }}>
               <HeroQuote inline />
             </div>
+
+            <AlertBanner />
           </div>
         </section>
 

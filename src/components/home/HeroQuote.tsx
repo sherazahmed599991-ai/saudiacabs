@@ -27,6 +27,7 @@ const PLACE_OPTIONS = [
   "Doha, Qatar",
   "Dubai",
   "Abu Dhabi",
+  "Kuwait",
   OTHER_PLACE,
 ] as const;
 
