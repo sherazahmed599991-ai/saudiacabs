@@ -49,7 +49,7 @@ const TXT = {
 const OTHER_VEHICLE = "Other vehicle request";
 const SERVICE_OPTIONS: [string, string][] = [
   ["Airport Transfer — Jeddah (KAIA)", "التوصيل من/إلى مطار جدة (KAIA)"],
-  ["Airport Transfer — Madinah (AMAA)", "التوصيل من/إلى مطار المدينة المنورة (AMAA)"],
+  ["Airport Transfer — Madinah (MED)", "التوصيل من/إلى مطار المدينة المنورة (MED)"],
   ["Ziyarat Tour — Makkah", "جولة زيارة — مكة المكرمة"],
   ["Ziyarat Tour — Madinah", "جولة زيارة — المدينة المنورة"],
   ["Makkah to Madinah", "من مكة المكرمة إلى المدينة المنورة"],

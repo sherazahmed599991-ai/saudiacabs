@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ContentBlock } from "@/lib/blog-data";
 
 // Parses "[label](href)" markers inside plain text into real links -
 // internal (starting with "/") via next/link, external ones as a new tab.
 // Keeps src/lib/blog-data.ts as plain data (no JSX) while still giving
 // every article real, contextual internal linking.
-function renderInline(text: string) {
+export function renderInline(text: string) {
   const parts: React.ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
   let lastIndex = 0;
@@ -47,6 +48,16 @@ export default function RichText({ blocks }: { blocks: ContentBlock[] }) {
             <h2 key={i} style={{ fontSize: "24px", fontWeight: 700, color: "#202A35", marginTop: "36px", marginBottom: "14px" }}>
               {block.text}
             </h2>
+          );
+        }
+        if (block.type === "img") {
+          return (
+            <figure key={i} style={{ margin: "8px 0 26px" }}>
+              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+                <Image src={block.src} alt={block.alt} fill sizes="(max-width: 800px) 100vw, 760px" style={{ objectFit: "cover" }} />
+              </div>
+              {block.caption && <figcaption style={{ fontSize: "13.5px", color: "#5B6577", marginTop: "8px" }}>{block.caption}</figcaption>}
+            </figure>
           );
         }
         if (block.type === "ul") {

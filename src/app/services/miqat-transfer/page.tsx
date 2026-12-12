@@ -36,7 +36,7 @@ const faqs = [
   { q: "What is a Miqat?", a: "The Miqat is a designated boundary point where pilgrims must enter the state of Ihram before continuing their journey into Makkah for Umrah or Hajj. There are five main Miqat points around Makkah, each corresponding to the direction pilgrims are travelling from." },
   { q: "Do you stop at the Miqat on the way to Makkah?", a: "Yes. If you are travelling from Madinah or an airport before your Miqat, we stop at the correct Miqat point so you can change into Ihram, then continue directly to Makkah." },
   { q: "Can I request a specific Miqat point?", a: "Yes. Tell us your travel route on WhatsApp and we will confirm the correct Miqat for your journey, or accommodate a specific point you request." },
-  { q: "How long does the stop take?", a: "We wait as long as you need to change into Ihram and perform your Niyyah — there is no extra charge for the stop." },
+  { q: "How long does the stop take?", a: "We wait as long as you need to change into Ihram and perform your Niyyah — waiting arrangements are agreed with your booking." },
   { q: "How do I book a Miqat transfer?", a: "WhatsApp us at +966 59 894 7503 with your travel route, date and number of passengers — we will confirm the vehicle and a fixed price." },
 ];
 
@@ -74,7 +74,7 @@ export default function MiqatTransferPage() {
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
               A private stop at your Miqat boundary point to enter Ihram, then a direct transfer
-              on to Makkah — no rushing, no extra charge for the wait.
+              on to Makkah — no rushing.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
@@ -115,11 +115,11 @@ export default function MiqatTransferPage() {
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {[
                 { title: "Correct Miqat Stop", desc: "We identify and stop at the Miqat that matches your travel route." },
-                { title: "No Rush", desc: "Your driver waits while you change into Ihram and perform your Niyyah — no extra charge." },
+                { title: "No Rush", desc: "Your driver waits while you change into Ihram and perform your Niyyah. Waiting arrangements are agreed with your booking." },
                 { title: "Direct to Makkah", desc: "After the Miqat, we continue directly to your hotel in Makkah." },
                 { title: "Experienced Drivers", desc: "Drivers familiar with Miqat locations and pilgrim travel." },
                 { title: "Fixed Price", desc: "Price agreed upfront before booking. No hidden charges." },
-                { title: "24/7 Available", desc: "Book a Miqat transfer at any time that suits your itinerary." },
+                { title: "24/7 Booking Enquiries", desc: "Send your enquiry on WhatsApp at any hour and tell us your itinerary." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
                   <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />

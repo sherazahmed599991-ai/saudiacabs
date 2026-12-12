@@ -64,7 +64,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
               <div style={{ display: "flex", gap: "18px", color: "#EDEAD3", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {v.seats} seats</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> Air-conditioned</span>
-                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> Clean &amp; serviced</span>
+                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> Private vehicle</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Luggage size={16} /> Luggage: {v.luggage} bags</span>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>

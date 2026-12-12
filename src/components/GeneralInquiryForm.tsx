@@ -16,9 +16,9 @@ const TXT = {
     send: "Send Message", sending: "Sending...",
     agree1: "By sending this form you agree to our", privacy: "Privacy Policy", and: "and", terms: "Terms",
     reach: "Reach Us Directly", chat: "Chat on WhatsApp", bookInstead: "Looking to book a ride instead?",
-    respond: "We typically respond within 5 minutes on WhatsApp.",
+    respond: "Message us on WhatsApp and we will reply.",
     info: [
-      ["WhatsApp", "+966 59 894 7503"], ["Phone", "+966 59 894 7503"], ["Service Area", "Makkah, Madinah & Jeddah"], ["Availability", "24 hours / 7 days a week"],
+      ["WhatsApp", "+966 59 894 7503"], ["Phone", "+966 59 894 7503"], ["Service Area", "Makkah, Madinah & Jeddah"], ["Booking enquiries", "24 hours / 7 days a week"],
     ],
   },
   ar: {
@@ -26,9 +26,9 @@ const TXT = {
     send: "إرسال الرسالة", sending: "جارٍ الإرسال...",
     agree1: "بإرسال هذا النموذج فإنك توافق على", privacy: "سياسة الخصوصية", and: "و", terms: "الشروط",
     reach: "تواصل معنا مباشرة", chat: "تحدث معنا عبر واتساب", bookInstead: "ترغب في حجز رحلة بدلًا من ذلك؟",
-    respond: "نرد عادةً خلال 5 دقائق على واتساب.",
+    respond: "راسلنا على واتساب وسنرد عليك.",
     info: [
-      ["واتساب", "+966 59 894 7503"], ["الهاتف", "+966 59 894 7503"], ["منطقة الخدمة", "مكة المكرمة والمدينة المنورة وجدة"], ["أوقات العمل", "24 ساعة / 7 أيام في الأسبوع"],
+      ["واتساب", "+966 59 894 7503"], ["الهاتف", "+966 59 894 7503"], ["منطقة الخدمة", "مكة المكرمة والمدينة المنورة وجدة"], ["استفسارات الحجز", "24 ساعة / 7 أيام في الأسبوع"],
     ],
   },
 } as const;
@@ -37,7 +37,7 @@ const contactInfo = [
   { Icon: WhatsAppIcon, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
   { Icon: Phone, label: "Phone", value: "+966 59 894 7503", href: "tel:+966598947503", color: "#8F6F25" },
   { Icon: MapPin, label: "Service Area", value: "Makkah, Madinah & Jeddah", href: null, color: "#fa7b17" },
-  { Icon: Clock, label: "Availability", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
+  { Icon: Clock, label: "Booking enquiries", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
 ];
 
 const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };

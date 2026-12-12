@@ -6,11 +6,13 @@ import Link from "next/link";
 import { ArrowLeftRight, CheckCircle, ArrowRight, Clock } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { RouteOfferBanner } from "@/components/offers/OfferBanner";
+import { offerFor } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Makkah to Madinah Private Transfer",
+  title: "Makkah Madina Taxi | Makkah–Madinah Transfer",
   description:
-    "Direct private transfer between Makkah and Madinah: 4–5 hours in AC vehicles for 1 to 18 passengers. Book on WhatsApp +966 59 894 7503.",
+    "Makkah Madina taxi: private transfer between Makkah (Mecca) and Madinah (Medina) in both directions, 4–5 hours, 1 to 18 passengers. WhatsApp +966 59 894 7503.",
   path: "/services/makkah-madinah-transfer/",
   keywords: [
     "makkah to madinah transfer",
@@ -48,6 +50,7 @@ export default function MakkahMadinahTransferPage() {
       <FAQSchema faqs={faqs} />
       <Header />
       <main id="main-content">
+        {offerFor("makkah-to-madinah") && <RouteOfferBanner offer={offerFor("makkah-to-madinah")!} title="Makkah ↔ Madinah" />}
         <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
           <div className="container">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
@@ -61,7 +64,7 @@ export default function MakkahMadinahTransferPage() {
               <div style={{ width: "56px", height: "56px", backgroundColor: "rgba(255,255,255,0.15)", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <ArrowLeftRight size={28} color="#fff" />
               </div>
-              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Makkah ↔ Madinah Transfer</h1>
+              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Makkah Madina Taxi — Makkah ↔ Madinah Transfer</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
               Private, direct intercity transfers between <strong style={{ color: "#fff" }}>Makkah Al-Mukarramah</strong> and
@@ -105,7 +108,7 @@ export default function MakkahMadinahTransferPage() {
                 { title: "All Vehicle Sizes", desc: "Camry for solo travellers, Hiace or Coaster for large groups — we have the right vehicle." },
                 { title: "Fixed Price", desc: "Agreed price before your journey. No hidden charges, no meter surprises." },
                 { title: "Experienced Drivers", desc: "Drivers who know both cities well and the best routes between them." },
-                { title: "24/7 Available", desc: "We operate day and night — book a transfer at any time that suits your itinerary." },
+                { title: "24/7 Booking Enquiries", desc: "Send your enquiry on WhatsApp at any hour and tell us the departure time you want." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
                   <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
@@ -129,6 +132,29 @@ export default function MakkahMadinahTransferPage() {
                 <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Where to go next: the two route pages, related services and guides */}
+        <section className="section-padding" style={{ paddingTop: "0" }}>
+          <div className="container" style={{ maxWidth: "860px" }}>
+            <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Plan your Makkah and Madinah journey</h2>
+            <p style={{ marginBottom: "16px" }}>
+              Each direction has its own page with the road, timing and vehicle advice for that trip, including the Dhul Hulaifah Miqat stop on the way to Makkah.
+            </p>
+            <ul style={{ paddingLeft: "22px", listStyle: "disc", display: "grid", gap: "8px", marginBottom: "12px" }}>
+              {[
+                ["/routes/makkah-to-madinah/", "Makkah to Madinah taxi (Mecca to Medina)"],
+                ["/routes/madinah-to-makkah/", "Madinah to Makkah taxi, with an optional Miqat stop"],
+                ["/services/miqat-transfer/", "Miqat transfer service"],
+                ["/services/ziyarat-tours/makkah/", "Makkah Ziyarat taxi"],
+                ["/services/ziyarat-tours/madinah/", "Madinah Ziyarat taxi"],
+                ["/blog/private-taxi-vs-shared-transport-umrah/", "Private taxi vs shared transport for Umrah pilgrims"],
+                ["/blog/makkah-to-madinah-by-road-guide/", "Makkah to Madinah by road: guide"],
+              ].map(([href, label]) => (
+                <li key={href}><Link href={href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{label}</Link></li>
+              ))}
+            </ul>
           </div>
         </section>
 

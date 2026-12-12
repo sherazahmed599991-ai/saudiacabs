@@ -36,10 +36,18 @@ const FRAMING: Record<string, Framing> = {
   "bahrain-to-riyadh": { position: "center 73%", zoom: 1.25 },
 };
 
+// New pages that share the picture of the matching existing route (no duplicate files).
+const IMAGE_ALIAS: Record<string, string> = {
+  "jeddah-to-makkah": "jeddah-airport-to-makkah",
+  "makkah-to-jeddah": "makkah-to-jeddah-airport",
+  "jeddah-to-riyadh": "riyadh-to-jeddah",
+};
+
 export function routeImage(slug: string): { src: string; position: string; zoom?: number } | null {
+  const file = IMAGE_ALIAS[slug] ?? slug;
   for (const ext of ["jpg", "jpeg", "webp", "png"]) {
-    if (fs.existsSync(path.join(process.cwd(), "public", "routes", `${slug}.${ext}`))) {
-      return { src: `/routes/${slug}.${ext}`, ...(FRAMING[slug] ?? DEFAULT_FRAMING) };
+    if (fs.existsSync(path.join(process.cwd(), "public", "routes", `${file}.${ext}`))) {
+      return { src: `/routes/${file}.${ext}`, ...(FRAMING[file] ?? DEFAULT_FRAMING) };
     }
   }
   return null;

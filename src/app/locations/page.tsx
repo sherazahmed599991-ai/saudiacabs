@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Taxi Service Locations in Saudi Arabia",
   absoluteTitle: "Taxi Service Locations in Saudi Arabia | Saudia Cabs",
   description:
-    "Private taxi and chauffeur service in Makkah, Madinah, Jeddah, Riyadh, Taif, AlUla, Abha and Tabuk. Airport pickups and intercity transfers, 24/7.",
+    "Private taxi and chauffeur service in Makkah, Madinah, Jeddah, Riyadh, Taif, AlUla, Abha and Tabuk. Airport pickups and intercity transfers, enquiries 24/7.",
   path: "/locations/",
 });
 

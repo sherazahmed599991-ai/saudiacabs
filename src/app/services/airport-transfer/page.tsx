@@ -10,7 +10,7 @@ import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd"
 export const metadata: Metadata = buildMetadata({
   title: "Airport Transfers in Saudi Arabia",
   description:
-    "Private airport transfers: Jeddah KAIA, Madinah AMAA, Riyadh, AlUla and Taif. 24/7, flight tracking, meet & greet. Book on WhatsApp +966 59 894 7503.",
+    "Private airport transfers: Jeddah KAIA, Madinah MED, Riyadh, AlUla and Taif. All vehicle sizes, WhatsApp enquiries 24/7. Book on WhatsApp +966 59 894 7503.",
   path: "/services/airport-transfer/",
   keywords: [
     "airport transfer saudi arabia",
@@ -26,19 +26,19 @@ export const metadata: Metadata = buildMetadata({
 
 const airports = [
   { Icon: Plane, name: "Jeddah Airport (KAIA)", desc: "Transfers to Makkah and Madinah", href: "/services/airport-transfer/jeddah/" },
-  { Icon: Plane, name: "Madinah Airport (AMAA)", desc: "Transfers to Madinah city and Makkah", href: "/services/airport-transfer/madinah/" },
+  { Icon: Plane, name: "Madinah Airport (MED)", desc: "Transfers to Madinah city and Makkah", href: "/services/airport-transfer/madinah/" },
   { Icon: Landmark, name: "Riyadh Airport", desc: "Private city transfers", href: "/services/airport-transfer/riyadh/" },
   { Icon: Mountain, name: "AlUla Airport", desc: "Private city transfers", href: "/services/airport-transfer/alula/" },
   { Icon: MapPin, name: "Taif Airport", desc: "Private city transfers", href: "/services/airport-transfer/taif/" },
 ];
 
 const faqs = [
-  { q: "Which airports do you serve?", a: "We provide private transfers from Jeddah (KAIA), Madinah (AMAA), Riyadh, AlUla and Taif airports. See each airport's page for its specific routes and journey times." },
-  { q: "Do you provide airport transfer from Jeddah Airport (KAIA) to Makkah?", a: "Yes. We provide 24/7 airport transfers from King Abdulaziz International Airport (KAIA) in Jeddah directly to your hotel in Makkah. The journey typically takes 1–1.5 hours depending on traffic." },
-  { q: "Do you pick up from Madinah Airport (AMAA)?", a: "Yes. We offer transfers from Prince Mohammad Bin Abdulaziz Airport (AMAA) in Madinah directly to your hotel in Madinah city. Journey time is approximately 30–45 minutes." },
-  { q: "What happens if my flight is delayed?", a: "We track all flights. If your flight is delayed, your driver will wait. You will not be charged extra for flight delays." },
-  { q: "How do I book an airport transfer?", a: "Simply WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers, and hotel name. We will confirm your booking within minutes." },
-  { q: "Do you offer meet and greet service at the airport?", a: "Yes. Your driver will be waiting at the arrivals area. We also assist with luggage." },
+  { q: "Which airports do you serve?", a: "We provide private transfers from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports. See each airport's page for its specific routes and journey times." },
+  { q: "Do you provide airport transfer from Jeddah Airport (KAIA) to Makkah?", a: "Yes. We provide airport transfers, with booking enquiries open 24/7, from King Abdulaziz International Airport (KAIA) in Jeddah directly to your hotel in Makkah. The journey typically takes 1–1.5 hours depending on traffic." },
+  { q: "Do you pick up from Madinah Airport (MED)?", a: "Yes. We offer transfers from Prince Mohammad Bin Abdulaziz Airport (MED) in Madinah directly to your hotel in Madinah city. Journey time is approximately 30–45 minutes." },
+  { q: "What happens if my flight is delayed?", a: "Send us your flight number when you book and message us on WhatsApp if your arrival time changes. Waiting arrangements are agreed with your booking." },
+  { q: "How do I book an airport transfer?", a: "Simply WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers, and hotel name. Contact us for booking confirmation." },
+  { q: "How will I find my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send your flight number and tell us if your arrival time changes." },
 ];
 
 export default function AirportTransferPage() {
@@ -46,7 +46,7 @@ export default function AirportTransferPage() {
     <>
       <ServiceSchema
         name="Airport Transfers in Saudi Arabia"
-        description="24/7 private airport transfers from Jeddah, Madinah, Riyadh, AlUla and Taif airports for Umrah pilgrims and travellers."
+        description="Private airport transfers from Jeddah, Madinah, Riyadh, AlUla and Taif airports for Umrah pilgrims and travellers."
         url="/services/airport-transfer/"
       />
       <BreadcrumbSchema items={[
@@ -74,8 +74,8 @@ export default function AirportTransferPage() {
               <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Airport Transfers in Saudi Arabia</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
-              Private, 24/7 airport pickups across <strong style={{ color: "#fff" }}>Jeddah, Madinah, Riyadh, AlUla and Taif</strong>.
-              Flight tracking, meet &amp; greet, all vehicle sizes.
+              Private airport pickups across <strong style={{ color: "#fff" }}>Jeddah, Madinah, Riyadh, AlUla and Taif</strong>.
+              All vehicle sizes.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
@@ -118,9 +118,9 @@ export default function AirportTransferPage() {
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>What is Included</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {[
-                { title: "Flight Tracking", desc: "We monitor your flight in real time. If it is delayed, your driver waits — no extra charge." },
-                { title: "Meet & Greet", desc: "Your driver will be waiting at arrivals and assist with your luggage." },
-                { title: "24/7 Availability", desc: "Early morning, late night, any time — we are always available for your airport transfer." },
+                { title: "Flight Number on Booking", desc: "Send your flight number and arrival time when you book, and message us on WhatsApp if the time changes." },
+                { title: "Arrivals Pickup", desc: "We confirm your airport pickup point with you when you book." },
+                { title: "24/7 Booking Enquiries", desc: "Send your flight details on WhatsApp at any hour. We confirm availability for your arrival time." },
                 { title: "All Vehicle Sizes", desc: "From a solo traveller to a group of 18 — we have the right vehicle for you." },
                 { title: "Direct Route", desc: "No unnecessary stops or detours. We take you directly to your hotel." },
                 { title: "Fixed Price", desc: "Price agreed upfront before booking. No meters, no surprises at the end." },
@@ -154,7 +154,7 @@ export default function AirportTransferPage() {
         <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Airport Transfer Now</h2>
-            <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us your flight details and we will confirm your booking in minutes.</p>
+            <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us your flight details. Contact us for booking confirmation.</p>
             <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
               <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>

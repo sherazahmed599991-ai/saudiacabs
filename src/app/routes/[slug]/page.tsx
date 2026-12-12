@@ -6,7 +6,7 @@ import { CheckCircle, Clock, MapPin, Car } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { BreadcrumbSchema, FAQSchema, RouteServiceSchema } from "@/components/JsonLd";
 import { BookingSteps, RelatedContent } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { getRoute, routes, routeTitle } from "@/lib/routes";
@@ -15,6 +15,10 @@ import { waUrl } from "@/lib/contact";
 import { routeImage } from "@/lib/route-images";
 import { RouteOfferBanner } from "@/components/offers/OfferBanner";
 import { offerFor, offerFromSar } from "@/lib/offers";
+import { routeSeo } from "@/lib/route-seo";
+import { routeSections } from "@/lib/route-content";
+import { renderInline } from "@/components/blog/RichText";
+import { formatFrom, routeFromSar } from "@/lib/pricing";
 
 export const dynamicParams = false;
 
@@ -27,13 +31,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const route = getRoute(slug);
   if (!route) return {};
 
-  const name = routeTitle(route);
-  const title = `${name} by Road — Private Transfer`;
+  const { title, description } = routeSeo(route);
   return buildMetadata({
     title,
-    // Titles over 46 chars skip the " | Saudia Cabs" suffix to stay near 60.
-    absoluteTitle: title.length > 46 ? title : undefined,
-    description: `Private taxi from ${route.from} to ${route.to}: ${route.distance}, ${route.duration}. Fixed quote on WhatsApp, available 24/7.`,
+    // Titles that would pass about 60 characters with the " | Saudia Cabs" suffix go without it.
+    absoluteTitle: title.length + 14 > 60 ? title : undefined,
+    description,
     path: `/routes/${route.slug}/`,
     keywords: [`${route.from} to ${route.to}`, `${route.from} to ${route.to} taxi`, `${route.to} private transfer`],
   });
@@ -46,6 +49,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
   const name = routeTitle(route);
   const photo = routeImage(route.slug);
+  const startSar = routeFromSar(route.slug);
+  const seo = routeSeo(route);
   const offer = offerFor(route.slug);
   const quoteMsg = `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
   const cities = route.locationSlugs.map(getLocation).filter((l): l is NonNullable<typeof l> => !!l);
@@ -58,6 +63,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         { name: name, url: `/routes/${route.slug}/` },
       ]} />
       <FAQSchema faqs={route.faqs} />
+      <RouteServiceSchema name={`${name} taxi`} description={seo.description} url={`/routes/${route.slug}/`} from={route.from} to={route.to} fromSar={startSar} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
         {offer && <RouteOfferBanner offer={offer} />}
@@ -76,7 +82,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               <span style={{ color: "rgba(255,255,255,0.5)" }}>/</span>
               <span style={{ color: "#fff" }}>{name}</span>
             </div>
-            <h1 style={{ color: "#fff", marginBottom: "16px" }}>{name} Private Transfer</h1>
+            <h1 style={{ color: "#fff", marginBottom: "16px" }}>{name} Taxi — Private Transfer</h1>
             <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "680px", lineHeight: 1.75, marginBottom: "24px" }}>
               {route.summary}
             </p>
@@ -97,7 +103,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               {[
                 { Icon: MapPin, label: "Distance", value: route.distance },
                 { Icon: Clock, label: "Travel time", value: route.duration },
-                { Icon: Car, label: "Price", value: offer ? `Offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : "Fixed quote on WhatsApp" },
+                { Icon: Car, label: "Price", value: offer ? `Special offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : startSar ? (formatFrom(startSar) ?? "Contact us for the latest quotation") : "Contact us for the latest quotation" },
               ].map(({ Icon, label, value }) => (
                 <div key={label} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F3F5F8" }}>
                   <Icon size={18} color="#8F6F25" />
@@ -125,6 +131,44 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <p style={{ marginBottom: "36px" }}>
               See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
             </p>
+
+            {(routeSections[route.slug] ?? []).map((s) => (
+              <section key={s.heading} style={{ marginBottom: "36px" }}>
+                <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>{s.heading}</h2>
+                {s.paragraphs?.map((p) => (
+                  <p key={p} style={{ marginBottom: "12px" }}>{renderInline(p)}</p>
+                ))}
+                {s.table && (
+                  <div style={{ overflowX: "auto", margin: "16px 0" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14.5px", minWidth: "560px" }}>
+                      <thead>
+                        <tr>
+                          {s.table.head.map((h) => (
+                            <th key={h} style={{ textAlign: "left", padding: "10px 12px", backgroundColor: "#102A43", color: "#fff", fontWeight: 600 }}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map((r) => (
+                          <tr key={r[0]}>
+                            {r.map((c, i) => (
+                              <td key={i} style={{ padding: "10px 12px", border: "1px solid #E3E8EE", verticalAlign: "top", fontWeight: i === 0 ? 600 : 400, color: i === 0 ? "#202A35" : undefined }}>{c}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {s.bullets && (
+                  <ul style={{ paddingLeft: "22px", listStyle: "disc", display: "grid", gap: "8px" }}>
+                    {s.bullets.map((b) => (
+                      <li key={b}>{renderInline(b)}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
 
             <BookingSteps />
 

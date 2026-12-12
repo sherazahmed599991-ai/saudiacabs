@@ -31,7 +31,7 @@ export const locations: Location[] = [
     airportPage: "/services/airport-transfer/jeddah/",
     highlights: ["Masjid al-Haram hotels", "Jabal Noor and Jabal Thawr Ziyarat", "Miqat stops on the way in", "Mina, Arafat and Muzdalifah visits"],
     faqs: [
-      { q: "Which airport do I use for Makkah?", a: "Most pilgrims fly into Jeddah (KAIA), about 80 to 95 km from Makkah. We can meet you there and drive you straight to your hotel." },
+      { q: "Which airport do I use for Makkah?", a: "Most pilgrims fly into Jeddah (KAIA), about 80 to 95 km from Makkah. We can arrange the pickup there and drive you straight to your hotel." },
       { q: "Can you take us on Ziyarat in Makkah?", a: "Yes. We offer private Ziyarat tours to the main sites in Makkah. See our Ziyarat tours page." },
     ],
     umrahFocus: true,

@@ -33,9 +33,9 @@ const vehicles = [
 
 const faqs = [
   { q: "What vehicles do you have for group Umrah transport?", a: "For groups we have Toyota Hiace (11 seats) and Toyota Coaster (18 seats). For groups larger than 18, we arrange multiple vehicles." },
-  { q: "Do you offer group discounts?", a: "Yes. We offer special rates for groups. The larger the group, the better the rate per person. Contact us on WhatsApp for a group quote." },
+  { q: "Can I get a quote for my group?", a: "Yes. Group rates are quoted on request. Send your group size, dates and route on WhatsApp and we will reply with a quote." },
   { q: "Can a group get a dedicated vehicle for the entire Umrah stay?", a: "Yes. We offer dedicated vehicle packages where the same vehicle and driver are assigned to your group for the duration of your stay in Makkah or Madinah." },
-  { q: "Do you provide a coordinator for group tours?", a: "Yes. For larger group packages, we provide a dedicated coordinator to assist with scheduling, site visits, and logistics throughout your journey." },
+  { q: "Can you help plan the schedule for a group?", a: "Send your group size, dates and route on WhatsApp and we will help plan the vehicles and timings." },
   { q: "Can you arrange both Makkah and Madinah transport for a group?", a: "Yes. We handle the full journey — airport pickup in Jeddah, Ziyarat in Makkah, intercity transfer to Madinah, Ziyarat in Madinah, and departure from Madinah airport." },
 ];
 
@@ -44,7 +44,7 @@ export default function GroupPackagesPage() {
     <>
       <ServiceSchema
         name="Group Umrah Transport Packages"
-        description="Group Umrah transport for families and large parties in Makkah and Madinah. Toyota Hiace and Coaster available with dedicated coordinator."
+        description="Group Umrah transport for families and large parties in Makkah and Madinah. Toyota Hiace and Coaster available."
         url="/services/group-packages/"
       />
       <BreadcrumbSchema items={[
@@ -102,12 +102,12 @@ export default function GroupPackagesPage() {
             <h2 style={{ marginBottom: "32px", textAlign: "center" }}>What is Included in Group Packages</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {[
-                { title: "Airport Pickup", desc: "Group pickup from Jeddah KAIA or Madinah AMAA on arrival." },
+                { title: "Airport Pickup", desc: "Group pickup from Jeddah KAIA or Madinah MED on arrival." },
                 { title: "Ziyarat Tours", desc: "Group Ziyarat in Makkah and Madinah at your preferred schedule." },
                 { title: "Makkah–Madinah Transfer", desc: "Intercity transfer for the whole group in one or more vehicles." },
                 { title: "Dedicated Vehicle", desc: "Vehicle assigned exclusively to your group for the whole stay." },
-                { title: "Group Discounts", desc: "Special rates for groups — the larger the group, the better the price." },
-                { title: "Coordinator", desc: "Dedicated support coordinator for groups of 10+ passengers." },
+                { title: "Group Quotes", desc: "Tell us your group size, dates and route and we send a quote for the whole group." },
+                { title: "Trip Planning", desc: "Share your dates and route on WhatsApp and we help plan vehicles and timings." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
                   <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />

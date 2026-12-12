@@ -6,6 +6,7 @@
 // prices and the final fare is agreed on WhatsApp before booking.
 
 import { fleet } from "@/lib/fleet";
+import { OFFER_ON, OFFER_VEHICLES, offerFromSar } from "@/lib/offers";
 
 export type PriceRow = {
   key: string;
@@ -16,6 +17,8 @@ export type PriceRow = {
   href: string;
   /** Optional picture shown beside the row (vehicles). */
   image?: string;
+  /** Optional small label next to the title, e.g. "Special offer". */
+  badge?: string;
 };
 
 /** One row per vehicle in the fleet. Add `fromSar` per vehicle slug here. */
@@ -36,10 +39,29 @@ export const vehiclePrices: PriceRow[] = fleet.map((v) => ({
   image: v.src,
 }));
 
+/**
+ * Madinah transfers that carry the special offer. The prices come from the offer
+ * settings (offers.ts), so this page, the route pages and the homepage always
+ * agree. With the offer switched off, Makkah ↔ Madinah falls back to "get a
+ * quote" rather than showing an old figure.
+ */
+function madinahOfferRows(): PriceRow[] {
+  if (!OFFER_ON) {
+    return [
+      { key: "makkah-madinah", label: "Makkah ↔ Madinah transfer", detail: "A direct private intercity transfer, about 4–5 hours by road. Contact us for the latest quotation.", fromSar: undefined, href: "/services/makkah-madinah-transfer/" },
+    ];
+  }
+  const detail = `One way, per vehicle: ${OFFER_VEHICLES.map((v) => `${v.name} SAR ${v.sar}`).join(" · ")}. About 4–5 hours by road.`;
+  return [
+    { key: "makkah-madinah", label: "Makkah ↔ Madinah transfer", badge: "Special offer", detail, fromSar: offerFromSar, href: "/services/makkah-madinah-transfer/" },
+    { key: "jeddah-madinah", label: "Jeddah ↔ Madinah transfer", badge: "Special offer", detail, fromSar: offerFromSar, href: "/routes/jeddah-to-madinah/" },
+  ];
+}
+
 /** Starting price per kind of trip. */
 export const tripPrices: PriceRow[] = [
   { key: "airport", label: "Airport transfers", detail: "Pickup or drop-off at Jeddah, Madinah, Riyadh, AlUla or Taif airport.", fromSar: 200, href: "/services/airport-transfer/" },
-  { key: "makkah-madinah", label: "Makkah ↔ Madinah transfer", detail: "A direct private intercity transfer, about 4–5 hours by road.", fromSar: 380, href: "/services/makkah-madinah-transfer/" },
+  ...madinahOfferRows(),
   { key: "ziyarat", label: "Ziyarat day trip", detail: "A private guided tour of the holy sites in Makkah or Madinah.", fromSar: 175, href: "/services/ziyarat-tours/" },
   { key: "miqat", label: "Miqat transfer", detail: "A stop at your Miqat so you can enter Ihram, then on to Makkah.", fromSar: undefined, href: "/services/miqat-transfer/" },
   { key: "riyadh-jeddah", label: "Riyadh to Jeddah", detail: "A private road transfer between the capital and Jeddah.", fromSar: 1099, href: "/routes/riyadh-to-jeddah/" },
@@ -54,6 +76,14 @@ export function formatFrom(sar?: number): string | null {
 
 export function formatFromAr(sar?: number): string | null {
   return typeof sar === "number" && sar > 0 ? `ابتداءً من ${sar.toLocaleString("en-US")} ر.س` : null;
+}
+
+/**
+ * Starting price (SAR) for a route page, taken from the pricing table above so
+ * the two can never disagree. Only rows that link to that exact route page count.
+ */
+export function routeFromSar(slug: string): number | undefined {
+  return tripPrices.find((p) => p.href === `/routes/${slug}/`)?.fromSar;
 }
 
 /** Starting price (SAR) for a vehicle, by its English name as used on the fleet page. */

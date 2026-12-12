@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
         <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Trip?</h2>
-            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
+            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and contact us for booking confirmation.</p>
             <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
               Book Online <ArrowRight size={18} />
             </Link>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Saudia Cabs",
   },
   description:
-    "Private chauffeur, taxi, airport transfers and cross-border rides across Saudi Arabia: Riyadh, Jeddah, Makkah, Madinah, Dammam. Fixed quotes, 24/7.",
+    "Private chauffeur, taxi, airport transfers and cross-border rides across Saudi Arabia: Riyadh, Jeddah, Makkah, Madinah, Dammam. Fixed quotes, enquiries 24/7.",
   keywords: [
     "private chauffeur saudi arabia",
     "taxi service saudi arabia",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
     description:
-      "Private chauffeur, taxi and airport transfers across Saudi Arabia. Available 24/7. Book on WhatsApp.",
+      "Private chauffeur, taxi and airport transfers across Saudi Arabia. Booking enquiries 24/7. Book on WhatsApp.",
     images: ["/og-image.jpg"],
   },
   robots: {

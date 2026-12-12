@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { waUrl } from "@/lib/contact";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog-data";
 import RichText from "@/components/blog/RichText";
-import { ArticleSchema, BreadcrumbSchema } from "@/components/JsonLd";
+import { ArticleSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...meta,
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: post.publishDate },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: post.publishDate, modifiedTime: post.updated ?? post.publishDate },
   };
 }
 
@@ -50,7 +53,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <ArticleSchema title={post.title} description={post.metaDescription} url={`/blog/${post.slug}/`} datePublished={post.publishDate} />
+      <ArticleSchema title={post.title} description={post.metaDescription} url={`/blog/${post.slug}/`} datePublished={post.publishDate} dateModified={post.updated} image={post.image?.src} />
+      {post.faqs && post.faqs.length > 0 && <FAQSchema faqs={post.faqs} />}
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog/" }, { name: post.title, url: `/blog/${post.slug}/` }]} />
       <Header />
       <main id="main-content">
@@ -70,13 +74,33 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div style={{ display: "flex", alignItems: "center", gap: "20px", fontSize: "13.5px", color: "rgba(255,255,255,0.75)" }}>
               <span style={{ display: "flex", alignItems: "center", gap: "6px" }}><Calendar size={14} /> {formatDate(post.publishDate)}</span>
               <span style={{ display: "flex", alignItems: "center", gap: "6px" }}><Clock size={14} /> {post.readTime}</span>
+              {post.updated && <span>Updated {formatDate(post.updated)}</span>}
             </div>
           </div>
         </section>
 
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "760px" }}>
+            {post.image && (
+              <figure style={{ margin: "0 0 30px" }}>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+                  <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(max-width: 800px) 100vw, 760px" style={{ objectFit: post.image.fit ?? "cover" }} />
+                </div>
+              </figure>
+            )}
             <RichText blocks={post.content} />
+
+            {post.faqs && post.faqs.length > 0 && (
+              <section aria-labelledby="faq-h2" style={{ marginTop: "40px" }}>
+                <h2 id="faq-h2" style={{ fontSize: "24px", fontWeight: 700, color: "#202A35", marginBottom: "18px" }}>Frequently Asked Questions</h2>
+                {post.faqs.map((f) => (
+                  <div key={f.q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E3E8EE" }}>
+                    <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{f.q}</h3>
+                    <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#202A35" }}>{f.a}</p>
+                  </div>
+                ))}
+              </section>
+            )}
 
             {post.relatedServices.length > 0 && (
               <div style={{ backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
@@ -119,10 +143,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <section style={{ padding: "56px 0", textAlign: "center" }}>
           <div className="container">
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Ride?</h2>
-            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and we&apos;ll confirm on WhatsApp within minutes.</p>
-            <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
-              Book Online <ArrowRight size={18} />
-            </Link>
+            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and contact us for booking confirmation.</p>
+            <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
+              <a href={waUrl(post.whatsappText ?? "Salam, I want to book a private taxi in Saudi Arabia")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+                <WhatsAppIcon size={18} /> Book on WhatsApp
+              </a>
+              <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+                Book Online <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

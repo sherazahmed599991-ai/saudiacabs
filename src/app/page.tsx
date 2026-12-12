@@ -5,24 +5,32 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import Image from "next/image";
-import { Luggage, Car, MapPin, Plane, Users, ArrowRight, Sparkles, Star, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
+import { Luggage, Car, MapPin, Plane, Users, ArrowRight, Sparkles, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
 import AlertBanner from "@/components/home/AlertBanner";
 import { HomeOffers } from "@/components/offers/OfferBanner";
 import HeroQuote from "@/components/home/HeroQuote";
+import HomeOverview from "@/components/home/HomeOverview";
 import { formatFrom, vehicleFromSar } from "@/lib/pricing";
 import { getVehicleByName } from "@/lib/fleet";
 import { PopularRoutes, ExploreLocations, PartnerSection, LinkCloud } from "@/components/home/HomeSections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
-  absoluteTitle: "Saudia Cabs — Private Chauffeur & Taxi in Saudi Arabia",
+  title: "Private Taxi Service Saudi Arabia | Umrah Taxi | Saudia Cabs",
+  absoluteTitle: "Private Taxi Service Saudi Arabia | Umrah Taxi | Saudia Cabs",
   description:
-    "Private chauffeur, taxi, airport transfers and cross-border rides across Saudi Arabia: Riyadh, Jeddah, Makkah, Madinah, Dammam. Fixed quotes, 24/7.",
+    "Private taxi in Saudi Arabia: Umrah rides between Makkah and Madinah, Jeddah and Madinah airport transfers, and intercity trips. Fixed quotes on WhatsApp.",
   path: "/",
   keywords: [
+    "private taxi service in saudi arabia",
+    "saudi arabia private taxi",
+    "makkah madina taxi",
+    "jeddah to makkah taxi",
+    "jeddah to madinah taxi",
+    "riyadh to jeddah taxi",
+    "airport transfers saudi arabia",
     "private chauffeur saudi arabia",
     "taxi service saudi arabia",
     "airport transfer saudi arabia",
@@ -48,25 +56,18 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const stats = [
-  { number: "5000+", label: "Happy Pilgrims" },
-  { number: "8+", label: "Years Experience" },
-  { number: "50+", label: "Vehicles" },
-  { number: "24/7", label: "Support" },
-];
-
 const trustPoints = [
-  { Icon: Clock, title: "24/7 Support", desc: "Booking support and driver availability around the clock, whenever your flight lands." },
+  { Icon: Clock, title: "24/7 Booking Enquiries", desc: "Send your trip details on WhatsApp at any hour. We reply and confirm availability for your date and time." },
   { Icon: Car, title: "Private Door-to-Door Transfers", desc: "No shared shuttle stops — your private vehicle takes your group directly to its destination." },
-  { Icon: ShieldCheck, title: "Experienced Drivers", desc: "Drivers familiar with Saudi routes and pilgrim travel, speaking English, Urdu and Arabic." },
-  { Icon: Wind, title: "Clean, Comfortable Vehicles", desc: "All vehicles are regularly cleaned and serviced for a comfortable, safe ride." },
+  { Icon: ShieldCheck, title: "Your Driver, Your Preferences", desc: "Driver language preferences can be discussed when booking." },
+  { Icon: Wind, title: "A Vehicle for Every Group", desc: "From a 4-seat Camry to an 18-seat Coaster, so your group travels together." },
   { Icon: DollarSign, title: "Fixed Quotes", desc: "You know the agreed fare before confirming — no meters, no hidden charges." },
-  { Icon: WhatsAppIcon, title: "WhatsApp Booking", desc: "Send your trip details and get a fixed quote back in minutes, no app download needed." },
+  { Icon: WhatsAppIcon, title: "WhatsApp Booking", desc: "Send your trip details and get a fixed quote on WhatsApp. Contact us for booking confirmation. No app download needed." },
 ];
 
 const airports = [
   { Icon: Plane, name: "Jeddah Airport (KAIA)", href: "/services/airport-transfer/jeddah/" },
-  { Icon: Plane, name: "Madinah Airport (AMAA)", href: "/services/airport-transfer/madinah/" },
+  { Icon: Plane, name: "Madinah Airport (MED)", href: "/services/airport-transfer/madinah/" },
   { Icon: Landmark, name: "Riyadh Airport", href: "/services/airport-transfer/riyadh/" },
   { Icon: Mountain, name: "AlUla Airport", href: "/services/airport-transfer/alula/" },
   { Icon: MapPin, name: "Taif Airport", href: "/services/airport-transfer/taif/" },
@@ -74,10 +75,10 @@ const airports = [
 
 const umrahServices = [
   { title: "Jeddah Airport to Makkah", desc: "Arrival transfer straight to your Makkah hotel.", href: "/services/airport-transfer/jeddah/" },
-  { title: "Makkah to Madinah", desc: "Direct intercity transfer between the two holy cities.", href: "/services/makkah-madinah-transfer/" },
-  { title: "Madinah to Makkah", desc: "Direct intercity transfer, either direction.", href: "/services/makkah-madinah-transfer/" },
-  { title: "Makkah Ziyarat", desc: "Guided visits to Jabal Noor, Jabal Thawr and more.", href: "/services/ziyarat-tours/" },
-  { title: "Madinah Ziyarat", desc: "Guided visits to Jabal Uhud, Quba Mosque and more.", href: "/services/ziyarat-tours/" },
+  { title: "Makkah to Madinah", desc: "Direct intercity transfer between the two holy cities.", href: "/routes/makkah-to-madinah/" },
+  { title: "Madinah to Makkah", desc: "Direct intercity transfer, either direction.", href: "/routes/madinah-to-makkah/" },
+  { title: "Makkah Ziyarat", desc: "Guided visits to Jabal Noor, Jabal Thawr and more.", href: "/services/ziyarat-tours/makkah/" },
+  { title: "Madinah Ziyarat", desc: "Guided visits to Jabal Uhud, Quba Mosque and more.", href: "/services/ziyarat-tours/madinah/" },
   { title: "Miqat Transfers", desc: "A stop at your Miqat to enter Ihram, then on to Makkah.", href: "/services/miqat-transfer/" },
 ];
 
@@ -92,41 +93,35 @@ const fleet = [
 const whyUs = [
   { title: "Private Vehicle", desc: "Your group travels together without shared shuttle stops." },
   { title: "Door-to-Door Service", desc: "Pickup from airport, hotel or another agreed location." },
-  { title: "Professional Drivers", desc: "Experienced drivers familiar with Saudi routes and pilgrim travel." },
+  { title: "Drivers Who Know the Routes", desc: "Drivers familiar with Saudi routes and pilgrim travel." },
   { title: "Clear Pricing", desc: "Know your agreed fare before confirming." },
   { title: "WhatsApp Support", desc: "Easy communication before and during your journey." },
-  { title: "24/7 Availability", desc: "Booking support whenever you need it." },
+  { title: "24/7 Booking Enquiries", desc: "Send your enquiry on WhatsApp at any hour." },
 ];
 
 const bookingSteps = [
   { step: "01", title: "Send Your Trip Details", desc: "Pickup, destination, date, time, passengers and vehicle preference." },
   { step: "02", title: "Get Your Quote", desc: "We'll confirm the vehicle and agreed fare on WhatsApp." },
-  { step: "03", title: "Meet Your Driver", desc: "Your driver arrives at the agreed pickup point and takes you directly to your destination." },
-];
-
-const testimonials = [
-  { name: "Siddique Ahmed", country: "United Kingdom", text: "Exceptional service! The GMC Yukon was spotless, and the driver was extremely polite. Booking on WhatsApp was finished in less than 2 minutes.", stars: 5 },
-  { name: "Zainab Bint Omar", country: "Indonesia", text: "We booked the Toyota Hiace for our family of 9. AC was excellent, and the driver knew all the Ziyarat locations perfectly. Highly recommended!", stars: 5 },
-  { name: "Mustafa Kamal", country: "Turkey", text: "Fixed price, clean vehicle, and on-time arrival. Saudia Cabs made our journey between Makkah and Madinah stress-free.", stars: 5 },
+  { step: "03", title: "Your Driver Arrives", desc: "Your driver arrives at the agreed pickup point and takes you directly to your destination." },
 ];
 
 const tips = [
-  { title: "Jeddah Airport to Makkah: What Pilgrims Should Know", category: "Pilgrim Guide", readTime: "3 min read", desc: "Where to wear Ihram, perform Niyyah, and handle immigration efficiently at KAIA terminal." },
-  { title: "Makkah to Madinah Taxi Guide", category: "Route Guide", readTime: "3 min read", desc: "What to expect on the intercity journey, travel time, and how to book a direct transfer." },
-  { title: "Choosing the Right Taxi for Your Umrah Group", category: "Fleet Tips", readTime: "2 min read", desc: "A comparison guide between our vehicles depending on group size and baggage." },
+  { slug: "jeddah-airport-to-makkah-transfer-guide", title: "Jeddah Airport to Makkah: What Pilgrims Should Know", category: "Pilgrim Guide", readTime: "3 min read", desc: "Where to wear Ihram, perform Niyyah, and handle immigration efficiently at KAIA terminal." },
+  { slug: "makkah-to-madinah-by-road-guide", title: "Makkah to Madinah Taxi Guide", category: "Route Guide", readTime: "3 min read", desc: "What to expect on the intercity journey, travel time, and how to book a direct transfer." },
+  { slug: "choosing-vehicle-umrah-group", title: "Choosing the Right Taxi for Your Umrah Group", category: "Fleet Tips", readTime: "2 min read", desc: "A comparison guide between our vehicles depending on group size and baggage." },
 ];
 
 const faqs: { q: string; a: string; related?: { label: string; href: string } }[] = [
-  { q: "How much is a private taxi from Jeddah Airport to Makkah?", a: "The fare depends on your vehicle choice and group size. We offer fixed, all-inclusive rates with no hidden charges — WhatsApp us for an instant quote.", related: { label: "View our Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" } },
+  { q: "How much is a private taxi from Jeddah Airport to Makkah?", a: "The fare depends on your vehicle choice and group size. We offer fixed, all-inclusive rates with no hidden charges — WhatsApp us for a quote.", related: { label: "View our Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" } },
   { q: "Do you offer private Makkah to Madinah transfers?", a: "Yes. Direct, private intercity transfers between Makkah and Madinah, around 4–5 hours by road. WhatsApp us for a fixed quote.", related: { label: "See our Makkah–Madinah transfer service", href: "/services/makkah-madinah-transfer/" } },
-  { q: "Can I book a taxi from Madinah Airport?", a: "Yes. We provide transfers from Prince Mohammad Bin Abdulaziz Airport (AMAA) directly to your Madinah hotel, and onward to Makkah if needed.", related: { label: "Explore our Madinah Airport transfer", href: "/services/airport-transfer/madinah/" } },
-  { q: "How do I book a taxi on WhatsApp?", a: "Click any 'Get Quote' or 'Book Now' button on our site to open a direct WhatsApp chat. Share your pickup location, destination, travel date and preferred vehicle — we confirm within minutes. No credit card required.", related: { label: "Visit our booking page", href: "/book-online/" } },
+  { q: "Can I book a taxi from Madinah Airport?", a: "Yes. We provide transfers from Prince Mohammad Bin Abdulaziz Airport (MED) directly to your Madinah hotel, and onward to Makkah if needed.", related: { label: "Explore our Madinah Airport transfer", href: "/services/airport-transfer/madinah/" } },
+  { q: "How do I book a taxi on WhatsApp?", a: "Click any 'Get Quote' or 'Book Now' button on our site to open a direct WhatsApp chat. Share your pickup location, destination, travel date and preferred vehicle — Contact us for booking confirmation. No credit card required.", related: { label: "Visit our booking page", href: "/book-online/" } },
   { q: "Can I choose my vehicle?", a: "Yes. Tell us your group size and preference and we'll confirm availability — from a 4-seater Camry to an 18-seater Coaster.", related: { label: "See our full fleet", href: "/fleet/" } },
   { q: "Do you provide Ziyarat taxi services?", a: "Yes. Private guided Ziyarat tours to the major holy sites in both Makkah and Madinah, with drivers who know every location.", related: { label: "Explore our Ziyarat tours", href: "/services/ziyarat-tours/" } },
-  { q: "Do you provide Miqat transfers?", a: "Yes. We stop at the correct Miqat boundary point for your route so you can enter Ihram, then continue directly to Makkah — no extra charge for the wait.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
-  { q: "How do I meet my driver at the airport?", a: "Your driver tracks your flight arrival time and waits at the arrivals area, coordinating with you by WhatsApp as soon as you land." },
-  { q: "Are your prices fixed?", a: "Yes. All our rates are agreed and fixed during booking — no hidden charges, surge pricing, or extra fees for waiting time." },
-  { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. We handle transfers from Jeddah (KAIA), Madinah (AMAA), Riyadh, AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
+  { q: "Do you provide Miqat transfers?", a: "Yes. We stop at the correct Miqat boundary point for your route so you can enter Ihram, then continue directly to Makkah. Waiting arrangements are agreed with your booking.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
+  { q: "How do I meet my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send us your flight number and tell us as soon as you can if your arrival time changes." },
+  { q: "Are your prices fixed?", a: "Yes. All our rates are agreed and fixed during booking — you know the fare before you confirm." },
+  { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. We handle transfers from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
 ];
 
 
@@ -212,11 +207,11 @@ export default function Home() {
           <div className="container" style={{ position: "relative", textAlign: "center" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
               <Sparkles size={15} />
-              Trusted Transportation Since 2016
+              Private Chauffeur &amp; Taxi Service in Saudi Arabia
             </div>
             <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "50px", fontWeight: "700", lineHeight: 1.15, maxWidth: "900px", margin: "0 auto 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
-              Private Chauffeur &amp; Taxi Services{" "}
-              <span style={{ color: "#E2C275" }}>Across Saudi Arabia</span>
+              Private Taxi Service in Saudi Arabia{" "}
+              <span style={{ color: "#E2C275" }}>for Umrah, Airports &amp; Intercity Travel</span>
             </h1>
             <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "18px", maxWidth: "700px", margin: "0 auto 30px", lineHeight: "1.75", textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}>
               Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
@@ -263,24 +258,15 @@ export default function Home() {
 
         <HomeOffers />
 
-        {/* Stats */}
-        <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>
-          <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <div style={{ fontSize: "36px", fontWeight: "700", color: "#8F6F25", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
-                <div style={{ fontSize: "15px", color: "#5B6577", fontWeight: "500" }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Overview: services, routes, vehicles, booking, WhatsApp buttons */}
+        <HomeOverview />
 
         {/* 6. Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the perfect clean, fully air-conditioned ride matching your group size.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the vehicle that matches your group size and luggage.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
@@ -409,29 +395,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. Customer Reviews */}
-        <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", borderBottom: "1px solid #E3E8EE" }}>
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ marginBottom: "14px" }}>What Our Customers Say About Our Taxi Services</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>Read testimonials from pilgrims who traveled with Saudia Cabs.</p>
-            </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {testimonials.map(({ name, country, text, stars }) => (
-                <div key={name} style={{ backgroundColor: "#ffffff", padding: "32px", borderRadius: "8px", border: "1px solid #E3E8EE" }}>
-                  <div style={{ display: "flex", gap: "2px", marginBottom: "16px" }}>
-                    {Array.from({ length: stars }).map((_, i) => <Star key={i} size={16} color="#D1B969" fill="#D1B969" />)}
-                  </div>
-                  <p style={{ fontSize: "14.5px", color: "#202A35", lineHeight: "1.6", fontStyle: "italic", marginBottom: "20px" }}>&ldquo;{text}&rdquo;</p>
-                  <div>
-                    <strong style={{ display: "block", fontSize: "15px", color: "#202A35" }}>{name}</strong>
-                    <span style={{ fontSize: "12.5px", color: "#5B6577" }}>{country}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* 10. Locations across Saudi Arabia */}
         <ExploreLocations />
@@ -447,7 +410,7 @@ export default function Home() {
               <p style={{ fontSize: "17px", color: "#5B6577" }}>Helpful recommendations and guidelines for preparing your journey.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {tips.map(({ title, category, readTime, desc }) => (
+              {tips.map(({ slug, title, category, readTime, desc }) => (
                 <div key={title} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden", display: "flex", flexDirection: "column", backgroundColor: "#ffffff" }}>
                   <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: "600", color: "#8F6F25", marginBottom: "10px" }}>
@@ -456,6 +419,9 @@ export default function Home() {
                     </div>
                     <h3 style={{ fontSize: "18px", color: "#202A35", marginBottom: "10px", fontWeight: "600", lineHeight: "1.4" }}>{title}</h3>
                     <p style={{ fontSize: "13.5px", color: "#5B6577", lineHeight: "1.65", marginBottom: "20px", flex: 1 }}>{desc}</p>
+                    <Link href={`/blog/${slug}/`} style={{ fontSize: "13.5px", color: "#8F6F25", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", marginBottom: "10px" }}>
+                      Read the guide <ArrowRight size={14} />
+                    </Link>
                     <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20know%20more%20about:%20${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}>
                       <WhatsAppIcon size={14} /> Ask on WhatsApp <ArrowRight size={14} />
                     </a>
@@ -463,6 +429,14 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p style={{ textAlign: "center", marginTop: "28px", fontSize: "15px" }}>
+              More reading:{" "}
+              <Link href="/blog/private-taxi-vs-shared-transport-umrah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Private taxi vs shared transport for Umrah</Link>
+              {" · "}
+              <Link href="/blog/long-distance-private-taxi-saudi-arabia/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Long-distance private taxi travel in Saudi Arabia</Link>
+              {" · "}
+              <Link href="/blog/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>All guides</Link>
+            </p>
           </div>
         </section>
 

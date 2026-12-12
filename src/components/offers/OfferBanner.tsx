@@ -36,15 +36,13 @@ const NOTE = {
 };
 
 /** Strip at the top of a route page that has an offer. */
-export function RouteOfferBanner({ offer }: { offer: RouteOffer }) {
+export function RouteOfferBanner({ offer, title }: { offer: RouteOffer; title?: string }) {
   return (
     <aside className="offer-banner" aria-label="Special offer">
       <div className="container offer-banner-inner">
         <div>
           <p className="offer-tag">SPECIAL OFFER</p>
-          <p className="offer-title">
-            {offer.from} to {offer.to}
-          </p>
+          <p className="offer-title">{title ?? `${offer.from} to ${offer.to}`}</p>
           <p className="offer-note">{NOTE.en}</p>
         </div>
         <Prices offer={offer} lang="en" />

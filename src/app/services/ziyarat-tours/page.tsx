@@ -49,7 +49,7 @@ const faqs = [
   { q: "How long does a Makkah Ziyarat tour take?", a: "A standard Makkah Ziyarat tour takes approximately 4–6 hours depending on the number of sites visited and time spent at each location." },
   { q: "How long does a Madinah Ziyarat tour take?", a: "A standard Madinah Ziyarat tour takes approximately 4–5 hours, covering Jabal Uhud, Masjid Quba, Masjid al-Qiblatayn, Masjid al-Fath and other sites." },
   { q: "Can I customize my Ziyarat tour?", a: "Yes. You can tell us which specific sites you want to visit and we will plan the tour accordingly. All tours are private — just for you and your group." },
-  { q: "Do you provide Ziyarat tours for groups?", a: "Yes. We have vehicles from 4 to 18 seats for group Ziyarat tours. We also offer group discounts." },
+  { q: "Do you provide Ziyarat tours for groups?", a: "Yes. We have vehicles from 4 to 18 seats for group Ziyarat tours. Send us your group size and we will quote it." },
 ];
 
 export default function ZiyaratToursPage() {
@@ -103,7 +103,8 @@ export default function ZiyaratToursPage() {
           <div className="container">
             <div className="rg-2" style={{ display: "grid", gap: "60px" }}>
               <div>
-                <h2 style={{ marginBottom: "28px", fontSize: "26px" }}>Ziyarat Sites in Makkah</h2>
+                <h2 style={{ marginBottom: "12px", fontSize: "26px" }}>Ziyarat Sites in Makkah</h2>
+                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/makkah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah Ziyarat taxi: sites, timings and tips</Link></p>
                 {makkahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
                     <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
@@ -115,7 +116,8 @@ export default function ZiyaratToursPage() {
                 ))}
               </div>
               <div>
-                <h2 style={{ marginBottom: "28px", fontSize: "26px" }}>Ziyarat Sites in Madinah</h2>
+                <h2 style={{ marginBottom: "12px", fontSize: "26px" }}>Ziyarat Sites in Madinah</h2>
+                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Madinah Ziyarat taxi: sites, timings and tips</Link></p>
                 {madinahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
                     <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />

@@ -10,7 +10,7 @@ import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us — Umrah Transport Support",
   description:
-    "Questions about Umrah transport? Reach Saudia Cabs on WhatsApp +966 59 894 7503, by phone, or send us a message. Support is available 24/7.",
+    "Questions about Umrah transport? Reach Saudia Cabs on WhatsApp +966 59 894 7503, by phone, or send us a message. You can message us on WhatsApp at any hour.",
   path: "/contact/",
   keywords: [
     "contact saudia cabs",
@@ -36,7 +36,7 @@ export default function ContactPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Contact Us</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "560px", lineHeight: "1.7" }}>
-              Questions about our service, fleet, or coverage? Send us a message or reach out directly — we respond within minutes.
+              Questions about our service, fleet, or coverage? Send us a message or reach out directly — we will reply to your message.
             </p>
           </div>
         </section>

@@ -62,7 +62,7 @@ export function ExploreLocations() {
           <p style={{ fontSize: "17px", maxWidth: "700px", margin: "0 auto" }}>
             We provide reliable, comfortable, and professional taxi services across the Kingdom of Saudi Arabia. Whether you
             need transportation between cities, airport transfers, business trips, sightseeing, or local travel, we&apos;re
-            available 24/7 to serve you.
+            open for booking enquiries 24/7.
           </p>
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>

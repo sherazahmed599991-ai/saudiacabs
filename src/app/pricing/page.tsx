@@ -39,6 +39,11 @@ function Row({ row }: { row: PriceRow }) {
           <Link href={row.href} style={{ fontSize: "17px", fontWeight: 600, color: "#202A35", textDecoration: "none" }}>
             {row.label}
           </Link>
+          {row.badge && (
+            <span style={{ marginLeft: "10px", padding: "2px 9px", borderRadius: "999px", backgroundColor: "#102A43", color: "#E2C275", fontSize: "12px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+              {row.badge}
+            </span>
+          )}
           <p style={{ fontSize: "14px", color: "#5B6577", marginTop: "4px", lineHeight: 1.6 }}>{row.detail}</p>
         </div>
       </div>

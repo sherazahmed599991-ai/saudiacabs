@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Luggage, Car, MapPin, Plane, Users, ArrowLeft, Sparkles, Star, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
+import { Luggage, Car, MapPin, Plane, Users, ArrowLeft, Sparkles, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -40,25 +40,18 @@ export const metadata: Metadata = buildMetadata({
 
 const h = (p: string) => hrefFor("ar", p);
 
-const stats = [
-  { number: "5000+", label: "معتمر سعيد" },
-  { number: "8+", label: "سنوات من الخبرة" },
-  { number: "50+", label: "مركبة" },
-  { number: "24/7", label: "دعم متواصل" },
-];
-
 const trustPoints = [
-  { Icon: Clock, title: "دعم على مدار الساعة", desc: "دعم الحجز وتوفر السائقين في أي وقت، مهما كان موعد هبوط رحلتك." },
+  { Icon: Clock, title: "استفسارات الاستفسارات الحجز على مدار الساعة", desc: "أرسل تفاصيل رحلتك عبر واتساب في أي وقت، وسنرد ونؤكد التوفر لموعدك." },
   { Icon: Car, title: "توصيل خاص من الباب إلى الباب", desc: "بلا توقفات مشتركة — تنقل مركبتك الخاصة مجموعتك مباشرة إلى وجهتها." },
-  { Icon: ShieldCheck, title: "سائقون ذوو خبرة", desc: "سائقون يعرفون طرق المملكة ورحلات المعتمرين، ويتحدثون العربية والإنجليزية والأردية." },
-  { Icon: Wind, title: "سيارات نظيفة ومريحة", desc: "تُنظَّف جميع المركبات وتُصان بانتظام لرحلة مريحة وآمنة." },
+  { Icon: ShieldCheck, title: "سائقك وتفضيلاتك", desc: "يمكن مناقشة تفضيلات لغة السائق عند الحجز." },
+  { Icon: Wind, title: "سيارة تناسب كل مجموعة", desc: "من كامري بأربعة مقاعد إلى كوستر بثمانية عشر مقعدًا، لتسافر مجموعتك معًا." },
   { Icon: DollarSign, title: "أسعار ثابتة", desc: "تعرف الأجرة المتفق عليها قبل التأكيد — بلا عدّاد وبلا رسوم خفية." },
-  { Icon: WhatsAppIcon, title: "الحجز عبر واتساب", desc: "أرسل تفاصيل رحلتك واحصل على عرض سعر ثابت خلال دقائق، دون الحاجة لتحميل تطبيق." },
+  { Icon: WhatsAppIcon, title: "الحجز عبر واتساب", desc: "أرسل تفاصيل رحلتك واحصل على عرض سعر ثابت عبر واتساب. تواصل معنا لتأكيد الحجز. دون الحاجة لتحميل تطبيق." },
 ];
 
 const airports = [
   { Icon: Plane, name: "مطار جدة (KAIA)", href: "/services/airport-transfer/jeddah/" },
-  { Icon: Plane, name: "مطار المدينة المنورة (AMAA)", href: "/services/airport-transfer/madinah/" },
+  { Icon: Plane, name: "مطار المدينة المنورة (MED)", href: "/services/airport-transfer/madinah/" },
   { Icon: Landmark, name: "مطار الرياض", href: "/services/airport-transfer/riyadh/" },
   { Icon: Mountain, name: "مطار العلا", href: "/services/airport-transfer/alula/" },
   { Icon: MapPin, name: "مطار الطائف", href: "/services/airport-transfer/taif/" },
@@ -87,19 +80,13 @@ const whyUs = [
   { title: "سائقون محترفون", desc: "سائقون ذوو خبرة يعرفون طرق المملكة ورحلات المعتمرين." },
   { title: "تسعير واضح", desc: "تعرف الأجرة المتفق عليها قبل التأكيد." },
   { title: "دعم عبر واتساب", desc: "تواصل سهل قبل رحلتك وأثناءها." },
-  { title: "متاحون على مدار الساعة", desc: "دعم الحجز في أي وقت تحتاجه." },
+  { title: "استفسارات الاستفسارات الحجز على مدار الساعة", desc: "أرسل استفسارك عبر واتساب في أي وقت." },
 ];
 
 const bookingSteps = [
   { step: "01", title: "أرسل تفاصيل رحلتك", desc: "موقع الانطلاق والوجهة والتاريخ والوقت وعدد الركاب والسيارة المفضلة." },
   { step: "02", title: "احصل على عرض السعر", desc: "نؤكد لك السيارة والأجرة المتفق عليها عبر واتساب." },
   { step: "03", title: "قابل سائقك", desc: "يصل السائق إلى نقطة الاستقبال المتفق عليها ويأخذك مباشرة إلى وجهتك." },
-];
-
-const testimonials = [
-  { name: "Siddique Ahmed", country: "المملكة المتحدة", text: "خدمة استثنائية! كانت جي إم سي يوكن نظيفة تمامًا، والسائق مهذب جدًا. تم الحجز عبر واتساب في أقل من دقيقتين.", stars: 5 },
-  { name: "Zainab Bint Omar", country: "إندونيسيا", text: "حجزنا تويوتا هايس لعائلتنا المكونة من 9 أفراد. كان التكييف ممتازًا، وكان السائق يعرف مواقع الزيارة جيدًا. أنصح بها بشدة!", stars: 5 },
-  { name: "Mustafa Kamal", country: "تركيا", text: "سعر ثابت وسيارة نظيفة ووصول في الموعد. جعلت سعودية كابس رحلتنا بين مكة والمدينة خالية من القلق.", stars: 5 },
 ];
 
 const tips = [
@@ -109,16 +96,16 @@ const tips = [
 ];
 
 const faqs: { q: string; a: string; related?: { label: string; href: string } }[] = [
-  { q: "كم تبلغ أجرة سيارة أجرة خاصة من مطار جدة إلى مكة؟", a: "تعتمد الأجرة على السيارة التي تختارها وحجم المجموعة. نقدم أسعارًا ثابتة وشاملة بلا رسوم خفية — راسلنا على واتساب لعرض سعر فوري.", related: { label: "اطّلع على خدمة التوصيل من مطار جدة", href: "/services/airport-transfer/jeddah/" } },
+  { q: "كم تبلغ أجرة سيارة أجرة خاصة من مطار جدة إلى مكة؟", a: "تعتمد الأجرة على السيارة التي تختارها وحجم المجموعة. نقدم أسعارًا ثابتة وشاملة بلا رسوم خفية — راسلنا على واتساب لعرض سعر.", related: { label: "اطّلع على خدمة التوصيل من مطار جدة", href: "/services/airport-transfer/jeddah/" } },
   { q: "هل تقدمون رحلات خاصة بين مكة والمدينة؟", a: "نعم. رحلات خاصة ومباشرة بين مكة المكرمة والمدينة المنورة، وتستغرق نحو 4–5 ساعات بالسيارة. راسلنا على واتساب للحصول على عرض سعر ثابت.", related: { label: "خدمة التوصيل بين مكة والمدينة", href: "/services/makkah-madinah-transfer/" } },
-  { q: "هل يمكنني حجز سيارة من مطار المدينة المنورة؟", a: "نعم. نوفر التوصيل من مطار الأمير محمد بن عبدالعزيز (AMAA) مباشرة إلى فندقك في المدينة المنورة، ثم إلى مكة المكرمة إن لزم.", related: { label: "اكتشف خدمة التوصيل من مطار المدينة", href: "/services/airport-transfer/madinah/" } },
-  { q: "كيف أحجز سيارة أجرة عبر واتساب؟", a: "اضغط على أي زر «اطلب عرض سعر» أو «احجز الآن» في موقعنا لفتح محادثة واتساب مباشرة. أرسل موقع الانطلاق والوجهة وتاريخ السفر والسيارة المفضلة — ونؤكد خلال دقائق. لا حاجة لبطاقة ائتمان.", related: { label: "زر صفحة الحجز", href: "/book-online/" } },
+  { q: "هل يمكنني حجز سيارة من مطار المدينة المنورة؟", a: "نعم. نوفر التوصيل من مطار الأمير محمد بن عبدالعزيز (MED) مباشرة إلى فندقك في المدينة المنورة، ثم إلى مكة المكرمة إن لزم.", related: { label: "اكتشف خدمة التوصيل من مطار المدينة", href: "/services/airport-transfer/madinah/" } },
+  { q: "كيف أحجز سيارة أجرة عبر واتساب؟", a: "اضغط على أي زر «اطلب عرض سعر» أو «احجز الآن» في موقعنا لفتح محادثة واتساب مباشرة. أرسل موقع الانطلاق والوجهة وتاريخ السفر والسيارة المفضلة — تواصل معنا لتأكيد الحجز. لا حاجة لبطاقة ائتمان.", related: { label: "زر صفحة الحجز", href: "/book-online/" } },
   { q: "هل يمكنني اختيار السيارة؟", a: "نعم. أخبرنا بعدد الركاب وما تفضله وسنؤكد التوفر — من كامري بأربعة مقاعد إلى كوستر بثمانية عشر مقعدًا.", related: { label: "اطّلع على أسطولنا كاملًا", href: "/fleet/" } },
   { q: "هل تقدمون جولات زيارة بسيارة أجرة؟", a: "نعم. جولات زيارة خاصة إلى أبرز المعالم الدينية في مكة المكرمة والمدينة المنورة، مع سائقين يعرفون كل موقع.", related: { label: "اكتشف جولات الزيارة", href: "/services/ziyarat-tours/" } },
-  { q: "هل تقدمون التوصيل إلى الميقات؟", a: "نعم. نتوقف عند الميقات المناسب لمسارك لتُحرم، ثم نتابع مباشرة إلى مكة المكرمة — دون رسوم إضافية مقابل الانتظار.", related: { label: "تعرّف على التوصيل إلى الميقات", href: "/services/miqat-transfer/" } },
-  { q: "كيف ألتقي بالسائق في المطار؟", a: "يتابع السائق موعد وصول رحلتك وينتظرك في منطقة الوصول، ويتواصل معك عبر واتساب فور هبوطك." },
-  { q: "هل أسعاركم ثابتة؟", a: "نعم. تُتفق جميع الأسعار وتُثبَّت عند الحجز — بلا رسوم خفية أو تسعير متغير أو رسوم إضافية على وقت الانتظار." },
-  { q: "ما المدن والمطارات التي تخدمونها؟", a: "نقل المعتمرين في مكة المكرمة والمدينة المنورة وجدة هو تركيزنا الأساسي، لكننا نقدم خدمة سيارات الأجرة الخاصة في أنحاء المملكة العربية السعودية — ومنها الرياض وأبها وتبوك والعلا والطائف. نتولى التوصيل من مطارات جدة (KAIA) والمدينة (AMAA) والرياض والعلا والطائف، ويمكننا تقديم عرض سعر لأي مدينة أخرى عند الطلب.", related: { label: "اطّلع على جميع خيارات التوصيل من المطارات", href: "/services/airport-transfer/" } },
+  { q: "هل تقدمون التوصيل إلى الميقات؟", a: "نعم. نتوقف عند الميقات المناسب لمسارك لتُحرم، ثم نتابع مباشرة إلى مكة المكرمة — ويُتفق على ترتيبات الانتظار عند الحجز.", related: { label: "تعرّف على التوصيل إلى الميقات", href: "/services/miqat-transfer/" } },
+  { q: "كيف ألتقي بالسائق في المطار؟", a: "ينتظرك السائق في منطقة الوصول ويتواصل معك عبر واتساب فور هبوطك. أرسل لنا رقم رحلتك عند الحجز." },
+  { q: "هل أسعاركم ثابتة؟", a: "نعم. تُتفق جميع الأسعار وتُثبَّت عند الحجز — وتعرف الأجرة قبل أن تؤكد الحجز." },
+  { q: "ما المدن والمطارات التي تخدمونها؟", a: "نقل المعتمرين في مكة المكرمة والمدينة المنورة وجدة هو تركيزنا الأساسي، لكننا نقدم خدمة سيارات الأجرة الخاصة في أنحاء المملكة العربية السعودية — ومنها الرياض وأبها وتبوك والعلا والطائف. نتولى التوصيل من مطارات جدة (KAIA) والمدينة (MED) والرياض والعلا والطائف، ويمكننا تقديم عرض سعر لأي مدينة أخرى عند الطلب.", related: { label: "اطّلع على جميع خيارات التوصيل من المطارات", href: "/services/airport-transfer/" } },
 ];
 
 const cardLink = { textDecoration: "none", display: "block" } as const;
@@ -188,7 +175,7 @@ export default function ArabicHome() {
           <div className="container" style={{ position: "relative", textAlign: "center" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
               <Sparkles size={15} />
-              نقل موثوق منذ 2016
+              خدمة سائق خاص وسيارة أجرة في السعودية
             </div>
             <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "46px", fontWeight: "700", lineHeight: 1.5, maxWidth: "900px", margin: "0 auto 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
               خدمات السائق الخاص وسيارات الأجرة{" "}
@@ -214,7 +201,7 @@ export default function ArabicHome() {
               </a>
             </div>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px" }}>
-              نخدم جميع أنحاء المملكة &nbsp;·&nbsp; أسعار ثابتة &nbsp;·&nbsp; حجز على مدار الساعة
+              نخدم جميع أنحاء المملكة &nbsp;·&nbsp; أسعار ثابتة &nbsp;·&nbsp; استفسارات الحجز على مدار الساعة
             </p>
 
             <div className="hero-photo-m">
@@ -236,24 +223,12 @@ export default function ArabicHome() {
 
         <HomeOffers lang="ar" />
 
-        {/* Stats */}
-        <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>
-          <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <div dir="ltr" style={{ fontSize: "36px", fontWeight: "700", color: "#8F6F25", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
-                <div style={{ fontSize: "15px", color: "#5B6577", fontWeight: "500" }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>اختر السيارة المناسبة لرحلتك</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>اختر السيارة النظيفة والمكيفة بالكامل التي تناسب حجم مجموعتك.</p>
+              <p style={{ fontSize: "17px", color: "#5B6577" }}>اختر السيارة التي تناسب حجم مجموعتك وأمتعتك.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
@@ -270,7 +245,7 @@ export default function ArabicHome() {
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>لماذا يختار المسافرون سعودية كابس</h2>
               <p style={{ fontSize: "17px", color: "#5B6577", maxWidth: "600px", margin: "0 auto", lineHeight: 1.9 }}>
-                نجمع بين سنوات من الخبرة المحلية وأسطول حديث لنقدم لك أقصى درجات الراحة في رحلتك.
+                نجمع بين المعرفة المحلية وتنوّع المركبات لنقدم لك الراحة في رحلتك.
               </p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
@@ -404,29 +379,6 @@ export default function ArabicHome() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", borderBottom: "1px solid #E3E8EE" }}>
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ marginBottom: "14px" }}>ماذا يقول عملاؤنا عن خدماتنا</h2>
-              <p style={{ fontSize: "17px", color: "#5B6577" }}>اقرأ آراء المعتمرين الذين سافروا مع سعودية كابس.</p>
-            </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {testimonials.map(({ name, country, text, stars }) => (
-                <div key={name} style={{ backgroundColor: "#ffffff", padding: "32px", borderRadius: "8px", border: "1px solid #E3E8EE" }}>
-                  <div style={{ display: "flex", gap: "2px", marginBottom: "16px" }}>
-                    {Array.from({ length: stars }).map((_, i) => <Star key={i} size={16} color="#D1B969" fill="#D1B969" />)}
-                  </div>
-                  <p style={{ fontSize: "14.5px", color: "#202A35", lineHeight: "1.9", marginBottom: "20px" }}>&ldquo;{text}&rdquo;</p>
-                  <div>
-                    <strong dir="ltr" style={{ display: "block", fontSize: "15px", color: "#202A35", textAlign: "start" }}>{name}</strong>
-                    <span style={{ fontSize: "12.5px", color: "#5B6577" }}>{country}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Guides */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>

@@ -51,7 +51,7 @@ const sections: LegalSection[] = [
   {
     heading: "Flights, delays and waiting time",
     paragraphs: [
-      "For airport pickups, we track your flight if you give us the flight number. Waiting arrangements are agreed with your booking. We are not responsible for delays caused by things outside our control, such as traffic, weather, road closures, border queues or airport procedures, but we will keep you informed and do our best to adjust.",
+      "For airport pickups, please give us your flight number when you book and tell us as soon as you can if your arrival time changes. We do not guarantee flight monitoring. Waiting arrangements are agreed with your booking. We are not responsible for delays caused by things outside our control, such as traffic, weather, road closures, border queues or airport procedures, but we will keep you informed and do our best to adjust.",
     ],
   },
   {

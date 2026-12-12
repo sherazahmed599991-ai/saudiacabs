@@ -1,7 +1,8 @@
 export type ContentBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "img"; src: string; alt: string; caption?: string };
 
 export type BlogPost = {
   slug: string;
@@ -15,6 +16,14 @@ export type BlogPost = {
   content: ContentBlock[];
   relatedServices: { label: string; href: string }[];
   relatedPosts: string[];
+  /** Last substantial edit (ISO date). Shown on the page and in the Article markup. */
+  updated?: string;
+  /** Hero photo. Use real photos with a descriptive alt; "contain" suits cut-out vehicle pictures. */
+  image?: { src: string; alt: string; fit?: "cover" | "contain" };
+  /** Real questions and answers shown on the page and in FAQPage markup. */
+  faqs?: { q: string; a: string }[];
+  /** Pre-filled WhatsApp message for this article's booking button. */
+  whatsappText?: string;
 };
 
 // [label](href) inside any "p" text is parsed into a real link at render
@@ -24,60 +33,213 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "jeddah-airport-to-makkah-transfer-guide",
-    title: "Jeddah Airport to Makkah: Complete Transfer Guide",
-    metaDescription:
-      "Everything about the Jeddah Airport (KAIA) to Makkah transfer: distance, travel time, vehicle options and booking tips for your Umrah arrival.",
-    keywords: ["jeddah airport to makkah", "kaia to makkah transfer", "jeddah airport taxi", "umrah airport pickup"],
-    category: "Airport Transfers",
-    publishDate: "2026-08-18",
-    readTime: "7 min read",
-    excerpt: "Distance, travel time, vehicle options and what to expect when you land at Jeddah's King Abdulaziz International Airport for your Umrah journey.",
-    content: [
-      { type: "p", text: "For most pilgrims arriving from outside Saudi Arabia, King Abdulaziz International Airport (KAIA) in Jeddah is the first stop before Makkah. It's the busiest gateway for Umrah traffic, especially during peak season, so knowing what to expect before you land makes the first hour of your trip far less stressful." },
-      { type: "h2", text: "How far is Jeddah Airport from Makkah?" },
-      { type: "p", text: "The drive from KAIA to central Makkah is roughly 80-95 km depending on your hotel's location near the Haram, and takes about 60-90 minutes by road in normal traffic. During Ramadan or the Hajj season this can stretch longer, so it's worth building in extra time rather than cutting it close." },
-      { type: "h2", text: "What happens after you land" },
-      { type: "p", text: "After immigration and baggage claim, most pilgrims head to the dedicated Umrah pilgrim terminal area if travelling on an Umrah visa. If you've arranged a private transfer, your driver will typically wait in the arrivals hall — no need to queue for a taxi rank or negotiate a fare on the spot." },
-      { type: "h2", text: "Immigration during peak season" },
-      { type: "p", text: "KAIA's Hajj and Umrah terminals are built for large volumes of pilgrims, but queues at immigration can still stretch to an hour or more during Ramadan and the weeks around Hajj. Keep your visa documents, vaccination records and hotel confirmation easily accessible in your hand luggage rather than packed away, since you may be asked for them more than once between the gate and the arrivals hall." },
-      { type: "h2", text: "Choosing the right vehicle" },
-      { type: "p", text: "The right vehicle depends mostly on group size and luggage. A sedan like a Camry or Ford Taurus comfortably suits 1-3 passengers with normal luggage; families of 5-7 usually prefer a van like the Hyundai Staria or Toyota Hiace; larger groups of pilgrims travelling together often book a Coaster bus. See our [full fleet](/fleet/) for exact seating and luggage capacity on each vehicle, or read our [guide to choosing the right vehicle](/blog/choosing-vehicle-umrah-group/) for a size-by-size breakdown." },
-      { type: "h2", text: "Booking your transfer in advance" },
-      { type: "p", text: "Arranging your pickup before you fly means no waiting around in a crowded arrivals hall after a long flight. You can [book your Jeddah Airport transfer online](/book-online/) with your flight number, and we track it so your driver adjusts automatically if your flight is delayed. Once you're settled, most pilgrims plan their [first Ziyarat day](/blog/complete-ziyarat-guide-makkah/) for a day or two after arrival, once they've rested from the journey." },
+    "slug": "jeddah-airport-to-makkah-transfer-guide",
+    "title": "Jeddah Airport to Makkah Taxi: Complete Transfer Guide",
+    "metaDescription": "Jeddah to Makkah taxi from King Abdulaziz Airport (KAIA): distance, journey time, taxi vs Haramain train, vehicle choice and what to send when you book.",
+    "keywords": [
+      "jeddah airport to makkah",
+      "jeddah to makkah taxi",
+      "kaia to makkah transfer",
+      "jeddah airport taxi",
+      "umrah airport pickup"
     ],
-    relatedServices: [
-      { label: "Jeddah Airport Transfer Service", href: "/services/airport-transfer/jeddah/" },
-      { label: "View Our Fleet", href: "/fleet/" },
+    "category": "Airport Transfers",
+    "publishDate": "2026-08-18",
+    "updated": "2026-12-13",
+    "readTime": "8 min read",
+    "excerpt": "Distance, journey time, taxi vs train, vehicle options and what to arrange before you land at Jeddah's King Abdulaziz International Airport for Umrah.",
+    "image": {
+      "src": "/cities/jeddah.jpg",
+      "alt": "Jeddah waterfront on the Red Sea coast, the city whose airport most Umrah pilgrims land at before travelling to Makkah"
+    },
+    "whatsappText": "Salam, I need a taxi from Jeddah Airport to Makkah. Flight: , arrival date: , passengers: , bags: ",
+    "content": [
+      {
+        "type": "p",
+        "text": "For most pilgrims arriving from outside Saudi Arabia, King Abdulaziz International Airport (KAIA) in Jeddah is the first stop before Makkah. Knowing what to expect before you land, and arranging the onward ride in advance, makes the first hours of your trip far less stressful. This guide covers the journey from the airport to Makkah by private taxi and by train, and what to send us when you book."
+      },
+      {
+        "type": "h2",
+        "text": "How far is Jeddah Airport from Makkah?"
+      },
+      {
+        "type": "p",
+        "text": "The drive from KAIA to central Makkah is roughly 80 to 95 km, depending on your hotel's location near the Haram, and takes about 60 to 90 minutes in normal traffic. During Ramadan and the Hajj season it can take longer, so build in extra time rather than cutting it close. Our [Jeddah Airport to Makkah route](/routes/jeddah-airport-to-makkah/) page has the details, and the [Jeddah to Makkah taxi](/routes/jeddah-to-makkah/) page covers pickups from any address in Jeddah."
+      },
+      {
+        "type": "h2",
+        "text": "What happens after you land"
+      },
+      {
+        "type": "p",
+        "text": "After immigration and baggage claim, you come out into the arrivals area with your luggage. Queues at immigration can be long in peak periods, so keep your passport, visa details and hotel confirmation easy to reach in your hand luggage, because you may be asked for them more than once. If you have booked a private transfer, we confirm your pickup point with you on WhatsApp beforehand, so you do not need to look for a taxi rank or agree a fare on the spot."
+      },
+      {
+        "type": "img",
+        "src": "/cities/makkah.jpg",
+        "alt": "Masjid al-Haram in Makkah from above, the destination of the transfer from Jeddah Airport",
+        "caption": "Most pilgrims go from Jeddah Airport straight to a hotel near Masjid al-Haram."
+      },
+      {
+        "type": "h2",
+        "text": "Jeddah to Makkah taxi or Haramain train?"
+      },
+      {
+        "type": "p",
+        "text": "The Haramain high-speed railway has a station at King Abdulaziz Airport, and official information from the Saudi authorities describes the ride from the airport station to Makkah as roughly 45 minutes. That is quick, but a train ride is only part of the journey: you still need to get from the station to your hotel, and your plans follow the timetable. A private taxi takes longer on the road but goes from the airport to your hotel in one vehicle, which many families and groups with heavy luggage prefer. Check the train operator's current timetable if you want to compare, because times and rules change."
+      },
+      {
+        "type": "h2",
+        "text": "Entering Ihram"
+      },
+      {
+        "type": "p",
+        "text": "Pilgrims flying in for Umrah usually enter Ihram before or during the flight, at the Miqat for their route. Your airline, tour operator or group leader can tell you where, and questions about the rulings are for them and your scholar. Our [guide to Miqat points](/blog/miqat-points-explained/) and the [guide to entering Ihram](/blog/entering-ihram-what-to-know/) explain the basics."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing the right vehicle"
+      },
+      {
+        "type": "p",
+        "text": "The right vehicle depends mostly on group size and luggage:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Toyota Camry: up to 4 passengers with about 2 bags.",
+          "Hyundai Staria: up to 7 passengers with about 8 bags, the usual family choice.",
+          "GMC Yukon: up to 7 passengers with about 4 bags.",
+          "Toyota Hiace: up to 11 passengers with about 12 bags.",
+          "Toyota Coaster: up to 18 passengers with about 20 bags, for larger groups."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "See the [fleet page](/fleet/) for details, or read [choosing the right vehicle for your group](/blog/choosing-vehicle-umrah-group/)."
+      },
+      {
+        "type": "h2",
+        "text": "What to send us when you book"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Your flight number, arrival date and expected arrival time.",
+          "The name and area of your Makkah hotel.",
+          "The number of passengers and bags.",
+          "Your preferred vehicle, or ask us to suggest one.",
+          "Whether you also need a transfer from Makkah to Madinah, or back to the airport."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Please tell us as soon as you can if your flight time changes. We do not guarantee flight monitoring, so your update helps us plan the pickup. Starting prices are on our [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. You can [book your Jeddah Airport transfer online](/book-online/) or read about our [Jeddah Airport transfer service](/services/airport-transfer/jeddah/). A day or two after you arrive, many pilgrims plan a [first Ziyarat day](/blog/complete-ziyarat-guide-makkah/) once they have rested."
+      }
     ],
-    relatedPosts: ["makkah-to-madinah-by-road-guide", "umrah-packing-list", "first-time-umrah-guide", "jeddah-hotel-to-jeddah-airport-transfer-guide"],
+    "faqs": [
+      {
+        "q": "How far is Jeddah Airport from Makkah?",
+        "a": "Roughly 80 to 95 km, depending on where your hotel is. The drive usually takes 60 to 90 minutes in normal traffic and longer in Ramadan and the Hajj season."
+      },
+      {
+        "q": "How long does a Jeddah to Makkah taxi take?",
+        "a": "Allow 60 to 90 minutes from KAIA to central Makkah in normal traffic, and more at peak times."
+      },
+      {
+        "q": "Do I need to send my flight number?",
+        "a": "Yes. Send your flight number and arrival time when you book, and tell us as soon as you can if the time changes. We do not guarantee flight monitoring."
+      },
+      {
+        "q": "Can we go from the airport straight to Madinah instead?",
+        "a": "Yes. Many pilgrims go to Madinah first. See our Jeddah Airport to Madinah and Jeddah to Madinah taxi pages for the route."
+      },
+      {
+        "q": "Which vehicle should a family of six choose?",
+        "a": "A Hyundai Staria takes up to 7 passengers and about 8 bags, so it is the usual choice for a family of six with luggage."
+      },
+      {
+        "q": "Is the train from the airport better than a taxi?",
+        "a": "It depends. The train is quick between its stations, but you still need a ride to and from the stations. A private taxi goes hotel to hotel in one vehicle. Check the operator's current timetable if you want to compare."
+      }
+    ],
+    "relatedServices": [
+      {
+        "label": "Jeddah Airport to Makkah Route",
+        "href": "/routes/jeddah-airport-to-makkah/"
+      },
+      {
+        "label": "Jeddah to Makkah Taxi",
+        "href": "/routes/jeddah-to-makkah/"
+      },
+      {
+        "label": "Jeddah Airport Transfer Service",
+        "href": "/services/airport-transfer/jeddah/"
+      },
+      {
+        "label": "View Our Fleet",
+        "href": "/fleet/"
+      }
+    ],
+    "relatedPosts": [
+      "makkah-to-madinah-by-road-guide",
+      "umrah-packing-list",
+      "first-time-umrah-guide",
+      "jeddah-hotel-to-jeddah-airport-transfer-guide"
+    ]
   },
   {
     slug: "madinah-airport-transfer-guide",
-    title: "Madinah Airport Transfer Guide (AMAA)",
+    title: "Madinah Airport Transfer Guide (MED)",
     metaDescription:
       "Arriving at Prince Mohammad Bin Abdulaziz Airport in Madinah? Here's what to expect, how far it is to Masjid an-Nabawi, and how to book a reliable transfer.",
-    keywords: ["madinah airport transfer", "amaa airport taxi", "prince mohammad bin abdulaziz airport", "madinah to haram transfer"],
+    keywords: ["madinah airport transfer", "med airport taxi", "prince mohammad bin abdulaziz airport", "madinah to haram transfer"],
     category: "Airport Transfers",
     publishDate: "2026-08-19",
     readTime: "6 min read",
-    excerpt: "What to expect landing at Prince Mohammad Bin Abdulaziz Airport (AMAA) and how to get to your Madinah hotel near Masjid an-Nabawi without hassle.",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "What is the Madinah airport code?",
+            "a": "MED."
+      },
+      {
+            "q": "Can you arrange a transfer from Madinah Airport to Makkah?",
+            "a": "Yes. Send your flight details and we agree the fare on WhatsApp."
+      },
+      {
+            "q": "Can you arrange a Miqat stop on the way?",
+            "a": "Yes. Tell us when you book."
+      }
+    ],
+    excerpt: "What to expect landing at Prince Mohammad Bin Abdulaziz Airport (MED) and how to get to your Madinah hotel near Masjid an-Nabawi without hassle.",
     content: [
-      { type: "p", text: "Many pilgrims choose to fly into Madinah first, visit Masjid an-Nabawi, and travel on to Makkah afterwards. If that's your plan, Prince Mohammad Bin Abdulaziz Airport (AMAA) is a smaller, calmer airport than Jeddah's KAIA, which makes the arrival experience noticeably easier." },
-      { type: "h2", text: "Distance from AMAA to central Madinah" },
+      { type: "p", text: "Many pilgrims choose to fly into Madinah first, visit Masjid an-Nabawi, and travel on to Makkah afterwards. If that's your plan, Prince Mohammad Bin Abdulaziz Airport (MED) is a smaller, calmer airport than Jeddah's KAIA, which makes the arrival experience noticeably easier." },
+      { type: "h2", text: "Distance from MED to central Madinah" },
       { type: "p", text: "The airport sits about 15-20 km from Masjid an-Nabawi and most hotels in the central zone, so the drive is usually only 20-30 minutes — one of the shortest airport-to-city transfers in Saudi Arabia. See our [guide to where to stay in Madinah](/blog/where-to-stay-in-madinah/) if you haven't booked a hotel yet." },
       { type: "h2", text: "What the arrivals hall looks like" },
-      { type: "p", text: "AMAA is compact enough that baggage claim and exit are usually quick even during busier periods, unlike the larger, sometimes overwhelming halls at KAIA. It's genuinely one of the easier airports to navigate for a first-time visitor to Saudi Arabia." },
+      { type: "p", text: "MED is compact enough that baggage claim and exit are usually quick even during busier periods, unlike the larger, sometimes overwhelming halls at KAIA. It's genuinely one of the easier airports to navigate for a first-time visitor to Saudi Arabia." },
       { type: "h2", text: "Why starting in Madinah appeals to many pilgrims" },
       { type: "p", text: "Beginning your journey in Madinah rather than Makkah lets you visit Masjid an-Nabawi and complete your [Madinah Ziyarat](/blog/madinah-ziyarat-guide/) while you're still fresh, before the longer road transfer and the physical demands of Tawaf and Sa'i in Makkah. It also spreads out the travel days of a multi-city itinerary rather than front-loading everything into Jeddah." },
       { type: "h2", text: "Onward travel to Makkah" },
       { type: "p", text: "After your time in Madinah, the road transfer to Makkah takes around 4-5 hours. Rather than arranging this separately, most of our pilgrims book both legs together — see our [Madinah to Makkah transfer guide](/blog/makkah-to-madinah-by-road-guide/) for what that journey involves, and your [Miqat stop at Dhul Hulaifah](/blog/dhul-hulaifah-miqat-guide/) along the way." },
       { type: "h2", text: "Booking tips" },
-      { type: "p", text: "Share your flight number when you [book online](/book-online/) so we can track it — if your flight is delayed, your driver adjusts automatically rather than you arriving to an empty arrivals hall. This matters more in Madinah than you'd think, since taxi availability at AMAA can be limited outside peak hours." },
+      { type: "h2", text: "Onward travel from Madinah Airport" },
+      { type: "p", text: "Madinah Prince Mohammad bin Abdulaziz Airport has the code MED. Most pilgrims go straight to a hotel near the Prophet's Mosque, and some continue to Makkah the same day. See our [Madinah Airport transfer](/services/airport-transfer/madinah/) page, the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page, and the [Jeddah Airport to Madinah taxi](/routes/jeddah-airport-to-madinah/) page if you arrive in Jeddah first." },
+      { type: "h2", text: "What to send us" },
+      { type: "ul", items: [
+        "Flight number, airline and arrival time.",
+        "Hotel name and area in Madinah.",
+        "Number of passengers and bags.",
+        "Whether you continue to Makkah and when.",
+      ] },
+      { type: "p", text: "Share your flight number when you [book online](/book-online/) so we can track it — if your flight is delayed, your driver adjusts automatically rather than you arriving to an empty arrivals hall. This matters more in Madinah than you'd think, since taxi availability at MED can be limited outside peak hours." },
     ],
     relatedServices: [
       { label: "Madinah Airport Transfer Service", href: "/services/airport-transfer/madinah/" },
       { label: "Madinah Ziyarat Tours", href: "/services/ziyarat-tours/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
+      { label: "Jeddah Airport to Madinah", href: "/routes/jeddah-airport-to-madinah/" },
     ],
     relatedPosts: ["madinah-ziyarat-guide", "makkah-to-madinah-by-road-guide", "where-to-stay-in-madinah"],
   },
@@ -90,6 +252,21 @@ export const blogPosts: BlogPost[] = [
     category: "Airport Transfers",
     publishDate: "2026-08-20",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How long is the drive from Riyadh to Makkah?",
+            "a": "Roughly 870 km, usually 8 to 9 hours before stops."
+      },
+      {
+            "q": "Can we stop for prayers and meals?",
+            "a": "Yes. Tell us what you need and we plan the stops into the journey."
+      },
+      {
+            "q": "Which vehicle suits a family?",
+            "a": "Choose by group size and luggage: Camry 4 seats, Staria 7, Yukon 7, Hiace 11, Coaster 18."
+      }
+    ],
     excerpt: "Riyadh isn't the usual gateway for Umrah, but if your flight lands there, here's what the onward journey to Makkah actually involves.",
     content: [
       { type: "p", text: "Riyadh is Saudi Arabia's capital and a major international hub, but it isn't on the west coast like Jeddah or Madinah — so the road journey onward to Makkah is significantly longer than the more common routes." },
@@ -106,11 +283,23 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "p", text: "For a long-distance transfer like this, comfort matters — we recommend a Mercedes S-Class or GMC Yukon for the extra legroom and smoother ride on a multi-hour drive. Check our [full fleet](/fleet/) for options, and plan for at least one rest stop for Salah and stretching along the way." },
       { type: "h2", text: "The more common route" },
+      { type: "h2", text: "Planning a long road trip from Riyadh" },
+      { type: "p", text: "Riyadh to Makkah is roughly 870 km, which is about 8 to 9 hours on the road before stops. For a family or group with luggage, a private taxi lets you choose the departure time and the breaks. Our [Riyadh to Makkah taxi](/routes/riyadh-to-makkah/) page gives the details, and our [long-distance private taxi guide](/blog/long-distance-private-taxi-saudi-arabia/) explains how to plan a long drive." },
+      { type: "h2", text: "Before you leave" },
+      { type: "ul", items: [
+        "Decide whether to stop overnight or travel in one day.",
+        "Tell us if you want a Miqat stop on the way.",
+        "Share your group size and luggage so we confirm the vehicle.",
+        "Agree your departure and prayer-stop plan before you set off.",
+      ] },
+      { type: "p", text: "Prefer to fly? Many travellers fly Riyadh to Jeddah and take a taxi to Makkah. See [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/)." },
       { type: "p", text: "If flexibility allows, flying into Jeddah and taking the much shorter [Jeddah Airport to Makkah transfer](/blog/jeddah-airport-to-makkah-transfer-guide/) (around 80-95 km) saves most of a day of travel — see also how it [compares to other Makkah-Madinah transport options](/blog/makkah-madinah-distance-transport-compared/) if your itinerary includes both cities." },
     ],
     relatedServices: [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
+      { label: "Riyadh to Makkah Taxi", href: "/routes/riyadh-to-makkah/" },
+      { label: "Riyadh to Jeddah Taxi", href: "/routes/riyadh-to-jeddah/" },
     ],
     relatedPosts: ["jeddah-airport-to-makkah-transfer-guide", "makkah-madinah-distance-transport-compared"],
   },
@@ -123,6 +312,21 @@ export const blogPosts: BlogPost[] = [
     category: "Airport Transfers",
     publishDate: "2026-08-21",
     readTime: "5 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Can I travel from AlUla to Makkah in one day by road?",
+            "a": "It is a long road journey, so most groups split it, for example with a stop in Madinah. Tell us your dates and we help plan the legs."
+      },
+      {
+            "q": "Do you pick up from AlUla Airport?",
+            "a": "Yes. Send your flight number and arrival time, and we confirm the pickup point with you on WhatsApp."
+      },
+      {
+            "q": "How is the fare agreed?",
+            "a": "We agree the fare for the vehicle with you on WhatsApp before you confirm. Starting prices for published routes are on our pricing page."
+      }
+    ],
     excerpt: "AlUla's heritage sites make a memorable add-on to an Umrah trip — here's how the transfer to Makkah actually works.",
     content: [
       { type: "p", text: "AlUla, home to the Hegra UNESCO World Heritage site, has become a popular addition to Saudi itineraries in recent years. If you're combining a visit there with Umrah, planning the transport link between the two matters — they're on opposite sides of the country's travel network." },
@@ -132,11 +336,22 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "AlUla's Hegra tombs and dramatic desert landscapes offer a completely different experience from the spiritual focus of Makkah and Madinah, and for travellers already making the long journey to Saudi Arabia, it's an efficient way to see more of the country in one trip. It works especially well for families or groups who want to balance the physically demanding parts of Umrah with a more relaxed sightseeing day." },
       { type: "h2", text: "Our recommendation" },
       { type: "p", text: "For most pilgrims, the smoothest combination is: fly into Madinah, complete your Ziyarat there, take a short flight or arranged transfer to AlUla for sightseeing, then fly onward to Jeddah for the final [short transfer into Makkah](/blog/jeddah-airport-to-makkah-transfer-guide/). This avoids two very long overland legs back to back, and spreads the travel days more comfortably across your itinerary." },
+      { type: "h2", text: "Planning the long road from AlUla" },
+      { type: "p", text: "AlUla is in the north-west of Saudi Arabia, so a trip from there to Makkah is a long journey that is best planned as a full travel day. If you also want to see Madinah, many travellers break the trip there, which splits the road into two shorter legs. Our [Madinah to AlUla taxi](/routes/madinah-to-alula/) page gives the distance and journey time for the first stretch, and the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page covers the second." },
+      { type: "h2", text: "Flying or driving?" },
+      { type: "p", text: "AlUla has its own airport, and our [AlUla Airport transfer](/services/airport-transfer/alula/) page explains the pickup. For a single traveller, a flight on to Jeddah or Madinah may save a day. A private taxi makes more sense for a family or group with luggage that wants to stop on the way, and tells you exactly where your vehicle is. If you are unsure which suits you, send your dates and group size on WhatsApp and we explain the options." },
+      { type: "ul", items: [
+        "Decide whether to stop overnight in Madinah.",
+        "Share your group size and luggage when you ask for a quote.",
+        "Tell us if you need a Miqat stop on the way to Makkah.",
+        "Confirm the pickup point and time before you travel.",
+      ] },
       { type: "p", text: "Whichever route you choose, [book your vehicle in advance](/book-online/) so it's waiting when you land, with the right capacity for your luggage and group size — see our [guide to choosing the right vehicle](/blog/choosing-vehicle-umrah-group/) if you're travelling with a larger group." },
     ],
     relatedServices: [
       { label: "AlUla Airport Transfer", href: "/services/airport-transfer/alula/" },
       { label: "Group Packages", href: "/services/group-packages/" },
+      { label: "Madinah to AlUla Taxi", href: "/routes/madinah-to-alula/" },
     ],
     relatedPosts: ["jeddah-airport-to-makkah-transfer-guide", "madinah-airport-transfer-guide"],
   },
@@ -149,6 +364,21 @@ export const blogPosts: BlogPost[] = [
     category: "Airport Transfers",
     publishDate: "2026-08-22",
     readTime: "5 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Can you pick me up from Taif Airport?",
+            "a": "Yes. Send your flight details and we confirm the pickup point with you."
+      },
+      {
+            "q": "Can I go from Taif to Makkah directly?",
+            "a": "Yes. See our Makkah to Taif taxi page for the route."
+      },
+      {
+            "q": "Do you serve Jeddah to Taif?",
+            "a": "Yes. See our Jeddah to Taif taxi page."
+      }
+    ],
     excerpt: "Taif's cooler mountain climate makes it a pleasant stopover — here's how the transfer to Makkah from Taif Airport compares.",
     content: [
       { type: "p", text: "Sitting at higher altitude in the Sarawat mountains, Taif offers noticeably cooler weather than Makkah, especially in summer — which is why some pilgrims add a short stay there before or after their Umrah." },
@@ -161,79 +391,314 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What there is to see" },
       { type: "p", text: "Beyond the cooler climate, Taif is known for its rose harvest (best seen in spring), fruit orchards, and Al Rudaf Park with its cable car offering views over the escarpment. It's a genuinely different pace from Makkah, which is exactly why some travellers value the contrast." },
       { type: "h2", text: "Combining Taif with your Umrah itinerary" },
+      { type: "h2", text: "Onward travel from Taif" },
+      { type: "p", text: "Taif sits in the mountains above Makkah, so many travellers combine it with an Umrah trip. See our [Taif Airport transfer](/services/airport-transfer/taif/) page for pickups, and our [Makkah to Taif taxi](/routes/makkah-to-taif/) and [Jeddah to Taif taxi](/routes/jeddah-to-taif/) pages for the roads." },
+      { type: "h2", text: "What to send us" },
+      { type: "ul", items: [
+        "Flight number, arrival date and time.",
+        "Hotel or address in Taif or Makkah.",
+        "Number of passengers and bags.",
+        "Your onward plan, for example to Makkah or Jeddah.",
+      ] },
       { type: "p", text: "Most pilgrims treat Taif as a short add-on rather than a primary stop — arriving in Jeddah, spending a day or two in Taif, then transferring down to Makkah to begin Umrah rituals. If you're planning a Taif stopover as part of a longer trip, [get in touch](/book-online/) with your dates and we'll arrange the transfer both ways alongside your main [Jeddah Airport pickup](/blog/jeddah-airport-to-makkah-transfer-guide/)." },
     ],
     relatedServices: [
       { label: "Taif Airport Transfer", href: "/services/airport-transfer/taif/" },
       { label: "View Our Fleet", href: "/fleet/" },
+      { label: "Makkah to Taif Taxi", href: "/routes/makkah-to-taif/" },
     ],
     relatedPosts: ["jeddah-airport-to-makkah-transfer-guide", "best-time-of-year-for-umrah"],
   },
   {
-    slug: "complete-ziyarat-guide-makkah",
-    title: "Complete Ziyarat Guide to Makkah's Holy Sites",
-    metaDescription:
-      "A guide to the most significant Ziyarat sites in and around Makkah — Jabal al-Nour, Jabal Thawr, Mina, Arafat and Muzdalifah — with practical visiting tips.",
-    keywords: ["makkah ziyarat", "ziyarat sites makkah", "jabal al-nour", "jabal thawr", "mina arafat muzdalifah"],
-    category: "Ziyarat Guides",
-    publishDate: "2026-08-23",
-    readTime: "8 min read",
-    excerpt: "Beyond the Haram itself, Makkah is surrounded by historically significant sites well worth a guided visit during your stay.",
-    content: [
-      { type: "p", text: "While the heart of any Umrah trip is Masjid al-Haram, many pilgrims set aside a day to visit the historically significant sites around Makkah known collectively as Ziyarat. Seeing them with a knowledgeable local driver adds real context to places you've likely only read about." },
-      { type: "h2", text: "Jabal al-Nour and the Cave of Hira" },
-      { type: "p", text: "Jabal al-Nour ('Mountain of Light') is where the Cave of Hira is located, significant in Islamic history. It involves a steep climb on foot for those wishing to reach the cave itself — comfortable shoes and water are essential, and it's best attempted outside the midday heat. The climb takes most visitors 45-90 minutes each way depending on fitness and how often you stop." },
-      { type: "h2", text: "Jabal Thawr" },
-      { type: "p", text: "South of Makkah, Jabal Thawr is another historically significant mountain. Most visitors view it from the base rather than climbing, as the ascent is considerably more demanding than Jabal al-Nour and takes several hours round trip." },
-      { type: "h2", text: "Mina, Arafat and Muzdalifah" },
-      { type: "p", text: "These three sites are central to the annual Hajj pilgrimage, but many Umrah visitors still like to see them. They're spread across a wider area, so a private vehicle covering all three in one guided trip is far more practical than trying to arrange separate visits." },
-      { type: "h2", text: "Etiquette and practical tips at Ziyarat sites" },
-      { type: "p", text: "Most Ziyarat sites are open-air or semi-outdoor, so dress modestly and comfortably for both walking and prayer. Photography is generally fine at the outdoor viewpoints, though it's worth being considerate of other visitors and avoiding disruptive behaviour at any site with religious significance." },
-      { type: "h2", text: "Planning your Ziyarat day" },
-      { type: "ul", items: [
-        "Start early to avoid the midday heat, especially for Jabal al-Nour",
-        "Wear comfortable, closed shoes if you plan to walk or climb",
-        "Carry water and sun protection at all times",
-        "A private vehicle lets you set your own pace between sites rather than following a fixed group schedule",
-      ] },
-      { type: "p", text: "We run guided [Ziyarat tours](/services/ziyarat-tours/) covering all of these sites with drivers who know the history and the practical logistics of each stop — [book your Ziyarat day](/book-online/) alongside your airport transfer to make the most of your time in Makkah, and see our tips for [elderly or mobility-impaired travellers](/blog/tips-for-elderly-disabled-pilgrims/) if pacing is a concern for your group." },
+    "slug": "complete-ziyarat-guide-makkah",
+    "title": "Makkah Ziyarat Guide: Sites, Itinerary & Taxi Tips",
+    "metaDescription": "A Makkah Ziyarat taxi guide: Jabal al-Nour, Jabal Thawr, Mina, Muzdalifah and Arafat, a sample itinerary, timing tips and how to arrange a private vehicle.",
+    "keywords": [
+      "makkah ziyarat",
+      "makkah ziyarat taxi",
+      "ziyarat sites makkah",
+      "jabal al-nour",
+      "jabal thawr",
+      "mina arafat muzdalifah"
     ],
-    relatedServices: [
-      { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
-      { label: "Book Online", href: "/book-online/" },
+    "category": "Ziyarat Guides",
+    "publishDate": "2026-08-23",
+    "updated": "2026-12-13",
+    "readTime": "9 min read",
+    "excerpt": "The historic sites around Makkah, a sample half-day itinerary, practical tips and how a private Makkah Ziyarat taxi works.",
+    "image": {
+      "src": "/cities/makkah.jpg",
+      "alt": "Masjid al-Haram in Makkah from above with the mountains of Makkah rising behind it"
+    },
+    "whatsappText": "Salam, I want a Makkah Ziyarat taxi. Date: , passengers: , hotel: ",
+    "content": [
+      {
+        "type": "p",
+        "text": "While the heart of any Umrah trip is Masjid al-Haram, many pilgrims set aside a morning to visit the historic sites around Makkah, known as Ziyarat. The sites are spread across a wide area and are not all easy to reach on foot, so most visitors use a private vehicle. This guide covers the main sites, a sample itinerary and how a Makkah Ziyarat taxi works."
+      },
+      {
+        "type": "h2",
+        "text": "Makkah Ziyarat taxi: how it works"
+      },
+      {
+        "type": "p",
+        "text": "A private Ziyarat vehicle collects you from your hotel, drives you between the sites in an order you agree, and waits while you visit each one. You set the pace, which matters for families, elderly relatives and anyone who wants time to pray or reflect. You tell us your hotel, your group size and the sites you want, and we plan the route. See our [Makkah Ziyarat taxi](/services/ziyarat-tours/makkah/) page for the service."
+      },
+      {
+        "type": "h2",
+        "text": "Jabal al-Nour and the Cave of Hira"
+      },
+      {
+        "type": "p",
+        "text": "Jabal al-Nour, the Mountain of Light, is home to the Cave of Hira, where the first revelation is recorded to have begun. Sources put the mountain roughly 4 km from Masjid al-Haram. The climb to the cave is steep, with hundreds of steps, and visitors report anything from about 30 minutes to around two hours each way depending on fitness and how often they rest. Comfortable shoes, water and an early start help, and many visitors choose to view the mountain from the base instead."
+      },
+      {
+        "type": "h2",
+        "text": "Jabal Thawr"
+      },
+      {
+        "type": "p",
+        "text": "South of Makkah, Jabal Thawr is the mountain where the Prophet, peace be upon him, and Abu Bakr are recorded to have sheltered during the Hijrah. The ascent is considerably more demanding than Jabal al-Nour, so most visitors see it from the base. If you want to climb, allow plenty of time and go early."
+      },
+      {
+        "type": "h2",
+        "text": "Mina, Muzdalifah and Arafat"
+      },
+      {
+        "type": "p",
+        "text": "These three places are central to the annual Hajj. Mina is a few kilometres east of the Haram, Muzdalifah lies between Mina and Arafat, and Arafat, with Jabal al-Rahmah and Masjid Namirah, is roughly 20 km from the Haram. Many Umrah visitors like to see them outside the Hajj season. Because they are spread out, a single vehicle covering all three in one trip is far more practical than separate rides. Access and traffic can change around Hajj, so check with us before you plan during that period."
+      },
+      {
+        "type": "h2",
+        "text": "A sample half-day Ziyarat itinerary"
+      },
+      {
+        "type": "p",
+        "text": "Every group is different, so treat this as a starting point rather than a fixed programme. Our Makkah Ziyarat trips typically take four to six hours."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Early morning: pick-up at your hotel, then Jabal al-Nour. Visit the base or climb, depending on your group.",
+          "Mid-morning: Jabal Thawr, viewed from the base.",
+          "Late morning: Mina, then Muzdalifah.",
+          "Midday: Arafat and Masjid Namirah, then back to your hotel before the heat peaks."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Practical tips"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Start early to avoid the heat, especially for any climb.",
+          "Wear comfortable, closed shoes and carry water and sun protection.",
+          "Dress modestly and be considerate of other visitors, particularly at sites with religious significance.",
+          "Agree the route, the stops and the return time with your driver before you leave.",
+          "If anyone in your group has limited mobility, say so when you book. See our guide for [elderly or mobility-impaired travellers](/blog/tips-for-elderly-disabled-pilgrims/)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Visiting Madinah as well? Read our [Madinah Ziyarat guide](/blog/madinah-ziyarat-guide/) and the [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/) page. Starting prices for day trips are on the [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. You can [book your Ziyarat day](/book-online/) alongside your airport transfer or your [Makkah to Madinah taxi](/routes/makkah-to-madinah/)."
+      }
     ],
-    relatedPosts: ["madinah-ziyarat-guide", "jabal-uhud-visit-guide", "best-time-to-visit-masjid-al-haram"],
+    "faqs": [
+      {
+        "q": "What are the main Ziyarat sites in Makkah?",
+        "a": "Jabal al-Nour and the Cave of Hira, Jabal Thawr, and Mina, Muzdalifah and Arafat. A private vehicle makes it easy to cover them in one trip."
+      },
+      {
+        "q": "How long does a Makkah Ziyarat taxi trip take?",
+        "a": "Our Makkah Ziyarat trips typically take four to six hours, depending on how long you spend at each stop and whether anyone climbs."
+      },
+      {
+        "q": "How long does the climb to the Cave of Hira take?",
+        "a": "Visitors report anything from about 30 minutes to around two hours each way, depending on fitness and rest stops. Many visitors view the mountain from the base instead."
+      },
+      {
+        "q": "Can elderly relatives join a Ziyarat trip?",
+        "a": "Yes. Tell us when you book, and the stops can be planned so that nobody needs to climb. You can see most sites from the base or from the vehicle."
+      },
+      {
+        "q": "Can I combine Makkah Ziyarat with my Umrah schedule?",
+        "a": "Yes. Many pilgrims plan the Ziyarat for a morning after they have rested and completed Umrah. Tell us the time you want to start."
+      },
+      {
+        "q": "How do I book a Makkah Ziyarat taxi?",
+        "a": "Message us on WhatsApp or use the online booking form with your hotel, date, number of passengers and the sites you want. Starting prices are on our pricing page."
+      }
+    ],
+    "relatedServices": [
+      {
+        "label": "Makkah Ziyarat Taxi",
+        "href": "/services/ziyarat-tours/makkah/"
+      },
+      {
+        "label": "Ziyarat Tours",
+        "href": "/services/ziyarat-tours/"
+      },
+      {
+        "label": "Book Online",
+        "href": "/book-online/"
+      }
+    ],
+    "relatedPosts": [
+      "madinah-ziyarat-guide",
+      "jabal-uhud-visit-guide",
+      "best-time-to-visit-masjid-al-haram"
+    ]
   },
   {
-    slug: "madinah-ziyarat-guide",
-    title: "Madinah Ziyarat: Places to Visit & Transport Tips",
-    metaDescription:
-      "A practical guide to visiting Madinah's key Ziyarat sites beyond Masjid an-Nabawi — Quba Mosque, Jabal Uhud, and the Seven Mosques.",
-    keywords: ["madinah ziyarat", "quba mosque", "jabal uhud", "seven mosques madinah"],
-    category: "Ziyarat Guides",
-    publishDate: "2026-08-24",
-    readTime: "7 min read",
-    excerpt: "Madinah's Ziyarat sites are spread further apart than Makkah's — here's how to see them all comfortably in a single guided trip.",
-    content: [
-      { type: "p", text: "Madinah's significant sites are more spread out than Makkah's, which makes a private vehicle the practical choice for seeing them without spending your whole visit walking between locations in the heat." },
-      { type: "h2", text: "Quba Mosque" },
-      { type: "p", text: "A short drive from central Madinah, Quba Mosque holds particular significance and is well worth an early-morning visit before the heat and crowds build up. Read our [dedicated Quba Mosque guide](/blog/quba-mosque-visit-guide/) for more detail." },
-      { type: "h2", text: "Jabal Uhud" },
-      { type: "p", text: "A little further out, Jabal Uhud is another historically important site with a visitor area at its base. See our [full Jabal Uhud guide](/blog/jabal-uhud-visit-guide/) for what to expect." },
-      { type: "h2", text: "The Seven Mosques (Masjid al-Sab'ah)" },
-      { type: "p", text: "Near the site of the Battle of the Trench, a cluster of small historic mosques known as the Seven Mosques is a common stop on any Madinah Ziyarat route. Most visitors see them from the outside as part of a broader tour rather than entering each one individually, since the group primarily has historical rather than ritual significance today." },
-      { type: "h2", text: "Masjid al-Qiblatain (Mosque of the Two Qiblas)" },
-      { type: "p", text: "This mosque is historically notable for the change in the direction of prayer, and is a common stop on any Madinah Ziyarat tour." },
-      { type: "h2", text: "How much time to set aside" },
-      { type: "p", text: "A full Madinah Ziyarat covering Quba Mosque, Jabal Uhud, the Seven Mosques and Masjid al-Qiblatain typically takes a half-day to a full morning, depending on how long you spend at each stop and how many people are in your group. Building this into your itinerary as a dedicated morning, rather than squeezing it between other plans, generally makes for a far more relaxed visit." },
-      { type: "h2", text: "Booking a Madinah Ziyarat day" },
-      { type: "p", text: "Because these sites are scattered across the city and its outskirts, we recommend covering them all in one [guided Ziyarat tour](/services/ziyarat-tours/) rather than arranging separate taxis for each — it's both more efficient and considerably cheaper than piecing the day together yourself. Many pilgrims combine this with their [Dhul Hulaifah Miqat stop](/blog/dhul-hulaifah-miqat-guide/) on the way out of the city towards Makkah." },
+    "slug": "madinah-ziyarat-guide",
+    "title": "Madinah Ziyarat Guide: Sites, Route & Taxi Tips",
+    "metaDescription": "A Madinah Ziyarat taxi guide: Quba Mosque, Masjid al-Qiblatayn, Jabal Uhud and the Seven Mosques, distances from the Prophet's Mosque and a sample route.",
+    "keywords": [
+      "madinah ziyarat",
+      "madinah ziyarat taxi",
+      "quba mosque",
+      "jabal uhud",
+      "seven mosques madinah",
+      "masjid al-qiblatayn"
     ],
-    relatedServices: [
-      { label: "Madinah Ziyarat Tours", href: "/services/ziyarat-tours/" },
-      { label: "Madinah Airport Transfer", href: "/services/airport-transfer/madinah/" },
+    "category": "Ziyarat Guides",
+    "publishDate": "2026-08-24",
+    "updated": "2026-12-13",
+    "readTime": "8 min read",
+    "excerpt": "The main Ziyarat sites in Madinah, roughly how far each is from the Prophet's Mosque, a sample route and how a private Madinah Ziyarat taxi works.",
+    "image": {
+      "src": "/cities/madinah.jpg",
+      "alt": "Masjid an-Nabawi in Madinah with its minarets and green dome at dusk"
+    },
+    "whatsappText": "Salam, I want a Madinah Ziyarat taxi. Date: , passengers: , hotel: ",
+    "content": [
+      {
+        "type": "p",
+        "text": "Madinah's historic sites are spread around the city, mostly a few kilometres from Masjid an-Nabawi. They are not all within walking distance, so most visitors use a private vehicle for a morning. This guide covers the main sites, roughly where they are, a sample route and how a Madinah Ziyarat taxi works."
+      },
+      {
+        "type": "h2",
+        "text": "Madinah Ziyarat taxi: how it works"
+      },
+      {
+        "type": "p",
+        "text": "A private vehicle collects you from your hotel, takes you around the sites in the order you agree and waits while you visit each one. You set the pace and can stop to pray. Tell us your hotel, your group size and any site you especially want, and we plan the route. See our [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/) page for the service."
+      },
+      {
+        "type": "h2",
+        "text": "Quba Mosque"
+      },
+      {
+        "type": "p",
+        "text": "Quba Mosque is generally described as about 3 to 3.5 km south of the Prophet's Mosque, although some sources give a longer figure. It is the first mosque in Islam and many pilgrims pray two rak'ahs there. An early-morning visit is usually calmer. Read our [Quba Mosque guide](/blog/quba-mosque-visit-guide/) for more detail."
+      },
+      {
+        "type": "h2",
+        "text": "Masjid al-Qiblatayn"
+      },
+      {
+        "type": "p",
+        "text": "The Mosque of the Two Qiblas is about 4 km north-west of the Prophet's Mosque and is associated with the change in the direction of prayer from Jerusalem to the Kaaba. It is a common stop on any Madinah Ziyarat route."
+      },
+      {
+        "type": "h2",
+        "text": "Jabal Uhud and the Martyrs' Cemetery"
+      },
+      {
+        "type": "p",
+        "text": "Jabal Uhud lies roughly 4 to 4.5 km north of the Prophet's Mosque and is the site of the Battle of Uhud. The Uhud Martyrs' Cemetery sits at its base, between the mountain and Jabal al-Rumat. See our [Jabal Uhud guide](/blog/jabal-uhud-visit-guide/) for what to expect."
+      },
+      {
+        "type": "h2",
+        "text": "The Seven Mosques (Masjid al-Sab'ah)"
+      },
+      {
+        "type": "p",
+        "text": "About 3 km west of the Prophet's Mosque, near the area associated with the Battle of the Trench (Khandaq), a group of small historic mosques is known as the Seven Mosques. Most visitors see them from outside as part of a wider tour."
+      },
+      {
+        "type": "h2",
+        "text": "A sample Madinah Ziyarat route"
+      },
+      {
+        "type": "p",
+        "text": "Distances above are approximate and sources vary, so treat this as a starting point. Our Madinah Ziyarat trips typically take four to five hours."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Early morning: pick-up at your hotel, then Quba Mosque to the south.",
+          "Mid-morning: north to Jabal Uhud and the Martyrs' Cemetery.",
+          "Late morning: back through Masjid al-Qiblatayn and the Seven Mosques area.",
+          "Midday: return to your hotel in time for Dhuhr."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Practical tips"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Go early, before the heat and the crowds build up.",
+          "Wear comfortable shoes and carry water.",
+          "Dress modestly and be considerate of others, particularly at sites with religious significance.",
+          "Agree the route and the return time with your driver before you leave.",
+          "If you are heading on to Makkah, ask about a stop at Dhul Hulaifah. See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Planning your stay? See where to stay in [Madinah](/blog/where-to-stay-in-madinah/), and read our [Makkah Ziyarat guide](/blog/complete-ziyarat-guide-makkah/) too. Starting prices for day trips are on the [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. You can [book online](/book-online/), arrange a [Madinah Airport pickup](/services/airport-transfer/madinah/), or plan the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) at the end of your stay."
+      }
     ],
-    relatedPosts: ["jabal-uhud-visit-guide", "quba-mosque-visit-guide", "where-to-stay-in-madinah"],
+    "faqs": [
+      {
+        "q": "What are the main Ziyarat sites in Madinah?",
+        "a": "Quba Mosque, Masjid al-Qiblatayn, Jabal Uhud with the Martyrs' Cemetery, and the Seven Mosques area."
+      },
+      {
+        "q": "How long does a Madinah Ziyarat taxi trip take?",
+        "a": "Our Madinah Ziyarat trips typically take four to five hours, depending on how long you spend at each stop."
+      },
+      {
+        "q": "Are the Ziyarat sites within walking distance of the Prophet's Mosque?",
+        "a": "Most are a few kilometres away, so a vehicle is the practical choice. Quba Mosque is about 3 to 3.5 km from the Prophet's Mosque by most accounts."
+      },
+      {
+        "q": "What is the best time to visit?",
+        "a": "Early morning, before the heat and the crowds. Tell us the time you want to start and we plan the route around it."
+      },
+      {
+        "q": "Can we stop at Dhul Hulaifah on the way to Makkah?",
+        "a": "Yes. Tell us when you book that you want the Miqat stop and how long you need, and we will plan it into the journey."
+      },
+      {
+        "q": "How do I book a Madinah Ziyarat taxi?",
+        "a": "Message us on WhatsApp or use the online booking form with your hotel, date, passengers and the sites you want. Starting prices are on our pricing page."
+      }
+    ],
+    "relatedServices": [
+      {
+        "label": "Madinah Ziyarat Taxi",
+        "href": "/services/ziyarat-tours/madinah/"
+      },
+      {
+        "label": "Ziyarat Tours",
+        "href": "/services/ziyarat-tours/"
+      },
+      {
+        "label": "Madinah Airport Transfer",
+        "href": "/services/airport-transfer/madinah/"
+      }
+    ],
+    "relatedPosts": [
+      "jabal-uhud-visit-guide",
+      "quba-mosque-visit-guide",
+      "where-to-stay-in-madinah",
+      "complete-ziyarat-guide-makkah"
+    ]
   },
   {
     slug: "jabal-uhud-visit-guide",
@@ -244,6 +709,21 @@ export const blogPosts: BlogPost[] = [
     category: "Ziyarat Guides",
     publishDate: "2026-08-25",
     readTime: "5 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How far is Jabal Uhud from the Prophet's Mosque?",
+            "a": "Roughly 4 to 4.5 km to the north, according to most sources."
+      },
+      {
+            "q": "Is Uhud included in a Madinah Ziyarat taxi trip?",
+            "a": "It is a standard stop. Tell us which sites you want and we plan the route around them."
+      },
+      {
+            "q": "Can elderly visitors see Uhud?",
+            "a": "Yes. You can view the mountain and the cemetery area from the base. Mention anyone with limited mobility when you book."
+      }
+    ],
     excerpt: "One of Madinah's most historically significant sites, and a common stop on any Ziyarat itinerary.",
     content: [
       { type: "p", text: "Jabal Uhud sits on the outskirts of Madinah and is one of the most frequently visited sites on a Ziyarat itinerary, thanks to its deep historical significance and accessible visitor area at the base of the mountain." },
@@ -256,10 +736,21 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Combining it with other sites" },
       { type: "p", text: "Rather than a standalone trip, most pilgrims include Jabal Uhud as part of a broader [Madinah Ziyarat tour](/blog/madinah-ziyarat-guide/) — one vehicle, one driver, covering everything in a logical order without backtracking across the city. If you're also visiting Makkah's Ziyarat sites, see our [complete Makkah Ziyarat guide](/blog/complete-ziyarat-guide-makkah/) for the equivalent there." },
       { type: "h2", text: "A note on pacing" },
+      { type: "h2", text: "Where Uhud sits in a Madinah Ziyarat route" },
+      { type: "p", text: "Jabal Uhud lies roughly 4 to 4.5 km north of the Prophet's Mosque, so it is usually visited in the same trip as the other sites. A common order is Quba Mosque to the south first, then Uhud to the north, then back through Masjid al-Qiblatayn and the Seven Mosques area. Our [Madinah Ziyarat guide](/blog/madinah-ziyarat-guide/) sets out a sample route, and our [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/) page explains how a private vehicle works for the morning." },
+      { type: "h2", text: "Practical tips for the visit" },
+      { type: "ul", items: [
+        "Go early, before the heat and the crowds build up.",
+        "Wear comfortable shoes. The ground around the cemetery area is open and uneven in places.",
+        "Carry water and sun protection.",
+        "Be respectful at the Martyrs' Cemetery and follow the guidance of the staff on site.",
+        "Agree a return time with your driver so nobody feels rushed.",
+      ] },
       { type: "p", text: "The site involves some walking on uneven, unshaded ground, so it's worth pacing this alongside your other Madinah activities rather than scheduling it right after a long Ziyarat morning. If you're travelling with elderly family members, see our [tips for elderly and disabled pilgrims](/blog/tips-for-elderly-disabled-pilgrims/) for how to spread visits across the day comfortably." },
     ],
     relatedServices: [
       { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
+      { label: "Madinah Ziyarat Taxi", href: "/services/ziyarat-tours/madinah/" },
     ],
     relatedPosts: ["madinah-ziyarat-guide", "quba-mosque-visit-guide"],
   },
@@ -272,6 +763,21 @@ export const blogPosts: BlogPost[] = [
     category: "Ziyarat Guides",
     publishDate: "2026-08-26",
     readTime: "5 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How far is Quba Mosque from the Prophet's Mosque?",
+            "a": "About 3 to 3.5 km by most accounts, though some sources give a longer figure."
+      },
+      {
+            "q": "How long should I allow at Quba?",
+            "a": "Allow time to pray and to walk around. Tell us how long you want and we plan the other stops around it."
+      },
+      {
+            "q": "Can we go straight from Quba to the airport?",
+            "a": "Yes. Tell us your flight time and we plan the pickup and the route."
+      }
+    ],
     excerpt: "A short drive from central Madinah, Quba Mosque is one of the most commonly visited Ziyarat sites — here's what to know before you go.",
     content: [
       { type: "p", text: "Quba Mosque is one of the earliest mosques in Islamic history and sits a short distance from central Madinah, making it an easy and popular addition to any Ziyarat plan." },
@@ -284,48 +790,195 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Getting there" },
       { type: "p", text: "The mosque is a short 10-15 minute drive from most hotels near Masjid an-Nabawi. Rather than negotiating a taxi at the roadside, most pilgrims combine this with other nearby sites in a single [guided Ziyarat tour](/services/ziyarat-tours/) — including [Jabal Uhud](/blog/jabal-uhud-visit-guide/) — so the whole morning is planned out in advance." },
       { type: "h2", text: "Nearby sites worth combining" },
+      { type: "h2", text: "Making the visit part of your day" },
+      { type: "p", text: "Quba Mosque is about 3 to 3.5 km south of the Prophet's Mosque by most accounts, so it is a short drive that fits naturally at the start of a Madinah Ziyarat morning. Many pilgrims pray two rak'ahs there, as often described, so allow time for that and for the crowd. Our [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/) page explains how a private vehicle works for the whole morning." },
+      { type: "h2", text: "Combining Quba with other stops" },
+      { type: "ul", items: [
+        "Quba Mosque first, while it is cool.",
+        "Then north to [Jabal Uhud](/blog/jabal-uhud-visit-guide/) and the Martyrs' Cemetery.",
+        "Back through Masjid al-Qiblatayn and the Seven Mosques area.",
+        "Return to your hotel in time for the next prayer.",
+      ] },
       { type: "p", text: "Quba Mosque sits close enough to a handful of other historic sites, including the Seven Mosques area, that it's rarely worth a standalone trip. See our [full Madinah Ziyarat guide](/blog/madinah-ziyarat-guide/) for how to sequence a half-day covering all of them without doubling back across the city." },
     ],
     relatedServices: [
       { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
       { label: "Madinah Airport Transfer", href: "/services/airport-transfer/madinah/" },
+      { label: "Madinah Ziyarat Taxi", href: "/services/ziyarat-tours/madinah/" },
     ],
     relatedPosts: ["jabal-uhud-visit-guide", "madinah-ziyarat-guide"],
   },
   {
-    slug: "makkah-to-madinah-by-road-guide",
-    title: "Makkah to Madinah by Road: Complete Guide",
-    metaDescription:
-      "Planning the intercity transfer between Makkah and Madinah? Here's the distance, travel time, route options and what to expect on the road.",
-    keywords: ["makkah to madinah by road", "makkah madinah transfer", "makkah to madinah taxi"],
-    category: "Makkah–Madinah Travel",
-    publishDate: "2026-08-27",
-    readTime: "7 min read",
-    excerpt: "A door-to-door look at what the Makkah-Madinah road transfer actually involves — distance, timing, stops and vehicle choice.",
-    content: [
-      { type: "p", text: "The journey between Makkah and Madinah is one of the most common legs of any Umrah trip, and one of the most straightforward to plan well in advance." },
-      { type: "h2", text: "Distance and travel time" },
-      { type: "p", text: "The direct road distance is around 450 km, and the drive typically takes 4-5 hours depending on your exact pickup and drop-off points and how many rest stops you take along the way." },
-      { type: "h2", text: "Choosing when to travel" },
-      { type: "p", text: "Many pilgrims prefer an early morning or overnight departure to avoid daytime heat and traffic, especially in summer. See our guide on [the best time to travel between Makkah and Madinah](/blog/best-time-to-travel-makkah-madinah/) for a fuller comparison." },
-      { type: "h2", text: "Rest stops along the way" },
-      { type: "p", text: "The route has a number of well-serviced rest stops with prayer areas, food and restrooms, so the journey is comfortable even with a mid-trip break for Salah. Most drivers plan one main stop roughly halfway, which also gives everyone a chance to stretch before the second half of the drive." },
-      { type: "h2", text: "Your Miqat stop along the route" },
-      { type: "p", text: "If you're travelling from Madinah towards Makkah, you'll pass through Dhul Hulaifah (Abyar Ali) to enter Ihram — see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for what that stop involves, and our broader [guide to Miqat points](/blog/miqat-points-explained/) if you're arriving from a different direction." },
-      { type: "h2", text: "Which vehicle to choose" },
-      { type: "ul", items: [
-        "Sedan (Camry, Taurus) — 1-3 passengers, standard luggage",
-        "Luxury sedan (S-Class, 7 Series) — smoother, quieter ride for longer comfort",
-        "Van (Hiace, Staria, Starex) — families of 5-7 with more luggage",
-        "Coaster bus — groups of 15+ travelling together",
-      ] },
-      { type: "p", text: "Whichever direction you're travelling, [book your Makkah-Madinah transfer](/book-online/) in advance so your vehicle and driver are confirmed well before your travel date." },
+    "slug": "makkah-to-madinah-by-road-guide",
+    "title": "Makkah to Madinah by Road: Taxi Guide & Journey Times",
+    "metaDescription": "Planning a Makkah Madina taxi? Road distance, journey time, taxi vs Haramain train vs coach, the Miqat stop on the way back and how to choose a vehicle.",
+    "keywords": [
+      "makkah to madinah by road",
+      "makkah madina taxi",
+      "madina makkah taxi",
+      "makkah to madinah taxi",
+      "makkah madinah transfer"
     ],
-    relatedServices: [
-      { label: "Makkah ↔ Madinah Transfer Service", href: "/services/makkah-madinah-transfer/" },
-      { label: "View Our Fleet", href: "/fleet/" },
+    "category": "Makkah–Madinah Travel",
+    "publishDate": "2026-08-27",
+    "updated": "2026-12-13",
+    "readTime": "9 min read",
+    "excerpt": "Distance, journey time, the taxi, train and coach options, the Miqat stop and vehicle choice for the road between Makkah and Madinah.",
+    "image": {
+      "src": "/cities/madinah.jpg",
+      "alt": "Masjid an-Nabawi and its courtyard in Madinah at dusk, the destination of the Makkah to Madinah road journey"
+    },
+    "whatsappText": "Salam, I need a taxi between Makkah and Madinah. Date: , passengers: , bags: ",
+    "content": [
+      {
+        "type": "p",
+        "text": "The journey between Makkah and Madinah is one of the most common legs of any Umrah trip. It is long enough that the way you travel changes how the day feels, so it is worth planning in advance. This guide explains the road, the time it takes, how a private Makkah Madina taxi compares with the train and the coach, and what to arrange before you travel."
+      },
+      {
+        "type": "h2",
+        "text": "Makkah to Madinah by road: distance and journey time"
+      },
+      {
+        "type": "p",
+        "text": "The direct road distance is about 450 km, and the drive typically takes 4 to 5 hours depending on where you start and finish, the traffic and how many breaks you take. The road is slower than the train, but it goes from hotel to hotel without changing vehicles. See our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page for the route in detail."
+      },
+      {
+        "type": "img",
+        "src": "/cities/makkah.jpg",
+        "alt": "Masjid al-Haram in Makkah seen from above, the starting point for most Makkah to Madinah transfers",
+        "caption": "Most transfers start from a hotel near Masjid al-Haram in Makkah."
+      },
+      {
+        "type": "h2",
+        "text": "Makkah Madina taxi, train or coach?"
+      },
+      {
+        "type": "p",
+        "text": "There are three main ways to travel between the two cities. Each suits a different kind of trip:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Private taxi: a vehicle and driver for your group alone, hotel to hotel, with stops when you need them. The fare is for the vehicle, so it is shared across the group.",
+          "Haramain high-speed train: the line has five stations (Makkah, Jeddah, King Abdullah Economic City, Madinah and King Abdulaziz Airport). Official and news sources give roughly two hours fifteen minutes to two hours forty-five minutes between Makkah and Madinah, depending on the source and the service. Check the operator's current timetable before you plan around it.",
+          "Intercity coach: a scheduled bus with fixed departure points and stops. It is usually the lowest fare but has the least flexibility."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The train is fast between its stations, but the stations are not at your hotel door, so you usually need a ride at both ends and your plans follow the timetable. A taxi takes longer on the road but carries your group and luggage in one vehicle. For the full comparison, read [private taxi vs shared transport for Umrah](/blog/private-taxi-vs-shared-transport-umrah/)."
+      },
+      {
+        "type": "h2",
+        "text": "Madina to Makkah: the Miqat stop"
+      },
+      {
+        "type": "p",
+        "text": "If you travel from Madinah to Makkah to perform Umrah, you pass the Miqat at Dhul Hulaifah, also called Abyar Ali. Saudi official information puts the mosque there at roughly 14 km from the Prophet's Mosque, though sources vary between about 7 and 18 km depending on where they measure from. Many pilgrims enter Ihram at the Miqat, so a Madina Makkah taxi can be planned around a stop of the length you need. Read our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for the practical side, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page for the route. Questions about Ihram itself are for you and your scholar or group leader."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing when to travel"
+      },
+      {
+        "type": "p",
+        "text": "Many pilgrims prefer an early-morning or overnight departure to avoid the heat, especially in summer. Traffic is heavier in Ramadan and around Hajj, so allow extra time then. Plan around prayer times as well: tell your driver which prayers you want to catch, and a stop can be built in. Our guide to [the best time to travel between Makkah and Madinah](/blog/best-time-to-travel-makkah-madinah/) compares the options."
+      },
+      {
+        "type": "h2",
+        "text": "Rest stops along the way"
+      },
+      {
+        "type": "p",
+        "text": "Highway service areas with fuel, food, restrooms and prayer rooms are common along the route, so a break for Salah or a stretch is easy to arrange. Most drivers plan one main stop around the halfway point, and you can ask for more if you travel with children or elderly passengers."
+      },
+      {
+        "type": "h2",
+        "text": "Which vehicle to choose"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Toyota Camry: up to 4 passengers with about 2 bags. Suits couples and small families with light luggage.",
+          "Hyundai Staria: up to 7 passengers with about 8 bags. The usual choice for families.",
+          "GMC Yukon: up to 7 passengers with about 4 bags, for a more premium ride.",
+          "Toyota Hiace: up to 11 passengers with about 12 bags, for larger families and groups.",
+          "Toyota Coaster: up to 18 passengers with about 20 bags, for groups travelling together."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Luggage often decides the vehicle more than the number of people, especially on the way home with Zamzam and gifts. See the [fleet page](/fleet/) for details, or [choosing a vehicle for an Umrah group](/blog/choosing-vehicle-umrah-group/)."
+      },
+      {
+        "type": "h2",
+        "text": "What to have ready when you book"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Your travel date and the time you want to leave.",
+          "The pickup and drop-off hotels, with their names and areas.",
+          "The number of passengers, including children, and the number of bags.",
+          "Whether you want a Miqat stop at Dhul Hulaifah.",
+          "Whether you need a return journey or an onward transfer to the airport."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Starting prices are on our [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. Our [Makkah to Madinah transfer service](/services/makkah-madinah-transfer/) page has the full details, and you can [book online](/book-online/) or message us directly."
+      }
     ],
-    relatedPosts: ["best-time-to-travel-makkah-madinah", "makkah-madinah-distance-transport-compared"],
+    "faqs": [
+      {
+        "q": "How far is Makkah from Madinah by road?",
+        "a": "About 450 km. The drive usually takes 4 to 5 hours, depending on your pickup and drop-off points, traffic and breaks."
+      },
+      {
+        "q": "Is a private taxi or the Haramain train better between Makkah and Madinah?",
+        "a": "It depends on your group. The train is quick between its stations and suits one or two travellers with light luggage. A private taxi suits families and groups, because it goes hotel to hotel in one vehicle and carries more luggage. Check the train operator's current timetable before planning around it."
+      },
+      {
+        "q": "Can we stop at the Miqat on the way from Madinah to Makkah?",
+        "a": "Yes. Tell us when you book that you want a stop at Dhul Hulaifah (Abyar Ali) and how long you need, and we will plan it into the journey."
+      },
+      {
+        "q": "Which vehicle suits a family of five with luggage?",
+        "a": "A Hyundai Staria takes up to 7 passengers and about 8 bags, so it is the usual choice for a family of five. A Toyota Camry takes up to 4 passengers, so it is too small."
+      },
+      {
+        "q": "Can I book a return journey, Madinah to Makkah, at the same time?",
+        "a": "Yes. Send both dates on WhatsApp when you book and we will quote the outbound and the return."
+      },
+      {
+        "q": "How much does a Makkah Madina taxi cost?",
+        "a": "Starting prices are on our pricing page. The final fare depends on the vehicle and your dates, and we agree it with you on WhatsApp before you confirm."
+      }
+    ],
+    "relatedServices": [
+      {
+        "label": "Makkah to Madinah Taxi",
+        "href": "/routes/makkah-to-madinah/"
+      },
+      {
+        "label": "Madinah to Makkah Taxi",
+        "href": "/routes/madinah-to-makkah/"
+      },
+      {
+        "label": "Makkah ↔ Madinah Transfer Service",
+        "href": "/services/makkah-madinah-transfer/"
+      },
+      {
+        "label": "View Our Fleet",
+        "href": "/fleet/"
+      }
+    ],
+    "relatedPosts": [
+      "best-time-to-travel-makkah-madinah",
+      "makkah-madinah-distance-transport-compared",
+      "dhul-hulaifah-miqat-guide",
+      "private-taxi-vs-shared-transport-umrah"
+    ]
   },
   {
     slug: "best-time-to-travel-makkah-madinah",
@@ -336,6 +989,21 @@ export const blogPosts: BlogPost[] = [
     category: "Makkah–Madinah Travel",
     publishDate: "2026-08-28",
     readTime: "5 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "What is the best time of day to drive from Makkah to Madinah?",
+            "a": "Early morning or evening is popular in the hot months. In cooler months a daytime departure is comfortable. Choose the time that lets you reach your hotel before the prayer you want to attend."
+      },
+      {
+            "q": "Does traffic change the journey time?",
+            "a": "Yes. Allow extra time in Ramadan and around Hajj. The usual journey is 4 to 5 hours, and breaks add to it."
+      },
+      {
+            "q": "Can I book a late-night or overnight departure?",
+            "a": "Ask when you book. Send your preferred time on WhatsApp and we confirm whether we can arrange it."
+      }
+    ],
     excerpt: "Timing your Makkah-Madinah transfer well can make a 4-5 hour drive feel a lot shorter — here's what to consider.",
     content: [
       { type: "p", text: "The Makkah-Madinah road transfer takes roughly the same amount of time whenever you travel, but WHEN you go can make a real difference to comfort, especially outside the cooler winter months." },
@@ -349,10 +1017,16 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Beyond time of day, the day of the week matters too — Thursday evenings and Fridays tend to see heavier traffic on this route as local visitors travel between the two cities for the weekend. If your schedule is flexible, a weekday departure is generally a smoother, faster drive." },
       { type: "h2", text: "Factoring in your Miqat stop" },
       { type: "p", text: "Whichever time you choose, build in an unhurried stop at your Miqat point rather than treating it as a quick pause — see our guide on [entering Ihram](/blog/entering-ihram-what-to-know/) for how to prepare so this part of the journey isn't rushed." },
+      { type: "h2", text: "How the season changes your plan" },
+      { type: "p", text: "The right departure time depends on the month as much as the hour. In the hot months, many travellers move the drive to the early morning or the evening so the longest stretch is not in the strongest afternoon sun. In the cooler months the daytime is more comfortable, so you can leave after breakfast and still arrive with time to settle in before Maghrib. Ramadan and the weeks around Hajj bring heavier road traffic, so allow extra time in those periods instead of planning to the minute." },
+      { type: "h2", text: "Build your day around prayer times" },
+      { type: "p", text: "A trip of roughly 450 km means at least one prayer falls on the road. Tell your driver which prayer you want to catch and where you would like to stop, and the break can be planned in advance. Pilgrims arriving in Madinah usually want to reach their hotel before a particular prayer, so work backwards from that time when you choose the departure. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page lists the usual journey time, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the other direction." },
       { type: "p", text: "Whatever time suits your itinerary, [book your transfer](/book-online/) with your preferred pickup time and we'll confirm a driver accordingly." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
     ],
     relatedPosts: ["makkah-to-madinah-by-road-guide", "tips-for-elderly-disabled-pilgrims"],
   },
@@ -360,11 +1034,26 @@ export const blogPosts: BlogPost[] = [
     slug: "makkah-madinah-distance-transport-compared",
     title: "Makkah to Madinah: Distance, Time & Transport Options",
     metaDescription:
-      "Private car, shared shuttle, bus or train — comparing your options for travelling between Makkah and Madinah.",
+      "Makkah to Madinah is about 450 km. Compare the distance, journey time and options, including a private taxi, and find out how to plan the trip.",
     keywords: ["makkah madinah transport options", "haramain train vs taxi", "makkah madinah distance"],
     category: "Makkah–Madinah Travel",
     publishDate: "2026-08-29",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How far is Makkah from Madinah?",
+            "a": "About 450 km by road."
+      },
+      {
+            "q": "How long does it take?",
+            "a": "About 4 to 5 hours by road, longer with stops. The Haramain train takes roughly two and a half hours."
+      },
+      {
+            "q": "Can a private taxi stop at the Miqat?",
+            "a": "Yes. Tell us when you book."
+      }
+    ],
     excerpt: "Private transfer, shared shuttle, or the Haramain train — here's how the main options between Makkah and Madinah actually compare.",
     content: [
       { type: "p", text: "There's more than one way to travel between Makkah and Madinah, and the right choice depends on your budget, group size and how much you value flexibility over cost." },
@@ -379,11 +1068,23 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Weighing cost against convenience" },
       { type: "p", text: "The cheapest option on paper isn't always the cheapest in practice once you add up the connecting taxis to and from train stations or bus terminals on both ends. For a solo traveller with light luggage, the Haramain train can work out well; for anyone else, the door-to-door total often ends up closer than expected." },
       { type: "h2", text: "Our recommendation" },
+      { type: "h2", text: "How to choose between the options" },
+      { type: "p", text: "The road is roughly 450 km and takes about 4 to 5 hours by car, while the Haramain train takes roughly two and a half hours depending on the source. The best choice depends on your group, luggage and the stops you want. A private taxi suits a family or group that wants door-to-door travel and a Miqat or prayer stop. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and [Madinah to Makkah taxi](/routes/madinah-to-makkah/) pages list the starting prices." },
+      { type: "h2", text: "Questions to ask yourself" },
+      { type: "ul", items: [
+        "How many people and bags are travelling?",
+        "Do you want a stop at Dhul Hulaifah?",
+        "How close are your hotels to the train station?",
+        "What is your arrival or departure time?",
+      ] },
+      { type: "p", text: "See also our [Makkah to Madinah by road guide](/blog/makkah-to-madinah-by-road-guide/)." },
       { type: "p", text: "For most pilgrims — especially families, groups, or anyone arriving straight off a long flight — a [private Makkah-Madinah transfer](/services/makkah-madinah-transfer/) is worth the difference in cost for the door-to-door convenience alone, particularly when it also means an unhurried [Miqat stop](/blog/miqat-points-explained/) along the way rather than a rushed one on a fixed shuttle schedule." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
       { label: "Group Packages", href: "/services/group-packages/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
     ],
     relatedPosts: ["makkah-to-madinah-by-road-guide", "umrah-budget-guide"],
   },
@@ -396,6 +1097,21 @@ export const blogPosts: BlogPost[] = [
     category: "Miqat & Ihram",
     publishDate: "2026-08-30",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Which Miqat do I pass from Madinah?",
+            "a": "Dhul Hulaifah, also called Abyar Ali, roughly 14 km from the Prophet's Mosque according to official information."
+      },
+      {
+            "q": "Can the driver wait while we change into Ihram?",
+            "a": "Yes. Tell us how long you need when you book."
+      },
+      {
+            "q": "Who decides where I should enter Ihram?",
+            "a": "Your scholar or group leader. We help with the transport only."
+      }
+    ],
     excerpt: "Understanding which Miqat applies to your journey, and how to plan a comfortable stop there before entering Ihram.",
     content: [
       { type: "p", text: "One of the practical questions every pilgrim faces before Umrah is: which Miqat applies to my route, and how do I actually stop there? Getting this right matters, and getting the transport logistics right makes the process far less stressful." },
@@ -412,11 +1128,17 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Many airlines now allow passengers flying to Jeddah with the intention of Umrah to enter Ihram before boarding or during the flight, since the flight path crosses the Miqat boundary. Confirm this with your airline and with a knowledgeable scholar ahead of your specific trip, since practices and guidance can vary." },
       { type: "h2", text: "Planning your transport around it" },
       { type: "p", text: "If you're travelling from Madinah, see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for exactly how that stop works. Wherever your Miqat is, a private transfer means your driver can wait while you change into Ihram and perform the intention, rather than rushing on a fixed shared-transport schedule." },
+      { type: "h2", text: "Which Miqat is on your route" },
+      { type: "p", text: "The Miqat you pass depends on where you are travelling from. Pilgrims driving from Madinah to Makkah pass Dhul Hulaifah (Abyar Ali), described in our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/). Pilgrims flying into Jeddah usually enter Ihram before landing or according to their scholar's guidance. Ask your scholar or group leader which applies to you." },
+      { type: "h2", text: "Arranging a stop" },
+      { type: "p", text: "If your plan includes a Miqat stop, tell us when you book. Our [Miqat transfer](/services/miqat-transfer/) page explains the service, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the road." },
       { type: "p", text: "For more on preparing for the state of Ihram itself, see our guide on [what to know before your Miqat stop](/blog/entering-ihram-what-to-know/), and our [Ihram clothing guide for men and women](/blog/ihram-guide-men-women/) for exactly what to wear." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Miqat Transfers", href: "/services/miqat-transfer/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
     ],
     relatedPosts: ["dhul-hulaifah-miqat-guide", "entering-ihram-what-to-know", "ihram-guide-men-women"],
   },
@@ -429,6 +1151,21 @@ export const blogPosts: BlogPost[] = [
     category: "Miqat & Ihram",
     publishDate: "2026-08-31",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How far is Dhul Hulaifah from Madinah?",
+            "a": "Saudi official information gives roughly 14 km from the Prophet's Mosque. Other sources give 7 to 18 km."
+      },
+      {
+            "q": "How long should I allow for the stop?",
+            "a": "It depends on your group. Tell us when you book and we plan the stop around it."
+      },
+      {
+            "q": "Can I stop at the Miqat if I take a taxi from Madinah Airport?",
+            "a": "Yes. Tell us your flight and plan, and we arrange the Miqat stop on the way to Makkah."
+      }
+    ],
     excerpt: "For pilgrims travelling from Madinah, Dhul Hulaifah (Abyar Ali) is the Miqat stop before continuing to Makkah.",
     content: [
       { type: "p", text: "If your Umrah journey starts in Madinah, Dhul Hulaifah — commonly known as Abyar Ali — is the Miqat point where you'll enter Ihram before the onward journey to Makkah." },
@@ -439,14 +1176,19 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What to bring for the stop" },
       { type: "p", text: "Have your Ihram clothing packed somewhere easily accessible rather than at the bottom of your luggage — see our full [Ihram guide for men and women](/blog/ihram-guide-men-women/) for exactly what to prepare, and our [Umrah packing list](/blog/umrah-packing-list/) for everything else worth having on hand." },
       { type: "h2", text: "Why a private transfer helps here" },
-      { type: "p", text: "On a shared bus or shuttle, this stop is often rushed to keep to a fixed schedule. With a private vehicle, your driver waits for you — no pressure to hurry through a moment that deserves your full attention." },
+      { type: "p", text: "On a shared bus or shuttle, this stop is often rushed to keep to a fixed schedule. With a private vehicle, the stop can be planned around the time you need, so there is less pressure to hurry through a moment that deserves your full attention." },
       { type: "h2", text: "A brief history" },
       { type: "p", text: "The site has served as a Miqat point since the earliest days of Islam, and its well (from which 'Abyar Ali', meaning 'wells of Ali', takes its name) remains a point of interest for visitors alongside its practical role as a stopping point." },
       { type: "h2", text: "After Dhul Hulaifah" },
+      { type: "h2", text: "Asking for the stop when you book" },
+      { type: "p", text: "A Miqat stop is easiest to arrange when it is part of the booking. Tell us that you are travelling from Madinah to Makkah, that you want to stop at Dhul Hulaifah (Abyar Ali), roughly how long you expect to need and how many people will change. We plan the timing so that you arrive at the stop at a comfortable pace. See the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "h2", text: "How far the Miqat is from the city" },
+      { type: "p", text: "Saudi official information puts the mosque at Dhul Hulaifah roughly 14 km from the Prophet's Mosque, although other sources give different figures. Because the stop is early in the journey, many pilgrims leave the hotel already prepared to change on arrival." },
       { type: "p", text: "Once you're back on the road from Dhul Hulaifah, it's roughly 4-5 hours to Makkah — see our [full Makkah-Madinah road guide](/blog/makkah-to-madinah-by-road-guide/) for the rest of the journey, including rest stops and vehicle options for the remaining distance." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
     ],
     relatedPosts: ["miqat-points-explained", "entering-ihram-what-to-know"],
   },
@@ -459,6 +1201,21 @@ export const blogPosts: BlogPost[] = [
     category: "Miqat & Ihram",
     publishDate: "2026-09-01",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Where should I keep my Ihram clothing?",
+            "a": "In the cabin, within reach."
+      },
+      {
+            "q": "Can the driver wait while we change?",
+            "a": "Yes. Tell us when you book."
+      },
+      {
+            "q": "Can you advise on rulings?",
+            "a": "No. Please ask your scholar or group leader."
+      }
+    ],
     excerpt: "A few practical things to prepare before you reach your Miqat stop, so the process is calm rather than rushed.",
     content: [
       { type: "p", text: "Entering the state of Ihram is a significant moment in your Umrah journey, and a little preparation beforehand makes the actual Miqat stop far smoother." },
@@ -477,10 +1234,14 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What changes once you're in Ihram" },
       { type: "p", text: "Once the intention is made, certain everyday actions are set aside until Umrah is complete — among them cutting hair or nails, using scented products, and hunting. If you're unsure how a specific situation applies to you, it's always best to ask a knowledgeable scholar or your group's guide before your Miqat stop rather than after." },
       { type: "h2", text: "Timing your stop" },
+      { type: "h2", text: "Transport and the Ihram stop" },
+      { type: "p", text: "Plan where you will change into Ihram. On the road from Madinah, the stop is at Dhul Hulaifah, described in our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/). Tell us how many people need to change and how long you expect to need, so the stop fits your plan. See our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "p", text: "Rulings about entering Ihram are for your scholar or group leader. We help with the timing of the stop." },
       { type: "p", text: "Build in enough time at your Miqat rather than treating it as a quick pit stop — most pilgrims are glad they weren't rushed. Our drivers wait for as long as you need. See our [Miqat points guide](/blog/miqat-points-explained/) to confirm which stop applies to your route, or our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/) specifically if you're travelling from Madinah." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
+      { label: "Miqat Transfers", href: "/services/miqat-transfer/" },
     ],
     relatedPosts: ["miqat-points-explained", "dhul-hulaifah-miqat-guide", "ihram-guide-men-women"],
   },
@@ -493,6 +1254,21 @@ export const blogPosts: BlogPost[] = [
     category: "Group & Family Travel",
     publishDate: "2026-09-02",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "How do I book for a large group?",
+            "a": "Send group size, luggage, dates and hotels on WhatsApp or the online form."
+      },
+      {
+            "q": "Which vehicles suit groups?",
+            "a": "Hiace 11 seats, Coaster 18 seats. Ask about multiple vehicles for larger groups."
+      },
+      {
+            "q": "Can we have one pickup for several flights?",
+            "a": "Ask us. Send the flight times and we advise."
+      }
+    ],
     excerpt: "Coordinating transport for a large family or group takes a bit more planning — here's how to get it right the first time.",
     content: [
       { type: "p", text: "Travelling for Umrah as a large family or group brings real benefits — shared costs, company, and the experience of performing the rituals together. It also means transport planning needs a bit more thought than a solo trip." },
@@ -506,11 +1282,20 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Beyond transport, large groups often need to plan pacing around their least mobile members — see our tips for [elderly and disabled pilgrims](/blog/tips-for-elderly-disabled-pilgrims/) and, if travelling with young children, our [family travel tips](/blog/umrah-with-kids-family-tips/) for how to keep everyone comfortable across a multi-day itinerary." },
       { type: "h2", text: "Splitting a large group across vehicles" },
       { type: "p", text: "For groups of 15 or more, we typically recommend a Coaster bus for everyone travelling together, or splitting across two vans if the group prefers more flexibility to arrive separately. Either way, we assign a coordinating driver so all vehicles stay in contact during the journey." },
+      { type: "h2", text: "Organising transport for a group" },
+      { type: "p", text: "Collect details early: passenger numbers, luggage, flights and hotels. A group leader who sends one clear message makes it easier for us to confirm vehicles. See our [group packages](/services/group-packages/) service, our [fleet](/fleet/), and the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page." },
+      { type: "ul", items: [
+        "Appoint one contact person.",
+        "Send a list of flights and arrival times.",
+        "Check seat and luggage capacity.",
+        "Tell us about elderly passengers or wheelchairs.",
+      ] },
       { type: "p", text: "See our [Group Packages](/services/group-packages/) or [book online](/book-online/) with your total passenger and luggage count, and we'll recommend the right combination of vehicles." },
     ],
     relatedServices: [
       { label: "Group Packages", href: "/services/group-packages/" },
       { label: "View Our Fleet", href: "/fleet/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["choosing-vehicle-umrah-group", "umrah-with-kids-family-tips", "umrah-budget-guide"],
   },
@@ -523,6 +1308,21 @@ export const blogPosts: BlogPost[] = [
     category: "Group & Family Travel",
     publishDate: "2026-09-03",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Which vehicle fits seven people with luggage?",
+            "a": "The Staria carries 7 people and 8 bags. The Yukon carries 7 people and 4 bags."
+      },
+      {
+            "q": "What about a group of 15?",
+            "a": "The Hiace seats 11 and the Coaster seats 18. Send your numbers and we advise."
+      },
+      {
+            "q": "Is the fare per person?",
+            "a": "No. The fare is for the vehicle."
+      }
+    ],
     excerpt: "From a 3-seater sedan to a 25-seater coach — here's how to match the vehicle to your group size and needs.",
     content: [
       { type: "p", text: "One question we get asked constantly is simply: what vehicle do I actually need? Here's a straightforward breakdown by group size." },
@@ -538,11 +1338,20 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "For larger delegations, a Toyota Coaster (up to 18 seats) or full-size bus (up to 25 seats) keeps the whole group together in one vehicle with a single driver, which is far easier to coordinate than multiple cars — see our [full group travel guide](/blog/umrah-group-travel-guide/) for coordinating a group this size." },
       { type: "h2", text: "Don't forget luggage capacity" },
       { type: "p", text: "Seating capacity and luggage capacity aren't the same thing, and it's the second one people underestimate. A van that seats 7 comfortably might only have room for 4-5 full-size suitcases before the trunk is genuinely full — always tell us your expected luggage count, including any large bags for Umrah-specific items, not just your headcount." },
+      { type: "h2", text: "Match the vehicle to people and bags" },
+      { type: "p", text: "Seats and luggage both decide the vehicle. Our fleet: Camry 4 seats and 2 bags, Staria 7 seats and 8 bags, Yukon 7 seats and 4 bags, Hiace 11 seats and 12 bags, Coaster 18 seats and 20 bags. A group with a lot of luggage may need a larger vehicle than the seat count suggests. See the [fleet page](/fleet/) and our [group packages](/services/group-packages/)." },
+      { type: "ul", items: [
+        "Count people and bags before you choose.",
+        "Allow room for Ihram bags and Zamzam.",
+        "Ask us if you are close to a limit.",
+        "Consider two vehicles for very large groups.",
+      ] },
       { type: "p", text: "Not sure which fits your situation? See the [full fleet](/fleet/) with exact seating and luggage capacity, or [tell us your group size](/book-online/) and we'll recommend the right option." },
     ],
     relatedServices: [
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Group Packages", href: "/services/group-packages/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["umrah-group-travel-guide", "umrah-with-kids-family-tips"],
   },
@@ -555,6 +1364,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-04",
     readTime: "9 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Should I book transport before I travel?",
+            "a": "Yes. Send your flight and hotel details in advance so the pickup is arranged."
+      },
+      {
+            "q": "Do I need a vehicle in Makkah?",
+            "a": "For prayers near your hotel, usually not. For the airport, Madinah and ziyarat, yes."
+      },
+      {
+            "q": "Where can I read the steps of Umrah?",
+            "a": "See our step-by-step Umrah guide and ask your scholar for details."
+      }
+    ],
     excerpt: "Performing Umrah for the first time can feel overwhelming to plan — here's a practical starting point covering the essentials.",
     content: [
       { type: "p", text: "If this is your first Umrah, it's natural to have questions about how everything fits together — visas, flights, rituals, and logistics on the ground. This guide covers the practical basics to help you plan with confidence." },
@@ -572,6 +1396,17 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Budgeting for your first trip" },
       { type: "p", text: "Costs vary widely by nationality, season and choice of accommodation — see our [Umrah budget guide](/blog/umrah-budget-guide/) for how to break down flights, visa, hotels and local transport into a realistic plan rather than guessing at one number." },
       { type: "h2", text: "First-timer tips" },
+      { type: "h2", text: "Transport planning for a first trip" },
+      { type: "p", text: "First-time pilgrims often find the logistics harder than the rituals. Decide your route first. If you fly into Jeddah, see our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) page. If you also visit Madinah, see the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page. For ziyarat, see our [Ziyarat tours](/services/ziyarat-tours/) service." },
+      { type: "h2", text: "A simple checklist" },
+      { type: "ul", items: [
+        "Confirm your visa and flights.",
+        "Book your hotels and send the details to your driver.",
+        "Plan the Miqat and Ihram stop.",
+        "Allow rest after the flight.",
+        "Keep a copy of your driver's WhatsApp number.",
+      ] },
+      { type: "p", text: "For the rituals, read our [step-by-step Umrah guide](/blog/umrah-step-by-step-guide/)." },
       { type: "ul", items: [
         "Arrive a day before any major ritual so you're not rushed or jet-lagged",
         "Stay hydrated — the climate is far drier and hotter than most visitors are used to",
@@ -582,6 +1417,8 @@ export const blogPosts: BlogPost[] = [
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
       { label: "Airport Transfer Services", href: "/services/airport-transfer/" },
+      { label: "Jeddah Airport to Makkah", href: "/routes/jeddah-airport-to-makkah/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["umrah-packing-list", "umrah-visa-guide", "umrah-step-by-step-guide"],
   },
@@ -594,6 +1431,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-05",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Is it harder to book transport in Ramadan?",
+            "a": "Demand is higher, so send your dates early. Tell us your group size and luggage and we confirm what we can arrange."
+      },
+      {
+            "q": "Does the season change journey times?",
+            "a": "Yes. Roads are busier in peak periods, so allow extra time for the airport and intercity drives."
+      },
+      {
+            "q": "Which vehicle should I choose in summer?",
+            "a": "Choose by group size and luggage, and consider early-morning or evening travel on long drives."
+      }
+    ],
     excerpt: "Weather, crowds and pricing all vary significantly through the year — here's how to weigh them against your own priorities.",
     content: [
       { type: "p", text: "Umrah can be performed at any time of year, but the experience differs quite a bit depending on the season you choose — mainly due to weather, crowd levels, and how busy the Ramadan and Hajj periods get." },
@@ -606,10 +1458,20 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Shoulder seasons" },
       { type: "p", text: "The weeks just before and after the peak winter months and just before Ramadan often strike a reasonable balance — noticeably better weather than deep summer, without the full intensity of Ramadan crowds and pricing. If your dates are flexible, these shoulder periods are worth considering first." },
       { type: "h2", text: "Our recommendation" },
+      { type: "h2", text: "What the season means for your transport" },
+      { type: "p", text: "The time of year changes more than the weather. In peak periods such as Ramadan and school holidays, airports, roads and hotels are busier, so airport pickups and intercity drives take longer and early booking matters more. Outside those periods, travel is usually quicker, but the heat in summer makes early-morning and evening travel more comfortable for the longer drives. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page lists the usual journey time." },
+      { type: "h2", text: "Booking transport for a busy period" },
+      { type: "ul", items: [
+        "Send your dates as early as you can.",
+        "Allow extra time for the airport pickup and the intercity drive.",
+        "Check your hotel's check-in time against your arrival time.",
+        "Tell us your group size and luggage so we confirm the right vehicle.",
+      ] },
       { type: "p", text: "There's no universally 'best' time — it depends on your tolerance for heat and crowds versus your preference for a quieter, more affordable trip. Whichever season you choose, [book your transport early](/book-online/), since availability tightens up considerably around Ramadan, and see our [budget guide](/blog/umrah-budget-guide/) for how season affects overall trip cost." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["umrah-budget-guide", "first-time-umrah-guide", "tips-for-elderly-disabled-pilgrims"],
   },
@@ -617,11 +1479,26 @@ export const blogPosts: BlogPost[] = [
     slug: "umrah-packing-list",
     title: "Umrah Packing List: What to Bring",
     metaDescription:
-      "A practical Umrah packing checklist covering Ihram clothing, documents, health essentials and everyday items.",
+      "Umrah packing list: documents, Ihram clothing, health items and travel essentials, plus tips for packing luggage for airport and intercity transfers.",
     keywords: ["umrah packing list", "what to pack for umrah", "umrah checklist"],
     category: "Umrah Planning",
     publishDate: "2026-09-06",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Where should I keep my Ihram clothing?",
+            "a": "In a small bag within reach, so you can change at the Miqat without unloading the vehicle."
+      },
+      {
+            "q": "How many bags can a vehicle carry?",
+            "a": "Camry 2, Staria 8, Yukon 4, Hiace 12 and Coaster 20. Send your bag count and we confirm."
+      },
+      {
+            "q": "Should I carry a lot of cash?",
+            "a": "No. Carry only what you need and keep the rest secure."
+      }
+    ],
     excerpt: "A practical checklist so nothing essential gets left behind — from Ihram clothing to documents and everyday comfort items.",
     content: [
       { type: "p", text: "Packing for Umrah is a mix of religious essentials and ordinary travel practicality. Here's a checklist covering both." },
@@ -662,10 +1539,20 @@ export const blogPosts: BlogPost[] = [
         "Excess cash — carry only what you need day-to-day and keep the rest secured",
         "Bulky non-essentials that eat into luggage space better used for Ihram spares and documents",
       ] },
+      { type: "h2", text: "Packing with transfers in mind" },
+      { type: "p", text: "Your luggage has to fit the vehicle as well as the airline limit. Our vehicles carry different amounts: Camry 2 bags, Staria 8, Yukon 4, Hiace 12 and Coaster 20, so send your bag count when you book. See our [fleet page](/fleet/) for details. Keep Ihram, documents and medicine in a small bag that stays in the cabin." },
+      { type: "h2", text: "Last checks" },
+      { type: "ul", items: [
+        "Charge your phone and carry a power bank.",
+        "Save your hotel address and driver's WhatsApp number offline.",
+        "Leave room in your case for souvenirs and Zamzam, if you plan to carry any.",
+        "Check airline luggage rules before you leave home.",
+      ] },
       { type: "p", text: "Once you've packed, the next thing worth arranging is your [airport pickup](/book-online/) so you're not managing luggage and transport logistics on arrival after a long flight." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Jeddah Airport to Makkah", href: "/routes/jeddah-airport-to-makkah/" },
     ],
     relatedPosts: ["first-time-umrah-guide", "ihram-guide-men-women", "umrah-budget-guide"],
   },
@@ -678,6 +1565,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-07",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Is the fare per person?",
+            "a": "No. The fare is for the vehicle."
+      },
+      {
+            "q": "Where can I see prices?",
+            "a": "On our pricing page. For routes not listed, contact us for the latest quotation."
+      },
+      {
+            "q": "Do extra stops change the fare?",
+            "a": "Ask when you book. We agree the details before you confirm."
+      }
+    ],
     excerpt: "Flights, visa, hotels and local transport all add up differently depending on when and how you travel — here's how to budget sensibly.",
     content: [
       { type: "p", text: "Umrah costs vary enormously depending on your home country, travel dates, and choice of accommodation. Rather than quoting one number that won't apply to most readers, here's how to break the budget down into its real components." },
@@ -691,6 +1593,14 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Local transport" },
       { type: "p", text: "Airport transfers, the Makkah-Madinah intercity leg, and any Ziyarat tours are worth budgeting for as a fixed, known cost rather than negotiating on the spot — [WhatsApp us](/book-online/) for a transparent quote before you travel, so it's one less unknown in your budget." },
       { type: "h2", text: "Ways to manage cost without cutting corners" },
+      { type: "h2", text: "Transport in your budget" },
+      { type: "p", text: "Transport is one line in your budget. Our fares are per vehicle, so a group sharing a vehicle splits the cost. Starting prices for published routes are on our [pricing page](/pricing/), for example the [Makkah to Madinah taxi](/routes/makkah-to-madinah/). For anything not listed, contact us for the latest quotation." },
+      { type: "ul", items: [
+        "List every leg: airport, intercity, ziyarat, departure.",
+        "Ask for the fare before you confirm.",
+        "Share a vehicle with your group to split the cost.",
+        "Keep a small buffer for extra stops.",
+      ] },
       { type: "ul", items: [
         "Travel outside Ramadan and peak school holidays if your schedule allows",
         "Book transport in advance rather than relying on higher on-the-spot taxi rates",
@@ -701,6 +1611,8 @@ export const blogPosts: BlogPost[] = [
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
       { label: "Group Packages", href: "/services/group-packages/" },
+      { label: "Pricing", href: "/pricing/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["umrah-visa-guide", "best-time-of-year-for-umrah", "umrah-group-travel-guide"],
   },
@@ -713,6 +1625,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-08",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "When should I book my airport transfer?",
+            "a": "As soon as your flights are confirmed. Send your details early, and update us if anything changes."
+      },
+      {
+            "q": "Do I need my visa number to book a taxi?",
+            "a": "No. We need your flight, hotel and group details, not your visa details."
+      },
+      {
+            "q": "Where do I check current visa requirements?",
+            "a": "Check with the official Saudi authorities or your licensed travel agent. Requirements change."
+      }
+    ],
     excerpt: "Visa rules and processes can change, so here's a general overview and where to check the current requirements before booking flights.",
     content: [
       { type: "p", text: "Umrah visa processes have become considerably more streamlined in recent years, largely through official digital platforms, but exact requirements depend heavily on your nationality and can change. Always confirm current rules through an official source before finalising travel plans." },
@@ -734,10 +1661,17 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "If your visa application is delayed" },
       { type: "p", text: "Processing occasionally takes longer than expected, particularly during high-volume periods. Avoid booking non-refundable flights until your visa is confirmed where possible, and build a buffer of at least a few weeks between your expected approval date and your travel date." },
       { type: "h2", text: "Our advice" },
+      { type: "h2", text: "Match your transport to your arrival details" },
+      { type: "p", text: "Once your visa is approved and your flights are booked, send your arrival details to your transport provider early. For us that means the flight number, arrival date and time, the hotel name and area, the number of passengers and the number of bags. That is enough for us to confirm your vehicle and the pickup point. See our [Jeddah Airport transfer](/services/airport-transfer/jeddah/) and [Madinah Airport transfer](/services/airport-transfer/madinah/) pages." },
+      { type: "h2", text: "If your plans change" },
+      { type: "p", text: "Visa timelines, airlines and itineraries sometimes change. Tell us as soon as you can if your arrival date or time changes, so we can adjust the booking. We do not guarantee flight monitoring, so your update is the most reliable way to keep the pickup accurate." },
+      { type: "p", text: "Visa rules and requirements change, so always check the current requirements with the official Saudi authorities or your licensed travel agent before you travel." },
       { type: "p", text: "Because visa rules are updated periodically, don't rely on secondhand information — check the official government Umrah visa platform or your embassy directly, and start the process well ahead of your intended travel dates. Once your visa and flights are confirmed, the next step is arranging your [airport transfer](/book-online/) and working through our [first-time Umrah guide](/blog/first-time-umrah-guide/) so everything is ready before you land." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Jeddah Airport Transfer", href: "/services/airport-transfer/jeddah/" },
+      { label: "Jeddah to Makkah Taxi", href: "/routes/jeddah-to-makkah/" },
     ],
     relatedPosts: ["first-time-umrah-guide", "umrah-budget-guide"],
   },
@@ -750,6 +1684,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-09",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Can we stop at the Miqat so everyone can enter Ihram?",
+            "a": "Yes. Tell us when you book and how long you need, and we plan the stop."
+      },
+      {
+            "q": "Should my Ihram clothing be packed in the boot?",
+            "a": "Keep it in the cabin with you, so you can change at the Miqat without unloading the vehicle."
+      },
+      {
+            "q": "Do you give advice on Ihram rulings?",
+            "a": "No. Please ask your scholar or group leader. We help with the transport and the timing of the stop."
+      }
+    ],
     excerpt: "Ihram requirements differ for men and women — here's a clear, practical overview of what to wear and what to avoid.",
     content: [
       { type: "p", text: "Ihram clothing rules differ between men and women, and knowing the practical basics ahead of time makes your Miqat stop far less stressful." },
@@ -767,6 +1716,16 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "p", text: "For more on the practical side of your Miqat stop, see our guide on [entering Ihram](/blog/entering-ihram-what-to-know/), and our full [Umrah packing list](/blog/umrah-packing-list/) for everything else to bring alongside your Ihram clothing." },
       { type: "h2", text: "Common mistakes to avoid" },
+      { type: "h2", text: "Planning the Ihram stop when you travel by road" },
+      { type: "p", text: "If you enter Ihram at a Miqat on the road, such as Dhul Hulaifah on the way from Madinah to Makkah, plan the clothing and toiletries beforehand and keep them where you can reach them. A private vehicle lets you stop for the time your group needs. Tell us when you book, and we plan the stop into the journey. See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) and our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "h2", text: "Keep the essentials in the cabin" },
+      { type: "ul", items: [
+        "Ihram garments and a spare set, in your hand luggage, not in the boot.",
+        "Belt or pouch for documents and money.",
+        "Water and any medicines you take regularly.",
+        "A plan for where each person changes, so the stop is efficient.",
+      ] },
+      { type: "p", text: "Questions about the rulings of Ihram are for you and your scholar or group leader. A driver can only help with timing and the stop." },
       { type: "ul", items: [
         "Wearing scented soap or aftershave after entering Ihram, not just before",
         "Packing only one Ihram cloth for men with no spare",
@@ -775,6 +1734,7 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
+      { label: "Miqat Transfers", href: "/services/miqat-transfer/" },
     ],
     relatedPosts: ["entering-ihram-what-to-know", "umrah-packing-list", "miqat-points-explained"],
   },
@@ -782,11 +1742,26 @@ export const blogPosts: BlogPost[] = [
     slug: "umrah-step-by-step-guide",
     title: "Umrah Step-by-Step Guide",
     metaDescription:
-      "A general overview of the sequence of Umrah rituals, from entering Ihram to Tawaf, Sa'i and Halq or Taqsir.",
+      "Step-by-step Umrah guide: Ihram, Tawaf, Sa'i and Halq or Taqsir, plus how to plan airport, Makkah and Madinah transport around each stage.",
     keywords: ["umrah step by step", "umrah rituals order", "how to perform umrah steps"],
     category: "Umrah Planning",
     publishDate: "2026-09-10",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "What are the main steps of Umrah?",
+            "a": "Ihram with the intention at the Miqat, Tawaf around the Kaaba, Sa'i between Safa and Marwa, then Halq or Taqsir. Ask your scholar for detailed rulings."
+      },
+      {
+            "q": "Can I rest between arrival and Tawaf?",
+            "a": "Many pilgrims do, particularly after a long flight. Plan your hotel check-in and transport accordingly."
+      },
+      {
+            "q": "Can you arrange transport between Makkah and Madinah after Umrah?",
+            "a": "Yes. See our Makkah to Madinah taxi page and send your details on WhatsApp."
+      }
+    ],
     excerpt: "A general overview of how the Umrah rituals fit together, from Ihram through to Tawaf, Sa'i and Halq or Taqsir.",
     content: [
       { type: "p", text: "This is a general, practical overview of how the Umrah rituals sequence together. For detailed rulings specific to your situation, please consult a knowledgeable scholar or your group's guide — this guide is meant to help you understand the flow of the day, not as a religious ruling." },
@@ -801,10 +1776,20 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Common questions about the sequence" },
       { type: "p", text: "First-timers often ask whether the whole sequence has to be completed in one sitting. In general, Tawaf and Sa'i are performed as one continuous sequence, but the pace within that — how quickly you walk, how many breaks you take for water — is entirely up to you. There's no time limit, and rushing isn't necessary." },
       { type: "h2", text: "Planning around it" },
+      { type: "h2", text: "Planning your transport around the steps" },
+      { type: "p", text: "The rituals follow a set order, so your logistics should too. Most pilgrims arrive, reach their hotel, rest, and then enter Ihram at the right point before Makkah. If you land in Jeddah, the road to Makkah is covered on our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) page. If you start in Madinah, see the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) service." },
+      { type: "h2", text: "Keep a buffer between steps" },
+      { type: "ul", items: [
+        "Allow rest time after a long flight before Tawaf.",
+        "Do not book a tight departure on the day you finish the rituals.",
+        "Share your hotel and flight details with your driver in advance.",
+        "Ask your scholar or group leader about the order of the rituals; this guide is general.",
+      ] },
       { type: "p", text: "Once your rituals are complete, many pilgrims move on to Ziyarat sites or travel onward to the other holy city — see our [Ziyarat guide](/blog/complete-ziyarat-guide-makkah/) or [Makkah-Madinah transfer guide](/blog/makkah-to-madinah-by-road-guide/) for what comes next." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Jeddah Airport to Makkah", href: "/routes/jeddah-airport-to-makkah/" },
     ],
     relatedPosts: ["miqat-points-explained", "complete-ziyarat-guide-makkah", "first-time-umrah-guide"],
   },
@@ -817,6 +1802,21 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-09-11",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Can you carry a wheelchair or walker?",
+            "a": "Tell us what you need to carry when you book. Luggage space depends on the vehicle, so we confirm what fits."
+      },
+      {
+            "q": "Can we make extra stops?",
+            "a": "Yes. Ask for extra rest stops when you book and we plan them into the journey."
+      },
+      {
+            "q": "Which vehicle suits a passenger who finds steps difficult?",
+            "a": "Tell us about the passenger's needs and we suggest a vehicle from our fleet."
+      }
+    ],
     excerpt: "A few adjustments to timing, transport and pacing can make a significant difference for elderly or mobility-impaired pilgrims.",
     content: [
       { type: "p", text: "Umrah is physically demanding even for fit, younger travellers — long walks, standing, and heat. With some planning, it can still be a comfortable and manageable journey for elderly or mobility-impaired pilgrims." },
@@ -831,6 +1831,17 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Travel insurance" },
       { type: "p", text: "For elderly travellers in particular, comprehensive travel insurance covering pre-existing conditions is worth the extra cost — check the policy specifics carefully, since standard travel insurance sometimes excludes conditions that are common among older pilgrims." },
       { type: "h2", text: "General tips" },
+      { type: "h2", text: "What to tell us when you book transport" },
+      { type: "p", text: "The more we know, the better we can match the vehicle and the plan. Tell us about wheelchairs or walkers, the number of stairs at your hotel, how long a passenger can sit between breaks and any medicines that need to be at hand. Ask us which of our vehicles suits your group." },
+      { type: "h2", text: "Planning stops and the pace of the day" },
+      { type: "ul", items: [
+        "Ask for more frequent rest stops on long drives such as Makkah to Madinah.",
+        "Plan one main activity per day, with rest afterwards.",
+        "Keep medicines, water and documents in the cabin, not in the boot.",
+        "Ask whether a stop at the Miqat can be arranged at a pace that suits everyone.",
+        "Share your hotel's exact entrance so the vehicle can meet you at the right point.",
+      ] },
+      { type: "p", text: "See the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page and the [fleet page](/fleet/) for vehicle details. Questions about accessibility services at the holy sites are for the official staff on site." },
       { type: "ul", items: [
         "Pace rituals over more than one visit rather than rushing everything into a single day",
         "Bring any regular medication in clearly labelled hand luggage",
@@ -841,6 +1852,8 @@ export const blogPosts: BlogPost[] = [
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
       { label: "View Our Fleet", href: "/fleet/" },
+      { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["best-time-to-visit-masjid-al-haram", "makkah-to-madinah-by-road-guide", "umrah-with-kids-family-tips"],
   },
@@ -853,6 +1866,21 @@ export const blogPosts: BlogPost[] = [
     category: "City Guides",
     publishDate: "2026-09-12",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Can a vehicle reach my hotel near the Haram?",
+            "a": "Some roads are restricted. We confirm the nearest practical pickup point with you."
+      },
+      {
+            "q": "Should I choose a hotel by distance?",
+            "a": "Distance, price and accessibility all matter. Think about elderly or young family members."
+      },
+      {
+            "q": "Can you collect me from Jeddah Airport?",
+            "a": "Yes. See our Jeddah Airport to Makkah taxi page."
+      }
+    ],
     excerpt: "Proximity to the Haram comes at a premium — here's how to think about the trade-off between location and budget.",
     content: [
       { type: "p", text: "Choosing where to stay in Makkah usually comes down to one main trade-off: how close to Masjid al-Haram do you want to be, and how much are you willing to pay for that proximity?" },
@@ -869,10 +1897,21 @@ export const blogPosts: BlogPost[] = [
         "Your overall trip budget and how much of it you want allocated to accommodation versus other costs — see our [full budget guide](/blog/umrah-budget-guide/)",
       ] },
       { type: "h2", text: "Booking timing" },
+      { type: "h2", text: "Transport from your hotel" },
+      { type: "p", text: "A hotel near the Haram saves walking, but vehicles often cannot reach the entrance, so ask your hotel where the nearest drop-off point is. Tell us the hotel name and area when you book. See our [Jeddah to Makkah taxi](/routes/jeddah-to-makkah/), [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) and [Makkah Ziyarat taxi](/services/ziyarat-tours/makkah/) pages." },
+      { type: "h2", text: "Questions to ask your hotel" },
+      { type: "ul", items: [
+        "Where is the nearest vehicle drop-off point?",
+        "Is luggage storage available before check-in and after check-out?",
+        "What are the check-in and check-out times?",
+        "How far is the walk to the Haram and how accessible is it?",
+      ] },
       { type: "p", text: "The gap between walking-distance and short-drive-away rates widens considerably around Ramadan and the weeks near Hajj, and the closest hotels are the first to sell out. Booking months ahead for these periods gives you far more flexibility on both price and location than waiting until closer to your travel dates." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Jeddah to Makkah Taxi", href: "/routes/jeddah-to-makkah/" },
+      { label: "Makkah Ziyarat Taxi", href: "/services/ziyarat-tours/makkah/" },
     ],
     relatedPosts: ["umrah-budget-guide", "best-time-to-visit-masjid-al-haram", "public-transport-in-makkah"],
   },
@@ -885,6 +1924,21 @@ export const blogPosts: BlogPost[] = [
     category: "City Guides",
     publishDate: "2026-09-13",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Do I need a vehicle if my hotel is next to the Prophet's Mosque?",
+            "a": "For prayers, no. For the airport, Ziyarat sites and the road to Makkah, yes. Many pilgrims book those separately."
+      },
+      {
+            "q": "Can a vehicle reach hotels very close to the mosque?",
+            "a": "Some streets near the mosque are restricted. Tell us your hotel and we confirm the nearest practical pickup point with you."
+      },
+      {
+            "q": "Can I arrange a Madinah Ziyarat day from my hotel?",
+            "a": "Yes. See our Madinah Ziyarat taxi page, and send your hotel and date on WhatsApp."
+      }
+    ],
     excerpt: "Madinah's hotel zones are generally more compact than Makkah's — here's how to choose the right area for your stay.",
     content: [
       { type: "p", text: "Madinah's hotel district around Masjid an-Nabawi is somewhat more compact and walkable than Makkah's, which makes choosing accommodation a little more straightforward." },
@@ -897,11 +1951,23 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Booking timing" },
       { type: "p", text: "Rates in both the central zone and the wider area rise sharply around Ramadan and the weeks surrounding Hajj, and the closest hotels sell out first. If your dates fall anywhere near either period, booking several months ahead gives you far more choice than waiting until a few weeks before travel." },
       { type: "h2", text: "Getting around either way" },
+      { type: "h2", text: "Transport from your hotel" },
+      { type: "p", text: "Where you stay in Madinah decides how often you need a vehicle. Near Masjid an-Nabawi you can walk to prayers, but you will still want a ride for the Ziyarat sites, the airport and the onward journey to Makkah. Further from the mosque, a vehicle becomes part of the daily plan. Tell us your hotel name and area when you book so the pickup point is clear." },
+      { type: "h2", text: "Questions to ask your hotel" },
+      { type: "ul", items: [
+        "How close is the nearest drop-off point for vehicles, and can a vehicle reach the entrance?",
+        "What are the check-in and check-out times compared with your flight and transfer times?",
+        "Is luggage storage available if your transfer is earlier or later than check-out?",
+        "Which gate or entrance is nearest to the women's prayer area, if that matters for your group?",
+      ] },
+      { type: "p", text: "For your arrival and onward travel, see our [Madinah Airport (MED) transfer](/services/airport-transfer/madinah/) page and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page." },
       { type: "p", text: "Wherever you stay, you'll likely want transport for your [Madinah Ziyarat day](/blog/madinah-ziyarat-guide/) and your onward [transfer to Makkah](/services/makkah-madinah-transfer/) — arranging both in advance means one less thing to think about during your stay. If you're flying in rather than arriving overland, see our [Madinah Airport transfer guide](/blog/madinah-airport-transfer-guide/) for what to expect on arrival." },
     ],
     relatedServices: [
       { label: "Madinah Ziyarat Tours", href: "/services/ziyarat-tours/" },
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
+      { label: "Madinah Airport Transfer", href: "/services/airport-transfer/madinah/" },
+      { label: "Madinah to Makkah Taxi", href: "/routes/madinah-to-makkah/" },
     ],
     relatedPosts: ["madinah-ziyarat-guide", "madinah-airport-transfer-guide"],
   },
@@ -914,6 +1980,21 @@ export const blogPosts: BlogPost[] = [
     category: "City Guides",
     publishDate: "2026-09-14",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "When is the Haram usually quieter?",
+            "a": "Visitors commonly report quieter periods in the middle of the night and early morning, and busier periods around prayers, weekends and Ramadan."
+      },
+      {
+            "q": "How early should I leave for the airport after Umrah?",
+            "a": "Leave several hours before an international flight, and allow extra time in Ramadan and Hajj season. Tell us your flight time and we suggest a pickup time."
+      },
+      {
+            "q": "Can you arrange a pickup in the middle of the night?",
+            "a": "Send the time you need on WhatsApp and we confirm whether we can arrange it."
+      }
+    ],
     excerpt: "Crowd levels at the Haram shift dramatically by time of day and season — here's how to plan around them.",
     content: [
       { type: "p", text: "Masjid al-Haram is rarely empty, but crowd levels swing significantly depending on the time of day, day of the week, and time of year — and knowing this can make a real difference to your comfort during Tawaf and Sa'i." },
@@ -926,10 +2007,15 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "The final ten nights of Ramadan" },
       { type: "p", text: "If you're travelling during Ramadan specifically, be aware that the odd-numbered nights of the final ten days draw exceptionally large crowds, as many pilgrims seek Laylat al-Qadr. If your goal is a calmer experience even within Ramadan, the first two-thirds of the month is considerably quieter than the final stretch." },
       { type: "h2", text: "Planning your visits" },
+      { type: "h2", text: "Plan your transport around your visits" },
+      { type: "p", text: "If you visit at quieter times, such as the middle of the night or the early morning, tell your driver the time you need so it is built into your schedule. Arrival and departure days are the easiest to overlook: a late-night flight often means a first visit to the Haram very early in the morning, and a departure flight means leaving your hotel several hours before you board. Our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) page lists the usual journey time from the airport." },
+      { type: "h2", text: "Use the quiet hours for the longer rituals" },
+      { type: "p", text: "Many pilgrims schedule Tawaf and Sa'i for the times with fewer people, and use busier times for rest. Whatever your plan, keep a buffer in your schedule so a long queue does not push you into the next prayer. Ask your group leader or scholar about the order and timing of your rituals." },
       { type: "p", text: "If you have flexibility in your schedule, spreading your Tawaf visits across quieter windows rather than concentrating them at peak times makes the physical experience considerably easier — especially relevant if you're travelling with [elderly or mobility-impaired family members](/blog/tips-for-elderly-disabled-pilgrims/)." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
+      { label: "Makkah Ziyarat Taxi", href: "/services/ziyarat-tours/makkah/" },
     ],
     relatedPosts: ["tips-for-elderly-disabled-pilgrims", "where-to-stay-in-makkah"],
   },
@@ -942,6 +2028,21 @@ export const blogPosts: BlogPost[] = [
     category: "City Guides",
     publishDate: "2026-09-15",
     readTime: "6 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Do I need a vehicle in Makkah if my hotel is near the Haram?",
+            "a": "For prayers, usually not. For the airport, Madinah and Ziyarat sites, yes."
+      },
+      {
+            "q": "Can I book a private taxi in advance for the airport?",
+            "a": "Yes. Send your flight number, arrival time, hotel and group size on WhatsApp or use the online form."
+      },
+      {
+            "q": "How is a private taxi priced compared with other options?",
+            "a": "The fare is for the vehicle, not per seat. Starting prices are on our pricing page, and the final fare is agreed before you confirm."
+      }
+    ],
     excerpt: "A look at the transport options within Makkah itself, and why most visitors end up preferring a private driver for anything beyond walking distance.",
     content: [
       { type: "p", text: "Once you're settled in Makkah, getting around the city for anything beyond walking distance to the Haram usually means choosing between a few options — and the right one depends heavily on where you're staying." },
@@ -954,11 +2055,17 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "A private driver" },
       { type: "p", text: "For Ziyarat trips, airport transfers, or the intercity journey to Madinah, most visitors find a [pre-arranged private vehicle](/book-online/) far less stressful than figuring out local transport on the spot — a fixed, agreed price and a driver who's waiting for you rather than the other way around. This is especially worth arranging for a full [Ziyarat day](/blog/complete-ziyarat-guide-makkah/) covering multiple sites." },
       { type: "h2", text: "Cost considerations" },
+      { type: "h2", text: "Choosing between options for each leg of your trip" },
+      { type: "p", text: "The best choice depends on what you are doing. Short trips between your hotel and the Haram are usually on foot or by shuttle, while trips to the airport, to Madinah or to the Ziyarat sites need a vehicle. The common mistake is to plan every leg the same way. A family with luggage and children often does best with a private vehicle for the airport and intercity legs and walks for the rest." },
+      { type: "h2", text: "Planning the longer legs in advance" },
+      { type: "p", text: "Trips such as [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/), [Makkah to Madinah](/routes/makkah-to-madinah/) and a [Makkah Ziyarat day](/services/ziyarat-tours/makkah/) are worth booking before you travel, because you will not want to negotiate at a busy kerb after a long flight. Our [private taxi vs shared transport](/blog/private-taxi-vs-shared-transport-umrah/) guide compares the choices in more detail." },
       { type: "p", text: "Street taxi fares in Makkah can vary widely by time of day and how busy the city is, which makes budgeting difficult if you're relying on them for every trip. A pre-agreed price for your Ziyarat day or airport run removes that uncertainty entirely — see our [budget guide](/blog/umrah-budget-guide/) for how to plan local transport as a fixed line item rather than a variable one." },
     ],
     relatedServices: [
       { label: "Ziyarat Tours", href: "/services/ziyarat-tours/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Jeddah to Makkah Taxi", href: "/routes/jeddah-to-makkah/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["complete-ziyarat-guide-makkah", "where-to-stay-in-makkah"],
   },
@@ -971,6 +2078,21 @@ export const blogPosts: BlogPost[] = [
     category: "City Guides",
     publishDate: "2026-09-16",
     readTime: "7 min read",
+    updated: "2026-12-13",
+    faqs: [
+      {
+            "q": "Do you provide child seats?",
+            "a": "Ask about child-seat availability when you book. We confirm what we can arrange."
+      },
+      {
+            "q": "Can we stop more often with young children?",
+            "a": "Yes. Tell us when you book and we plan extra stops."
+      },
+      {
+            "q": "Which vehicle suits a family of five or six?",
+            "a": "The Staria (7 seats, 8 bags) or Yukon (7 seats, 4 bags) are the usual choices. Send your luggage count for advice."
+      }
+    ],
     excerpt: "Travelling with children adds a few extra considerations to your Umrah plan — here's how to make it manageable for the whole family.",
     content: [
       { type: "p", text: "Umrah with children is entirely manageable with a bit of extra planning around pacing, comfort, and having the right vehicle for everyone plus the extra luggage that inevitably comes with kids." },
@@ -985,11 +2107,23 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Managing jet lag with young children" },
       { type: "p", text: "Where possible, build in a full rest day after arrival before attempting any major ritual, especially after a long-haul flight with a significant time difference. Children generally adjust faster than adults, but a tired, disoriented child makes for a harder day for the whole family — the extra day is almost always worth it." },
       { type: "h2", text: "Booking ahead" },
+      { type: "h2", text: "Transport tips for families" },
+      { type: "p", text: "Long drives are easier with children when the plan is flexible. Tell us the ages of the children, how many bags you have and whether you need extra stops, so we choose a suitable vehicle. Ask about child-seat availability when you book, because we do not assume it. See our [fleet page](/fleet/) for seat and luggage capacity." },
+      { type: "h2", text: "Make the journey easier" },
+      { type: "ul", items: [
+        "Choose a departure that matches nap times, where you can.",
+        "Keep snacks, water, wet wipes and a change of clothes in the cabin.",
+        "Plan extra rest stops on the Makkah to Madinah drive.",
+        "Keep documents and medicines within reach, not in the boot.",
+        "Do not plan too many activities in one day.",
+      ] },
+      { type: "p", text: "For the intercity leg see our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page." },
       { type: "p", text: "[Book your family's transport](/book-online/) with your exact passenger count including children, so the vehicle assigned actually has room for everyone comfortably." },
     ],
     relatedServices: [
       { label: "Group Packages", href: "/services/group-packages/" },
       { label: "View Our Fleet", href: "/fleet/" },
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
     ],
     relatedPosts: ["choosing-vehicle-umrah-group", "umrah-packing-list", "tips-for-elderly-disabled-pilgrims"],
   },
@@ -1046,6 +2180,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Riyadh to Dubai", href: "/routes/riyadh-to-dubai/" },
     ],
     relatedPosts: ["dubai-to-riyadh-chauffeur-transfer-guide", "riyadh-to-abu-dhabi-chauffeur-transfer-guide", "riyadh-to-qatar-chauffeur-service-guide"],
   },
@@ -1102,6 +2237,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Riyadh to Doha", href: "/routes/riyadh-to-doha/" },
     ],
     relatedPosts: ["doha-to-riyadh-chauffeur-service-guide", "riyadh-to-dubai-chauffeur-transfer-guide", "riyadh-to-makkah-transfer-guide"],
   },
@@ -1157,6 +2293,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Dubai to Riyadh", href: "/routes/dubai-to-riyadh/" },
     ],
     relatedPosts: ["riyadh-to-dubai-chauffeur-transfer-guide", "riyadh-to-abu-dhabi-chauffeur-transfer-guide", "abu-dhabi-to-riyadh-chauffeur-transfer-guide"],
   },
@@ -1212,6 +2349,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Doha to Riyadh", href: "/routes/doha-to-riyadh/" },
     ],
     relatedPosts: ["riyadh-to-qatar-chauffeur-service-guide", "dubai-to-riyadh-chauffeur-transfer-guide", "riyadh-to-makkah-transfer-guide"],
   },
@@ -1267,6 +2405,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Riyadh to Abu Dhabi", href: "/routes/riyadh-to-abu-dhabi/" },
     ],
     relatedPosts: ["abu-dhabi-to-riyadh-chauffeur-transfer-guide", "riyadh-to-dubai-chauffeur-transfer-guide", "choosing-vehicle-umrah-group"],
   },
@@ -1322,6 +2461,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
       { label: "View Our Fleet", href: "/fleet/" },
       { label: "Book Online", href: "/book-online/" },
+      { label: "Abu Dhabi to Riyadh", href: "/routes/abu-dhabi-to-riyadh/" },
     ],
     relatedPosts: ["riyadh-to-abu-dhabi-chauffeur-transfer-guide", "dubai-to-riyadh-chauffeur-transfer-guide", "riyadh-to-dubai-chauffeur-transfer-guide"],
   },
@@ -1355,7 +2495,7 @@ export const blogPosts: BlogPost[] = [
       { type: "ul", items: [
         "Check out and settle your bill before the driver arrives, so you can leave straight away",
         "Be in the lobby with your luggage a few minutes before the agreed time",
-        "If vehicles cannot reach the hotel door, your driver will meet you at the nearest accessible point and tell you where on WhatsApp",
+        "If vehicles cannot reach the hotel door, we will tell you the nearest accessible pickup point on WhatsApp",
         "Keep your passport, boarding pass and any visa documents in your hand luggage, not in the boot",
       ] },
       { type: "h2", text: "Coming from Makkah instead?" },
@@ -1369,6 +2509,187 @@ export const blogPosts: BlogPost[] = [
       { label: "Book Online", href: "/book-online/" },
     ],
     relatedPosts: ["jeddah-airport-to-makkah-transfer-guide", "choosing-vehicle-umrah-group", "umrah-packing-list"],
+  },
+  {
+    slug: "private-taxi-vs-shared-transport-umrah",
+    title: "Private Taxi vs Shared Transport for Umrah Pilgrims",
+    metaDescription:
+      "Private taxi or shared ride for Umrah in Saudi Arabia? Compare cost, luggage, flexibility and Miqat stops with the Haramain train and coach to choose.",
+    keywords: [
+      "umrah taxi service saudi arabia",
+      "private taxi vs shared transport umrah",
+      "umrah transport options",
+      "makkah madina taxi",
+      "haramain train vs taxi",
+    ],
+    category: "Umrah Planning",
+    publishDate: "2026-12-12",
+    readTime: "8 min read",
+    updated: "2026-12-13",
+    image: {"src":"/staria.webp","alt":"Hyundai Staria van, a vehicle commonly used for private Umrah taxi transfers for families in Saudi Arabia","fit":"contain"},
+    whatsappText: "Salam, I want a private taxi quote for Umrah. Route: , date: , passengers: , bags: ",
+    faqs: [
+      {
+            "q": "Is a private taxi more expensive than a shared ride?",
+            "a": "Per person, a shared seat is usually cheaper. A private taxi is priced per vehicle, so for a group of four or more it can compare well once you count tickets and the transport to and from stations. Ask for the total, not the per-person figure."
+      },
+      {
+            "q": "Is a private taxi better than the Haramain train for Umrah?",
+            "a": "It depends. The train is quick between its stations and suits one or two travellers with light luggage. A private taxi goes hotel to hotel in one vehicle, which suits families, groups and heavy luggage. Check the operator's current timetable."
+      },
+      {
+            "q": "Can a private taxi stop at the Miqat?",
+            "a": "Yes. Tell us when you book that you want a stop at Dhul Hulaifah (Abyar Ali) and how long you need. Questions about Ihram are for you and your scholar or group leader."
+      },
+      {
+            "q": "How do I book an Umrah taxi in Saudi Arabia?",
+            "a": "Send your date, pickup point, passengers and luggage on WhatsApp or use the online booking form. We agree the fare with you before you confirm."
+      },
+      {
+            "q": "Which vehicle suits a family of six?",
+            "a": "A Hyundai Staria takes up to 7 passengers and about 8 bags, so it is the usual family choice."
+      }
+    ],
+    excerpt: "A practical comparison of private taxis, shared rides, coaches and the Haramain train for Umrah, with advice for families, groups and solo travellers.",
+    content: [
+      { type: "p", text: "Getting between the airport, Makkah and Madinah is one of the first decisions of an Umrah trip, and it shapes the first and last days of your journey. There is no single best answer. A solo traveller with one bag and a family of six with elderly parents need different things. This guide compares the main options honestly so you can choose what suits your group, and explains where a private taxi in Saudi Arabia makes the most difference for Umrah pilgrims." },
+      { type: "h2", text: "The main ways to travel between the airport, Makkah and Madinah" },
+      { type: "ul", items: [
+        "Private taxi: a vehicle and driver for your group alone, usually hotel to hotel. The fare covers the vehicle, not each seat.",
+        "Shared ride: a seat in a car with other passengers, priced per person. These often leave when the car is full or at set times, and may drop passengers at more than one address.",
+        "Intercity coach: a scheduled bus between cities, with fixed departure points and stops.",
+        "Haramain high-speed train: a rail line with five stations (Makkah, Jeddah Al-Sulaymaniyah, King Abdulaziz Airport, King Abdullah Economic City and Madinah). Between Makkah and Madinah it takes roughly two to two and a half hours station to station.",
+      ] },
+      { type: "h2", text: "When a private taxi makes the most sense" },
+      { type: "p", text: "A private taxi is usually the least stressful option for families, groups and anyone arriving tired from a long flight. You leave from your door, stop when you need to and arrive at your hotel without changing vehicles. It tends to be the right choice when:" },
+      { type: "ul", items: [
+        "You travel with children, elderly parents or anyone with limited mobility who needs frequent stops and an easy way in and out.",
+        "You have more than one suitcase each, or you are carrying Zamzam, dates and gifts on the way home.",
+        "You arrive late at night or very early in the morning, when other services run less often.",
+        "You want to stop at the Miqat to enter Ihram on the way from Madinah to Makkah, without depending on another operator's stops.",
+        "You are a group of four or more. Because the fare is for the vehicle, it is shared across the group, so compare the total with the combined cost of individual tickets plus transport to and from the stations.",
+      ] },
+      { type: "h2", text: "When shared transport works well" },
+      { type: "p", text: "Shared rides and coaches suit a solo traveller with a single bag, a flexible schedule and a tight budget. They usually have the lowest cost per person. The trade-offs are the ones you would expect: you may wait for the vehicle to fill or for the next departure, you share the journey with other passengers' schedules and drop-offs, luggage space can be limited, and you have much less control over stops. If you plan to enter Ihram at a particular place, ask the operator in advance whether they will stop there." },
+      { type: "h2", text: "Haramain train or private taxi?" },
+      { type: "p", text: "The train is fast and predictable between its stations, and for one or two travellers with light luggage it can be the better choice. Keep in mind that the stations are not at your hotel door, so you usually need a ride at both ends, and your plans follow the timetable. Times and ticket rules change, so always check the operator's official timetable before you plan around it." },
+      { type: "p", text: "A private taxi takes longer on the road, around four to five hours between Makkah and Madinah, but covers the whole journey in one vehicle. See our pages for the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) for the road, the timings and the Miqat stop in detail." },
+      { type: "h2", text: "How group size changes the maths" },
+      { type: "p", text: "Our vehicles seat and carry different numbers, so group size and luggage decide the right one. A Toyota Camry takes up to 4 passengers with about 2 bags. A Hyundai Staria takes up to 7 passengers and about 8 bags, which is why it is the usual family choice. A GMC Yukon seats 7 with about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags for larger groups. [Choosing a vehicle for an Umrah group](/blog/choosing-vehicle-umrah-group/) goes into this in more detail." },
+      { type: "h2", text: "Ihram, comfort and privacy" },
+      { type: "p", text: "Pilgrims travelling from Madinah to Makkah for Umrah pass the Miqat at Dhul Hulaifah (Abyar Ali). With a private vehicle you decide how long to stop, whether to change into Ihram at your hotel or at the Miqat, and when to continue. Families also value the privacy and control of their own vehicle: your own air conditioning, your own prayer and rest stops and no strangers in the car. Questions about the rulings of Ihram are for you and your scholar or group leader. A driver can only help with the timing and the stop. Our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) explains the practical side." },
+      { type: "h2", text: "Questions to ask before you book any transport" },
+      { type: "ul", items: [
+        "Is the price per vehicle or per seat, and what exactly does it include?",
+        "How many bags can each passenger bring, and are there extra charges for more?",
+        "Will the driver follow my flight if it is delayed, and where will they meet me?",
+        "Can we stop at the Miqat or for prayers, and for how long?",
+        "How and when do I pay, and what happens if my plans change?",
+        "Who do I contact if something goes wrong during the journey?",
+      ] },
+      { type: "h2", text: "How we handle it at Saudia Cabs" },
+      { type: "p", text: "We are a private taxi service, so we are honest about where a private vehicle is not the best fit: for a single traveller with light luggage between two cities with a train, the train may be quicker. Where it does fit, here is how it works. You send your date, pickup point, passengers and luggage on WhatsApp. We reply with a fixed fare for the vehicle before you confirm, so there is no meter and no surprise. Starting prices are listed on our [pricing page](/pricing/), and you can [book online](/book-online/) or message us directly. For an airport arrival, see our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) and [Madinah Airport taxi](/services/airport-transfer/madinah/) pages." },
+    ],
+    relatedServices: [
+      { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
+      { label: "Makkah Madina Transfer Service", href: "/services/makkah-madinah-transfer/" },
+      { label: "Pricing", href: "/pricing/" },
+    ],
+    relatedPosts: ["makkah-to-madinah-by-road-guide", "choosing-vehicle-umrah-group", "jeddah-airport-to-makkah-transfer-guide", "first-time-umrah-guide"],
+  },
+  {
+    slug: "long-distance-private-taxi-saudi-arabia",
+    title: "Long-Distance Private Taxi Travel in Saudi Arabia",
+    metaDescription:
+      "Private taxi across Saudi Arabia: distances, journey times and planning tips for long trips such as a Jeddah to Riyadh taxi, plus taxi vs flight vs coach.",
+    keywords: [
+      "long distance taxi saudi arabia",
+      "private taxi across saudi arabia",
+      "riyadh to jeddah taxi",
+      "jeddah to riyadh taxi",
+      "intercity taxi saudi arabia",
+    ],
+    category: "Umrah Planning",
+    publishDate: "2026-12-12",
+    readTime: "9 min read",
+    updated: "2026-12-13",
+    image: {"src":"/cities/riyadh.jpg","alt":"Riyadh skyline at night with the Kingdom Centre tower, the starting point of many long-distance road transfers across Saudi Arabia"},
+    whatsappText: "Salam, I want a quote for a long-distance private taxi. Route: , date: , passengers: , bags: ",
+    faqs: [
+      {
+            "q": "How long is a Jeddah to Riyadh taxi ride?",
+            "a": "About 950 km, which is around 9 to 10 hours of driving, mostly on Highway 40. Plan for breaks on top of that."
+      },
+      {
+            "q": "Is a private taxi from Riyadh to Jeddah better than flying?",
+            "a": "For one or two travellers a flight is faster. For families and groups with heavy luggage a private taxi can suit better, because you leave from your door and arrive without changing vehicles."
+      },
+      {
+            "q": "Is there a direct train between Riyadh and Jeddah?",
+            "a": "At the time of writing there is no direct train between Riyadh and Jeddah. The Haramain high-speed railway links Makkah, Jeddah and Madinah."
+      },
+      {
+            "q": "Can I book a one-way private taxi across Saudi Arabia?",
+            "a": "Yes. Tell us your route and date, and we agree the fare for the vehicle with you on WhatsApp before you confirm."
+      },
+      {
+            "q": "Do you cover cross-border trips from Riyadh?",
+            "a": "On request. Travellers need valid passports and the right entry permissions for the destination, so send your dates and each traveller's nationality early."
+      }
+    ],
+    excerpt: "Distances, journey times, planning tips and honest comparisons with flights and coaches for private taxi trips between Saudi Arabia's cities.",
+    content: [
+      { type: "p", text: "Saudi Arabia is large, and its main cities are far apart. Many visitors and residents therefore ask the same question: is a long private taxi ride in Saudi Arabia a sensible way to travel, or should I fly? The answer depends on your group, your luggage and what you want from the journey. This guide covers the distances, how to plan a long road trip and how to decide between a taxi, a flight and a coach." },
+      { type: "h2", text: "Distances and journey times between the main cities" },
+      { type: "p", text: "These are approximate road figures. Real times depend on traffic, the season, the exact pickup and drop-off points and the breaks you take." },
+      { type: "ul", items: [
+        "Jeddah to Makkah: about 75 to 95 km, around 1 to 1.5 hours.",
+        "Makkah to Madinah: about 450 km, around 4 to 5 hours.",
+        "Jeddah to Madinah: about 400 to 430 km, around 4 to 5 hours.",
+        "Jeddah to Taif: about 160 to 170 km, around 2 to 2.5 hours.",
+        "Madinah to AlUla: about 350 to 400 km, around 4 to 5 hours.",
+        "Riyadh to Makkah: about 870 km, around 8 to 9 hours.",
+        "Riyadh to Jeddah: about 950 km, around 9 to 10 hours of driving, mostly on Highway 40.",
+      ] },
+      { type: "p", text: "Pages for each of these routes give the details: [Riyadh to Jeddah](/routes/riyadh-to-jeddah/), [Jeddah to Riyadh](/routes/jeddah-to-riyadh/), [Riyadh to Makkah](/routes/riyadh-to-makkah/), [Makkah to Madinah](/routes/makkah-to-madinah/) and [Madinah to AlUla](/routes/madinah-to-alula/)." },
+      { type: "h2", text: "How to plan a long road trip" },
+      { type: "ul", items: [
+        "Start early. On a drive of nine hours or more, leaving before dawn means most of the driving is in daylight and you arrive with time to rest.",
+        "Plan breaks every two to three hours for fuel, prayers and a stretch. Tell your driver if you need more frequent stops for children or elderly passengers.",
+        "Carry water and light snacks in the cabin. Summer temperatures are high across much of the country, even in the early evening.",
+        "Keep passports, medicines and valuables with you in the cabin, not in the boot.",
+        "Decide whether you want one long day or an overnight stop. Both are possible if you tell the operator when you book.",
+        "Share your luggage and passenger count in advance so the vehicle is the right size.",
+      ] },
+      { type: "h2", text: "Taxi, flight, coach or train?" },
+      { type: "p", text: "For long distances the honest answer is that each option wins in different situations." },
+      { type: "ul", items: [
+        "Flight: the fastest for one or two travellers. Riyadh to Jeddah is under two hours in the air, but once you add airport transfers, check-in and baggage it is roughly three to three and a half hours door to door, and baggage limits apply.",
+        "Intercity coach: usually the lowest fare, but the slowest, with a fixed timetable and stops.",
+        "Train: the Haramain high-speed railway links Makkah, Jeddah and Madinah only. At the time of writing there is no direct train between Riyadh and Jeddah.",
+        "Private taxi: the longest option for a single traveller, but often the best for families, groups and heavy luggage. You leave from your door and arrive at your destination without changing vehicles, and the fare covers the vehicle rather than each seat.",
+      ] },
+      { type: "h2", text: "Choosing a vehicle for long distances" },
+      { type: "p", text: "On a journey of many hours, comfort and luggage space matter more than the lowest price. A Hyundai Staria takes up to 7 passengers and about 8 bags, and a GMC Yukon up to 7 passengers and about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags. A Toyota Camry takes up to 4 passengers but only about 2 bags, which suits two or three travellers with light luggage. See the [fleet page](/fleet/) for the full details." },
+      { type: "h2", text: "Cross-border routes from Riyadh" },
+      { type: "p", text: "We also arrange cross-border trips by road on request, for example to Doha, Bahrain, Dubai, Abu Dhabi and Kuwait. These take longer because of the border, and each traveller needs a valid passport and the right entry permissions for the destination. Send your dates and the nationality of each traveller so the paperwork can be arranged in advance. See [Riyadh to Doha](/routes/riyadh-to-doha/), [Riyadh to Bahrain](/routes/riyadh-to-bahrain/) and [Riyadh to Kuwait](/routes/riyadh-to-kuwait/) for the details." },
+      { type: "h2", text: "What affects the price" },
+      { type: "ul", items: [
+        "Distance and the time the driver spends on the road.",
+        "The vehicle you choose and the size of your group.",
+        "One way or return, and any overnight stop or extra stops.",
+        "The pickup and drop-off points and the season.",
+      ] },
+      { type: "p", text: "Starting prices are on our [pricing page](/pricing/). The final fare for your trip is agreed with you on WhatsApp before you confirm. If we do not have a published starting price for a route, we will say so and give you a quotation, rather than guess." },
+      { type: "h2", text: "Making the booking" },
+      { type: "p", text: "Message us on WhatsApp or use the [online booking form](/book-online/) with your date, pickup point, destination, passengers and luggage. We reply with a fixed fare for the vehicle. For pilgrims, the [Riyadh to Makkah transfer guide](/blog/riyadh-to-makkah-transfer-guide/) covers the long road to the holy city in more detail." },
+    ],
+    relatedServices: [
+      { label: "Riyadh to Jeddah Taxi", href: "/routes/riyadh-to-jeddah/" },
+      { label: "Jeddah to Riyadh Taxi", href: "/routes/jeddah-to-riyadh/" },
+      { label: "Pricing", href: "/pricing/" },
+    ],
+    relatedPosts: ["riyadh-to-makkah-transfer-guide", "alula-to-makkah-transport-guide", "choosing-vehicle-umrah-group", "riyadh-to-qatar-chauffeur-service-guide"],
   },
 ];
 

@@ -8,7 +8,7 @@ export const faqGroups: FaqGroup[] = [
   {
     title: "Booking & quotes",
     items: [
-      { q: "How do I book a taxi?", a: "Message us on WhatsApp at +966 59 894 7503 or use the online booking form. Share your pickup, destination, date, passenger count and preferred vehicle, and we confirm within minutes. No credit card is needed to request a quote." },
+      { q: "How do I book a taxi?", a: "Message us on WhatsApp at +966 59 894 7503 or use the online booking form. Share your pickup, destination, date, passenger count and preferred vehicle. Contact us for booking confirmation. No credit card is needed to request a quote." },
       { q: "Are your prices fixed?", a: "Yes. We agree the fare with you on WhatsApp before you confirm, so there are no meters and no surprises. The final price depends on the route, vehicle and group size." },
       { q: "How far in advance should I book?", a: "As early as you can, especially for Ramadan, Hajj season, school holidays and cross-border trips. We also handle short-notice requests when a vehicle is available." },
       { q: "Can I book a return or multi-stop trip?", a: "Yes. Tell us all the legs of your journey when you ask for a quote and we'll price them together." },
@@ -17,9 +17,9 @@ export const faqGroups: FaqGroup[] = [
   {
     title: "Airport pickups",
     items: [
-      { q: "How do I meet my driver at the airport?", a: "Your driver waits at the arrivals area and coordinates with you on WhatsApp as soon as you land." },
-      { q: "Do you track my flight?", a: "Yes. Share your flight number when you book so your driver can follow your arrival time." },
-      { q: "Which airports do you serve?", a: "Jeddah (KAIA), Madinah (AMAA), Riyadh, AlUla and Taif have dedicated pages, and we can arrange pickups from other airports such as Abha and Tabuk on request." },
+      { q: "How do I meet my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send us your flight number and tell us as soon as you can if your arrival time changes." },
+      { q: "Do I need to send my flight number?", a: "Yes. Share your flight number when you book and tell us if your arrival time changes. We do not guarantee flight monitoring." },
+      { q: "Which airports do you serve?", a: "Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif have dedicated pages, and we can arrange pickups from other airports such as Abha and Tabuk on request." },
     ],
   },
   {

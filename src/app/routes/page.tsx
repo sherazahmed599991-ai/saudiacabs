@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Private Taxi Routes Across Saudi Arabia",
   absoluteTitle: "Private Taxi Routes Across Saudi Arabia | Saudia Cabs",
   description:
-    "Popular private transfer routes: Jeddah Airport to Makkah, Makkah to Madinah, Taif, AlUla, Riyadh and cross-border trips. Distance, time and instant quotes.",
+    "Popular private transfer routes: Jeddah Airport to Makkah, Makkah to Madinah, Taif, AlUla, Riyadh and cross-border trips. Distance, time and fixed quotes.",
   path: "/routes/",
 });
 

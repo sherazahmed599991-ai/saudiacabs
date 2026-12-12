@@ -11,7 +11,7 @@ import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 export const metadata: Metadata = buildMetadata({
   title: "Book Umrah Taxi Online",
   description:
-    "Book your Umrah taxi online: airport transfers, Ziyarat tours and Makkah–Madinah rides. Send your trip details and we confirm on WhatsApp in minutes.",
+    "Book your Umrah taxi online: airport transfers, Ziyarat tours and Makkah–Madinah rides. Send your trip details and contact us for booking confirmation.",
   path: "/book-online/",
   keywords: [
     "book umrah ride online",

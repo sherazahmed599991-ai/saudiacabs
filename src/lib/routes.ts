@@ -32,7 +32,7 @@ export const routes: Route[] = [
     distance: "≈ 80–95 km",
     duration: "≈ 60–90 min",
     summary:
-      "The most common Umrah arrival transfer: a private car from King Abdulaziz International Airport straight to your Makkah hotel, with no shared shuttle stops.",
+      "The most common Umrah arrival transfer: a private car from King Abdulaziz International Airport straight to your hotel in Makkah (Mecca), with no shared shuttle stops.",
     tips: [
       "Allow extra time at immigration and baggage claim, especially in Ramadan and the Hajj season.",
       "Share your flight number so your driver can track arrival time.",
@@ -57,7 +57,7 @@ export const routes: Route[] = [
     distance: "≈ 400–430 km",
     duration: "≈ 4–5 hours",
     summary:
-      "A direct private transfer from Jeddah Airport to your Madinah hotel, for pilgrims who visit the Prophet's Mosque first or who arrive by Jeddah and continue north.",
+      "A direct private transfer from Jeddah Airport to your hotel in Madinah (Medina), for pilgrims who visit the Prophet's Mosque first or who arrive by Jeddah and continue north.",
     tips: [
       "Plan for a full half-day, including a prayer or rest stop on the way.",
       "If you arrive late at night, tell us so the driver is rested and ready.",
@@ -79,20 +79,28 @@ export const routes: Route[] = [
     distance: "≈ 450 km",
     duration: "≈ 4–5 hours",
     summary:
-      "The classic Umrah intercity journey: a private, air-conditioned transfer between the two holy cities, door to door between your hotels.",
+      "The classic Umrah intercity journey: a private, air-conditioned Makkah Madina taxi between Mecca and Medina, door to door between your hotels.",
     tips: [
-      "Leave after Fajr or after Dhuhr to avoid the hottest hours.",
+      "Leave after Fajr if you can: the early hours are cooler, and you arrive in Madinah by late morning.",
       "Keep valuables and documents in your hand luggage, not the boot.",
       "Book the return in the opposite direction at the same time if you plan to come back.",
     ],
-    vehicleAdvice: "A sedan carries up to 3 passengers with luggage; families and groups should choose a larger vehicle so everyone has room.",
+    vehicleAdvice: "A Toyota Camry seats up to 4 passengers but has room for about 2 bags. Families and groups should choose a larger vehicle so everyone has room: a Staria (7 passengers, about 8 bags), a Hiace (11) or a Coaster (18).",
     faqs: [
       { q: "How much does a private taxi from Makkah to Madinah cost?", a: "The price depends on the vehicle and group size, so WhatsApp us for a fixed quote." },
       { q: "Is the road journey safe and comfortable?", a: "It is a well-used highway. We recommend an early start and a comfortable vehicle sized for your group and luggage." },
+      { q: "Is the Makkah Madina taxi the same as the Mecca to Medina taxi?", a: "Yes. Makkah and Mecca, and Madinah, Madina and Medina, are different spellings of the same cities. Whichever you search for, this is the same private transfer between the two holy cities." },
+      { q: "Do you stop for prayers, meals and fuel?", a: "Yes. A prayer, fuel and meal break is normal on a four to five hour drive. Tell your driver if you need more frequent stops for children or elderly travellers." },
+      { q: "Can I carry Zamzam and gifts?", a: "Yes, but tell us how many bottles and bags when you book so we choose a vehicle with enough room. A Staria takes about 8 bags and a Hiace about 12." },
+      { q: "Which vehicle is best for a family of five or six?", a: "A Hyundai Staria seats 7 passengers with about 8 bags, so it suits most families. A Toyota Camry seats 4 and is best for two or three travellers with light luggage." },
+      { q: "Can I book the return from Madinah to Makkah as well?", a: "Yes. The Madinah to Makkah taxi can include a stop at Dhul Hulaifah (Abyar Ali) so you can enter Ihram. Book both directions together if you already know your dates." },
     ],
     locationSlugs: ["makkah", "madinah"],
     related: [
       { label: "Makkah to Madinah transfer service", href: "/services/makkah-madinah-transfer/" },
+      { label: "Madinah to Makkah taxi", href: "/routes/madinah-to-makkah/" },
+      { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
+      { label: "Private taxi vs shared transport for Umrah pilgrims", href: "/blog/private-taxi-vs-shared-transport-umrah/" },
       { label: "Makkah to Madinah by road guide", href: "/blog/makkah-to-madinah-by-road-guide/" },
     ],
   },
@@ -104,7 +112,7 @@ export const routes: Route[] = [
     distance: "≈ 450 km",
     duration: "≈ 4–5 hours",
     summary:
-      "Heading from Madinah to Makkah for Umrah? A private transfer with a stop at the Miqat so you can enter Ihram, then straight on to your Makkah hotel.",
+      "Heading from Madinah (Medina) to Makkah (Mecca) for Umrah? A private Madina Makkah taxi with a stop at the Miqat so you can enter Ihram, then straight on to your Makkah hotel.",
     tips: [
       "Tell us you will enter Ihram at Dhul Hulaifah (Abyar Ali) so we plan the stop.",
       "Change into Ihram at your hotel if you prefer, to save time at the Miqat.",
@@ -114,11 +122,19 @@ export const routes: Route[] = [
     faqs: [
       { q: "Can the driver stop at the Miqat?", a: "Yes. Dhul Hulaifah (Abyar Ali) is the Miqat for pilgrims travelling from Madinah, and we can make that stop on the way." },
       { q: "How long does the trip take?", a: "About four to five hours on the road, plus the time you spend at the Miqat." },
+      { q: "Do I have to enter Ihram at the Miqat?", a: "Pilgrims who intend to perform Umrah enter Ihram at or before the Miqat. We cannot give religious rulings, so ask your scholar or group leader, but we will make the stop and plan the timing with you." },
+      { q: "How long should we allow at Dhul Hulaifah?", a: "Allow 30 to 60 minutes, and longer in Ramadan and other busy seasons when the mosque and its facilities are crowded." },
+      { q: "Is a Madina Makkah taxi the same as a Medina to Mecca taxi?", a: "Yes. Madinah, Madina and Medina, and Makkah and Mecca, are different spellings of the same cities, and this is the same private transfer." },
+      { q: "Can you collect us from Madinah Airport (MED) and go straight to Makkah?", a: "Yes. Send your flight number and we will arrange the pickup at the airport, make the Miqat stop if you wish and continue to your Makkah hotel." },
+      { q: "What should I keep with me during the drive?", a: "Your passports, Umrah permit details, Ihram clothing and any medicines. Keep them in the cabin rather than the boot, because there are security checkpoints on the approach to Makkah." },
     ],
     locationSlugs: ["madinah", "makkah"],
     related: [
       { label: "Miqat transfer service", href: "/services/miqat-transfer/" },
       { label: "Dhul Hulaifah Miqat guide", href: "/blog/dhul-hulaifah-miqat-guide/" },
+      { label: "Makkah to Madinah taxi", href: "/routes/makkah-to-madinah/" },
+      { label: "Madinah Airport taxi", href: "/services/airport-transfer/madinah/" },
+      { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
     ],
   },
   {
@@ -129,7 +145,7 @@ export const routes: Route[] = [
     distance: "≈ 400–430 km",
     duration: "≈ 4–5 hours",
     summary:
-      "A private transfer from anywhere in Jeddah, including your hotel, home or King Abdulaziz Airport, straight to your Madinah hotel.",
+      "A private taxi from anywhere in Jeddah, including your hotel, home or King Abdulaziz Airport, straight to your hotel in Madinah (Medina).",
     tips: [
       "Tell us your exact pickup point: hotel, home address or airport terminal.",
       "Arriving by air? Share your flight number so the pickup follows your arrival.",
@@ -139,9 +155,16 @@ export const routes: Route[] = [
     faqs: [
       { q: "Can you pick us up from a hotel in Jeddah?", a: "Yes. We collect from hotels, homes and Jeddah Airport." },
       { q: "How long is the drive from Jeddah to Madinah?", a: "About four to five hours, depending on traffic and stops." },
+      { q: "Is Jeddah to Madinah the same as Jeddah to Medina?", a: "Yes. Madinah, Madina and Medina are different spellings of the same city, and this is the same private transfer." },
+      { q: "Can I travel from Jeddah to Madinah with a lot of luggage?", a: "Yes. A Toyota Camry takes about 2 bags, a Hyundai Staria about 8 and a Hiace about 12. Tell us your numbers when you book." },
     ],
     locationSlugs: ["jeddah", "madinah"],
-    related: [{ label: "Jeddah Airport to Madinah", href: "/routes/jeddah-airport-to-madinah/" }],
+    related: [
+      { label: "Jeddah Airport to Madinah", href: "/routes/jeddah-airport-to-madinah/" },
+      { label: "Madinah to Jeddah taxi", href: "/routes/madinah-to-jeddah/" },
+      { label: "Makkah to Madinah taxi", href: "/routes/makkah-to-madinah/" },
+      { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
+    ],
   },
   {
     slug: "madinah-to-jeddah",
@@ -151,7 +174,7 @@ export const routes: Route[] = [
     distance: "≈ 400–430 km",
     duration: "≈ 4–5 hours",
     summary:
-      "A private transfer from your Madinah hotel to anywhere in Jeddah, including King Abdulaziz Airport for your flight home.",
+      "A private taxi from your Madinah (Medina) hotel to anywhere in Jeddah, including King Abdulaziz Airport for your flight home.",
     tips: [
       "Flying out? Tell us your flight time so we can set a safe pickup time.",
       "Allow extra time for traffic and a prayer stop before an international flight.",
@@ -172,7 +195,7 @@ export const routes: Route[] = [
     distance: "≈ 80–95 km",
     duration: "≈ 60–90 min",
     summary:
-      "A departure transfer timed to get you to King Abdulaziz International Airport on time, with luggage handled by your driver.",
+      "A departure transfer from your Makkah (Mecca) hotel, timed around your flight to King Abdulaziz International Airport.",
     tips: [
       "Plan to leave at least four hours before an international flight.",
       "Leave extra time during Ramadan, Hajj season and Friday afternoons.",
@@ -231,6 +254,67 @@ export const routes: Route[] = [
     related: [{ label: "Taif Airport taxi", href: "/services/airport-transfer/taif/" }],
   },
   {
+    slug: "jeddah-to-makkah",
+    from: "Jeddah",
+    to: "Makkah",
+    group: "Umrah",
+    distance: "≈ 75–95 km",
+    duration: "≈ 1–1.5 hours",
+    summary:
+      "A private taxi from anywhere in Jeddah, including your hotel, home or King Abdulaziz Airport, to your hotel in Makkah (Mecca), for Umrah or a family visit.",
+    tips: [
+      "Send your hotel name and area in Makkah: roads near the Haram are often restricted, so we agree the drop-off point in advance.",
+      "Landing at the airport? Share your flight number so the pickup follows your actual arrival time.",
+      "Allow extra time on Fridays, in Ramadan and in the Hajj season, when the last stretch into Makkah is slowest.",
+    ],
+    vehicleAdvice: "A Toyota Camry seats up to 4 with room for about 2 bags. Families usually choose a Hyundai Staria (7 passengers, about 8 bags); groups choose a Hiace or Coaster.",
+    faqs: [
+      { q: "What is the difference between this page and Jeddah Airport to Makkah?", a: "This route covers pickups from any address in Jeddah, including the airport. The Jeddah Airport to Makkah page goes into arrivals and what to expect after landing." },
+      { q: "How long is the drive from Jeddah to Makkah?", a: "About an hour in light traffic, and an hour and a half or more in busy periods. The last few kilometres into central Makkah are usually the slowest." },
+      { q: "Can I be collected from a Jeddah hotel at night?", a: "Yes. Tell us the time and address when you book and we will confirm whether the pickup can be arranged." },
+      { q: "How many bags fit in a Toyota Camry?", a: "About two bags. For more luggage, or for more than three passengers, a Hyundai Staria takes up to 7 passengers and about 8 bags." },
+      { q: "Is Jeddah to Makkah the same as Jeddah to Mecca?", a: "Yes. Makkah and Mecca are two spellings of the same city, and this is the same private transfer." },
+    ],
+    locationSlugs: ["jeddah", "makkah"],
+    related: [
+      { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
+      { label: "Makkah to Jeddah taxi", href: "/routes/makkah-to-jeddah/" },
+      { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+      { label: "Miqat transfer service", href: "/services/miqat-transfer/" },
+      { label: "Jeddah Airport to Makkah guide", href: "/blog/jeddah-airport-to-makkah-transfer-guide/" },
+    ],
+  },
+  {
+    slug: "makkah-to-jeddah",
+    from: "Makkah",
+    to: "Jeddah",
+    group: "Umrah",
+    distance: "≈ 75–95 km",
+    duration: "≈ 1–1.5 hours",
+    summary:
+      "A private taxi from your Makkah (Mecca) hotel to any address in Jeddah, for the end of your Umrah, a family visit or a day in the city.",
+    tips: [
+      "Tell us your hotel name and area. Vehicles often cannot reach the Haram doors, so we agree the nearest pickup point in advance.",
+      "Leave extra time on Fridays, in Ramadan and in the Hajj season, when roads out of Makkah are busiest.",
+      "Going to the airport instead? Use the Makkah to Jeddah Airport page, which is planned around your flight time.",
+    ],
+    vehicleAdvice: "Return luggage is usually heavier because of Zamzam, dates and gifts: a Hyundai Staria (7 passengers, about 8 bags) suits most families, and a Hiace (11 passengers, about 12 bags) suits groups.",
+    faqs: [
+      { q: "Is this the same as Makkah to Jeddah Airport?", a: "No. This page is for trips to hotels, homes and attractions in Jeddah. If you are catching a flight, use the Makkah to Jeddah Airport taxi, which is planned around your departure time." },
+      { q: "How long is the drive from Makkah to Jeddah?", a: "About an hour in light traffic, longer on Fridays and in Ramadan or the Hajj season." },
+      { q: "Can you collect us near the Haram?", a: "Yes, from your hotel or the nearest point vehicles can reach, which we agree with you before the trip." },
+      { q: "Can we carry Zamzam and shopping?", a: "Yes. Tell us how many bags and bottles when you book so we choose a vehicle with enough room." },
+      { q: "Is Makkah to Jeddah the same as Mecca to Jeddah?", a: "Yes. Makkah and Mecca are two spellings of the same city, and this is the same private transfer." },
+    ],
+    locationSlugs: ["makkah", "jeddah"],
+    related: [
+      { label: "Makkah to Jeddah Airport taxi", href: "/routes/makkah-to-jeddah-airport/" },
+      { label: "Jeddah to Makkah taxi", href: "/routes/jeddah-to-makkah/" },
+      { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+      { label: "Taxi service in Jeddah", href: "/locations/jeddah/" },
+    ],
+  },
+  {
     slug: "madinah-to-alula",
     from: "Madinah",
     to: "AlUla",
@@ -260,7 +344,7 @@ export const routes: Route[] = [
     distance: "≈ 870 km",
     duration: "≈ 8–9 hours",
     summary:
-      "A long private road transfer from the capital to Makkah, for travellers who prefer one overland journey to a connecting flight.",
+      "A long private taxi ride from the capital to Makkah (Mecca), for travellers who prefer one overland journey to a connecting flight.",
     tips: [
       "Plan for a full travel day with several rest stops.",
       "Choose a larger, comfortable vehicle for the legroom.",
@@ -292,9 +376,49 @@ export const routes: Route[] = [
     faqs: [
       { q: "How long is the road from Riyadh to Jeddah?", a: "Roughly 950 km, about nine to ten hours of driving." },
       { q: "Can you quote a one-way trip?", a: "Yes. WhatsApp us your date and passenger count for a fixed quote." },
+      { q: "How long does Riyadh to Jeddah take by car, including stops?", a: "Most estimates put the driving time at nine to ten hours, and ten to twelve hours once you add fuel, prayers and meals." },
+      { q: "Is there a train from Riyadh to Jeddah?", a: "Not at the time of writing. The Haramain railway links Makkah, Jeddah and Madinah only, so the choices are a flight, a coach or a private car." },
+      { q: "Is a taxi cheaper than flying for a family?", a: "It can be for a group, because the fare covers the vehicle rather than each seat. Compare it with flight prices for everyone in your party and the cost of airport transfers at both ends." },
+      { q: "Can we break the journey overnight?", a: "Yes. Tell us when you book and we will plan the route and the stop." },
+      { q: "Can you collect us from Riyadh Airport?", a: "Yes. Send your flight number and we will plan the pickup. See our Riyadh Airport taxi page." },
     ],
     locationSlugs: ["riyadh", "jeddah"],
-    related: [{ label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" }],
+    related: [
+      { label: "Jeddah to Riyadh taxi", href: "/routes/jeddah-to-riyadh/" },
+      { label: "Riyadh to Makkah private taxi", href: "/routes/riyadh-to-makkah/" },
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Long-distance private taxi travel in Saudi Arabia", href: "/blog/long-distance-private-taxi-saudi-arabia/" },
+    ],
+  },
+  {
+    slug: "jeddah-to-riyadh",
+    from: "Jeddah",
+    to: "Riyadh",
+    group: "Long-distance",
+    distance: "≈ 950 km",
+    duration: "≈ 9–10 hours",
+    summary:
+      "A long-distance private taxi from Jeddah to Riyadh for families, groups and business travellers who want to travel door to door with their luggage.",
+    tips: [
+      "Start early so the longest hours of driving fall in daylight, or ask about an overnight departure.",
+      "Landing at Jeddah Airport and going straight to Riyadh? Send your flight number so the pickup follows your arrival.",
+      "Tell us about extra luggage, child seats and the breaks you need so we choose the right vehicle.",
+    ],
+    vehicleAdvice: "On a drive this long, space matters more than price: a Hyundai Staria (7 passengers, about 8 bags) or a GMC Yukon (7 passengers, about 4 bags) for families, a Hiace for larger groups.",
+    faqs: [
+      { q: "How long does Jeddah to Riyadh take by car?", a: "Roughly nine to ten hours of driving over about 950 km, and ten to twelve hours once you add fuel, prayers and meals." },
+      { q: "Is Jeddah to Riyadh priced the same as Riyadh to Jeddah?", a: "Not necessarily. Contact us for the latest quotation and we will confirm a fixed price on WhatsApp before you book." },
+      { q: "Can you collect us from King Abdulaziz Airport?", a: "Yes. We collect from hotels, homes and the airport. Send your flight number and tell us if your arrival time changes." },
+      { q: "Is there a direct train from Jeddah to Riyadh?", a: "Not at the time of writing. The Haramain railway runs between Makkah, Jeddah and Madinah only." },
+      { q: "Can we stop in Makkah or Taif on the way?", a: "Tell us your plans when you book and we will quote the route with the extra stops." },
+    ],
+    locationSlugs: ["jeddah", "riyadh"],
+    related: [
+      { label: "Riyadh to Jeddah taxi", href: "/routes/riyadh-to-jeddah/" },
+      { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Long-distance private taxi travel in Saudi Arabia", href: "/blog/long-distance-private-taxi-saudi-arabia/" },
+    ],
   },
   {
     slug: "riyadh-to-dubai",

@@ -71,7 +71,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               <div style={{ display: "flex", gap: "18px", color: "#EDEAD3", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {seatsAr(v.seats)}</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> مكيفة</span>
-                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> نظيفة وتُصان بانتظام</span>
+                <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> مركبة خاصة</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Luggage size={16} /> {luggageAr(v.luggage)}</span>
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>

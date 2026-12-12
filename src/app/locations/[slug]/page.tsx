@@ -14,6 +14,32 @@ import { waUrl } from "@/lib/contact";
 
 export const dynamicParams = false;
 
+/** Service pages that matter most for each city (existing pages only). */
+const CITY_SERVICES: Record<string, { label: string; href: string }[]> = {
+  makkah: [
+    { label: "Umrah taxi service", href: "/services/#umrah-taxi" },
+    { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+    { label: "Makkah–Madinah transfer", href: "/services/makkah-madinah-transfer/" },
+    { label: "Miqat transfers", href: "/services/miqat-transfer/" },
+  ],
+  madinah: [
+    { label: "Madinah Airport (MED) taxi", href: "/services/airport-transfer/madinah/" },
+    { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
+    { label: "Makkah–Madinah transfer", href: "/services/makkah-madinah-transfer/" },
+    { label: "Miqat transfers", href: "/services/miqat-transfer/" },
+  ],
+  jeddah: [
+    { label: "Jeddah Airport transfer", href: "/services/airport-transfer/jeddah/" },
+    { label: "Umrah taxi service", href: "/services/#umrah-taxi" },
+    { label: "Group packages", href: "/services/group-packages/" },
+  ],
+};
+const DEFAULT_SERVICES = [
+  { label: "All taxi services", href: "/services/" },
+  { label: "Airport transfers", href: "/services/airport-transfer/" },
+  { label: "Pricing", href: "/pricing/" },
+];
+
 export function generateStaticParams() {
   return locations.map((l) => ({ slug: l.slug }));
 }
@@ -25,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return buildMetadata({
     title: `Taxi Service in ${loc.name}`,
-    description: `Private taxi and chauffeur service in ${loc.name}${loc.airport ? `, including ${loc.airport.code} airport pickups` : ""}. Fixed quotes on WhatsApp, available 24/7.`,
+    description: `Private taxi and chauffeur service in ${loc.name}${loc.airport ? `, including ${loc.airport.code} airport pickups` : ""}. Fixed quotes on WhatsApp, enquiries 24/7.`,
     path: `/locations/${loc.slug}/`,
     keywords: [`taxi ${loc.name.toLowerCase()}`, `private taxi ${loc.name.toLowerCase()}`, `${loc.name.toLowerCase()} chauffeur`],
   });
@@ -89,6 +115,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 )}
               </div>
             )}
+
+            <p style={{ fontSize: "15px", marginBottom: "28px", display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
+              <strong style={{ color: "#202A35" }}>Services in {loc.name}:</strong>
+              {[...(CITY_SERVICES[loc.slug] ?? DEFAULT_SERVICES), { label: "All services", href: "/services/" }].map((l) => (
+                <Link key={l.href + l.label} href={l.href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{l.label}</Link>
+              ))}
+            </p>
 
             <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>What we cover in {loc.name}</h2>
             <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "40px" }}>
