@@ -9,7 +9,7 @@ import { Luggage, Car, MapPin, Plane, Users, ArrowRight, Sparkles, Wind, Clock, 
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
-import AlertBanner from "@/components/home/AlertBanner";
+import GccOffers from "@/components/offers/GccOffers";
 import { HomeOffers } from "@/components/offers/OfferBanner";
 import HeroQuote from "@/components/home/HeroQuote";
 import HomeOverview from "@/components/home/HomeOverview";
@@ -251,10 +251,10 @@ export default function Home() {
             <div style={{ marginTop: "40px" }}>
               <HeroQuote inline />
             </div>
-
-            <AlertBanner />
           </div>
         </section>
+
+        <GccOffers />
 
         <HomeOffers />
 

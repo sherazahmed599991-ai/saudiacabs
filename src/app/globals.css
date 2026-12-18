@@ -480,6 +480,16 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
   .offer-banner .offer-prices { min-width: 0; }
   .offer-grid { grid-template-columns: 1fr; }
 }
+/* Special GCC Transfer Offers (components/offers/GccOffers.tsx) reuses the offer styles above */
+.gcc-visual { margin: 0 auto 20px; max-width: 760px; border: 1px solid var(--primary); border-radius: 12px; overflow: hidden; }
+.gcc-visual img { display: block; width: 100%; height: auto; }
+.gcc-title { display: flex; align-items: center; gap: 10px; }
+.gcc-flag { display: inline-flex; flex-shrink: 0; line-height: 0; }
+.gcc-flag svg { display: block; width: 30px; height: 20px; border-radius: 3px; }
+.gcc-type { margin: -4px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 13.5px; }
+.gcc-prices { grid-template-columns: 1fr; }
+.gcc-prices .offer-price { padding: 12px 8px; }
+.gcc-prices .offer-price strong { font-size: 17px; }
 .offer-card .offer-book { white-space: nowrap; }
 .offer-card .offer-book svg { display: none; }
 @media (min-width: 1101px) { .offer-card .offer-book { font-size: 10.5px; } }
