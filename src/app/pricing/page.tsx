@@ -31,7 +31,7 @@ function Row({ row }: { row: PriceRow }) {
         {row.image && (
           <Link href={row.href} aria-hidden="true" tabIndex={-1} style={{ flexShrink: 0 }}>
             <div style={{ position: "relative", width: "132px", height: "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE" }}>
-              <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: "cover" }} />
+              <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: row.image === "/gmc-yukon.jpg" ? "contain" : "cover" }} />
             </div>
           </Link>
         )}
