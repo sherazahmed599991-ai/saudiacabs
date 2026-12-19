@@ -1,5 +1,6 @@
 "use client";
 
+import { PHOTO_SRCS } from "@/lib/vehicle-photo";
 import { startTransition, useActionState, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -197,7 +198,7 @@ export default function BookingExperience() {
                     <label key={v.slug} className={s.choice}>
                       <input type="radio" name="vehicleChoice" checked={vehicle === v.name} onChange={() => setVehicle(v.name)} />
                       <span className={s.photo}>
-                        <Image src={v.src} alt={v.name} fill sizes="(max-width: 640px) 50vw, 260px" style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(v.src) ? "contain" : "cover" }} />
+                        <Image src={v.src} alt={v.name} fill sizes="(max-width: 640px) 50vw, 260px" style={{ objectFit: PHOTO_SRCS.includes(v.src) ? "contain" : "cover" }} />
                       </span>
                       <span className={s.vehicleBody}>
                         <span className={s.vehicleName}>{v.name}</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isPhoto } from "@/lib/vehicle-photo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -30,8 +31,8 @@ function Row({ row }: { row: PriceRow }) {
       <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: "16px" }}>
         {row.image && (
           <Link href={row.href} aria-hidden="true" tabIndex={-1} style={{ flexShrink: 0 }}>
-            <div style={{ position: "relative", width: "132px", height: "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE" }}>
-              <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: row.image === "/gmc-yukon.jpg" ? "contain" : "cover" }} />
+            <div style={{ position: "relative", width: "132px", height: isPhoto(row.image) ? "66px" : "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE" }}>
+              <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: "cover" }} />
             </div>
           </Link>
         )}

@@ -2526,7 +2526,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-12",
     readTime: "8 min read",
     updated: "2026-12-13",
-    image: {"src":"/staria.webp","alt":"Hyundai Staria van, a vehicle commonly used for private Umrah taxi transfers for families in Saudi Arabia","fit":"contain"},
+    image: {"src":"/staria-van.jpg","alt":"Hyundai Staria van, a vehicle commonly used for private Umrah taxi transfers for families in Saudi Arabia","fit":"contain"},
     whatsappText: "Salam, I want a private taxi quote for Umrah. Route: , date: , passengers: , bags: ",
     faqs: [
       {

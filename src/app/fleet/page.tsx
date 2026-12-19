@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { boxSize } from "@/lib/vehicle-photo";
 import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -68,8 +69,8 @@ export default function FleetPage() {
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {cars.slice(0, 3).map((car) => (
                 <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
-                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <div style={{ position: "relative", ...boxSize(car.src, "220px"), backgroundColor: "#F3F5F8" }}>
+                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
                     <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>
@@ -97,8 +98,8 @@ export default function FleetPage() {
             <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
               {cars.slice(3).map((car) => (
                 <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
-                  <div style={{ position: "relative", height: "220px", backgroundColor: "#F3F5F8" }}>
-                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
+                  <div style={{ position: "relative", ...boxSize(car.src, "220px"), backgroundColor: "#F3F5F8" }}>
+                    <Image src={car.src} alt={`${car.name} — ${car.seats} Umrah Vehicle`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
                     <div style={{ position: "absolute", top: "12px", left: "12px", backgroundColor: tagColors[car.tag] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
                       {car.tag}
                     </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { boxSize } from "@/lib/vehicle-photo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -76,8 +77,8 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 </Link>
               </div>
             </div>
-            <div style={{ position: "relative", height: "300px", borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
-              <Image src={v.src} alt={`${v.name} — ${v.seats} seat vehicle for Umrah transport`} fill priority style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(v.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
+            <div style={{ position: "relative", ...boxSize(v.src, "300px"), borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+              <Image src={v.src} alt={`${v.name} — ${v.seats} seat vehicle for Umrah transport`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
         </section>

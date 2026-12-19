@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { boxSize } from "@/lib/vehicle-photo";
 import { Suspense } from "react";
 import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -83,10 +84,10 @@ const umrahServices = [
 ];
 
 const fleet = [
-  { src: "/camry.webp", name: "Toyota Camry", seats: 4, bestFor: "Couples / small families" },
-  { src: "/staria.webp", name: "Hyundai Staria", seats: 7, bestFor: "Families" },
+  { src: "/camry-photo.jpg", name: "Toyota Camry", seats: 4, bestFor: "Couples / small families" },
+  { src: "/staria-van.jpg", name: "Hyundai Staria", seats: 7, bestFor: "Families" },
   { src: "/gmc-yukon.jpg", name: "GMC Yukon", seats: 7, bestFor: "Premium / luxury" },
-  { src: "/hiace-11-seater.webp", name: "Toyota Hiace", seats: 11, bestFor: "Groups" },
+  { src: "/hiace-photo.jpg", name: "Toyota Hiace", seats: 11, bestFor: "Groups" },
   { src: "/coaster-17-seater.webp", name: "Toyota Coaster", seats: 18, bestFor: "Larger groups" },
 ];
 
@@ -131,8 +132,8 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
   return (
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
       <Link href="/fleet/" aria-label={`${car.name} details`} style={{ display: "block" }}>
-        <div style={{ position: "relative", height: "250px", backgroundColor: "#F3F5F8" }}>
-          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        <div style={{ position: "relative", ...boxSize(car.src, "250px"), backgroundColor: "#F3F5F8" }}>
+          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
         </div>
       </Link>
       <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>

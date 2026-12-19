@@ -23,7 +23,7 @@ export const fleet: Vehicle[] = [
   {
     slug: "toyota-camry",
     name: "Toyota Camry",
-    src: "/camry.webp",
+    src: "/camry-photo.jpg",
     seats: 4,
     luggage: 2,
     tag: "Economy",
@@ -39,7 +39,7 @@ export const fleet: Vehicle[] = [
   {
     slug: "hyundai-staria",
     name: "Hyundai Staria",
-    src: "/staria.webp",
+    src: "/staria-van.jpg",
     seats: 7,
     luggage: 8,
     tag: "Premium",
@@ -71,7 +71,7 @@ export const fleet: Vehicle[] = [
   {
     slug: "toyota-hiace",
     name: "Toyota Hiace",
-    src: "/hiace-11-seater.webp",
+    src: "/hiace-photo.jpg",
     seats: 11,
     luggage: 12,
     tag: "Group",

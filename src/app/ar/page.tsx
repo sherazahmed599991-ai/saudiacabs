@@ -1,4 +1,5 @@
 import { HomeOffers } from "@/components/offers/OfferBanner";
+import { boxSize } from "@/lib/vehicle-photo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -67,10 +68,10 @@ const umrahServices = [
 ];
 
 const fleet = [
-  { src: "/camry.webp", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
-  { src: "/staria.webp", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
+  { src: "/camry-photo.jpg", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
+  { src: "/staria-van.jpg", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
   { src: "/gmc-yukon.jpg", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
-  { src: "/hiace-11-seater.webp", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
+  { src: "/hiace-photo.jpg", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
   { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 18, bestFor: "المجموعات الكبيرة" },
 ];
 
@@ -118,8 +119,8 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
   return (
     <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
       <Link href={h("/fleet/")} aria-label={`تفاصيل ${car.name}`} style={{ display: "block" }}>
-        <div style={{ position: "relative", height: "250px", backgroundColor: "#F3F5F8" }}>
-          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: ["/gmc-yukon.jpg", "/camry.webp"].includes(car.src) ? "contain" : "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+        <div style={{ position: "relative", ...boxSize(car.src, "250px"), backgroundColor: "#F3F5F8" }}>
+          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
         </div>
       </Link>
       <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
