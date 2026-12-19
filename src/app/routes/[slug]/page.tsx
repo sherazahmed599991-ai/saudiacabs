@@ -53,6 +53,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const seo = routeSeo(route);
   const offer = offerFor(route.slug);
   const quoteMsg = `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
+  // Return journey, when we publish one (e.g. Makkah to Madinah <-> Madinah to Makkah).
+  const reverse = routes.find((r) => r.from === route.to && r.to === route.from);
+  const relatedList = (route.related ?? []).filter((r) => r.href !== `/routes/${reverse?.slug}/`);
   const cities = route.locationSlugs.map(getLocation).filter((l): l is NonNullable<typeof l> => !!l);
 
   return (
@@ -172,11 +175,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
             <BookingSteps />
 
-            {(route.related?.length || cities.length) ? (
+            {(relatedList.length || reverse || cities.length) ? (
               <>
                 <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Related</h2>
                 <ul style={{ paddingLeft: "20px", marginBottom: "12px", display: "grid", gap: "8px" }}>
-                  {route.related?.map((r) => (
+                  {reverse && (
+                    <li><Link href={`/routes/${reverse.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Return journey: {routeTitle(reverse)} taxi</Link></li>
+                  )}
+                  {relatedList.map((r) => (
                     <li key={r.href}><Link href={r.href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{r.label}</Link></li>
                   ))}
                   {cities.map((c) => (

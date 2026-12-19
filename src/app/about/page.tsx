@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { BreadcrumbSchema } from "@/components/JsonLd";
 import { CheckCircle, Star, Car, Shield, Clock, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
@@ -22,6 +23,7 @@ const whyPoints = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "About", url: "/about/" }]} />
       <Header />
       <main id="main-content">
 
@@ -59,6 +61,12 @@ export default function AboutPage() {
                 and experienced drivers who know every corner of Makkah and Madinah, we are ready
                 to serve you.
               </p>
+              <p style={{ fontSize: "17px", marginTop: "20px" }}>
+                A common trip starts with an <Link href="/services/airport-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>airport transfer</Link> from
+                Jeddah or Madinah, then moves on to the <Link href="/routes/makkah-to-madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah route</Link> or
+                a <Link href="/services/ziyarat-tours/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tour</Link>. See our <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and{" "}
+                <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or <Link href="/contact/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>contact us</Link> with any question.
+              </p>
             </div>
             <div
               style={{
@@ -86,7 +94,7 @@ export default function AboutPage() {
               <h3 style={{ color: "#fff", fontSize: "26px", marginBottom: "24px" }}>At a Glance</h3>
               {[
                 { n: "4–18", l: "Passenger seats per vehicle" },
-                { n: "5", l: "Vehicle types" },
+                { n: "6", l: "Vehicle types" },
                 { n: "24/7", l: "Booking support" },
               ].map(({ n, l }) => (
                 <div key={l} style={{ marginBottom: "20px" }}>

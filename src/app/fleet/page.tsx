@@ -13,7 +13,7 @@ import { fleet } from "@/lib/fleet";
 export const metadata: Metadata = buildMetadata({
   title: "Umrah Vehicle Fleet — Camry to Coaster",
   description:
-    "Clean AC vehicles for Umrah: Toyota Camry (4 seats), Hyundai Staria and GMC Yukon (7), Toyota Hiace (11), Toyota Coaster (18). Get a quote on WhatsApp.",
+    "Clean AC vehicles for Umrah: Camry and Ford Taurus (4 seats), Hyundai Staria and GMC Yukon (7), Toyota Hiace (11), Coaster (18). Quote on WhatsApp.",
   path: "/fleet/",
   keywords: [
     "umrah car rental makkah",

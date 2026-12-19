@@ -98,6 +98,7 @@ export default function PrivacyPolicyPage() {
       intro="How we collect, use and protect the information you share with Saudia Cabs."
       updated="24 November 2026"
       sections={sections}
+      path="/privacy-policy/"
     />
   );
 }

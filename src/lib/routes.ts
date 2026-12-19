@@ -47,6 +47,10 @@ export const routes: Route[] = [
     related: [
       { label: "Jeddah Airport to Makkah guide", href: "/blog/jeddah-airport-to-makkah-transfer-guide/" },
       { label: "Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" },
+      { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+      { label: "Makkah to Madinah private transfer", href: "/routes/makkah-to-madinah/" },
+      { label: "Return transfer from Makkah to Jeddah Airport", href: "/routes/makkah-to-jeddah-airport/" },
+      { label: "Umrah step-by-step guide for first-timers", href: "/blog/umrah-step-by-step-guide/" },
     ],
   },
   {
@@ -69,7 +73,13 @@ export const routes: Route[] = [
       { q: "Can we stop for prayers on the way?", a: "Yes. Tell your driver and they will stop at a suitable place along the route." },
     ],
     locationSlugs: ["jeddah", "madinah"],
-    related: [{ label: "Madinah Airport transfer", href: "/services/airport-transfer/madinah/" }],
+    related: [
+      { label: "Madinah Airport transfer", href: "/services/airport-transfer/madinah/" },
+      { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
+      { label: "Madinah to Makkah taxi", href: "/routes/madinah-to-makkah/" },
+      { label: "Madinah to Jeddah Airport return", href: "/routes/madinah-to-jeddah/" },
+      { label: "Public transport in Makkah compared with a private taxi", href: "/blog/public-transport-in-makkah/" },
+    ],
   },
   {
     slug: "makkah-to-madinah",
@@ -102,6 +112,9 @@ export const routes: Route[] = [
       { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
       { label: "Private taxi vs shared transport for Umrah pilgrims", href: "/blog/private-taxi-vs-shared-transport-umrah/" },
       { label: "Makkah to Madinah by road guide", href: "/blog/makkah-to-madinah-by-road-guide/" },
+      { label: "Jeddah Airport transfers", href: "/services/airport-transfer/jeddah/" },
+      { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
+      { label: "Best time to travel between Makkah and Madinah", href: "/blog/best-time-to-travel-makkah-madinah/" },
     ],
   },
   {
@@ -135,6 +148,10 @@ export const routes: Route[] = [
       { label: "Makkah to Madinah taxi", href: "/routes/makkah-to-madinah/" },
       { label: "Madinah Airport taxi", href: "/services/airport-transfer/madinah/" },
       { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+      { label: "Jeddah Airport transfers", href: "/services/airport-transfer/jeddah/" },
+      { label: "Makkah to Jeddah Airport taxi", href: "/routes/makkah-to-jeddah-airport/" },
+      { label: "Quba Mosque visit guide", href: "/blog/quba-mosque-visit-guide/" },
+      { label: "Jabal Uhud visit guide", href: "/blog/jabal-uhud-visit-guide/" },
     ],
   },
   {
@@ -207,7 +224,11 @@ export const routes: Route[] = [
       { q: "Can you pick up from my hotel near the Haram?", a: "Yes. We pick up from your hotel or the nearest accessible point if vehicles can't reach the door." },
     ],
     locationSlugs: ["makkah", "jeddah"],
-    related: [{ label: "Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" }],
+    related: [
+      { label: "Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" },
+      { label: "Makkah to Madinah private transfer", href: "/routes/makkah-to-madinah/" },
+      { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
+    ],
   },
   {
     slug: "makkah-to-taif",
@@ -484,6 +505,12 @@ export const routes: Route[] = [
       { q: "Which route do you take?", a: "The road link between Saudi Arabia and Bahrain is the King Fahd Causeway, so the trip goes via the Eastern Province and the causeway border." },
     ],
     locationSlugs: ["riyadh"],
+    related: [
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Choose a vehicle for the long road trip", href: "/fleet/" },
+      { label: "Riyadh to Kuwait chauffeur transfer", href: "/routes/riyadh-to-kuwait/" },
+      { label: "Doha to Riyadh chauffeur service guide", href: "/blog/doha-to-riyadh-chauffeur-service-guide/" },
+    ],
   },
   {
     slug: "riyadh-to-kuwait",
@@ -505,6 +532,11 @@ export const routes: Route[] = [
       { q: "How long is the drive from Riyadh to Kuwait?", a: "Usually about six to seven hours on the road, plus the time needed at the border, which varies by day and season." },
     ],
     locationSlugs: ["riyadh"],
+    related: [
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Choose a vehicle for the long road trip", href: "/fleet/" },
+      { label: "Riyadh to Bahrain chauffeur transfer", href: "/routes/riyadh-to-bahrain/" },
+    ],
   },
   {
     slug: "bahrain-to-riyadh",
@@ -526,6 +558,11 @@ export const routes: Route[] = [
       { q: "Which route do you take?", a: "The road link between Saudi Arabia and Bahrain is the King Fahd Causeway, so the trip goes via the Eastern Province and the causeway border." },
     ],
     locationSlugs: ["riyadh"],
+    related: [
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Choose a vehicle for the long road trip", href: "/fleet/" },
+      { label: "Dubai to Riyadh chauffeur transfer", href: "/routes/dubai-to-riyadh/" },
+    ],
   },
   {
     slug: "riyadh-to-abu-dhabi",

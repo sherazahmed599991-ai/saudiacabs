@@ -46,6 +46,13 @@ export default function PartnersPage() {
               ))}
             </div>
             <p style={{ marginTop: "20px" }}>
+              Our <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>fleet</Link> runs from sedans to the 18-seat Coaster, and group trips are covered on
+              the <Link href="/services/group-packages/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>group packages</Link> page. We can arrange{" "}
+              <Link href="/services/airport-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>airport transfers</Link>, the{" "}
+              <Link href="/services/makkah-madinah-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah transfer</Link> and{" "}
+              <Link href="/services/ziyarat-tours/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tours</Link>. For general questions, <Link href="/contact/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>contact us</Link>.
+            </p>
+            <p style={{ marginTop: "20px" }}>
               Looking to drive with us instead? See <Link href="/partners/driver-registration/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>driver registration</Link>.
             </p>
           </div>

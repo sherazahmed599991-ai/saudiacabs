@@ -10,9 +10,9 @@ import { RouteOfferBanner } from "@/components/offers/OfferBanner";
 import { offerFor } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Makkah Madina Taxi | Makkah–Madinah Transfer",
+  title: "Makkah to Madinah Private Transfer",
   description:
-    "Makkah Madina taxi: private transfer between Makkah (Mecca) and Madinah (Medina) in both directions, 4–5 hours, 1 to 18 passengers. WhatsApp +966 59 894 7503.",
+    "Makkah to Madinah private transfer (Makkah Madina taxi), both directions, 4–5 hours, 1 to 18 passengers. Book before you travel: WhatsApp +966 59 894 7503.",
   path: "/services/makkah-madinah-transfer/",
   keywords: [
     "makkah to madinah transfer",

@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { BreadcrumbSchema } from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 
 export type LegalSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
@@ -10,14 +11,18 @@ export default function LegalDoc({
   intro,
   updated,
   sections,
+  path,
 }: {
   title: string;
   intro: string;
   updated: string;
   sections: LegalSection[];
+  /** Page path, used for the breadcrumb data. */
+  path: string;
 }) {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: title, url: path }]} />
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
         <PageHero title={title} intro={intro} crumbs={[{ label: title }]} />

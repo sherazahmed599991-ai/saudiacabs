@@ -63,6 +63,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   if (!loc) notFound();
 
   const related = getRoutesForLocation(loc.slug);
+  // Neighbouring cities (next four in the list, wrapping round), so every city page is linked from a few others.
+  const at = locations.findIndex((l) => l.slug === loc.slug);
+  const otherCities = [1, 2, 3, 4].map((n) => locations[(at + n) % locations.length]).filter((l) => l.slug !== loc.slug);
   const quoteMsg = `Salam, I need a private taxi in ${loc.name}.`;
 
   return (
@@ -154,6 +157,16 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
         <section className="section-padding" style={{ paddingBottom: "24px" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
+            <p style={{ fontSize: "15px", marginBottom: "28px" }}>
+              Travelling on from {loc.name}? We also run private transfers in{" "}
+              {otherCities.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && (i === otherCities.length - 1 ? " and " : ", ")}
+                  <Link href={`/locations/${c.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{c.name}</Link>
+                </span>
+              ))}
+              . See <Link href="/routes/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>all routes</Link> or <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>.
+            </p>
             <BookingSteps />
             <RelatedContent places={[loc.name]} />
           </div>

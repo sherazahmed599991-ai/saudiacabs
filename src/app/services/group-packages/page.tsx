@@ -8,7 +8,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Group Umrah Transport Packages",
+  title: "Private Transport for Umrah Families & Groups",
   description:
     "Umrah transport for families and large groups in Makkah & Madinah. Toyota Hiace (11 seats) and Coaster (18 seats). Book on WhatsApp +966 59 894 7503.",
   path: "/services/group-packages/",

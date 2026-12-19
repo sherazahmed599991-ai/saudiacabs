@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import BookFromAbroad from "@/components/BookFromAbroad";
 import { Plane, CheckCircle, Clock, ArrowRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
@@ -133,6 +134,8 @@ export default function MadinahAirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <BookFromAbroad />
 
         {/* FAQ */}
         <section className="section-padding">

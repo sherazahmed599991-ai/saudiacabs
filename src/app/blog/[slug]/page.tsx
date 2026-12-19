@@ -102,6 +102,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </section>
             )}
 
+            <p style={{ fontSize: "15px", marginTop: "28px" }}>
+              Planning your own transfer? See the popular{" "}
+              <Link href="/routes/jeddah-airport-to-makkah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Jeddah Airport to Makkah</Link> and{" "}
+              <Link href="/routes/makkah-to-madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> routes, compare{" "}
+              <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or read our{" "}
+              <Link href="/faq/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>FAQ</Link>.
+            </p>
+
             {post.relatedServices.length > 0 && (
               <div style={{ backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
                 <h3 style={{ fontSize: "15px", color: "#202A35", marginBottom: "12px" }}>Related Services</h3>

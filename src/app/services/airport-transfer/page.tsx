@@ -3,14 +3,15 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import BookFromAbroad from "@/components/BookFromAbroad";
 import { Plane, CheckCircle, ArrowRight, MapPin, Landmark, Mountain } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Airport Transfers in Saudi Arabia",
+  title: "Saudi Arabia Airport Transfer",
   description:
-    "Private airport transfers: Jeddah KAIA, Madinah MED, Riyadh, AlUla and Taif. All vehicle sizes, WhatsApp enquiries 24/7. Book on WhatsApp +966 59 894 7503.",
+    "Private airport transfer in Saudi Arabia: Jeddah, Madinah, Riyadh, AlUla, Taif. Book before you fly, on WhatsApp +966 59 894 7503.",
   path: "/services/airport-transfer/",
   keywords: [
     "airport transfer saudi arabia",
@@ -136,6 +137,8 @@ export default function AirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <BookFromAbroad />
 
         {/* FAQ */}
         <section className="section-padding">

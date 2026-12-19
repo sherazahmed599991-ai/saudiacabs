@@ -13,10 +13,10 @@ import { locations } from "@/lib/locations";
 import { OFFER_ON, offerFromSar } from "@/lib/offers";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Umrah Taxi Service Saudi Arabia | Private Transfers",
-  absoluteTitle: "Umrah Taxi Service Saudi Arabia | Private Transfers",
+  title: "Umrah Taxi & Private Chauffeur Saudi Arabia | Saudia Cabs",
+  absoluteTitle: "Umrah Taxi & Private Chauffeur Saudi Arabia | Saudia Cabs",
   description:
-    "Umrah taxi service and private transfers in Saudi Arabia: airport taxi, Makkah–Madinah rides, Ziyarat tours and intercity trips. Fixed quotes on WhatsApp.",
+    "Umrah taxi and private chauffeur service in Saudi Arabia: airport transfers, Makkah–Madinah rides and Ziyarat tours. Book from abroad on WhatsApp.",
   path: "/services/",
   keywords: [
     "private taxi service saudi arabia",

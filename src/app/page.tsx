@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Luggage, Car, MapPin, Plane, Users, ArrowRight, Sparkles, Wind, Clock, ShieldCheck, DollarSign, Landmark, Mountain } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
+import { LocalBusinessSchema, WebsiteSchema, FAQSchema, BreadcrumbSchema } from "@/components/JsonLd";
 import BookingForm from "@/components/BookingForm";
 import GccOffers from "@/components/offers/GccOffers";
 import { HomeOffers } from "@/components/offers/OfferBanner";
@@ -22,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Private Taxi Service Saudi Arabia | Umrah Taxi | Saudia Cabs",
   absoluteTitle: "Private Taxi Service Saudi Arabia | Umrah Taxi | Saudia Cabs",
   description:
-    "Private taxi in Saudi Arabia: Umrah rides between Makkah and Madinah, Jeddah and Madinah airport transfers, and intercity trips. Fixed quotes on WhatsApp.",
+    "Private Umrah taxi and chauffeur in Saudi Arabia for overseas pilgrims and families: airport pickups, Makkah to Madinah, Ziyarat. Book before you fly.",
   path: "/",
   keywords: [
     "private taxi service in saudi arabia",
@@ -171,6 +171,7 @@ export default function Home() {
   return (
     <>
       <LocalBusinessSchema />
+      <BreadcrumbSchema items={[{ name: "Home", url: "/" }]} />
       <WebsiteSchema />
       <FAQSchema faqs={faqs} />
       <Header />

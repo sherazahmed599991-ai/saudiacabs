@@ -3,14 +3,15 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import BookFromAbroad from "@/components/BookFromAbroad";
 import { Plane, CheckCircle, Clock, ArrowRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Jeddah Airport (KAIA) Taxi to Makkah",
+  title: "Jeddah Airport Taxi to Makkah & Madinah",
   description:
-    "Private taxi from Jeddah Airport (KAIA) to Makkah and Madinah. All vehicle sizes, WhatsApp enquiries 24/7. Book on WhatsApp +966 59 894 7503.",
+    "Private taxi between Jeddah Airport (KAIA) and Makkah or Madinah for Umrah pilgrims and families. Book before you travel on WhatsApp +966 59 894 7503.",
   path: "/services/airport-transfer/jeddah/",
   keywords: [
     "jeddah airport taxi",
@@ -135,6 +136,8 @@ export default function JeddahAirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <BookFromAbroad />
 
         {/* FAQ */}
         <section className="section-padding">

@@ -10,7 +10,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
 import HeroQuote from "@/components/home/HeroQuote";
-import { LocalBusinessSchema, WebsiteSchema, FAQSchema } from "@/components/JsonLd";
+import { LocalBusinessSchema, WebsiteSchema, FAQSchema, BreadcrumbSchema } from "@/components/JsonLd";
 import ArUnits from "@/components/ArUnits";
 import { formatFromAr, vehicleFromSar } from "@/lib/pricing";
 import { buildMetadata } from "@/lib/seo";
@@ -160,6 +160,7 @@ export default function ArabicHome() {
   return (
     <>
       <LocalBusinessSchema />
+      <BreadcrumbSchema items={[{ name: "الرئيسية", url: "/ar/" }]} />
       <WebsiteSchema />
       <FAQSchema faqs={faqs} />
       <Header />

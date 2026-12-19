@@ -8,9 +8,9 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Ziyarat Tours in Makkah & Madinah",
+  title: "Ziyarat Taxi Makkah & Madinah",
   description:
-    "Private Ziyarat tours to holy sites in Makkah and Madinah: Jabal Uhud, Quba Mosque, Jabal Noor and more. Book on WhatsApp +966 59 894 7503.",
+    "Private Ziyarat taxi in Makkah and Madinah: Jabal Uhud, Quba Mosque, Jabal Noor and more. Book from abroad on WhatsApp +966 59 894 7503.",
   path: "/services/ziyarat-tours/",
   keywords: [
     "ziyarat tour makkah",

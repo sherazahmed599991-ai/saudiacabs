@@ -105,6 +105,7 @@ export default function TermsPage() {
       intro="The terms that apply when you book with Saudia Cabs."
       updated="24 November 2026"
       sections={sections}
+      path="/terms-conditions/"
     />
   );
 }
