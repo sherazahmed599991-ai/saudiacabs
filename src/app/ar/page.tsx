@@ -69,7 +69,7 @@ const umrahServices = [
 const fleet = [
   { src: "/camry.webp", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
   { src: "/staria.webp", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
-  { src: "/Gmc.webp", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
+  { src: "/gmc-yukon.jpg", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
   { src: "/hiace-11-seater.webp", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
   { src: "/coaster-17-seater.webp", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 18, bestFor: "المجموعات الكبيرة" },
 ];

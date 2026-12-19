@@ -55,7 +55,7 @@ export const fleet: Vehicle[] = [
   {
     slug: "gmc-yukon",
     name: "GMC Yukon",
-    src: "/Gmc.webp",
+    src: "/gmc-yukon.jpg",
     seats: 7,
     luggage: 4,
     tag: "Luxury",
