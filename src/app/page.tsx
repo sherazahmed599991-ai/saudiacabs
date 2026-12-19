@@ -258,9 +258,6 @@ export default function Home() {
 
         <HomeOffers />
 
-        {/* Overview: services, routes, vehicles, booking, WhatsApp buttons */}
-        <HomeOverview />
-
         {/* 6. Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
           <div className="container">
@@ -276,6 +273,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Overview: services, routes, vehicles, booking, WhatsApp buttons */}
+        <HomeOverview />
 
         {/* 2. Trust / Service Benefits */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff", borderTop: "1px solid #E3E8EE" }}>
