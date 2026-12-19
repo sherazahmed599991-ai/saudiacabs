@@ -37,6 +37,22 @@ export const fleet: Vehicle[] = [
     ],
   },
   {
+    slug: "ford-taurus",
+    name: "Ford Taurus 2026",
+    src: "/taurus-photo.jpg",
+    seats: 4,
+    luggage: 2,
+    tag: "Sedan",
+    h2: "Book 4-seater Ford Taurus for Umrah Taxi Service in Saudi Arabia",
+    desc: "A comfortable sedan for individuals, couples and small families. A good fit for airport pickups and hotel transfers.",
+    idealFor: ["Solo travellers and couples", "Small families with light luggage", "Airport pickups and hotel transfers", "Short city and intercity trips"],
+    routeSlugs: ["jeddah-airport-to-makkah", "makkah-to-jeddah-airport", "makkah-to-madinah"],
+    faqs: [
+      { q: "How many passengers fit in a Ford Taurus?", a: "It seats four. If you are travelling with a lot of luggage, tell us when you ask for a quote and we'll suggest a larger vehicle." },
+      { q: "Can I book the Ford Taurus for Makkah to Madinah?", a: "Yes. It suits up to three passengers with light luggage on the intercity journey. Larger groups should choose a bigger vehicle." },
+    ],
+  },
+  {
     slug: "hyundai-staria",
     name: "Hyundai Staria",
     src: "/staria-van.jpg",

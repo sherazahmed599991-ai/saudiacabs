@@ -72,7 +72,7 @@ export default function ArabicFleetPage() {
     <>
       <ServiceSchema
         name="أسطول سيارات العمرة"
-        description="سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا للمعتمرين — تويوتا كامري وهيونداي ستاريا وجي إم سي يوكن وتويوتا هايس وتويوتا كوستر."
+        description="سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا للمعتمرين — تويوتا كامري وفورد توروس وهيونداي ستاريا وجي إم سي يوكن وتويوتا هايس وتويوتا كوستر."
         url="/ar/fleet/"
       />
       <BreadcrumbSchema items={[{ name: "الرئيسية", url: "/ar/" }, { name: "الأسطول", url: "/ar/fleet/" }]} />
@@ -87,7 +87,7 @@ export default function ArabicFleetPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>أسطول سيارات العمرة</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "620px", lineHeight: "1.9" }}>
-              تويوتا كامري وستاريا وجي إم سي وهايس وكوستر — سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا تناسب كل حجم مجموعة.
+              تويوتا كامري وفورد توروس وستاريا وجي إم سي وهايس وكوستر — سيارات نظيفة ومكيفة من 4 إلى 18 مقعدًا تناسب كل حجم مجموعة.
             </p>
           </div>
         </section>
@@ -97,7 +97,7 @@ export default function ArabicFleetPage() {
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {first.map((v) => <Card key={v.slug} slug={v.slug} />)}
             </div>
-            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+            <div className="rg-3" style={{ display: "grid", gap: "28px", marginTop: "28px" }}>
               {rest.map((v) => <Card key={v.slug} slug={v.slug} />)}
             </div>
           </div>

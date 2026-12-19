@@ -44,7 +44,7 @@ export default function FleetPage() {
     <>
       <ServiceSchema
         name="Umrah Vehicle Fleet"
-        description="Clean AC vehicles from 4 to 18 seats for Umrah pilgrims — Toyota Camry, Hyundai Staria, GMC Yukon, Toyota Hiace, Toyota Coaster."
+        description="Clean AC vehicles from 4 to 18 seats for Umrah pilgrims — Toyota Camry, Ford Taurus, Hyundai Staria, GMC Yukon, Toyota Hiace, Toyota Coaster."
         url="/fleet/"
       />
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Fleet", url: "/fleet/" }]} />
@@ -59,7 +59,7 @@ export default function FleetPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Our Umrah Vehicle Fleet</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "580px", lineHeight: "1.7" }}>
-              Toyota Camry, Staria, GMC, Hiace & Coaster — clean AC vehicles from 4 to 18 seats for every group size.
+              Toyota Camry, Ford Taurus, Staria, GMC, Hiace & Coaster — clean AC vehicles from 4 to 18 seats for every group size.
             </p>
           </div>
         </section>
@@ -95,7 +95,7 @@ export default function FleetPage() {
                 </article>
               ))}
             </div>
-            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+            <div className="rg-3" style={{ display: "grid", gap: "28px", marginTop: "28px" }}>
               {cars.slice(3).map((car) => (
                 <article key={car.name} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
                   <div style={{ position: "relative", ...boxSize(car.src, "220px"), backgroundColor: "#F3F5F8" }}>

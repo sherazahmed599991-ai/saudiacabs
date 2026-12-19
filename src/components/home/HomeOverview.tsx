@@ -119,7 +119,7 @@ export default function HomeOverview() {
           <div>
             <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "10px" }}>Choose the vehicle that fits your group</h3>
             <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577" }}>
-              Our fleet runs from the Toyota Camry (4 passengers) and Hyundai Staria (7) to the GMC Yukon (7), Toyota Hiace
+              Our fleet runs from the Toyota Camry (4 passengers), Ford Taurus 2026 (4) and Hyundai Staria (7) to the GMC Yukon (7), Toyota Hiace
               (11) and Toyota Coaster (18). Tell us how many people are travelling and how many bags you have, and we will
               confirm which vehicle fits. Need a driver for a day of visits, a business trip or a set number of hours? Ask for a private chauffeur when you message us and we will quote it. Compare the vehicles on our <Link href="/fleet/" style={link}>fleet page</Link>.
             </p>

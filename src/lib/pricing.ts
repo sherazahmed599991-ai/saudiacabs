@@ -24,6 +24,7 @@ export type PriceRow = {
 /** One row per vehicle in the fleet. Add `fromSar` per vehicle slug here. */
 const VEHICLE_FROM_SAR: Record<string, number | undefined> = {
   "toyota-camry": 100,
+  "ford-taurus": 150,
   "hyundai-staria": 150,
   "gmc-yukon": 250,
   "toyota-hiace": 200,

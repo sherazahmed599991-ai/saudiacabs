@@ -85,6 +85,7 @@ const umrahServices = [
 
 const fleet = [
   { src: "/camry-photo.jpg", name: "Toyota Camry", seats: 4, bestFor: "Couples / small families" },
+  { src: "/taurus-photo.jpg", name: "Ford Taurus 2026", seats: 4, bestFor: "Couples / small families" },
   { src: "/staria-van.jpg", name: "Hyundai Staria", seats: 7, bestFor: "Families" },
   { src: "/gmc-yukon.jpg", name: "GMC Yukon", seats: 7, bestFor: "Premium / luxury" },
   { src: "/hiace-photo.jpg", name: "Toyota Hiace", seats: 11, bestFor: "Groups" },
@@ -269,7 +270,7 @@ export default function Home() {
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
-            <div className="rg-2" style={{ display: "grid", gap: "28px", maxWidth: "760px", margin: "28px auto 0" }}>
+            <div className="rg-3" style={{ display: "grid", gap: "28px", marginTop: "28px" }}>
               {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
