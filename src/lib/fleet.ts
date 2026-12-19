@@ -87,7 +87,7 @@ export const fleet: Vehicle[] = [
   {
     slug: "toyota-coaster",
     name: "Toyota Coaster",
-    src: "/coaster-17-seater.webp",
+    src: "/coaster-photo.jpg",
     seats: 18,
     luggage: 20,
     tag: "Large Group",

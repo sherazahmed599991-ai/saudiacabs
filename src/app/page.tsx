@@ -88,7 +88,7 @@ const fleet = [
   { src: "/staria-van.jpg", name: "Hyundai Staria", seats: 7, bestFor: "Families" },
   { src: "/gmc-yukon.jpg", name: "GMC Yukon", seats: 7, bestFor: "Premium / luxury" },
   { src: "/hiace-photo.jpg", name: "Toyota Hiace", seats: 11, bestFor: "Groups" },
-  { src: "/coaster-17-seater.webp", name: "Toyota Coaster", seats: 18, bestFor: "Larger groups" },
+  { src: "/coaster-photo.jpg", name: "Toyota Coaster", seats: 18, bestFor: "Larger groups" },
 ];
 
 const whyUs = [
