@@ -68,10 +68,10 @@ const umrahServices = [
 ];
 
 const fleet = [
-  { src: "/camry-photo.jpg", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
+  { src: "/gmc-yukon.jpg", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
   { src: "/taurus-photo.jpg", name: "فورد توروس 2026", en: "Ford Taurus 2026", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
   { src: "/staria-van.jpg", name: "هيونداي ستاريا", en: "Hyundai Staria", seats: 7, bestFor: "العائلات" },
-  { src: "/gmc-yukon.jpg", name: "جي إم سي يوكن", en: "GMC Yukon", seats: 7, bestFor: "فاخرة / VIP" },
+  { src: "/camry-photo.jpg", name: "تويوتا كامري", en: "Toyota Camry", seats: 4, bestFor: "الأزواج / العائلات الصغيرة" },
   { src: "/hiace-photo.jpg", name: "تويوتا هايس", en: "Toyota Hiace", seats: 11, bestFor: "المجموعات" },
   { src: "/coaster-photo.jpg", name: "تويوتا كوستر", en: "Toyota Coaster", seats: 18, bestFor: "المجموعات الكبيرة" },
 ];
