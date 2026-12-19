@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -36,9 +35,7 @@ export default function ArabicBookOnlinePage() {
             </p>
           </div>
         </section>
-        <Suspense fallback={null}>
-          <BookingForm lang="ar" />
-        </Suspense>
+        <BookingForm lang="ar" />
         <RequestHelp lang="ar" />
       </main>
       <Footer />

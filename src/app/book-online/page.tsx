@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -42,9 +41,7 @@ export default function BookOnlinePage() {
             </p>
           </div>
         </section>
-        <Suspense fallback={null}>
-          <BookingExperience />
-        </Suspense>
+        <BookingExperience />
         <RequestHelp />
       </main>
       <Footer />

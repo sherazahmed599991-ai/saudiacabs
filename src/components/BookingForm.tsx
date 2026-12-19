@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { getVehicleByName } from "@/lib/fleet";
 import { useFormStatus } from "react-dom";
 import { Send } from "lucide-react";
@@ -94,8 +93,7 @@ function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: st
 
 export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   const x = TXT[lang];
-  // /book-online/?vehicle=Toyota%20Hiace pre-fills the message (name is checked against the fleet list).
-  const vehicle = getVehicleByName(useSearchParams().get("vehicle") ?? "")?.name;
+  const messageRef = useRef<HTMLTextAreaElement>(null);
   const [state, formAction] = useActionState(submitBookingRequest, initialBookingState);
   const formRef = useRef<HTMLFormElement>(null);
   const [veh, setVeh] = useState("");
@@ -106,6 +104,15 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
   const overCapacity = capacity && (Number(pax) > capacity.passengers || Number(bags) > capacity.luggage);
   // What gets saved in the "passengers" column (max 60 characters).
   const vehValue = veh === OTHER_VEHICLE ? `Other: ${vehCustom.trim() || "(not specified)"}`.slice(0, 60) : veh;
+
+  // /book-online/?vehicle=Toyota%20Hiace pre-fills the message (name is checked against the fleet list).
+  // Read after the page loads, so the form is part of the server-rendered page and does not
+  // pop in later and push the content below it down.
+  useEffect(() => {
+    const vehicle = getVehicleByName(new URLSearchParams(window.location.search).get("vehicle") ?? "")?.name;
+    const box = messageRef.current;
+    if (vehicle && box && !box.value) box.value = `${x.vehicle}: ${vehicle}\n`;
+  }, [x.vehicle]);
 
   useEffect(() => {
     if (state.status === "success") {
@@ -190,8 +197,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
           </div>
           <div>
             <label htmlFor="message" style={labelStyle}>{x.message}</label>
-            <textarea id="message" name="message" rows={4} defaultValue={vehicle ? `${x.vehicle}: ${vehicle}
-` : undefined} placeholder={x.messagePh} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} />
+            <textarea id="message" name="message" rows={4} ref={messageRef} placeholder={x.messagePh} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} />
           </div>
 
           {state.status !== "idle" && (

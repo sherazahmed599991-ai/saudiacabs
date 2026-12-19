@@ -1,10 +1,9 @@
 "use client";
 
 import { PHOTO_SRCS } from "@/lib/vehicle-photo";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { Plane, Route, UserRound, Users, Luggage, Sparkles } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { submitBookingRequest, type BookingFormState } from "@/app/actions";
@@ -33,11 +32,17 @@ const initial: BookingFormState = { status: "idle", message: "" };
 const savedVehicle = (name: string) => VEHICLE_OPTIONS.find(([v]) => v.startsWith(name))?.[0] ?? name;
 
 export default function BookingExperience() {
-  // /book-online/?vehicle=Toyota%20Hiace preselects it (checked against the fleet list).
-  const preset = getVehicleByName(useSearchParams().get("vehicle") ?? "")?.name;
   const [state, formAction, pending] = useActionState(submitBookingRequest, initial);
   const [service, setService] = useState(SERVICES[0].value);
-  const [vehicle, setVehicle] = useState(preset ?? RECOMMEND);
+  const [vehicle, setVehicle] = useState(RECOMMEND);
+  // /book-online/?vehicle=Toyota%20Hiace preselects it (checked against the fleet list).
+  // Read after the page loads, so the form is part of the server-rendered page and does not
+  // pop in later and push the content below it down.
+  useEffect(() => {
+    const preset = getVehicleByName(new URLSearchParams(window.location.search).get("vehicle") ?? "")?.name;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (preset) setVehicle(preset);
+  }, []);
   const [f, setF] = useState({ pickup: "", destination: "", date: "", time: "", passengers: "", luggage: "", flight: "", name: "", phone: "", email: "", notes: "" });
   const set = (key: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((old) => ({ ...old, [key]: e.target.value }));
 
