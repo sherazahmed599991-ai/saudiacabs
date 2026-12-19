@@ -273,6 +273,8 @@ export default function Home() {
           </div>
         </section>
 
+        <ExploreLocations />
+
         {/* Overview: services, routes, vehicles, booking, WhatsApp buttons */}
         <HomeOverview />
 
@@ -394,9 +396,6 @@ export default function Home() {
           </div>
         </section>
 
-
-        {/* 10. Locations across Saudi Arabia */}
-        <ExploreLocations />
 
         {/* 10b. Travel agents & groups */}
         <PartnerSection />
