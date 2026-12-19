@@ -75,11 +75,11 @@ export default function GccOffers() {
 
         <figure className="gcc-visual">
           <Image
-            src="/gcc-vehicles.jpg"
-            alt="GMC Yukon and Hyundai Staria private vehicles in front of an airport terminal"
-            width={1046}
-            height={470}
-            sizes="(max-width: 800px) 92vw, 760px"
+            src="/gcc-fleet.jpg"
+            alt="Ford Taurus, Chevrolet Tahoe and GMC Yukon private vehicles in front of the Riyadh skyline at dusk"
+            width={1600}
+            height={800}
+            sizes="(max-width: 1200px) 95vw, 1152px"
           />
         </figure>
 

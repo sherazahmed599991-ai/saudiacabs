@@ -481,7 +481,7 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
   .offer-grid { grid-template-columns: 1fr; }
 }
 /* Special GCC Transfer Offers (components/offers/GccOffers.tsx) reuses the offer styles above */
-.gcc-visual { margin: 0 auto 20px; max-width: 760px; border: 1px solid var(--primary); border-radius: 12px; overflow: hidden; }
+.gcc-visual { margin: 0 0 20px; max-width: none; border: 1px solid var(--primary); border-radius: 12px; overflow: hidden; }
 .gcc-visual img { display: block; width: 100%; height: auto; }
 .gcc-title { display: flex; align-items: center; gap: 10px; }
 .gcc-flag { display: inline-flex; flex-shrink: 0; line-height: 0; }
