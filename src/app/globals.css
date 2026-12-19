@@ -493,3 +493,16 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 .offer-card .offer-book { white-space: nowrap; }
 .offer-card .offer-book svg { display: none; }
 @media (min-width: 1101px) { .offer-card .offer-book { font-size: 10.5px; } }
+
+/* Homepage fleet list rows */
+.vlist-row { display: flex; background: #fff; border: 1px solid #E3E8EE; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(16,42,67,0.06); }
+.vlist-img { flex: 0 0 480px; width: 480px; align-self: center; }
+.vlist-body { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 28px 36px; min-width: 0; }
+.vlist-body h3 { font-size: 26px !important; margin-bottom: 10px !important; }
+.vlist-body p, .vlist-body div { font-size: 16px; }
+.vlist-body .btn-whatsapp { padding: 12px 24px !important; font-size: 15px !important; }
+@media (max-width: 768px) {
+  .vlist-row { flex-direction: column; }
+  .vlist-img { flex: none; width: 100%; }
+  .vlist-body { padding: 20px; }
+}

@@ -131,13 +131,13 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
   const price = formatFrom(vehicleFromSar(car.name));
   const luggage = getVehicleByName(car.name)?.luggage;
   return (
-    <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "12px", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(16,42,67,0.06)" }}>
-      <Link href="/fleet/" aria-label={`${car.name} details`} style={{ display: "block" }}>
+    <article className="vlist-row">
+      <Link href="/fleet/" aria-label={`${car.name} details`} className="vlist-img" style={{ display: "block" }}>
         <div style={{ position: "relative", ...boxSize(car.src, "250px"), backgroundColor: "#F3F5F8" }}>
-          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
+          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 480px" />
         </div>
       </Link>
-      <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
+      <div className="vlist-body">
         <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "6px" }}>{car.name}</h3>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#5B6577", marginBottom: "4px" }}>
           <Users size={15} color="#C6A15B" /> {car.seats} seats
@@ -267,11 +267,8 @@ export default function Home() {
               <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
               <p style={{ fontSize: "17px", color: "#5B6577" }}>Select the vehicle that matches your group size and luggage.</p>
             </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
-              {fleet.slice(0, 3).map((car) => <VehicleBox key={car.name} car={car} />)}
-            </div>
-            <div className="rg-3" style={{ display: "grid", gap: "28px", marginTop: "28px" }}>
-              {fleet.slice(3).map((car) => <VehicleBox key={car.name} car={car} />)}
+            <div style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "1120px", margin: "0 auto" }}>
+              {fleet.map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
         </section>
