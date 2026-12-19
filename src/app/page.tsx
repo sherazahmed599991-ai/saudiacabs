@@ -197,7 +197,7 @@ export default function Home() {
             sizes="100vw"
             className="hero-bg"
           />
-          {/* Dark green overlay keeps the text readable over the photo */}
+          {/* Dark overlay keeps the text readable over the photo */}
           <div
             aria-hidden="true"
             style={{
@@ -207,52 +207,61 @@ export default function Home() {
                 "linear-gradient(180deg, rgba(8,13,26,0.84) 0%, rgba(17,24,39,0.6) 45%, rgba(8,13,26,0.92) 100%)",
             }}
           />
-          <div className="container" style={{ position: "relative", textAlign: "center" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
-              <Sparkles size={15} />
-              Private Chauffeur &amp; Taxi Service in Saudi Arabia
-            </div>
-            <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "50px", fontWeight: "700", lineHeight: 1.15, maxWidth: "900px", margin: "0 auto 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
-              Private Taxi Service in Saudi Arabia{" "}
-              <span style={{ color: "#E2C275" }}>for Umrah, Airports &amp; Intercity Travel</span>
-            </h1>
-            <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "18px", maxWidth: "700px", margin: "0 auto 30px", lineHeight: "1.75", textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}>
-              Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
-              taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
-              Dammam, GCC Border transport and beyond.
-            </p>
-            <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", justifyContent: "center", marginBottom: "22px" }}>
-              <Link href="/book-online/" className="btn-gold">
-                Book Now <ArrowRight size={18} />
-              </Link>
-              <a
-                href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-                style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.7)", display: "inline-flex", alignItems: "center", gap: "8px" }}
-              >
-                <WhatsAppIcon size={18} /> Fixed Quote on WhatsApp
-              </a>
-            </div>
-            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px", letterSpacing: "0.02em" }}>
-              Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
-            </p>
-
-            {/* Phones only: the photo as its own picture (the background version is hidden there) */}
-            <div className="hero-photo-m">
-              <Image
-                src="/hero-suv.jpg"
-                alt="Black GMC Yukon Denali SUV in front of the Riyadh skyline at night"
-                width={1752}
-                height={897}
-                sizes="(max-width: 700px) 92vw, 1px"
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
+          <div className="container hero-grid" style={{ position: "relative" }}>
+            <div className="hero-copy">
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
+                <Sparkles size={15} />
+                Private Chauffeur &amp; Taxi Service in Saudi Arabia
+              </div>
+              <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "46px", fontWeight: "700", lineHeight: 1.15, margin: "0 0 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
+                Private Taxi Service in Saudi Arabia{" "}
+                <span style={{ color: "#E2C275" }}>for Umrah, Airports &amp; Intercity Travel</span>
+              </h1>
+              <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "18px", maxWidth: "620px", margin: "0 0 8px", lineHeight: "1.75" }}>
+                Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
+                taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
+                Dammam, GCC Border transport and beyond.
+              </p>
             </div>
 
-            <div style={{ marginTop: "40px" }}>
-              <HeroQuote inline />
+            <div className="hero-form">
+              <HeroQuote card inline />
+            </div>
+
+            <div className="hero-extra">
+              <ul className="hero-chips" aria-label="Popular services and destinations">
+                {["Airport transfers", "Makkah ⇄ Madinah", "Umrah & Ziyarat", "Riyadh · Jeddah · Dammam", "UAE · Qatar · Bahrain · Kuwait"].map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", margin: "22px 0 16px" }}>
+                <Link href="/book-online/" className="btn-gold">
+                  Book Now <ArrowRight size={18} />
+                </Link>
+                <a
+                  href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline"
+                  style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.7)", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                >
+                  <WhatsAppIcon size={18} /> Fixed Quote on WhatsApp
+                </a>
+              </div>
+              <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px", letterSpacing: "0.02em", marginBottom: "22px" }}>
+                Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
+              </p>
+              {/* Phones only: the photo as its own picture (the background version is hidden there) */}
+              <div className="hero-photo-m">
+                <Image
+                  src="/hero-suv.jpg"
+                  alt="Black GMC Yukon Denali SUV in front of the Riyadh skyline at night"
+                  width={1752}
+                  height={897}
+                  sizes="(max-width: 960px) 92vw, 560px"
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                />
+              </div>
             </div>
           </div>
         </section>

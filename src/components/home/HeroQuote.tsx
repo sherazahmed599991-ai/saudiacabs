@@ -100,8 +100,11 @@ const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color:
  * Quick-quote bar for the hero. There is no backend: it builds a WhatsApp
  * message from the fields and opens the chat, which is how quotes are given.
  */
-export default function HeroQuote({ inline = false, lang = "en" }: { inline?: boolean; lang?: Lang }) {
+export default function HeroQuote({ inline = false, card = false, lang = "en" }: { inline?: boolean; card?: boolean; lang?: Lang }) {
   const x = TXT[lang];
+  // "card" is the two-column hero version (heading, no side margins). On its own it is solid
+  // white; together with "inline" it is the see-through glass version.
+  const glass = inline;
   const place = (name: string) => (name === OTHER_PLACE ? x.other : lang === "ar" ? arPlace(name) : name);
   const tourLabel = (name: string) => (name === CUSTOM_TOUR ? x.customTour : x.tours[name] ?? name);
   const [mode, setMode] = useState<Mode>("transfer");
@@ -141,10 +144,10 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
   })();
 
   // Inline (hero) mode: a see-through "glass" card so the photo shows behind it.
-  const inp = inline
+  const inp = glass
     ? ({ ...inputStyle, backgroundColor: "rgba(255,255,255,0.14)", color: "#fff", border: "1px solid rgba(255,255,255,0.45)", colorScheme: "dark" } as const)
     : inputStyle;
-  const lbl = inline ? ({ ...labelStyle, color: "#fff" } as const) : labelStyle;
+  const lbl = glass ? ({ ...labelStyle, color: "#fff" } as const) : labelStyle;
 
   const tabStyle = (active: boolean) =>
     ({
@@ -152,9 +155,9 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
       fontSize: "15px",
       fontWeight: 600,
       border: "none",
-      borderBottom: active ? `3px solid ${inline ? "#E2C275" : "#8F6F25"}` : "3px solid transparent",
+      borderBottom: active ? `3px solid ${glass ? "#E2C275" : "#8F6F25"}` : "3px solid transparent",
       background: "none",
-      color: inline ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#202A35" : "#5B6577",
+      color: glass ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#202A35" : "#5B6577",
       cursor: "pointer",
       fontFamily: "inherit",
     }) as const;
@@ -166,14 +169,22 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
             window.open(waUrl(message), "_blank", "noopener,noreferrer");
           }}
           aria-label={x.aria}
-          className={inline ? "hero-glass" : undefined}
+          className={glass ? "hero-glass" : undefined}
           style={
-            inline
-              ? { maxWidth: "920px", margin: "0 auto 32px", textAlign: "start", backgroundColor: "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
+            card && !inline
+              ? { textAlign: "start", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderTop: "4px solid #C6A15B", borderRadius: "14px", boxShadow: "0 18px 50px rgba(0,0,0,0.35)", padding: "8px 24px 24px" }
+              : inline
+              ? { maxWidth: card ? "none" : "920px", margin: card ? "0" : "0 auto 32px", textAlign: "start", backgroundColor: card ? "rgba(8,13,26,0.5)" : "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
               : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
           }
         >
-          <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: inline ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
+          {card && (
+            <div style={{ padding: "18px 0 4px" }}>
+              <h2 style={{ fontSize: "22px", color: glass ? "#fff" : "#102A43", margin: "0 0 4px" }}>Get Your Fixed Quote</h2>
+              <p style={{ fontSize: "14px", color: glass ? "rgba(255,255,255,0.85)" : "#5B6577", margin: 0 }}>Choose your trip and we reply on WhatsApp with the agreed fare.</p>
+            </div>
+          )}
+          <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: glass ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
               {x.transfer}
             </button>
@@ -270,14 +281,14 @@ export default function HeroQuote({ inline = false, lang = "en" }: { inline?: bo
               <label htmlFor="hq-bags" style={lbl}>{x.bags}</label>
               <input id="hq-bags" type="number" inputMode="numeric" min={0} max={999} value={bags} onChange={(e) => setBags(e.target.value)} style={inp} />
             </div>
-            <button type="submit" className={inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
+            <button type="submit" className={card && !inline ? "btn-gold-solid" : inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline || card ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
               <WhatsAppIcon size={18} /> {x.cta}
             </button>
           </div>
         </form>
   );
 
-  if (inline) return form;
+  if (inline || card) return form;
 
   return (
     <section style={{ backgroundColor: "#F3F5F8", padding: "0 0 8px" }}>
