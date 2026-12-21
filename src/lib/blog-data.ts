@@ -2691,6 +2691,85 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedPosts: ["riyadh-to-makkah-transfer-guide", "alula-to-makkah-transport-guide", "choosing-vehicle-umrah-group", "riyadh-to-qatar-chauffeur-service-guide"],
   },
+  {
+    slug: "riyadh-to-dammam-taxi-guide",
+    title: "Riyadh to Dammam Private Taxi: Distance, Time and Booking Guide",
+    metaDescription:
+      "Riyadh to Dammam by private taxi: about 400 km, 4 to 5 hours on Highway 40. Compare taxi, train and flight, choose a vehicle and book a fixed fare on WhatsApp.",
+    keywords: [
+      "riyadh to dammam taxi",
+      "riyadh to dammam private taxi",
+      "riyadh to dammam distance",
+      "dammam taxi",
+      "riyadh to khobar taxi",
+    ],
+    category: "Intercity Travel",
+    publishDate: "2026-12-21",
+    readTime: "7 min read",
+    image: {"src":"/cities/riyadh.jpg","alt":"Riyadh skyline at night with the Kingdom Centre tower, where a private taxi to Dammam and the Eastern Province begins"},
+    whatsappText: "Salam, I want a quote for a private taxi from Riyadh to Dammam. Date: , passengers: , bags: ",
+    faqs: [
+      {
+        q: "How far is Riyadh from Dammam by road?",
+        a: "About 400 km, which is roughly 4 to 5 hours of driving, mostly on the Riyadh to Dammam highway (Highway 40). Add time for fuel, prayers and meals."
+      },
+      {
+        q: "Can I take a private taxi from Riyadh to Dammam and Khobar?",
+        a: "Yes. Tell us your pickup point in Riyadh and where you are going in the Eastern Province, such as Dammam, Khobar or Dhahran, and we agree the fare on WhatsApp before you confirm."
+      },
+      {
+        q: "Is a private taxi from Riyadh to Dammam cheaper than flying?",
+        a: "It depends on your group. A flight is priced per seat and a taxi is priced per vehicle, so a family or group with luggage can find the taxi easier. We do not publish a fixed starting price for this route, so ask us for a quotation."
+      },
+      {
+        q: "Do you take passengers to Dammam Airport?",
+        a: "Yes, we can arrange a transfer to or from King Fahd International Airport at Dammam. Send the flight details when you book."
+      },
+      {
+        q: "Can you go on to Bahrain from Dammam?",
+        a: "On request. The King Fahd Causeway links the Eastern Province with Bahrain, and travellers need valid passports and the right entry permissions. Send your dates and each traveller's nationality early."
+      }
+    ],
+    excerpt: "Distance, journey time, taxi vs train vs flight and how to book a private car from Riyadh to Dammam, Khobar and the Eastern Province.",
+    content: [
+      { type: "p", text: "Riyadh and Dammam are two of the busiest cities in the Kingdom, and the road between them is one of its most travelled. Business travellers, families, workers and visitors going to the Eastern Province all ask the same thing: how long does it take, and what is the easiest way to get there with luggage? This guide covers the journey by private taxi and how it compares with the train and a flight." },
+      { type: "h2", text: "How far is Riyadh from Dammam?" },
+      { type: "p", text: "The road distance is about 400 km, and the drive takes roughly 4 to 5 hours in normal conditions, mostly on Highway 40 across the desert plateau. The exact time depends on your pickup point in Riyadh, your drop-off in Dammam, Khobar or Dhahran, traffic at each end and the breaks you take." },
+      { type: "h2", text: "Taxi, train or flight?" },
+      { type: "ul", items: [
+        "Private taxi: you leave from your door and arrive at your hotel, office or home without changing vehicles. The fare covers the vehicle, not each seat, which often suits families and groups with luggage.",
+        "Train: Saudi Arabia Railways runs a passenger service between Riyadh and Dammam at the time of writing. It is a good low-cost option, but check the current timetable and note that you still need to get to and from each station.",
+        "Flight: the shortest time in the air, about an hour. Once you add the airport transfers, check-in and baggage collection at both ends, the saving is smaller than it looks.",
+      ] },
+      { type: "p", text: "None of these is best for everyone. A single traveller with one bag may prefer the train or a flight. A group with several bags, or anyone who wants a direct door-to-door ride, usually finds a private car easier." },
+      { type: "h2", text: "Choosing a vehicle" },
+      { type: "p", text: "On a journey of four to five hours, space and comfort matter. A Hyundai Staria takes up to 7 passengers and about 8 bags, and a GMC Yukon up to 7 passengers and about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags. A Toyota Camry takes up to 4 passengers but only about 2 bags, which suits one to three travellers with light luggage. See the [fleet page](/fleet/) for the full details." },
+      { type: "h2", text: "Tips for the drive" },
+      { type: "ul", items: [
+        "Start early or avoid the hottest part of the day in summer.",
+        "Plan a stop every two to three hours for fuel, prayers and a stretch, and tell the driver if you need more frequent stops for children or elderly passengers.",
+        "Keep passports, medicines and valuables in the cabin.",
+        "Tell us how many passengers and bags you have so the vehicle is the right size.",
+      ] },
+      { type: "h2", text: "Going to Dammam Airport, Khobar or Bahrain" },
+      { type: "p", text: "Many trips end at King Fahd International Airport in Dammam, or at a hotel or office in Khobar, Dhahran or Dammam itself. Send us the exact address or the flight details when you book. We also arrange trips on to Bahrain by road on request, using the King Fahd Causeway. Each traveller needs a valid passport and the right entry permissions, so send your dates and nationalities early. See [Riyadh to Bahrain](/routes/riyadh-to-bahrain/) for the details." },
+      { type: "h2", text: "What affects the price" },
+      { type: "ul", items: [
+        "The vehicle you choose and the size of your group.",
+        "One way or return, and any extra stops.",
+        "Your pickup and drop-off points and the season.",
+      ] },
+      { type: "p", text: "We do not publish a fixed starting price for Riyadh to Dammam, so we will not guess one here. Message us for a quotation and we agree the fare for the vehicle with you on WhatsApp before you confirm. For other routes, see our [pricing page](/pricing/)." },
+      { type: "h2", text: "Making the booking" },
+      { type: "p", text: "Message us on WhatsApp or use the [online booking form](/book-online/) with your date, pickup point, destination, passengers and luggage. If you are arriving in Riyadh first, see our [Riyadh Airport taxi](/services/airport-transfer/riyadh/) page, and for other long road trips read our [long-distance taxi guide](/blog/long-distance-private-taxi-saudi-arabia/)." },
+    ],
+    relatedServices: [
+      { label: "Riyadh to Bahrain Taxi", href: "/routes/riyadh-to-bahrain/" },
+      { label: "Riyadh Airport Taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Pricing", href: "/pricing/" },
+    ],
+    relatedPosts: ["long-distance-private-taxi-saudi-arabia", "riyadh-to-makkah-transfer-guide", "riyadh-to-qatar-chauffeur-service-guide", "choosing-vehicle-umrah-group"],
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
