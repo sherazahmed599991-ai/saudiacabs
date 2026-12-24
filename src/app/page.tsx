@@ -66,6 +66,13 @@ const trustPoints = [
   { Icon: WhatsAppIcon, title: "WhatsApp Booking", desc: "Send your trip details and get a fixed quote on WhatsApp. Contact us for booking confirmation. No app download needed." },
 ];
 
+const stats = [
+  { number: "5000+", label: "Happy Pilgrims" },
+  { number: "8+", label: "Years Experience" },
+  { number: "50+", label: "Vehicles" },
+  { number: "24/7", label: "Support" },
+];
+
 const airports = [
   { Icon: Plane, name: "Jeddah Airport (KAIA)", href: "/services/airport-transfer/jeddah/" },
   { Icon: Plane, name: "Madinah Airport (MED)", href: "/services/airport-transfer/madinah/" },
@@ -211,7 +218,7 @@ export default function Home() {
             <div className="hero-copy">
               <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
                 <Sparkles size={15} />
-                Private Chauffeur &amp; Taxi Service in Saudi Arabia
+                Trusted Transportation Since 2016
               </div>
               <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "46px", fontWeight: "700", lineHeight: 1.15, margin: "0 0 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
                 Private Taxi Service in Saudi Arabia{" "}
@@ -269,6 +276,18 @@ export default function Home() {
         <GccOffers />
 
         <HomeOffers />
+
+        {/* Stats */}
+        <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>
+          <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <div style={{ fontSize: "36px", fontWeight: "700", color: "#8F6F25", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
+                <div style={{ fontSize: "15px", color: "#5B6577", fontWeight: "500" }}>{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* 6. Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
