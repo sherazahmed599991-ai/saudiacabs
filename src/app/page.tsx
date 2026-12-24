@@ -195,25 +195,6 @@ export default function Home() {
             overflow: "hidden",
           }}
         >
-          <Image
-            src="/hero-suv.jpg"
-            alt=""
-            width={1752}
-            height={897}
-            fetchPriority="high"
-            sizes="100vw"
-            className="hero-bg"
-          />
-          {/* Dark overlay keeps the text readable over the photo */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(180deg, rgba(8,13,26,0.84) 0%, rgba(17,24,39,0.6) 45%, rgba(8,13,26,0.92) 100%)",
-            }}
-          />
           <div className="container hero-grid" style={{ position: "relative" }}>
             <div className="hero-copy">
               <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(201,162,75,0.16)", border: "1px solid rgba(201,162,75,0.6)", color: "#E9D08E", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
@@ -232,7 +213,7 @@ export default function Home() {
             </div>
 
             <div className="hero-form">
-              <HeroQuote card inline />
+              <HeroQuote card />
             </div>
 
             <div className="hero-extra">
@@ -273,10 +254,6 @@ export default function Home() {
           </div>
         </section>
 
-        <GccOffers />
-
-        <HomeOffers />
-
         {/* Stats */}
         <section style={{ backgroundColor: "#F3F5F8", padding: "48px 0", borderBottom: "1px solid #E3E8EE" }}>
           <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
@@ -288,6 +265,10 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <GccOffers />
+
+        <HomeOffers />
 
         {/* 6. Fleet */}
         <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>

@@ -172,7 +172,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
           className={glass ? "hero-glass" : undefined}
           style={
             card && !inline
-              ? { textAlign: "start", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderTop: "4px solid #C6A15B", borderRadius: "14px", boxShadow: "0 18px 50px rgba(0,0,0,0.35)", padding: "8px 24px 24px" }
+              ? { textAlign: "start", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderTop: "4px solid #C6A15B", borderRadius: "14px", boxShadow: "0 18px 50px rgba(0,0,0,0.35)", padding: "8px 24px 24px" }
               : inline
               ? { maxWidth: card ? "none" : "920px", margin: card ? "0" : "0 auto 32px", textAlign: "start", backgroundColor: card ? "rgba(8,13,26,0.5)" : "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
               : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
