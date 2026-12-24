@@ -41,6 +41,7 @@ export const VEHICLE_OPTIONS: [string, string][] = [
   ["Toyota Coaster (1–18 passengers, luggage 20)", "تويوتا كوستر (1–18 راكبًا، الأمتعة: 20 حقيبة)"],
 ];
 
+const CAR_ORDER = ["GMC Yukon", "Ford Taurus 2026", "Hyundai Staria", "Toyota Camry", "Toyota Hiace", "Toyota Coaster"];
 const OTHER_VEHICLE = "Other vehicle request";
 
 /** Seats and bags, read from the option text above so there is one source. */
@@ -146,8 +147,10 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
   // Inline (hero) mode: a see-through "glass" card so the photo shows behind it.
   const inp = glass
     ? ({ ...inputStyle, backgroundColor: "rgba(255,255,255,0.14)", color: "#fff", border: "1px solid rgba(255,255,255,0.45)", colorScheme: "dark" } as const)
+    : card
+    ? ({ ...inputStyle, height: "50px", borderRadius: "8px", border: "1px solid #CBD3DE", fontSize: "15.5px" } as const)
     : inputStyle;
-  const lbl = glass ? ({ ...labelStyle, color: "#fff" } as const) : labelStyle;
+  const lbl = glass ? ({ ...labelStyle, color: "#fff" } as const) : card ? ({ ...labelStyle, fontWeight: 600, color: "#102A43" } as const) : labelStyle;
 
   const tabStyle = (active: boolean) =>
     ({
@@ -179,11 +182,13 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
           }
         >
           {card && (
-            <div style={{ padding: "18px 0 4px" }}>
-              <h2 style={{ fontSize: "22px", color: glass ? "#fff" : "#102A43", margin: "0 0 4px" }}>Get Your Fixed Quote</h2>
-              <p style={{ fontSize: "14px", color: glass ? "rgba(255,255,255,0.85)" : "#5B6577", margin: 0 }}>Choose your trip and we reply on WhatsApp with the agreed fare.</p>
+            <div style={{ padding: "18px 0 20px" }}>
+              <h2 style={{ fontSize: "26px", fontWeight: 800, letterSpacing: "-0.01em", color: glass ? "#fff" : "#102A43", margin: "0 0 6px" }}>Get Your Fixed Quote</h2>
+              <p style={{ fontSize: "15px", color: glass ? "rgba(255,255,255,0.85)" : "#5B6577", margin: 0 }}>Choose your trip and we reply on WhatsApp with the agreed fare.</p>
+              <div aria-hidden="true" style={{ width: "56px", height: "3px", borderRadius: "3px", background: "linear-gradient(90deg,#E2C275,#C6A15B)", margin: "14px 0 0" }} />
             </div>
           )}
+          {!card && (
           <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: glass ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
               {x.transfer}
@@ -192,6 +197,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
               {x.daytrip}
             </button>
           </div>
+          )}
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "14px", alignItems: "end" }}>
             {mode === "transfer" ? (
@@ -247,10 +253,35 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
                 )}
               </div>
             )}
-            <div>
+            <div style={card ? { gridColumn: "1 / -1" } : undefined}>
               <label htmlFor="hq-date" style={lbl}>{x.date}</label>
               <input id="hq-date" className="hq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={inp} />
             </div>
+            {card ? (
+            <div style={{ gridColumn: "1 / -1" }}>
+              <span id="hq-car-label" style={lbl}>{x.pax}</span>
+              <div role="group" aria-labelledby="hq-car-label" className="hq-cars">
+                {CAR_ORDER.map((name) => {
+                  const opt = VEHICLE_OPTIONS.find(([v]) => v.startsWith(name));
+                  if (!opt) return null;
+                  const seats = (opt[0].match(/1–(\d+) passengers/) || [])[1];
+                  const on = pax === opt[0];
+                  return (
+                    <button key={name} type="button" aria-pressed={on} onClick={() => setPax(on ? "" : opt[0])} className={"hq-car" + (on ? " hq-car-on" : "")}>
+                      <strong>{name}</strong>
+                      {seats && <span>Up to {seats} passengers</span>}
+                    </button>
+                  );
+                })}
+                <button type="button" aria-pressed={pax === OTHER_VEHICLE} onClick={() => setPax(pax === OTHER_VEHICLE ? "" : OTHER_VEHICLE)} className={"hq-car" + (pax === OTHER_VEHICLE ? " hq-car-on" : "")}>
+                  <strong>{lang === "en" ? "Other vehicle" : x.otherVehicle}</strong>
+                </button>
+              </div>
+              {pax === OTHER_VEHICLE && (
+                <input aria-label={x.vehicleAria} value={customVehicle} onChange={(e) => setCustomVehicle(e.target.value)} placeholder={x.vehiclePh} style={{ ...inp, marginTop: "8px" }} maxLength={120} />
+              )}
+            </div>
+            ) : (
             <div>
               <label htmlFor="hq-pax" style={lbl}>{x.pax}</label>
               <select id="hq-pax" value={pax} onChange={(e) => setPax(e.target.value)} style={inp}>
@@ -273,6 +304,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
                 />
               )}
             </div>
+            )}
             <div>
               <label htmlFor="hq-people" style={lbl}>{x.paxCount}</label>
               <input id="hq-people" type="number" inputMode="numeric" min={1} max={999} value={people} onChange={(e) => setPeople(e.target.value)} style={inp} />
@@ -281,9 +313,14 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
               <label htmlFor="hq-bags" style={lbl}>{x.bags}</label>
               <input id="hq-bags" type="number" inputMode="numeric" min={0} max={999} value={bags} onChange={(e) => setBags(e.target.value)} style={inp} />
             </div>
-            <button type="submit" className={card && !inline ? "btn-gold-solid" : inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline || card ? { gridColumn: "1 / -1", justifySelf: "center", minWidth: "min(320px, 100%)", marginTop: "6px" } : {}) }}>
+            <button type="submit" className={card && !inline ? "btn-gold-solid" : inline ? "btn-gold" : "btn-whatsapp"} style={{ justifyContent: "center", height: "46px", padding: "0 20px", fontSize: "15px", ...(inline || card ? { gridColumn: "1 / -1", justifySelf: card ? "stretch" : "center", minWidth: "min(320px, 100%)", marginTop: "6px", ...(card ? { height: "54px", fontSize: "16.5px", fontWeight: 700, borderRadius: "10px" } : {}) } : {}) }}>
               <WhatsAppIcon size={18} /> {x.cta}
             </button>
+            {card && (
+              <p style={{ gridColumn: "1 / -1", margin: "2px 0 0", textAlign: "center", fontSize: "13px", color: "#5B6577" }}>
+                Fixed fare agreed on WhatsApp before you confirm.
+              </p>
+            )}
           </div>
         </form>
   );

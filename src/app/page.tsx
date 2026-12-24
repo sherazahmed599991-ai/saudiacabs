@@ -201,11 +201,12 @@ export default function Home() {
                 <Sparkles size={15} />
                 Trusted Transportation Since 2016
               </div>
-              <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "46px", fontWeight: "700", lineHeight: 1.15, margin: "0 0 20px", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
+              <h1 className="hero-h1" style={{ color: "#ffffff", fontSize: "56px", fontWeight: "800", lineHeight: 1.08, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
                 Private Taxi Service in Saudi Arabia{" "}
-                <span style={{ color: "#E2C275" }}>for Umrah, Airports &amp; Intercity Travel</span>
+                <span className="hero-h1-gold">for Umrah, Airports &amp; Intercity Travel</span>
               </h1>
-              <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "18px", maxWidth: "620px", margin: "0 0 8px", lineHeight: "1.75" }}>
+              <div aria-hidden="true" className="hero-rule" />
+              <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "19px", maxWidth: "620px", margin: "0 0 8px", lineHeight: "1.7", fontWeight: "500" }}>
                 Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
                 taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
                 Dammam, GCC Border transport and beyond.

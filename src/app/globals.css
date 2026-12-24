@@ -326,6 +326,26 @@ textarea:focus-visible {
   text-align: start;
 }
 .hero-copy { grid-area: copy; }
+.hero-h1-gold {
+  display: block;
+  background: linear-gradient(90deg, #F2D98B 0%, #E2C275 45%, #C6A15B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #E2C275;
+}
+.hero-rule { width: 84px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #E2C275, #C6A15B); margin: 0 0 22px; }
+.hq-cars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hq-car {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: start;
+  min-height: 56px; padding: 8px 12px; background: #fff; color: #202A35; font-family: inherit;
+  border: 1px solid #CBD3DE; border-radius: 8px; cursor: pointer; line-height: 1.25;
+}
+.hq-car strong { font-size: 13.5px; font-weight: 700; color: #102A43; }
+.hq-car span { font-size: 12px; color: #5B6577; }
+.hq-car:hover { border-color: #C6A15B; }
+.hq-car-on { border-color: #C6A15B; background: #FBF4E2; box-shadow: 0 0 0 2px rgba(198,161,91,0.45); }
+@media (max-width: 480px) { .hq-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hero-form { grid-area: form; align-self: stretch; display: flex; }
 .hero-form > form { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .hero-extra { grid-area: extra; }
@@ -383,9 +403,10 @@ textarea:focus-visible {
   }
 
   .hero-h1 {
-    font-size: 26px !important;
-    line-height: 1.25 !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
   }
+  .hero-rule { width: 64px; height: 3px; margin-bottom: 16px; }
 
   .routes-container {
     max-width: 100% !important;
