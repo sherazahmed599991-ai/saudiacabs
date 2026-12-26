@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { Plane, CheckCircle, ArrowRight } from "lucide-react";
+import AirportPlanner from "@/components/AirportPlanner";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
@@ -25,6 +26,10 @@ const faqs = [
   { q: "How do I book a Riyadh Airport transfer?", a: "WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers and destination. Contact us for booking confirmation." },
   { q: "What vehicles are available in Riyadh?", a: "We offer the same fleet available across our other cities — from a 4-seater sedan to an 18-seater coaster — depending on your group size." },
   { q: "Are your Riyadh Airport prices fixed?", a: "Yes. We agree the price with you upfront on WhatsApp before booking — no meters, no hidden charges." },
+  { q: "Which vehicle should I book for my group and luggage?", a: "The Toyota Camry takes 4 passengers and 2 bags, the Hyundai Staria 7 passengers and 8 bags, the GMC Yukon 7 passengers and 4 bags, the Toyota Hiace 11 passengers and 12 bags, and the Toyota Coaster 18 passengers and 20 bags. Tell us how many people and bags you have and we recommend the right one." },
+  { q: "Can you take me from Riyadh Airport to another city?", a: "Yes. Longer transfers, for example to Jeddah, Makkah or Dammam, are arranged on request. Tell us your destination, date and group size and we confirm the fare on WhatsApp." },
+  { q: "Can I travel from Riyadh to Bahrain, Qatar, Kuwait or the UAE?", a: "Cross-border transfers are arranged on request. Send passport details early and tell us your date and group size, and we confirm the details with you on WhatsApp." },
+  { q: "What should I send when I book a Riyadh Airport pickup?", a: "Your flight number, airline and arrival time, the hotel or address you are going to, the number of passengers and the number of bags. If you know your terminal, include it. We confirm the pickup point with you on WhatsApp." },
 ];
 
 export default function RiyadhAirportTransferPage() {
@@ -75,6 +80,19 @@ export default function RiyadhAirportTransferPage() {
           </div>
         </section>
 
+        {/* Getting from the airport */}
+        <section className="section-padding" style={{ paddingBottom: "0" }}>
+          <div className="container" style={{ maxWidth: "820px" }}>
+            <h2 style={{ marginBottom: "16px" }}>From Riyadh Airport to Your Hotel or Office</h2>
+            <p style={{ fontSize: "16px", color: "#5B6472", lineHeight: 1.75, marginBottom: "14px" }}>
+              Riyadh is served by King Khalid International Airport (RUH), which lies north of the city centre. How long the drive takes depends on the district you are going to and the time of day, so allow extra time at rush hours.
+            </p>
+            <p style={{ fontSize: "16px", color: "#5B6472", lineHeight: 1.75, margin: 0 }}>
+              The same private pickup suits business travellers, families and groups. Tell us the hotel, office or home address, and how many passengers and bags you have, and we recommend a vehicle. For city days beyond the airport run, see our <Link href="/locations/riyadh/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>taxi service in Riyadh</Link>.
+            </p>
+          </div>
+        </section>
+
         {/* Features */}
         <section className="section-padding">
           <div className="container">
@@ -99,6 +117,30 @@ export default function RiyadhAirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <AirportPlanner
+          airport="Riyadh Airport (RUH)"
+          intro="Many travellers continue beyond the city after landing in Riyadh. These longer and cross-border journeys are arranged privately, and each page has the distance, travel time and practical advice."
+          transfers={[
+            { title: "Riyadh to Jeddah", href: "/routes/riyadh-to-jeddah/", detail: "A private road transfer of about 950 km and 9–10 hours. Plan prayer and rest stops, or an overnight break." },
+            { title: "Riyadh to Makkah", href: "/routes/riyadh-to-makkah/", detail: "About 870 km and 8–9 hours by road, for Umrah travellers and families who prefer a private car." },
+            { title: "Riyadh to Doha, Qatar", href: "/routes/riyadh-to-doha/", detail: "About 700–800 km and 7–9 hours plus the border. Arranged on request; send passport details early." },
+            { title: "Riyadh to Bahrain", href: "/routes/riyadh-to-bahrain/", detail: "About 480–520 km and 5–6 hours plus the border. Arranged on request." },
+          ]}
+          tipsHeading="What to Send Us"
+          tips={[
+            "Flight number, airline and arrival time.",
+            "The hotel, office or home address in Riyadh.",
+            "Number of passengers and bags.",
+            "For a longer or cross-border trip: your destination and date, and passport details early.",
+          ]}
+          guides={[
+            { label: "Riyadh to Makkah transfer guide", href: "/blog/riyadh-to-makkah-transfer-guide/" },
+            { label: "Riyadh to Dammam private taxi guide", href: "/blog/riyadh-to-dammam-taxi-guide/" },
+            { label: "Long-distance private taxi travel in Saudi Arabia", href: "/blog/long-distance-private-taxi-saudi-arabia/" },
+            { label: "Riyadh to Qatar chauffeur service guide", href: "/blog/riyadh-to-qatar-chauffeur-service-guide/" },
+          ]}
+        />
 
         {/* FAQ */}
         <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>

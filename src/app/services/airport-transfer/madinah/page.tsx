@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import AirportPlanner from "@/components/AirportPlanner";
 import BookFromAbroad from "@/components/BookFromAbroad";
 import { Plane, CheckCircle, Clock, ArrowRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -34,6 +35,9 @@ const faqs = [
   { q: "What happens if my flight is delayed?", a: "Send us your flight number when you book and message us on WhatsApp if your arrival time changes. Waiting arrangements are agreed with your booking." },
   { q: "How will I find my driver at Madinah Airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send your flight number and tell us if your arrival time changes." },
   { q: "How do I book a Madinah Airport transfer?", a: "WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers and destination. Contact us for booking confirmation." },
+  { q: "Which vehicle should I book for my group and luggage?", a: "The Toyota Camry takes 4 passengers and 2 bags, the Hyundai Staria 7 passengers and 8 bags, the GMC Yukon 7 passengers and 4 bags, the Toyota Hiace 11 passengers and 12 bags, and the Toyota Coaster 18 passengers and 20 bags. Tell us how many people and bags you have and we recommend the right one." },
+  { q: "Can you stop at Dhul Hulaifah (Miqat) on the way to Makkah?", a: "Yes. Tell us when you book and we plan the Miqat stop so you can enter Ihram before continuing to Makkah." },
+  { q: "Can I book the airport pickup and my Makkah transfer together?", a: "Yes. You can book the Madinah Airport pickup now and the Madinah to Makkah transfer for the day you leave. Tell us both dates and we arrange them together." },
 ];
 
 export default function MadinahAirportTransferPage() {
@@ -134,6 +138,30 @@ export default function MadinahAirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <AirportPlanner
+          airport="Madinah Airport (MED)"
+          intro="Prince Mohammad Bin Abdulaziz Airport (MED) is close to the city, so most pilgrims go straight to a hotel near Masjid an-Nabawi. These pages cover the journeys that usually follow."
+          transfers={[
+            { title: "MED to Makkah", href: "/routes/madinah-to-makkah/", detail: "About 450 km and 4–5 hours, with an optional Miqat stop at Dhul Hulaifah to enter Ihram." },
+            { title: "Makkah to Madinah", href: "/routes/makkah-to-madinah/", detail: "Coming from Makkah instead? The private hotel-to-hotel transfer, about 450 km and 4–5 hours." },
+            { title: "Jeddah Airport to Madinah", href: "/routes/jeddah-airport-to-madinah/", detail: "Landing at Jeddah and starting in Madinah? About 400–430 km and 4–5 hours." },
+            { title: "Madinah to Jeddah Airport", href: "/routes/madinah-to-jeddah/", detail: "Flying home from Jeddah? A private transfer of about 400–430 km and 4–5 hours." },
+          ]}
+          tipsHeading="Before You Land"
+          tips={[
+            "Send your flight number, airline and arrival time when you book.",
+            "Give us your hotel name or area near Masjid an-Nabawi.",
+            "If you continue to Makkah, tell us whether you want a Miqat stop at Dhul Hulaifah.",
+            "Tell us how many bags you have so we choose a vehicle with enough room.",
+          ]}
+          guides={[
+            { label: "Madinah Airport transfer guide", href: "/blog/madinah-airport-transfer-guide/" },
+            { label: "Dhul Hulaifah Miqat guide", href: "/blog/dhul-hulaifah-miqat-guide/" },
+            { label: "Madinah Ziyarat guide", href: "/blog/madinah-ziyarat-guide/" },
+            { label: "Where to stay in Madinah", href: "/blog/where-to-stay-in-madinah/" },
+          ]}
+        />
 
         <BookFromAbroad />
 

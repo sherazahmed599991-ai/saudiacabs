@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import AirportPlanner from "@/components/AirportPlanner";
 import BookFromAbroad from "@/components/BookFromAbroad";
 import { Plane, CheckCircle, Clock, ArrowRight, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -36,6 +37,9 @@ const faqs = [
   { q: "What happens if my flight is delayed?", a: "Send us your flight number when you book and message us on WhatsApp if your arrival time changes. Waiting arrangements are agreed with your booking." },
   { q: "How will I find my driver at Jeddah Airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send your flight number and tell us if your arrival time changes." },
   { q: "How do I book a Jeddah Airport transfer?", a: "WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers and destination. Contact us for booking confirmation." },
+  { q: "Which vehicle should I book for my group and luggage?", a: "The Toyota Camry takes 4 passengers and 2 bags, the Hyundai Staria 7 passengers and 8 bags, the GMC Yukon 7 passengers and 4 bags, the Toyota Hiace 11 passengers and 12 bags, and the Toyota Coaster 18 passengers and 20 bags. Tell us how many people and bags you have and we recommend the right one." },
+  { q: "Can I stop to enter Ihram on the way to Makkah?", a: "Yes. Tell us when you book and we plan the stop into the journey, so the driver knows before you land." },
+  { q: "Can I book my return transfer to Jeddah Airport at the same time?", a: "Yes. Tell us your departure flight time and where you are staying in Makkah, Madinah or Jeddah, and we schedule the pickup so you reach the airport with time to spare." },
 ];
 
 export default function JeddahAirportTransferPage() {
@@ -136,6 +140,30 @@ export default function JeddahAirportTransferPage() {
             </div>
           </div>
         </section>
+
+        <AirportPlanner
+          airport="Jeddah Airport (KAIA)"
+          intro="King Abdulaziz International Airport (KAIA) is a common arrival point for Umrah travellers. Each journey below has its own page with the distance, travel time, route advice and booking details."
+          transfers={[
+            { title: "KAIA to Makkah", href: "/routes/jeddah-airport-to-makkah/", detail: "About 80–95 km and 60–90 minutes to your Makkah hotel, with an optional stop to enter Ihram if you tell us when you book." },
+            { title: "KAIA to Madinah", href: "/routes/jeddah-airport-to-madinah/", detail: "About 400–430 km and 4–5 hours with prayer stops. Suits travellers who start their trip in Madinah." },
+            { title: "Makkah hotel to KAIA", href: "/routes/makkah-to-jeddah-airport/", detail: "A departure transfer timed around your flight, about 80–95 km and 60–90 minutes." },
+            { title: "Jeddah hotel to KAIA", href: "/routes/jeddah-hotel-to-jeddah-airport/", detail: "Leaving from a hotel or home in Jeddah? A private pickup to the airport, about 30–60 minutes." },
+          ]}
+          tipsHeading="Before You Land"
+          tips={[
+            "Send your flight number, airline and arrival time when you book.",
+            "Allow extra time at immigration and baggage claim, especially in Ramadan and the Hajj season.",
+            "Give us your hotel name and area in Makkah or Madinah so the driver knows where to go.",
+            "If your flight time changes, message us on WhatsApp.",
+          ]}
+          guides={[
+            { label: "Jeddah Airport to Makkah transfer guide", href: "/blog/jeddah-airport-to-makkah-transfer-guide/" },
+            { label: "Jeddah hotel to Jeddah Airport guide", href: "/blog/jeddah-hotel-to-jeddah-airport-transfer-guide/" },
+            { label: "Umrah step-by-step guide for first-timers", href: "/blog/umrah-step-by-step-guide/" },
+            { label: "Makkah to Madinah by road guide", href: "/blog/makkah-to-madinah-by-road-guide/" },
+          ]}
+        />
 
         <BookFromAbroad />
 

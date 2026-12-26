@@ -135,7 +135,8 @@ export const blogPosts: BlogPost[] = [
       {
         "type": "p",
         "text": "Please tell us as soon as you can if your flight time changes. We do not guarantee flight monitoring, so your update helps us plan the pickup. Starting prices are on our [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. You can [book your Jeddah Airport transfer online](/book-online/) or read about our [Jeddah Airport transfer service](/services/airport-transfer/jeddah/). A day or two after you arrive, many pilgrims plan a [first Ziyarat day](/blog/complete-ziyarat-guide-makkah/) once they have rested."
-      }
+      },
+      { type: "p", text: "Not arriving by air? If you are starting from a hotel or home in Jeddah, our [Jeddah to Makkah taxi](/routes/jeddah-to-makkah/) page covers that journey. If you plan to visit the second holy city afterwards, see the [Jeddah Airport to Madinah transfer](/routes/jeddah-airport-to-madinah/), and our [Jeddah Airport service page](/services/airport-transfer/jeddah/) explains arrivals, vehicles and booking in one place." },
     ],
     "faqs": [
       {
@@ -218,7 +219,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Distance from MED to central Madinah" },
       { type: "p", text: "The airport sits about 15-20 km from Masjid an-Nabawi and most hotels in the central zone, so the drive is usually only 20-30 minutes — one of the shortest airport-to-city transfers in Saudi Arabia. See our [guide to where to stay in Madinah](/blog/where-to-stay-in-madinah/) if you haven't booked a hotel yet." },
       { type: "h2", text: "What the arrivals hall looks like" },
-      { type: "p", text: "MED is compact enough that baggage claim and exit are usually quick even during busier periods, unlike the larger, sometimes overwhelming halls at KAIA. It's genuinely one of the easier airports to navigate for a first-time visitor to Saudi Arabia." },
+      { type: "p", text: "MED is compact enough that baggage claim and exit are usually quick even during busier periods. It's genuinely one of the easier airports to navigate for a first-time visitor to Saudi Arabia." },
       { type: "h2", text: "Why starting in Madinah appeals to many pilgrims" },
       { type: "p", text: "Beginning your journey in Madinah rather than Makkah lets you visit Masjid an-Nabawi and complete your [Madinah Ziyarat](/blog/madinah-ziyarat-guide/) while you're still fresh, before the longer road transfer and the physical demands of Tawaf and Sa'i in Makkah. It also spreads out the travel days of a multi-city itinerary rather than front-loading everything into Jeddah." },
       { type: "h2", text: "Onward travel to Makkah" },
@@ -233,7 +234,8 @@ export const blogPosts: BlogPost[] = [
         "Number of passengers and bags.",
         "Whether you continue to Makkah and when.",
       ] },
-      { type: "p", text: "Share your flight number when you [book online](/book-online/) so we can track it — if your flight is delayed, your driver adjusts automatically rather than you arriving to an empty arrivals hall. This matters more in Madinah than you'd think, since taxi availability at MED can be limited outside peak hours." },
+      { type: "p", text: "Share your flight number and arrival time when you [book online](/book-online/), and tell us as soon as you can if your flight time changes. We do not guarantee flight monitoring, so your update is the most reliable way to help us plan the pickup." },
+      { type: "p", text: "Landing at Jeddah and heading straight to Madinah instead? Compare the [Jeddah Airport to Madinah taxi](/routes/jeddah-airport-to-madinah/) with the [Jeddah to Madinah route](/routes/jeddah-to-madinah/) from a city hotel." },
     ],
     relatedServices: [
       { label: "Madinah Airport Transfer Service", href: "/services/airport-transfer/madinah/" },
@@ -927,7 +929,8 @@ export const blogPosts: BlogPost[] = [
       {
         "type": "p",
         "text": "Starting prices are on our [pricing page](/pricing/), and the final fare is agreed with you on WhatsApp before you confirm. Our [Makkah to Madinah transfer service](/services/makkah-madinah-transfer/) page has the full details, and you can [book online](/book-online/) or message us directly."
-      }
+      },
+      { type: "p", text: "Starting in Jeddah rather than Makkah? See [Jeddah to Madinah by private taxi](/routes/jeddah-to-madinah/). For an overview of the journey in both directions, read our [Makkah Madina transfer page](/services/makkah-madinah-transfer/), and when you are ready to book a specific direction, use [Makkah to Madinah](/routes/makkah-to-madinah/)." },
     ],
     "faqs": [
       {
@@ -1022,6 +1025,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Build your day around prayer times" },
       { type: "p", text: "A trip of roughly 450 km means at least one prayer falls on the road. Tell your driver which prayer you want to catch and where you would like to stop, and the break can be planned in advance. Pilgrims arriving in Madinah usually want to reach their hotel before a particular prayer, so work backwards from that time when you choose the departure. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) page lists the usual journey time, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the other direction." },
       { type: "p", text: "Whatever time suits your itinerary, [book your transfer](/book-online/) with your preferred pickup time and we'll confirm a driver accordingly." },
+      { type: "p", text: "If you land in Jeddah and go straight to Madinah, the [Jeddah to Madinah route](/routes/jeddah-to-madinah/) gives the distance and travel time, and the [Madinah Airport service page](/services/airport-transfer/madinah/) is useful if you fly in or out of Madinah instead." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
@@ -1079,6 +1083,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "p", text: "See also our [Makkah to Madinah by road guide](/blog/makkah-to-madinah-by-road-guide/)." },
       { type: "p", text: "For most pilgrims — especially families, groups, or anyone arriving straight off a long flight — a [private Makkah-Madinah transfer](/services/makkah-madinah-transfer/) is worth the difference in cost for the door-to-door convenience alone, particularly when it also means an unhurried [Miqat stop](/blog/miqat-points-explained/) along the way rather than a rushed one on a fixed shuttle schedule." },
+      { type: "p", text: "If a private taxi is your choice, the [Makkah Madina transfer page](/services/makkah-madinah-transfer/) explains what the transfer includes, and the [Madinah to Makkah route](/routes/madinah-to-makkah/) covers the return journey with an optional Miqat stop." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
@@ -1786,6 +1791,7 @@ export const blogPosts: BlogPost[] = [
         "Ask your scholar or group leader about the order of the rituals; this guide is general.",
       ] },
       { type: "p", text: "Once your rituals are complete, many pilgrims move on to Ziyarat sites or travel onward to the other holy city — see our [Ziyarat guide](/blog/complete-ziyarat-guide-makkah/) or [Makkah-Madinah transfer guide](/blog/makkah-to-madinah-by-road-guide/) for what comes next." },
+      { type: "p", text: "For the first leg, see how a private pickup works at [Jeddah Airport](/services/airport-transfer/jeddah/) and the road to your hotel on the [Jeddah to Makkah taxi](/routes/jeddah-to-makkah/) page. If your trip includes Madinah, the [Jeddah to Madinah route](/routes/jeddah-to-madinah/) shows the distance and travel time." },
     ],
     relatedServices: [
       { label: "Book Online", href: "/book-online/" },
@@ -2502,6 +2508,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "If you are travelling to Jeddah from Makkah, see our [Makkah to Jeddah Airport transfer](/routes/makkah-to-jeddah-airport/). If you are arriving in Jeddah and heading to Makkah, read the [Jeddah Airport to Makkah guide](/blog/jeddah-airport-to-makkah-transfer-guide/)." },
       { type: "h2", text: "How to book your Jeddah hotel to airport transfer" },
       { type: "p", text: "Send your hotel, flight details, passengers and luggage to us on WhatsApp at +966 59 894 7503, or use the [online booking form](/book-online/). We confirm the vehicle and a fixed fare before you commit. You can also see the [Jeddah hotel to Jeddah Airport route page](/routes/jeddah-hotel-to-jeddah-airport/) and our [Jeddah Airport transfer service](/services/airport-transfer/jeddah/)." },
+      { type: "p", text: "Arriving rather than leaving? The [Jeddah Airport taxi service](/services/airport-transfer/jeddah/) covers pickups at KAIA, and the [Jeddah Airport to Makkah route](/routes/jeddah-airport-to-makkah/) is the most requested onward journey." },
     ],
     relatedServices: [
       { label: "Jeddah Airport Transfer Service", href: "/services/airport-transfer/jeddah/" },
@@ -2589,6 +2596,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "h2", text: "How we handle it at Saudia Cabs" },
       { type: "p", text: "We are a private taxi service, so we are honest about where a private vehicle is not the best fit: for a single traveller with light luggage between two cities with a train, the train may be quicker. Where it does fit, here is how it works. You send your date, pickup point, passengers and luggage on WhatsApp. We reply with a fixed fare for the vehicle before you confirm, so there is no meter and no surprise. Starting prices are listed on our [pricing page](/pricing/), and you can [book online](/book-online/) or message us directly. For an airport arrival, see our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) and [Madinah Airport taxi](/services/airport-transfer/madinah/) pages." },
+      { type: "p", text: "To see how a private transfer works on a specific journey, compare [Jeddah to Makkah](/routes/jeddah-to-makkah/) and [Jeddah to Madinah](/routes/jeddah-to-madinah/)." },
     ],
     relatedServices: [
       { label: "Makkah to Madinah Taxi", href: "/routes/makkah-to-madinah/" },
@@ -2683,6 +2691,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Starting prices are on our [pricing page](/pricing/). The final fare for your trip is agreed with you on WhatsApp before you confirm. If we do not have a published starting price for a route, we will say so and give you a quotation, rather than guess." },
       { type: "h2", text: "Making the booking" },
       { type: "p", text: "Message us on WhatsApp or use the [online booking form](/book-online/) with your date, pickup point, destination, passengers and luggage. We reply with a fixed fare for the vehicle. For pilgrims, the [Riyadh to Makkah transfer guide](/blog/riyadh-to-makkah-transfer-guide/) covers the long road to the holy city in more detail." },
+      { type: "p", text: "Landing in Riyadh first? Our [Riyadh Airport taxi page](/services/airport-transfer/riyadh/) covers pickups and onward trips such as [Riyadh to Jeddah](/routes/riyadh-to-jeddah/) and [Riyadh to Makkah](/routes/riyadh-to-makkah/). In the west, the [Jeddah to Madinah route](/routes/jeddah-to-madinah/) is a common long road transfer." },
     ],
     relatedServices: [
       { label: "Riyadh to Jeddah Taxi", href: "/routes/riyadh-to-jeddah/" },

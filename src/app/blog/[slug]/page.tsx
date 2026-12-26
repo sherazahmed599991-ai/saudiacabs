@@ -44,6 +44,15 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
+/** Two route links that fit the article's topic, so the closing paragraph is not the same on every post. */
+function plannerLinks(slug: string): [string, string][] {
+  if (/riyadh|dubai|doha|qatar|abu-dhabi|dammam|long-distance/.test(slug))
+    return [["Riyadh Airport taxi", "/services/airport-transfer/riyadh/"], ["Riyadh to Jeddah", "/routes/riyadh-to-jeddah/"]];
+  if (/madinah|medina|miqat|quba|uhud/.test(slug) && !/makkah-to-madinah|makkah-madinah/.test(slug))
+    return [["Madinah Airport taxi", "/services/airport-transfer/madinah/"], ["Jeddah to Madinah", "/routes/jeddah-to-madinah/"]];
+  return [["Jeddah Airport to Makkah", "/routes/jeddah-airport-to-makkah/"], ["Makkah to Madinah", "/routes/makkah-to-madinah/"]];
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -104,8 +113,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             <p style={{ fontSize: "15px", marginTop: "28px" }}>
               Planning your own transfer? See the popular{" "}
-              <Link href="/routes/jeddah-airport-to-makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Jeddah Airport to Makkah</Link> and{" "}
-              <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> routes, compare{" "}
+              <Link href={plannerLinks(post.slug)[0][1]} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{plannerLinks(post.slug)[0][0]}</Link> and{" "}
+              <Link href={plannerLinks(post.slug)[1][1]} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{plannerLinks(post.slug)[1][0]}</Link> routes, compare{" "}
               <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or read our{" "}
               <Link href="/faq/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>FAQ</Link>.
             </p>

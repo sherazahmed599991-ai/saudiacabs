@@ -46,7 +46,8 @@ export const routes: Route[] = [
     locationSlugs: ["jeddah", "makkah"],
     related: [
       { label: "Jeddah Airport to Makkah guide", href: "/blog/jeddah-airport-to-makkah-transfer-guide/" },
-      { label: "Jeddah Airport transfer service", href: "/services/airport-transfer/jeddah/" },
+      { label: "Jeddah Airport pickups: arrivals, vehicles and FAQs", href: "/services/airport-transfer/jeddah/" },
+      { label: "Starting from a Jeddah hotel or home? Jeddah to Makkah taxi", href: "/routes/jeddah-to-makkah/" },
       { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
       { label: "Makkah to Madinah private transfer", href: "/routes/makkah-to-madinah/" },
       { label: "Return transfer from Makkah to Jeddah Airport", href: "/routes/makkah-to-jeddah-airport/" },
@@ -74,7 +75,9 @@ export const routes: Route[] = [
     ],
     locationSlugs: ["jeddah", "madinah"],
     related: [
-      { label: "Madinah Airport transfer", href: "/services/airport-transfer/madinah/" },
+      { label: "Madinah Airport pickups: arrivals, vehicles and FAQs", href: "/services/airport-transfer/madinah/" },
+      { label: "Jeddah Airport pickups: arrivals, vehicles and FAQs", href: "/services/airport-transfer/jeddah/" },
+      { label: "Starting from a Jeddah hotel? Jeddah to Madinah taxi", href: "/routes/jeddah-to-madinah/" },
       { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
       { label: "Madinah to Makkah taxi", href: "/routes/madinah-to-makkah/" },
       { label: "Madinah to Jeddah Airport return", href: "/routes/madinah-to-jeddah/" },
@@ -181,6 +184,8 @@ export const routes: Route[] = [
       { label: "Madinah to Jeddah taxi", href: "/routes/madinah-to-jeddah/" },
       { label: "Makkah to Madinah taxi", href: "/routes/makkah-to-madinah/" },
       { label: "Madinah Ziyarat taxi", href: "/services/ziyarat-tours/madinah/" },
+      { label: "Makkah to Madinah by road guide", href: "/blog/makkah-to-madinah-by-road-guide/" },
+      { label: "Private taxi vs shared transport for Umrah pilgrims", href: "/blog/private-taxi-vs-shared-transport-umrah/" },
     ],
   },
   {
@@ -298,8 +303,9 @@ export const routes: Route[] = [
     ],
     locationSlugs: ["jeddah", "makkah"],
     related: [
-      { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
+      { label: "Landing at the airport? Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
       { label: "Makkah to Jeddah taxi", href: "/routes/makkah-to-jeddah/" },
+      { label: "Jeddah to Madinah taxi", href: "/routes/jeddah-to-madinah/" },
       { label: "Makkah Ziyarat taxi", href: "/services/ziyarat-tours/makkah/" },
       { label: "Miqat transfer service", href: "/services/miqat-transfer/" },
       { label: "Jeddah Airport to Makkah guide", href: "/blog/jeddah-airport-to-makkah-transfer-guide/" },

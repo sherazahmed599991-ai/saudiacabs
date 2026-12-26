@@ -84,6 +84,9 @@ export default function MakkahMadinahTransferPage() {
         {/* Route info */}
         <section className="section-padding">
           <div className="container">
+            <p style={{ maxWidth: "820px", margin: "0 auto 36px", textAlign: "center", fontSize: "16px", color: "#5B6472", lineHeight: 1.75 }}>
+              This page is an overview of the Makkah–Madinah journey in both directions: what the transfer includes, how to choose a vehicle and how to book. For the details of one direction, open <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> or <Link href="/routes/madinah-to-makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Madinah to Makkah</Link> (with an optional Miqat stop). Starting from the coast? See <Link href="/routes/jeddah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Jeddah to Madinah</Link>.
+            </p>
             <div className="rg-2" style={{ display: "grid", gap: "28px", marginBottom: "56px" }}>
               {[
                 { route: "Makkah → Madinah", time: "4–5 hours", from: "Your hotel in Makkah", to: "Your hotel in Madinah" },
