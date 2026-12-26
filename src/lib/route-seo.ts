@@ -87,6 +87,11 @@ const SEO: Record<string, RouteSeo> = {
     description:
       "Private taxi from Riyadh to Jeddah: about 950 km, 9–10 hours by road. {price}Final fare agreed on WhatsApp before you book. Enquiries 24/7.",
   },
+  "abu-dhabi-to-riyadh": {
+    title: "Abu Dhabi to Riyadh Taxi | Private Transfer – Saudia Cabs",
+    description:
+      "Book a private Abu Dhabi to Riyadh taxi via Ghuwaifat–Al Batha. Comfortable vehicles, door-to-door transfers and fixed quotes. Contact Saudia Cabs on WhatsApp.",
+  },
   "jeddah-hotel-to-jeddah-airport": {
     title: "Jeddah Hotel to Airport Taxi | Private Departure Transfer",
     description:

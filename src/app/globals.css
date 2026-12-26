@@ -556,3 +556,21 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
   .vlist-img { flex: none; width: 100%; }
   .vlist-body { padding: 20px; }
 }
+
+/* ── Route page: vehicle cards and booking panel ─────────────────── */
+.route-cars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 14px; }
+.route-car { display: flex; flex-direction: column; background: #fff; border: 1px solid #E3E8EE; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(16, 42, 67, 0.07); }
+.route-car-img { position: relative; aspect-ratio: 2 / 1; background: #F3F5F8; }
+.route-car-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 16px; flex: 1; }
+.route-car-body h3 { font-size: 17px; margin: 0; color: #102A43; }
+.route-car-body p { font-size: 14px; line-height: 1.55; margin: 0; }
+.route-car-body a { margin-top: auto; font-size: 14px; font-weight: 600; color: #8F6F25; text-decoration: underline; }
+.route-car-facts { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; font-weight: 600; color: #202A35; }
+.route-car-facts li { display: inline-flex; align-items: center; gap: 5px; }
+.route-car-facts svg { color: #8F6F25; }
+.route-book { background: linear-gradient(135deg, #102A43 0%, #0B1F33 100%); border-radius: 14px; border-top: 4px solid #C6A15B; padding: 28px 26px; margin: 8px 0 36px; color: #fff; }
+.route-book h2 { color: #fff; font-size: 26px; margin: 0 0 10px; }
+.route-book p { color: rgba(255, 255, 255, 0.88); margin: 0 0 20px; }
+.route-book-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 960px) { .route-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .route-cars { grid-template-columns: minmax(0, 1fr); } .route-book { padding: 22px 18px; } .route-book-actions > * { width: 100%; justify-content: center; } }

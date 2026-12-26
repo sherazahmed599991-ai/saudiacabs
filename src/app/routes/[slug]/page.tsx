@@ -19,6 +19,8 @@ import { routeSeo } from "@/lib/route-seo";
 import { routeSections } from "@/lib/route-content";
 import { renderInline } from "@/components/blog/RichText";
 import { formatFrom, routeFromSar } from "@/lib/pricing";
+import { routeExtras } from "@/lib/route-extras";
+import RouteVehicleCards from "@/components/RouteVehicleCards";
 
 export const dynamicParams = false;
 
@@ -56,6 +58,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   // Return journey, when we publish one (e.g. Makkah to Madinah <-> Madinah to Makkah).
   const reverse = routes.find((r) => r.from === route.to && r.to === route.from);
   const relatedList = (route.related ?? []).filter((r) => r.href !== `/routes/${reverse?.slug}/`);
+  const extras = routeExtras[route.slug];
+  const enquiryMsg = extras?.enquiryMsg ?? "";
   const cities = route.locationSlugs.map(getLocation).filter((l): l is NonNullable<typeof l> => !!l);
 
   return (
@@ -96,7 +100,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               <Link href="/book-online/" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
                 Book Online
               </Link>
+              {extras && (
+                <a href={waUrl(enquiryMsg)} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
+                  <WhatsAppIcon size={17} /> WhatsApp Enquiry
+                </a>
+              )}
             </div>
+            {extras && <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "14.5px", marginTop: "14px" }}>{extras.crossBorderNote}</p>}
           </div>
         </section>
 
@@ -117,6 +127,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </div>
             <p style={{ fontSize: "13.5px", marginBottom: "36px" }}>
               Distances and times are approximate road figures and vary with traffic, season and the exact pickup and drop-off points.
+              {extras && " Border waiting time is additional and variable, so actual travel time also depends on border conditions."}
             </p>
 
             <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Tips for this journey</h2>
@@ -129,11 +140,41 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               ))}
             </div>
 
-            <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Choosing a vehicle</h2>
-            <p style={{ marginBottom: "12px" }}>{route.vehicleAdvice}</p>
-            <p style={{ marginBottom: "36px" }}>
-              See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
-            </p>
+            {extras && (
+              <section style={{ marginBottom: "36px" }}>
+                <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>{extras.border.heading}</h2>
+                {extras.border.paragraphs?.map((p) => (
+                  <p key={p} style={{ marginBottom: "12px" }}>{p}</p>
+                ))}
+                <ul style={{ paddingLeft: "22px", listStyle: "disc", display: "grid", gap: "8px", margin: "12px 0" }}>
+                  {extras.border.bullets?.map((b) => {
+                    const m = b.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+                    return <li key={b}>{m ? (<><strong>{m[1]}</strong> {m[2]}</>) : b}</li>;
+                  })}
+                </ul>
+                <p style={{ marginTop: "12px" }}>
+                  Border and insurance fees are set by the authorities and insurers and change, so we do not quote them here. Entry rules depend on nationality, residency and vehicle ownership. Check the current official requirements before you travel, for example with the UAE Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) and Saudi Arabia&apos;s Ministry of Foreign Affairs visa portal.
+                </p>
+              </section>
+            )}
+
+            <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>{extras ? "Choose your vehicle" : "Choosing a vehicle"}</h2>
+            {extras ? (
+              <>
+                <p style={{ marginBottom: "4px" }}>{extras.vehicleIntro}</p>
+                <RouteVehicleCards slugs={extras.vehicles} blurbs={extras.vehicleBlurbs} route={name} />
+                <p style={{ marginBottom: "36px" }}>
+                  See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> for every vehicle, including the Ford Taurus and the 18-seat Toyota Coaster.
+                </p>
+              </>
+            ) : (
+              <>
+                <p style={{ marginBottom: "12px" }}>{route.vehicleAdvice}</p>
+                <p style={{ marginBottom: "36px" }}>
+                  See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
+                </p>
+              </>
+            )}
 
             {(routeSections[route.slug] ?? []).map((s) => (
               <section key={s.heading} style={{ marginBottom: "36px" }}>
@@ -174,6 +215,22 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             ))}
 
             <BookingSteps />
+
+            {extras && (
+              <section className="route-book" aria-label="Book this transfer">
+                <h2>{extras.bookingHeading}</h2>
+                <p>{extras.bookingText}</p>
+                <div className="route-book-actions">
+                  <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+                    <WhatsAppIcon size={17} /> Get a Fixed Quote
+                  </a>
+                  <Link href="/book-online/" className="btn-gold-solid">Book Online</Link>
+                  <a href={waUrl(enquiryMsg)} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
+                    <WhatsAppIcon size={17} /> WhatsApp Enquiry
+                  </a>
+                </div>
+              </section>
+            )}
 
             {(relatedList.length || reverse || cities.length) ? (
               <>
