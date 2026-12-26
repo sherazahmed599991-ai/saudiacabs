@@ -65,7 +65,7 @@ export function ExploreLocations() {
             open for booking enquiries 24/7.
           </p>
         </div>
-        <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
+        <div className="rg-4 loc-grid" style={{ display: "grid", gap: "20px", marginBottom: "28px" }}>
           {locations.map((l) => {
             const photo = cityImage(l.slug);
             return (

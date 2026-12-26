@@ -584,3 +584,60 @@ section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-outline { color: #00
 section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-primary { background: #00008B !important; color: #ffffff !important; }
 .route-book .btn-outline { color: #00008B !important; border-color: #00008B !important; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) a[style*="background"]:not([class*="btn"]) { background: #00008B !important; color: #ffffff !important; border-radius: 42px; }
+
+/* ── Homepage: tighter vertical rhythm (class set on the homepage <main> only) ── */
+.home-compact .section-padding { padding: 52px 0 !important; }
+.home-compact [style*="margin-bottom:48px"] { margin-bottom: 28px !important; }
+.home-compact [style*="margin-bottom:56px"] { margin-bottom: 30px !important; }
+.home-compact [style*="padding:48px 0"] { padding: 28px 0 !important; }
+.home-compact .vlist-img { flex: 0 0 360px; width: 360px; }
+.home-compact .vlist-body { padding: 18px 26px; }
+.home-compact .vlist-body h3 { font-size: 22px !important; margin-bottom: 6px !important; }
+.home-compact .gcc-visual { max-width: 880px; margin-left: auto; margin-right: auto; }
+.home-compact .loc-grid > a > div:first-child { aspect-ratio: 16 / 10 !important; }
+.home-compact .loc-grid > a > div:last-child { padding: 14px 16px !important; }
+@media (max-width: 768px) {
+  .home-compact .section-padding { padding: 34px 0 !important; }
+  .home-compact [style*="margin-bottom:48px"], .home-compact [style*="margin-bottom:56px"] { margin-bottom: 20px !important; }
+  .home-compact .vlist-img { flex: none; width: 100%; }
+  .home-compact .vlist-body { padding: 16px; }
+  .home-compact .loc-grid p { display: none; }
+}
+/* Homepage fleet: three cards across on desktop, compact side-by-side rows on phones */
+@media (min-width: 1000px) {
+  .home-compact [style*="flex-direction:column"][style*="max-width:1120px"] { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px !important; max-width: none !important; }
+  .home-compact .vlist-row { flex-direction: column; }
+  .home-compact .vlist-img { flex: none; width: 100%; }
+  .home-compact .vlist-body { padding: 16px 18px 18px; }
+  .home-compact .vlist-body h3 { font-size: 20px !important; }
+  .home-compact .vlist-body p, .home-compact .vlist-body div { font-size: 14px; }
+}
+@media (min-width: 769px) and (max-width: 999px) {
+  .home-compact [style*="flex-direction:column"][style*="max-width:1120px"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px !important; max-width: none !important; }
+  .home-compact .vlist-row { flex-direction: column; }
+  .home-compact .vlist-img { flex: none; width: 100%; }
+}
+@media (max-width: 768px) {
+  .home-compact [style*="flex-direction:column"][style*="max-width:1120px"] { gap: 12px !important; }
+  .home-compact .vlist-row { flex-direction: column; }
+  .home-compact .vlist-img { flex: none; width: 100%; }
+  .home-compact .vlist-body { padding: 12px 14px; }
+  .home-compact .vlist-body h3 { font-size: 18px !important; margin-bottom: 4px !important; }
+  .home-compact .vlist-body p { display: none; }
+  .home-compact .vlist-body div { font-size: 13px; }
+  .home-compact .vlist-body a:not(.btn-whatsapp) { display: none; }
+  .home-compact .loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+}
+/* Homepage: second pass */
+.home-compact .section-padding { padding: 44px 0 !important; }
+.home-compact .section-padding h2 { margin-bottom: 8px !important; }
+.home-compact .hero-section { padding: 28px 0 44px !important; }
+.home-compact details > summary { padding: 14px 20px !important; }
+.home-compact details > p { padding: 0 20px 16px !important; }
+.home-compact .faq-container > div:last-child { gap: 10px !important; }
+.home-compact .vlist-body [style*="font-size:24px"] { margin-bottom: 12px !important; }
+.home-compact .vlist-body p { margin-bottom: 8px !important; }
+@media (max-width: 768px) {
+  .home-compact .section-padding { padding: 30px 0 !important; }
+  .home-compact .hero-section { padding: 22px 0 30px !important; }
+}

@@ -182,7 +182,7 @@ export default function Home() {
       <WebsiteSchema />
       <FAQSchema faqs={faqs} />
       <Header />
-      <main id="main-content" style={{ flex: 1 }}>
+      <main id="main-content" className="home-compact" style={{ flex: 1 }}>
 
         {/* 1. Hero */}
         <section
@@ -240,17 +240,6 @@ export default function Home() {
               <p style={{ color: "#5B6472", fontSize: "14px", letterSpacing: "0.02em", marginBottom: "22px" }}>
                 Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
               </p>
-              {/* Phones only: the photo as its own picture (the background version is hidden there) */}
-              <div className="hero-photo-m">
-                <Image
-                  src="/hero-suv.jpg"
-                  alt="Black GMC Yukon Denali SUV in front of the Riyadh skyline at night"
-                  width={1752}
-                  height={897}
-                  sizes="(max-width: 960px) 92vw, 560px"
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                />
-              </div>
             </div>
           </div>
         </section>
