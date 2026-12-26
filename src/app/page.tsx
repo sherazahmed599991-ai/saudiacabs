@@ -12,7 +12,7 @@ import { LocalBusinessSchema, WebsiteSchema, FAQSchema, BreadcrumbSchema } from 
 import BookingForm from "@/components/BookingForm";
 import GccOffers from "@/components/offers/GccOffers";
 import { HomeOffers } from "@/components/offers/OfferBanner";
-import HeroQuote from "@/components/home/HeroQuote";
+import HeroBooking from "@/components/home/HeroBooking";
 import HomeOverview from "@/components/home/HomeOverview";
 import { formatFrom, vehicleFromSar } from "@/lib/pricing";
 import { getVehicleByName } from "@/lib/fleet";
@@ -197,49 +197,48 @@ export default function Home() {
         >
           <div className="container hero-grid" style={{ position: "relative" }}>
             <div className="hero-copy">
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#EEF1FF", border: "1px solid #CFD2F2", color: "#00008B", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "22px" }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#EEF1FF", border: "1px solid #CFD2F2", color: "#00008B", fontSize: "14px", fontWeight: "500", padding: "6px 16px", borderRadius: "20px", marginBottom: "18px" }}>
                 <Sparkles size={15} />
                 Trusted Transportation Since 2016
               </div>
-              <h1 className="hero-h1" style={{ color: "#14141A", fontSize: "56px", fontWeight: "800", lineHeight: 1.08, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
-                Private Taxi Service in Saudi Arabia{" "}
-                <span className="hero-h1-gold">for Umrah, Airports &amp; Intercity Travel</span>
-              </h1>
-              <div aria-hidden="true" className="hero-rule" />
-              <p style={{ color: "#3A4256", fontSize: "19px", maxWidth: "620px", margin: "0 0 8px", lineHeight: "1.7", fontWeight: "500" }}>
-                Experience premium private transportation across Saudi Arabia. We provide professional chauffeurs, reliable
-                taxi services, airport transfers, and comfortable luxury transportation in Riyadh, Jeddah, Makkah, Madinah,
-                Dammam, GCC Border transport and beyond.
+              <p className="hero-tagline">
+                Your Journey. <span className="hero-h1-gold">Your Private Ride.</span>
+              </p>
+              <h1 className="hero-h1 hero-h1-sub">Private Taxi Service in Saudi Arabia for Umrah, Airports &amp; Intercity Travel</h1>
+              <p className="hero-lead">
+                Reliable private taxi and airport transfers across Saudi Arabia. Travel comfortably with private transfers for airport
+                pickups, Umrah journeys, intercity travel and GCC routes.
               </p>
             </div>
 
             <div className="hero-form">
-              <HeroQuote card />
+              <HeroBooking />
             </div>
 
             <div className="hero-extra">
+              <ul className="hero-points" aria-label="Our main services">
+                <li><Plane size={20} aria-hidden="true" /> Airport Transfers</li>
+                <li><Landmark size={20} aria-hidden="true" /> Umrah &amp; Intercity Transfers</li>
+                <li><MapPin size={20} aria-hidden="true" /> GCC Private Transfers</li>
+              </ul>
+              <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", margin: "20px 0 0" }}>
+                <a
+                  href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold-solid"
+                >
+                  <WhatsAppIcon size={18} /> WhatsApp Enquiry
+                </a>
+                <Link href="/book-online/" style={{ color: "#00008B", fontWeight: 600, textDecoration: "underline", fontSize: "15px" }}>
+                  Full booking page
+                </Link>
+              </div>
               <ul className="hero-chips" aria-label="Popular services and destinations">
                 {["Airport transfers", "Makkah ⇄ Madinah", "Umrah & Ziyarat", "Riyadh · Jeddah · Dammam", "UAE · Qatar · Bahrain · Kuwait"].map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", margin: "22px 0 16px" }}>
-                <Link href="/book-online/" className="btn-gold-solid">
-                  Book Now <ArrowRight size={18} />
-                </Link>
-                <a
-                  href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline"
-                  style={{ color: "#00008B", borderColor: "#00008B", display: "inline-flex", alignItems: "center", gap: "8px" }}
-                >
-                  <WhatsAppIcon size={18} /> Fixed Quote on WhatsApp
-                </a>
-              </div>
-              <p style={{ color: "#5B6472", fontSize: "14px", letterSpacing: "0.02em", marginBottom: "22px" }}>
-                Serving All of Saudi Arabia &nbsp;·&nbsp; Fixed Quotes &nbsp;·&nbsp; 24/7 Booking
-              </p>
             </div>
           </div>
         </section>
