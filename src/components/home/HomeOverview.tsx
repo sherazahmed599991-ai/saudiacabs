@@ -5,11 +5,11 @@ import { waUrl } from "@/lib/contact";
 import { getRoute } from "@/lib/routes";
 import { OFFER_ON, offerFromSar } from "@/lib/offers";
 
-const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
 const card = {
   backgroundColor: "#fff",
-  border: "1px solid #E3E8EE",
+  border: "1px solid #E7E9EE",
   borderRadius: "8px",
   padding: "28px 24px",
   display: "flex",
@@ -19,7 +19,7 @@ const card = {
 const iconWrap = {
   width: "44px",
   height: "44px",
-  backgroundColor: "#F3E9D2",
+  backgroundColor: "#EEF1FF",
   borderRadius: "50%",
   display: "flex",
   alignItems: "center",
@@ -30,7 +30,7 @@ const iconWrap = {
 function RouteLine({ slug, label }: { slug: string; label: string }) {
   const r = getRoute(slug);
   return (
-    <li style={{ fontSize: "14.5px", color: "#5B6577" }}>
+    <li style={{ fontSize: "14.5px", color: "#5B6472" }}>
       <Link href={`/routes/${slug}/`} style={link}>{label}</Link>
       {r ? <span> · {r.distance}, {r.duration}</span> : null}
     </li>
@@ -49,7 +49,7 @@ export default function HomeOverview() {
       <div className="container">
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
           <h2 id="home-overview-h2" style={{ marginBottom: "14px" }}>Private Taxi Service in Saudi Arabia for Umrah, Airports &amp; Intercity Travel</h2>
-          <p style={{ fontSize: "17px", color: "#5B6577", maxWidth: "760px", margin: "0 auto" }}>
+          <p style={{ fontSize: "17px", color: "#5B6472", maxWidth: "760px", margin: "0 auto" }}>
             Saudia Cabs arranges private taxis and a private chauffeur service for pilgrims, families and business travellers.
             Each trip is a private vehicle with your own driver, not a shared shuttle, and you agree the fare with us on WhatsApp before you confirm.
           </p>
@@ -57,15 +57,15 @@ export default function HomeOverview() {
 
         <div className="rg-3" style={{ display: "grid", gap: "24px", marginBottom: "36px" }}>
           <article style={card}>
-            <div style={iconWrap}><ArrowLeftRight size={22} color="#C6A15B" /></div>
-            <h3 style={{ fontSize: "19px", color: "#202A35", marginBottom: "10px" }}>Umrah Taxi: Makkah &amp; Madinah (Madina)</h3>
-            <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: 1.7, marginBottom: "14px" }}>
+            <div style={iconWrap}><ArrowLeftRight size={22} color="#1E73BE" /></div>
+            <h3 style={{ fontSize: "19px", color: "#14141A", marginBottom: "10px" }}>Umrah Taxi: Makkah &amp; Madinah (Madina)</h3>
+            <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: 1.7, marginBottom: "14px" }}>
               The road between Makkah (Mecca) and Madinah (Medina) is a long journey by road, so many pilgrims book a private taxi
               for the whole group and their luggage. We run it in both directions. Travelling from Madinah, we can stop at the
               Dhul Hulaifah Miqat so you can enter Ihram, then drive on to Makkah.
             </p>
             {OFFER_ON && (
-              <p style={{ fontSize: "14px", color: "#8F6F25", fontWeight: 600, marginBottom: "12px" }}>
+              <p style={{ fontSize: "14px", color: "#1E73BE", fontWeight: 600, marginBottom: "12px" }}>
                 Special offer on Makkah ↔ Madinah from SAR {offerFromSar}, one way, per vehicle.
               </p>
             )}
@@ -79,16 +79,16 @@ export default function HomeOverview() {
           </article>
 
           <article style={card}>
-            <div style={iconWrap}><Plane size={22} color="#C6A15B" /></div>
-            <h3 style={{ fontSize: "19px", color: "#202A35", marginBottom: "10px" }}>Airport Transfers in Saudi Arabia</h3>
-            <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: 1.7, marginBottom: "14px" }}>
+            <div style={iconWrap}><Plane size={22} color="#1E73BE" /></div>
+            <h3 style={{ fontSize: "19px", color: "#14141A", marginBottom: "10px" }}>Airport Transfers in Saudi Arabia</h3>
+            <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: 1.7, marginBottom: "14px" }}>
               Landing at Jeddah (KAIA) or Madinah (MED)? Send your flight number on WhatsApp and we arrange a private pickup to
               your hotel, whether that is in Jeddah, Makkah or Madinah. We also cover Riyadh, AlUla and Taif airports.
             </p>
             <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "8px", marginBottom: "16px" }}>
               <RouteLine slug="jeddah-to-makkah" label="Jeddah to Makkah taxi" />
               <RouteLine slug="jeddah-to-madinah" label="Jeddah to Madinah taxi" />
-              <li style={{ fontSize: "14.5px", color: "#5B6577" }}>
+              <li style={{ fontSize: "14.5px", color: "#5B6472" }}>
                 <Link href="/services/airport-transfer/madinah/" style={link}>Madinah Airport (MED) taxi</Link>
               </li>
             </ul>
@@ -98,9 +98,9 @@ export default function HomeOverview() {
           </article>
 
           <article style={card}>
-            <div style={iconWrap}><RouteIcon size={22} color="#C6A15B" /></div>
-            <h3 style={{ fontSize: "19px", color: "#202A35", marginBottom: "10px" }}>Long-Distance Intercity Transfers</h3>
-            <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: 1.7, marginBottom: "14px" }}>
+            <div style={iconWrap}><RouteIcon size={22} color="#1E73BE" /></div>
+            <h3 style={{ fontSize: "19px", color: "#14141A", marginBottom: "10px" }}>Long-Distance Intercity Transfers</h3>
+            <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: 1.7, marginBottom: "14px" }}>
               Between Riyadh, Jeddah, Makkah, Madinah, Taif, AlUla and beyond, a private taxi lets you set the departure time
               and stops with your driver. For a route not listed, tell us your pickup and destination and we will quote it.
             </p>
@@ -117,16 +117,16 @@ export default function HomeOverview() {
 
         <div className="rg-2" style={{ display: "grid", gap: "24px", marginBottom: "36px", alignItems: "start" }}>
           <div>
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "10px" }}>Choose the vehicle that fits your group</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "10px" }}>Choose the vehicle that fits your group</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472" }}>
               Our fleet runs from the Toyota Camry (4 passengers), Ford Taurus 2026 (4) and Hyundai Staria (7) to the GMC Yukon (7), Toyota Hiace
               (11) and Toyota Coaster (18). Tell us how many people are travelling and how many bags you have, and we will
               confirm which vehicle fits. Need a driver for a day of visits, a business trip or a set number of hours? Ask for a private chauffeur when you message us and we will quote it. Compare the vehicles on our <Link href="/fleet/" style={link}>fleet page</Link>.
             </p>
           </div>
           <div>
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "10px" }}>Book in three steps</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "10px" }}>Book in three steps</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472" }}>
               Send your pickup, destination, date and passengers on WhatsApp or through the{" "}
               <Link href="/book-online/" style={link}>online booking form</Link>. We reply with a fixed quote, and once you
               confirm, your driver meets you at the agreed point. See the <Link href="/pricing/" style={link}>pricing page</Link>{" "}

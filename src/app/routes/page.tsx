@@ -47,7 +47,7 @@ export default function RoutesPage() {
           const items = routes.filter((r) => r.group === group);
           if (items.length === 0) return null;
           return (
-            <section key={group} className="section-padding" style={{ backgroundColor: i % 2 ? "#F3F5F8" : "#ffffff" }}>
+            <section key={group} className="section-padding" style={{ backgroundColor: i % 2 ? "#F6F7F9" : "#ffffff" }}>
               <div className="container">
                 <h2 style={{ marginBottom: "8px" }}>{group === "GCC" ? "Cross-Border (GCC) Routes" : `${group} Routes`}</h2>
                 <p style={{ marginBottom: "28px" }}>{groupBlurb[group]}</p>
@@ -56,14 +56,14 @@ export default function RoutesPage() {
                     <Link
                       key={r.slug}
                       href={`/routes/${r.slug}/`}
-                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
+                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
-                      <h3 style={{ fontSize: "18px", marginBottom: "10px", color: "#202A35" }}>{routeTitle(r)}</h3>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5B6577", marginBottom: "12px" }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><MapPin size={14} color="#8F6F25" /> {r.distance}</span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Clock size={14} color="#8F6F25" /> {r.duration}</span>
+                      <h3 style={{ fontSize: "18px", marginBottom: "10px", color: "#14141A" }}>{routeTitle(r)}</h3>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5B6472", marginBottom: "12px" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><MapPin size={14} color="#1E73BE" /> {r.distance}</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Clock size={14} color="#1E73BE" /> {r.duration}</span>
                       </div>
-                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#8F6F25" }}>
+                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#1E73BE" }}>
                         {r.fromPrice ? `From ${r.fromPrice}` : "Get a quote"} <ArrowRight size={14} style={{ verticalAlign: "-2px" }} />
                       </div>
                     </Link>
@@ -80,7 +80,7 @@ export default function RoutesPage() {
             <p style={{ color: "rgba(255,255,255,0.88)", maxWidth: "560px", margin: "0 auto 28px" }}>
               Tell us where you&apos;re starting and where you&apos;re going, anywhere in the Kingdom, and we&apos;ll quote it.
             </p>
-            <Link href="/book-online/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25" }}>
+            <Link href="/book-online/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE" }}>
               Book Online
             </Link>
           </div>

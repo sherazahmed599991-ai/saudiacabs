@@ -36,8 +36,8 @@ export default function ArabicFaqPage() {
               <div key={g.title} style={{ marginBottom: "44px" }}>
                 <h2 style={{ fontSize: "26px", marginBottom: "20px" }}>{g.title}</h2>
                 {g.items.map(({ q, a }) => (
-                  <div key={q} style={{ marginBottom: "22px", paddingBottom: "22px", borderBottom: "1px solid #E3E8EE" }}>
-                    <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+                  <div key={q} style={{ marginBottom: "22px", paddingBottom: "22px", borderBottom: "1px solid #E7E9EE" }}>
+                    <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                     <p style={{ fontSize: "15.5px", lineHeight: 1.9 }}>{a}</p>
                   </div>
                 ))}
@@ -45,7 +45,7 @@ export default function ArabicFaqPage() {
             ))}
           </div>
         </section>
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "56px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "14px" }}>ما زال لديك سؤال؟</h2>
             <p style={{ marginBottom: "26px" }}>راسلنا على واتساب وسنرد عليك.</p>

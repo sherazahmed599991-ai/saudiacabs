@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
 export default async function ArabicVehiclePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -69,7 +69,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               </div>
               <h1 style={{ color: "#fff", marginBottom: "14px" }}>{a.name} — {seatsAr(v.seats)}</h1>
               <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", lineHeight: 1.9, marginBottom: "22px" }}>{a.desc}</p>
-              <div style={{ display: "flex", gap: "18px", color: "#EDEAD3", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "18px", color: "#EEF1FF", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {seatsAr(v.seats)}</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> مكيفة</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> مركبة خاصة</span>
@@ -84,7 +84,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
                 </Link>
               </div>
             </div>
-            <div style={{ position: "relative", ...boxSize(v.src, "300px"), borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+            <div style={{ position: "relative", ...boxSize(v.src, "300px"), borderRadius: "10px", overflow: "hidden", backgroundColor: "#F6F7F9" }}>
               <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} لنقل العمرة`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
@@ -96,7 +96,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
             <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "40px" }}>
               {a.idealFor.map((item) => (
                 <div key={item} style={{ display: "flex", gap: "12px" }}>
-                  <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "4px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "4px" }} />
                   <p style={{ fontSize: "15.5px", lineHeight: 1.9 }}>{item}</p>
                 </div>
               ))}
@@ -109,7 +109,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
                   {routes.map((r) => (
                     <li key={r.slug}>
                       <Link href={hrefFor("ar", `/routes/${r.slug}/`)} style={link}>{routeLabel("ar", r.from, r.to)}</Link>
-                      <span style={{ color: "#5B6577", display: "inline-flex", gap: "12px", marginInlineStart: "10px", flexWrap: "wrap" }}>
+                      <span style={{ color: "#5B6472", display: "inline-flex", gap: "12px", marginInlineStart: "10px", flexWrap: "wrap" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} /> <ArUnits text={r.distance} /></span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} /> <ArUnits text={r.duration} /></span>
                       </span>
@@ -124,7 +124,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               {fleet.filter((o) => o.slug !== v.slug).map((o) => (
                 <li key={o.slug}>
                   <Link href={`/ar/fleet/${o.slug}/`} style={link}>{fleetAr[o.slug].name}</Link>
-                  <span style={{ color: "#5B6577" }}> — {seatsAr(o.seats)}. الأنسب لـ: {fleetAr[o.slug].idealFor[0]}.</span>
+                  <span style={{ color: "#5B6472" }}> — {seatsAr(o.seats)}. الأنسب لـ: {fleetAr[o.slug].idealFor[0]}.</span>
                 </li>
               ))}
             </ul>
@@ -133,12 +133,12 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>الأسئلة الشائعة</h2>
             {a.faqs.map(({ q, a: ans }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.9 }}>{ans}</p>
               </div>
             ))}

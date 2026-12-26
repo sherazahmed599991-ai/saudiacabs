@@ -69,7 +69,7 @@ const linkStyle = {
   fontFamily: "inherit",
 } as const;
 
-const GOLD = "linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%)";
+const GOLD = "linear-gradient(135deg, #2D86D4 0%, #1E73BE 55%, #14248F 100%)";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -132,14 +132,14 @@ export default function Header() {
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 4px rgba(0,0,0,0.15)" }}>
       {/* Top bar */}
-      <div className="hidden-mobile" style={{ backgroundColor: "#102A43", color: "#EDEAD3", fontSize: "13px" }}>
+      <div className="hidden-mobile" style={{ backgroundColor: "#00008B", color: "#EEF1FF", fontSize: "13px" }}>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "32px" }}>
           <span>{t.topBar}</span>
-          <a href="tel:+966598947503" dir="ltr" style={{ color: "#EDEAD3" }}>{PHONE_DISPLAY}</a>
+          <a href="tel:+966598947503" dir="ltr" style={{ color: "#EEF1FF" }}>{PHONE_DISPLAY}</a>
         </div>
       </div>
 
-      <div style={{ backgroundColor: "#102A43", borderBottom: "1px solid #102A43" }}>
+      <div style={{ backgroundColor: "#00008B", borderBottom: "1px solid #00008B" }}>
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "64px" }}>
           {/* Logo */}
           <Link href={homeHref} style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
@@ -147,7 +147,7 @@ export default function Header() {
               <Image src="/logo.jpeg" alt="Saudia Cabs logo" fill style={{ objectFit: "cover" }} sizes="40px" priority />
             </div>
             <span dir="ltr" style={{ fontSize: "20px", fontWeight: 700, color: "#FFFFFF" }}>
-              Saudia <span style={{ color: "#D1B969" }}>Cabs</span>
+              Saudia <span style={{ color: "#AEB2E6" }}>Cabs</span>
             </span>
           </Link>
 
@@ -156,7 +156,7 @@ export default function Header() {
             <Link
               href={homeHref}
               aria-current={isActive(homeHref) ? "page" : undefined}
-              style={{ ...linkStyle, color: isActive(homeHref) ? "#D1B969" : "#EDEAD3" }}
+              style={{ ...linkStyle, color: isActive(homeHref) ? "#AEB2E6" : "#EEF1FF" }}
             >
               {t.home}
             </Link>
@@ -164,7 +164,7 @@ export default function Header() {
             <Link
               href={pricingHref}
               aria-current={isActive(pricingHref) ? "page" : undefined}
-              style={{ ...linkStyle, color: isActive(pricingHref) ? "#D1B969" : "#EDEAD3" }}
+              style={{ ...linkStyle, color: isActive(pricingHref) ? "#AEB2E6" : "#EEF1FF" }}
             >
               {t.pricing}
             </Link>
@@ -184,7 +184,7 @@ export default function Header() {
                     aria-expanded={open}
                     aria-haspopup="true"
                     onClick={() => setOpenMenu(open ? null : m.label)}
-                    style={{ ...linkStyle, color: active || open ? "#D1B969" : "#EDEAD3", backgroundColor: open ? "rgba(255,255,255,0.08)" : "transparent" }}
+                    style={{ ...linkStyle, color: active || open ? "#AEB2E6" : "#EEF1FF", backgroundColor: open ? "rgba(255,255,255,0.08)" : "transparent" }}
                   >
                     {m.label}
                     <ChevronDown size={14} style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }} />
@@ -198,7 +198,7 @@ export default function Header() {
                         insetInlineStart: 0,
                         minWidth: "230px",
                         backgroundColor: "#fff",
-                        border: "1px solid #E3E8EE",
+                        border: "1px solid #E7E9EE",
                         borderRadius: "8px",
                         boxShadow: "0 12px 28px rgba(0,0,0,0.18)",
                         padding: "8px",
@@ -210,7 +210,7 @@ export default function Header() {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#202A35", borderRadius: "4px", textDecoration: "none" }}
+                          style={{ display: "block", padding: "9px 12px", fontSize: "14.5px", color: "#14141A", borderRadius: "4px", textDecoration: "none" }}
                         >
                           {item.label}
                         </Link>
@@ -218,7 +218,7 @@ export default function Header() {
                       <Link
                         href={m.viewAll.href}
                         role="menuitem"
-                        style={{ display: "block", padding: "10px 12px", marginTop: "4px", borderTop: "1px solid #E3E8EE", fontSize: "14.5px", fontWeight: 600, color: "#8F6F25", textDecoration: "none" }}
+                        style={{ display: "block", padding: "10px 12px", marginTop: "4px", borderTop: "1px solid #E7E9EE", fontSize: "14.5px", fontWeight: 600, color: "#1E73BE", textDecoration: "none" }}
                       >
                         {m.viewAll.label} {lang === "ar" ? "←" : "→"}
                       </Link>
@@ -231,7 +231,7 @@ export default function Header() {
             {switcher({ padding: "6px 12px", fontSize: "13.5px", marginInlineStart: "8px" })}
             <Link
               href={bookHref}
-              style={{ ...linkStyle, background: GOLD, color: "#102A43", fontWeight: 700, padding: "9px 16px", borderRadius: "42px", marginInlineStart: "8px" }}
+              style={{ ...linkStyle, background: GOLD, color: "#ffffff", fontWeight: 700, padding: "9px 16px", borderRadius: "42px", marginInlineStart: "8px" }}
             >
               {t.getQuote}
             </Link>
@@ -262,11 +262,11 @@ export default function Header() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div id="mobile-menu" style={{ backgroundColor: "#102A43", borderTop: "1px solid #102A43", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
+          <div id="mobile-menu" style={{ backgroundColor: "#00008B", borderTop: "1px solid #00008B", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
             <Link
               href={homeHref}
               aria-current={isActive(homeHref) ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(homeHref) ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(homeHref) ? "#AEB2E6" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #3A4256", textDecoration: "none" }}
             >
               {t.home}
             </Link>
@@ -274,14 +274,14 @@ export default function Header() {
             <Link
               href={pricingHref}
               aria-current={isActive(pricingHref) ? "page" : undefined}
-              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(pricingHref) ? "#D1B969" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #1B3A5C", textDecoration: "none" }}
+              style={{ display: "block", fontSize: "16px", fontWeight: 500, color: isActive(pricingHref) ? "#AEB2E6" : "#FFFFFF", padding: "12px 0", borderBottom: "1px solid #3A4256", textDecoration: "none" }}
             >
               {t.pricing}
             </Link>
             {menus.map((m) => {
               const open = mobileSection === m.label;
               return (
-                <div key={m.label} style={{ borderBottom: "1px solid #1B3A5C" }}>
+                <div key={m.label} style={{ borderBottom: "1px solid #14248F" }}>
                   <button
                     type="button"
                     aria-expanded={open}
@@ -294,11 +294,11 @@ export default function Header() {
                   {open && (
                     <div style={{ paddingBottom: "10px" }}>
                       {m.items.map((item) => (
-                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", color: "#EDEAD3", textDecoration: "none" }}>
+                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", color: "#EEF1FF", textDecoration: "none" }}>
                           {item.label}
                         </Link>
                       ))}
-                      <Link href={m.viewAll.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", fontWeight: 600, color: "#D1B969", textDecoration: "none" }}>
+                      <Link href={m.viewAll.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", fontWeight: 600, color: "#AEB2E6", textDecoration: "none" }}>
                         {m.viewAll.label} {lang === "ar" ? "←" : "→"}
                       </Link>
                     </div>
@@ -314,7 +314,7 @@ export default function Header() {
                 <Phone size={16} /> {t.callUs}
               </a>
             </div>
-            <Link href={bookHref} style={{ display: "block", textAlign: "center", marginTop: "12px", background: GOLD, color: "#102A43", fontSize: "15px", fontWeight: 700, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
+            <Link href={bookHref} style={{ display: "block", textAlign: "center", marginTop: "12px", background: GOLD, color: "#ffffff", fontSize: "15px", fontWeight: 700, padding: "12px", borderRadius: "42px", textDecoration: "none" }}>
               {t.getQuote}
             </Link>
           </div>

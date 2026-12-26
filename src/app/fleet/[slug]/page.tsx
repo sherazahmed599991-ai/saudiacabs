@@ -62,7 +62,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
               </div>
               <h1 style={{ color: "#fff", marginBottom: "14px" }}>{v.name} — {v.seats} Seats</h1>
               <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", lineHeight: 1.7, marginBottom: "22px" }}>{v.desc}</p>
-              <div style={{ display: "flex", gap: "18px", color: "#EDEAD3", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "18px", color: "#EEF1FF", fontSize: "15px", marginBottom: "26px", flexWrap: "wrap" }}>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Users size={16} /> {v.seats} seats</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Wind size={16} /> Air-conditioned</span>
                 <span style={{ display: "inline-flex", gap: "6px", alignItems: "center" }}><Sparkles size={16} /> Private vehicle</span>
@@ -77,7 +77,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 </Link>
               </div>
             </div>
-            <div style={{ position: "relative", ...boxSize(v.src, "300px"), borderRadius: "10px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+            <div style={{ position: "relative", ...boxSize(v.src, "300px"), borderRadius: "10px", overflow: "hidden", backgroundColor: "#F6F7F9" }}>
               <Image src={v.src} alt={`${v.name} — ${v.seats} seat vehicle for Umrah transport`} fill priority style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
           </div>
@@ -89,7 +89,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
             <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "40px" }}>
               {v.idealFor.map((item) => (
                 <div key={item} style={{ display: "flex", gap: "12px" }}>
-                  <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <p style={{ fontSize: "15.5px" }}>{item}</p>
                 </div>
               ))}
@@ -101,8 +101,8 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                 <ul style={{ paddingLeft: "20px", display: "grid", gap: "8px", marginBottom: "12px" }}>
                   {routes.map((r) => (
                     <li key={r.slug}>
-                      <Link href={`/routes/${r.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{routeTitle(r)}</Link>
-                      <span style={{ color: "#5B6577" }}> — {r.distance}, {r.duration}</span>
+                      <Link href={`/routes/${r.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{routeTitle(r)}</Link>
+                      <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>
                     </li>
                   ))}
                 </ul>
@@ -117,8 +117,8 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
             <ul style={{ paddingLeft: "20px", display: "grid", gap: "8px", marginBottom: "36px" }}>
               {fleet.filter((o) => o.slug !== v.slug).map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/fleet/${o.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{o.name}</Link>
-                  <span style={{ color: "#5B6577" }}> — {o.seats} seats. Best for: {o.idealFor[0].charAt(0).toLowerCase() + o.idealFor[0].slice(1)}.</span>
+                  <Link href={`/fleet/${o.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{o.name}</Link>
+                  <span style={{ color: "#5B6472" }}> — {o.seats} seats. Best for: {o.idealFor[0].charAt(0).toLowerCase() + o.idealFor[0].slice(1)}.</span>
                 </li>
               ))}
             </ul>
@@ -128,17 +128,17 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {v.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
             <p style={{ textAlign: "center", marginTop: "32px" }}>
-              <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>See the full fleet</Link>
+              <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>See the full fleet</Link>
             </p>
           </div>
         </section>

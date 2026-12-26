@@ -3,7 +3,7 @@ import { CheckCircle } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { waUrl } from "@/lib/contact";
 
-const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
 const POINTS = [
   "Send your arrival date, flight number, number of passengers and bags. We reply on WhatsApp with a fixed quote and confirm availability for your date.",
@@ -30,7 +30,7 @@ export default function BookFromAbroad() {
         <div style={{ display: "grid", gap: "12px", marginBottom: "22px" }}>
           {POINTS.map((p) => (
             <div key={p} style={{ display: "flex", gap: "12px" }}>
-              <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "2px" }} />
+              <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
               <p style={{ fontSize: "15.5px" }}>{p}</p>
             </div>
           ))}

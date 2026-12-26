@@ -68,10 +68,10 @@ export default function FloatingWhatsApp() {
             padding: "14px 16px",
             paddingInlineEnd: "36px",
             backgroundColor: "#fff",
-            color: "#202A35",
+            color: "#14141A",
             borderRadius: "12px 12px 4px 12px",
             boxShadow: "0 8px 28px rgba(0,0,0,0.22)",
-            border: "1px solid #E3E8EE",
+            border: "1px solid #E7E9EE",
             fontSize: "13px",
             lineHeight: 1.45,
           }}
@@ -82,7 +82,7 @@ export default function FloatingWhatsApp() {
             type="button"
             onClick={dismiss}
             aria-label={t.floatClose}
-            style={{ position: "absolute", top: "8px", insetInlineEnd: "8px", background: "none", border: "none", cursor: "pointer", color: "#5B6577", padding: "2px", display: "flex" }}
+            style={{ position: "absolute", top: "8px", insetInlineEnd: "8px", background: "none", border: "none", cursor: "pointer", color: "#5B6472", padding: "2px", display: "flex" }}
           >
             <X size={16} />
           </button>

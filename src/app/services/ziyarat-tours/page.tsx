@@ -104,26 +104,26 @@ export default function ZiyaratToursPage() {
             <div className="rg-2" style={{ display: "grid", gap: "60px" }}>
               <div>
                 <h2 style={{ marginBottom: "12px", fontSize: "26px" }}>Ziyarat Sites in Makkah</h2>
-                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/makkah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah Ziyarat taxi: sites, timings and tips</Link></p>
+                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah Ziyarat taxi: sites, timings and tips</Link></p>
                 {makkahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
-                    <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
+                    <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                     <div>
-                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "4px" }}>{name}</div>
-                      <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
+                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", marginBottom: "4px" }}>{name}</div>
+                      <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.6" }}>{desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
               <div>
                 <h2 style={{ marginBottom: "12px", fontSize: "26px" }}>Ziyarat Sites in Madinah</h2>
-                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Madinah Ziyarat taxi: sites, timings and tips</Link></p>
+                <p style={{ marginBottom: "20px", fontSize: "15px" }}><Link href="/services/ziyarat-tours/madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Madinah Ziyarat taxi: sites, timings and tips</Link></p>
                 {madinahSites.map(({ name, desc }) => (
                   <div key={name} style={{ display: "flex", gap: "14px", marginBottom: "24px" }}>
-                    <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
+                    <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                     <div>
-                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "4px" }}>{name}</div>
-                      <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.6" }}>{desc}</p>
+                      <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", marginBottom: "4px" }}>{name}</div>
+                      <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.6" }}>{desc}</p>
                     </div>
                   </div>
                 ))}
@@ -133,13 +133,13 @@ export default function ZiyaratToursPage() {
         </section>
 
         {/* FAQ */}
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
-                <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "10px" }}>{q}</h3>
+                <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}
           </div>
@@ -149,7 +149,7 @@ export default function ZiyaratToursPage() {
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Ziyarat Tour</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us to customize your tour and confirm your booking.</p>
-            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
+            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#1E73BE", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
               <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>
           </div>

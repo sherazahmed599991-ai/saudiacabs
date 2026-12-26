@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "13px" }}>/</span>
               <span style={{ color: "#fff", fontSize: "13px" }}>{post.category}</span>
             </div>
-            <span style={{ display: "inline-block", backgroundColor: "rgba(255,255,255,0.15)", color: "#D1B969", fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", padding: "4px 10px", borderRadius: "20px", marginBottom: "16px" }}>
+            <span style={{ display: "inline-block", backgroundColor: "rgba(255,255,255,0.15)", color: "#AEB2E6", fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", padding: "4px 10px", borderRadius: "20px", marginBottom: "16px" }}>
               {post.category}
             </span>
             <h1 style={{ color: "#fff", fontSize: "36px", fontWeight: "700", marginBottom: "18px", lineHeight: "1.3" }}>{post.title}</h1>
@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="container" style={{ maxWidth: "760px" }}>
             {post.image && (
               <figure style={{ margin: "0 0 30px" }}>
-                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8" }}>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9" }}>
                   <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(max-width: 800px) 100vw, 760px" style={{ objectFit: post.image.fit ?? "cover" }} />
                 </div>
               </figure>
@@ -92,11 +92,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {post.faqs && post.faqs.length > 0 && (
               <section aria-labelledby="faq-h2" style={{ marginTop: "40px" }}>
-                <h2 id="faq-h2" style={{ fontSize: "24px", fontWeight: 700, color: "#202A35", marginBottom: "18px" }}>Frequently Asked Questions</h2>
+                <h2 id="faq-h2" style={{ fontSize: "24px", fontWeight: 700, color: "#14141A", marginBottom: "18px" }}>Frequently Asked Questions</h2>
                 {post.faqs.map((f) => (
-                  <div key={f.q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E3E8EE" }}>
-                    <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{f.q}</h3>
-                    <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#202A35" }}>{f.a}</p>
+                  <div key={f.q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E7E9EE" }}>
+                    <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{f.q}</h3>
+                    <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#14141A" }}>{f.a}</p>
                   </div>
                 ))}
               </section>
@@ -104,18 +104,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             <p style={{ fontSize: "15px", marginTop: "28px" }}>
               Planning your own transfer? See the popular{" "}
-              <Link href="/routes/jeddah-airport-to-makkah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Jeddah Airport to Makkah</Link> and{" "}
-              <Link href="/routes/makkah-to-madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> routes, compare{" "}
-              <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or read our{" "}
-              <Link href="/faq/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>FAQ</Link>.
+              <Link href="/routes/jeddah-airport-to-makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Jeddah Airport to Makkah</Link> and{" "}
+              <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> routes, compare{" "}
+              <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or read our{" "}
+              <Link href="/faq/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>FAQ</Link>.
             </p>
 
             {post.relatedServices.length > 0 && (
-              <div style={{ backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
-                <h3 style={{ fontSize: "15px", color: "#202A35", marginBottom: "12px" }}>Related Services</h3>
+              <div style={{ backgroundColor: "#F6F7F9", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "24px 28px", marginTop: "20px", marginBottom: "8px" }}>
+                <h3 style={{ fontSize: "15px", color: "#14141A", marginBottom: "12px" }}>Related Services</h3>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                   {post.relatedServices.map((s) => (
-                    <Link key={s.href} href={s.href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", border: "1px solid #E3E8EE", color: "#8F6F25", fontSize: "13.5px", fontWeight: 600, padding: "8px 16px", borderRadius: "20px", textDecoration: "none" }}>
+                    <Link key={s.href} href={s.href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", backgroundColor: "#fff", border: "1px solid #E7E9EE", color: "#1E73BE", fontSize: "13.5px", fontWeight: 600, padding: "8px 16px", borderRadius: "20px", textDecoration: "none" }}>
                       {s.label} <ArrowRight size={13} />
                     </Link>
                   ))}
@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </section>
 
         {related.length > 0 && (
-          <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "56px 0" }}>
+          <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "56px 0" }}>
             <div className="container">
               <h2 style={{ marginBottom: "28px", fontSize: "22px" }}>Related Reading</h2>
               <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
@@ -134,11 +134,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <Link
                     key={r.slug}
                     href={`/blog/${r.slug}/`}
-                    style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
+                    style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                   >
-                    <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#8F6F25", marginBottom: "8px" }}>{r.category}</span>
-                    <h3 style={{ fontSize: "16px", color: "#202A35", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
-                    <span style={{ display: "flex", alignItems: "center", gap: "6px", color: "#8F6F25", fontSize: "13px", fontWeight: 600, marginTop: "auto" }}>
+                    <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#1E73BE", marginBottom: "8px" }}>{r.category}</span>
+                    <h3 style={{ fontSize: "16px", color: "#14141A", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
+                    <span style={{ display: "flex", alignItems: "center", gap: "6px", color: "#1E73BE", fontSize: "13px", fontWeight: 600, marginTop: "auto" }}>
                       Read Guide <ArrowRight size={12} />
                     </span>
                   </Link>
@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <section style={{ padding: "56px 0", textAlign: "center" }}>
           <div className="container">
             <h2 style={{ marginBottom: "16px" }}>Ready to Book Your Ride?</h2>
-            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Submit your trip details and contact us for booking confirmation.</p>
+            <p style={{ fontSize: "17px", color: "#5B6472", marginBottom: "32px" }}>Submit your trip details and contact us for booking confirmation.</p>
             <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
               <a href={waUrl(post.whatsappText ?? "Salam, I want to book a private taxi in Saudi Arabia")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <WhatsAppIcon size={18} /> Book on WhatsApp

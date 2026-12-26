@@ -105,14 +105,14 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "900px" }}>
             {loc.airport && (
-              <div style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px", backgroundColor: "#F3F5F8", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
-                <Plane size={22} color="#8F6F25" />
+              <div style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "20px", backgroundColor: "#F6F7F9", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
+                <Plane size={22} color="#1E73BE" />
                 <div style={{ flex: 1, minWidth: "220px" }}>
-                  <div style={{ fontWeight: 600, color: "#202A35" }}>{loc.airport.name} ({loc.airport.code})</div>
-                  <div style={{ fontSize: "14px", color: "#5B6577" }}>Send your flight number and we&apos;ll arrange the pickup.</div>
+                  <div style={{ fontWeight: 600, color: "#14141A" }}>{loc.airport.name} ({loc.airport.code})</div>
+                  <div style={{ fontSize: "14px", color: "#5B6472" }}>Send your flight number and we&apos;ll arrange the pickup.</div>
                 </div>
                 {loc.airportPage && (
-                  <Link href={loc.airportPage} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>
+                  <Link href={loc.airportPage} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>
                     Airport transfer details
                   </Link>
                 )}
@@ -120,9 +120,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             )}
 
             <p style={{ fontSize: "15px", marginBottom: "28px", display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
-              <strong style={{ color: "#202A35" }}>Services in {loc.name}:</strong>
+              <strong style={{ color: "#14141A" }}>Services in {loc.name}:</strong>
               {[...(CITY_SERVICES[loc.slug] ?? DEFAULT_SERVICES), { label: "All services", href: "/services/" }].map((l) => (
-                <Link key={l.href + l.label} href={l.href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{l.label}</Link>
+                <Link key={l.href + l.label} href={l.href} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{l.label}</Link>
               ))}
             </p>
 
@@ -130,7 +130,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "40px" }}>
               {loc.highlights.map((h) => (
                 <div key={h} style={{ display: "flex", gap: "12px" }}>
-                  <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <p style={{ fontSize: "15.5px" }}>{h}</p>
                 </div>
               ))}
@@ -141,11 +141,11 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Popular routes from {loc.name}</h2>
                 <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "24px" }}>
                   {related.map((r) => (
-                    <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
-                      <div style={{ fontWeight: 600, color: "#202A35", marginBottom: "6px" }}>{routeTitle(r)}</div>
-                      <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6577", flexWrap: "wrap" }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} color="#8F6F25" /> {r.distance}</span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} color="#8F6F25" /> {r.duration}</span>
+                    <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
+                      <div style={{ fontWeight: 600, color: "#14141A", marginBottom: "6px" }}>{routeTitle(r)}</div>
+                      <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6472", flexWrap: "wrap" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} color="#1E73BE" /> {r.distance}</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} color="#1E73BE" /> {r.duration}</span>
                       </div>
                     </Link>
                   ))}
@@ -162,22 +162,22 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               {otherCities.map((c, i) => (
                 <span key={c.slug}>
                   {i > 0 && (i === otherCities.length - 1 ? " and " : ", ")}
-                  <Link href={`/locations/${c.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{c.name}</Link>
+                  <Link href={`/locations/${c.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{c.name}</Link>
                 </span>
               ))}
-              . See <Link href="/routes/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>all routes</Link> or <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>.
+              . See <Link href="/routes/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>all routes</Link> or <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>.
             </p>
             <BookingSteps />
             <RelatedContent places={[loc.name]} />
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {loc.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
@@ -188,7 +188,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book a Taxi in {loc.name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your pickup, destination and date and we&apos;ll reply with a fixed quote.</p>
-            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25", display: "inline-flex", gap: "8px", alignItems: "center" }}>
+            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE", display: "inline-flex", gap: "8px", alignItems: "center" }}>
               <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
             </a>
           </div>

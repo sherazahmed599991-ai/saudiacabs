@@ -89,13 +89,13 @@ export default function MakkahMadinahTransferPage() {
                 { route: "Makkah → Madinah", time: "4–5 hours", from: "Your hotel in Makkah", to: "Your hotel in Madinah" },
                 { route: "Madinah → Makkah", time: "4–5 hours", from: "Your hotel in Madinah", to: "Your hotel in Makkah" },
               ].map((r) => (
-                <div key={r.route} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "32px 28px", textAlign: "center" }}>
-                  <div style={{ fontSize: "22px", fontWeight: "700", color: "#8F6F25", marginBottom: "16px" }}>{r.route}</div>
+                <div key={r.route} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "32px 28px", textAlign: "center" }}>
+                  <div style={{ fontSize: "22px", fontWeight: "700", color: "#1E73BE", marginBottom: "16px" }}>{r.route}</div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginBottom: "12px" }}>
-                    <Clock size={16} color="#5B6577" />
-                    <span style={{ fontSize: "15px", color: "#5B6577" }}>Travel time: {r.time}</span>
+                    <Clock size={16} color="#5B6472" />
+                    <span style={{ fontSize: "15px", color: "#5B6472" }}>Travel time: {r.time}</span>
                   </div>
-                  <div style={{ fontSize: "14px", color: "#5B6577" }}>{r.from} → {r.to}</div>
+                  <div style={{ fontSize: "14px", color: "#5B6472" }}>{r.from} → {r.to}</div>
                 </div>
               ))}
             </div>
@@ -111,10 +111,10 @@ export default function MakkahMadinahTransferPage() {
                 { title: "24/7 Booking Enquiries", desc: "Send your enquiry on WhatsApp at any hour and tell us the departure time you want." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
-                  <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "6px" }}>{title}</div>
-                    <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", marginBottom: "6px" }}>{title}</div>
+                    <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.65" }}>{desc}</p>
                   </div>
                 </div>
               ))}
@@ -123,13 +123,13 @@ export default function MakkahMadinahTransferPage() {
         </section>
 
         {/* FAQ */}
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
-                <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "10px" }}>{q}</h3>
+                <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}
           </div>
@@ -152,7 +152,7 @@ export default function MakkahMadinahTransferPage() {
                 ["/blog/private-taxi-vs-shared-transport-umrah/", "Private taxi vs shared transport for Umrah pilgrims"],
                 ["/blog/makkah-to-madinah-by-road-guide/", "Makkah to Madinah by road: guide"],
               ].map(([href, label]) => (
-                <li key={href}><Link href={href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{label}</Link></li>
+                <li key={href}><Link href={href} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{label}</Link></li>
               ))}
             </ul>
           </div>
@@ -162,7 +162,7 @@ export default function MakkahMadinahTransferPage() {
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Transfer Now</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>Tell us your travel date, group size and pickup location.</p>
-            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
+            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#1E73BE", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
               <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>
           </div>

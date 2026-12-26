@@ -27,29 +27,29 @@ const pricingFaqs = [faqGroups[0].items[1], faqGroups[0].items[2], faqGroups[4].
 function Row({ row }: { row: PriceRow }) {
   const from = formatFrom(row.fromSar);
   return (
-    <div style={{ display: "flex", gap: "16px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "20px 24px", borderBottom: "1px solid #E3E8EE" }}>
+    <div style={{ display: "flex", gap: "16px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "20px 24px", borderBottom: "1px solid #E7E9EE" }}>
       <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: "16px" }}>
         {row.image && (
           <Link href={row.href} aria-hidden="true" tabIndex={-1} style={{ flexShrink: 0 }}>
-            <div style={{ position: "relative", width: "132px", height: isPhoto(row.image) ? "66px" : "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE" }}>
+            <div style={{ position: "relative", width: "132px", height: isPhoto(row.image) ? "66px" : "84px", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9", border: "1px solid #E7E9EE" }}>
               <Image src={row.image} alt={`${row.label} — ${row.detail.split(",")[0]}`} fill sizes="132px" style={{ objectFit: "cover" }} />
             </div>
           </Link>
         )}
         <div style={{ minWidth: 0 }}>
-          <Link href={row.href} style={{ fontSize: "17px", fontWeight: 600, color: "#202A35", textDecoration: "none" }}>
+          <Link href={row.href} style={{ fontSize: "17px", fontWeight: 600, color: "#14141A", textDecoration: "none" }}>
             {row.label}
           </Link>
           {row.badge && (
-            <span style={{ marginLeft: "10px", padding: "2px 9px", borderRadius: "999px", backgroundColor: "#102A43", color: "#E2C275", fontSize: "12px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+            <span style={{ marginLeft: "10px", padding: "2px 9px", borderRadius: "999px", backgroundColor: "#00008B", color: "#AEB2E6", fontSize: "12px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
               {row.badge}
             </span>
           )}
-          <p style={{ fontSize: "14px", color: "#5B6577", marginTop: "4px", lineHeight: 1.6 }}>{row.detail}</p>
+          <p style={{ fontSize: "14px", color: "#5B6472", marginTop: "4px", lineHeight: 1.6 }}>{row.detail}</p>
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
-        <span style={{ fontSize: "18px", fontWeight: 700, color: from ? "#8F6F25" : "#5B6577", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: "18px", fontWeight: 700, color: from ? "#1E73BE" : "#5B6472", whiteSpace: "nowrap" }}>
           {from ?? "Get a quote"}
         </span>
         <a
@@ -71,7 +71,7 @@ function Table({ title, intro, rows }: { title: string; intro: string; rows: Pri
     <section style={{ marginBottom: "52px" }}>
       <h2 style={{ fontSize: "26px", marginBottom: "8px" }}>{title}</h2>
       <p style={{ marginBottom: "18px" }}>{intro}</p>
-      <div style={{ border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#fff" }}>
+      <div style={{ border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#fff" }}>
         {rows.map((r) => (
           <Row key={r.key} row={r} />
         ))}
@@ -118,13 +118,13 @@ export default function PricingPage() {
 
             <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Pricing questions</h2>
             {pricingFaqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15.5px", lineHeight: 1.8 }}>{a}</p>
               </div>
             ))}
             <p>
-              <Link href="/faq/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>See all questions</Link>
+              <Link href="/faq/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>See all questions</Link>
             </p>
           </div>
         </section>

@@ -22,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
 
 const tagColors: Record<string, string> = {
   economy: "#34a853",
-  premium: "#C6A15B",
+  premium: "#1E73BE",
   luxury: "#9334e6",
   group: "#fa7b17",
   "large group": "#e8453c",
@@ -32,22 +32,22 @@ function Card({ slug }: { slug: string }) {
   const v = fleet.find((f) => f.slug === slug)!;
   const a = fleetAr[slug];
   return (
-    <article style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden" }}>
-      <div style={{ position: "relative", ...boxSize(v.src, "220px"), backgroundColor: "#F3F5F8" }}>
+    <article style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden" }}>
+      <div style={{ position: "relative", ...boxSize(v.src, "220px"), backgroundColor: "#F6F7F9" }}>
         <Image src={v.src} alt={`${a.name} — سيارة ${seatsAr(v.seats)} للعمرة`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 33vw" />
-        <div style={{ position: "absolute", top: "12px", insetInlineStart: "12px", backgroundColor: tagColors[v.tag.toLowerCase()] ?? "#C6A15B", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
+        <div style={{ position: "absolute", top: "12px", insetInlineStart: "12px", backgroundColor: tagColors[v.tag.toLowerCase()] ?? "#1E73BE", color: "#fff", fontSize: "12px", fontWeight: "600", padding: "4px 12px", borderRadius: "20px" }}>
           {a.tag}
         </div>
       </div>
       <div style={{ padding: "24px" }}>
-        <p style={{ fontSize: "13px", fontWeight: "700", color: "#8F6F25", marginBottom: "4px" }}>{a.name}</p>
-        <h2 style={{ fontSize: "15px", color: "#202A35", marginBottom: "10px", fontWeight: "700", lineHeight: "1.7" }}>{a.h2}</h2>
-        <p style={{ fontSize: "14px", color: "#5B6577", marginBottom: "16px", lineHeight: "1.8" }}>{a.desc}</p>
+        <p style={{ fontSize: "13px", fontWeight: "700", color: "#1E73BE", marginBottom: "4px" }}>{a.name}</p>
+        <h2 style={{ fontSize: "15px", color: "#14141A", marginBottom: "10px", fontWeight: "700", lineHeight: "1.7" }}>{a.h2}</h2>
+        <p style={{ fontSize: "14px", color: "#5B6472", marginBottom: "16px", lineHeight: "1.8" }}>{a.desc}</p>
         <div style={{ display: "flex", gap: "16px", marginBottom: "20px", flexWrap: "wrap" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Users size={14} color="#C6A15B" /> {seatsAr(v.seats)}</span>
-          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Wind size={14} color="#C6A15B" /> مكيفة</span>
-          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Sparkles size={14} color="#C6A15B" /> نظيفة</span>
-          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6577" }}><Luggage size={14} color="#C6A15B" /> {luggageAr(v.luggage)}</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6472" }}><Users size={14} color="#1E73BE" /> {seatsAr(v.seats)}</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6472" }}><Wind size={14} color="#1E73BE" /> مكيفة</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6472" }}><Sparkles size={14} color="#1E73BE" /> نظيفة</span>
+          <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "13px", color: "#5B6472" }}><Luggage size={14} color="#1E73BE" /> {luggageAr(v.luggage)}</span>
         </div>
         <a
           href={waUrl(`السلام عليكم، أرغب في حجز ${a.name} (${seatsAr(v.seats)}) لنقل العمرة`)}
@@ -57,7 +57,7 @@ function Card({ slug }: { slug: string }) {
         >
           <WhatsAppIcon size={15} /> احجز هذه السيارة
         </a>
-        <Link href={`/ar/fleet/${slug}/`} style={{ display: "block", textAlign: "center", marginTop: "12px", fontSize: "14px", fontWeight: 600, color: "#8F6F25", textDecoration: "underline" }}>
+        <Link href={`/ar/fleet/${slug}/`} style={{ display: "block", textAlign: "center", marginTop: "12px", fontSize: "14px", fontWeight: 600, color: "#1E73BE", textDecoration: "underline" }}>
           تفاصيل السيارة والمسارات
         </Link>
       </div>
@@ -103,10 +103,10 @@ export default function ArabicFleetPage() {
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>لست متأكدًا من السيارة المناسبة؟</h2>
-            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px", lineHeight: 1.9 }}>راسلنا على واتساب وسنرشح لك أنسب سيارة لحجم مجموعتك.</p>
+            <p style={{ fontSize: "17px", color: "#5B6472", marginBottom: "32px", lineHeight: 1.9 }}>راسلنا على واتساب وسنرشح لك أنسب سيارة لحجم مجموعتك.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
               <a href={waUrl("السلام عليكم، أحتاج مساعدة في اختيار السيارة المناسبة لمجموعتي")} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 <WhatsAppIcon size={18} /> اسأل عبر واتساب

@@ -10,10 +10,10 @@ import { waUrl } from "@/lib/contact";
 const chip = {
   display: "inline-block",
   padding: "8px 16px",
-  border: "1px solid #E3E8EE",
+  border: "1px solid #E7E9EE",
   borderRadius: "42px",
   backgroundColor: "#fff",
-  color: "#202A35",
+  color: "#14141A",
   fontSize: "14px",
   textDecoration: "none",
 } as const;
@@ -22,7 +22,7 @@ const chip = {
 export function PopularRoutes() {
   const featured = routes.filter((r) => r.group !== "GCC").slice(0, 8);
   return (
-    <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", borderBottom: "1px solid #E3E8EE" }}>
+    <section className="section-padding" style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", borderBottom: "1px solid #E7E9EE" }}>
       <div className="container">
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <h2 style={{ marginBottom: "14px" }}>Most Popular Private Transfer Routes</h2>
@@ -32,13 +32,13 @@ export function PopularRoutes() {
         </div>
         <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
           {featured.map((r) => (
-            <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
-              <h3 style={{ fontSize: "16.5px", color: "#202A35", marginBottom: "10px" }}>{routeTitle(r)}</h3>
-              <div style={{ display: "grid", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "14px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><MapPin size={14} color="#8F6F25" /> {r.distance}</span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Clock size={14} color="#8F6F25" /> {r.duration}</span>
+            <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
+              <h3 style={{ fontSize: "16.5px", color: "#14141A", marginBottom: "10px" }}>{routeTitle(r)}</h3>
+              <div style={{ display: "grid", gap: "6px", fontSize: "13.5px", color: "#5B6472", marginBottom: "14px" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><MapPin size={14} color="#1E73BE" /> {r.distance}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Clock size={14} color="#1E73BE" /> {r.duration}</span>
               </div>
-              <span style={{ fontSize: "14px", color: "#8F6F25", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              <span style={{ fontSize: "14px", color: "#1E73BE", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px" }}>
                 {r.fromPrice ? `From ${r.fromPrice}` : "Get a quote"} <ArrowRight size={14} />
               </span>
             </Link>
@@ -69,18 +69,18 @@ export function ExploreLocations() {
           {locations.map((l) => {
             const photo = cityImage(l.slug);
             return (
-              <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F3F5F8", textDecoration: "none", display: "block" }}>
+              <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9", textDecoration: "none", display: "block" }}>
                 {photo && (
                   <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
                     <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
                   </div>
                 )}
                 <div style={{ padding: "22px" }}>
-                  <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "6px" }}>{l.name}</h3>
+                  <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "6px" }}>{l.name}</h3>
                   <p style={{ fontSize: "13.5px", lineHeight: 1.55, marginBottom: "10px" }}>{l.tagline}</p>
                   {l.airport && (
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6577" }}>
-                      <Plane size={13} color="#8F6F25" /> {l.airport.code}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12.5px", color: "#5B6472" }}>
+                      <Plane size={13} color="#1E73BE" /> {l.airport.code}
                     </span>
                   )}
                 </div>
@@ -123,13 +123,13 @@ export function PartnerSection() {
         <div>
           <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "10px", marginBottom: "24px" }}>
             {points.map((p) => (
-              <li key={p} style={{ color: "#EDEAD3", fontSize: "15.5px", display: "flex", gap: "10px" }}>
-                <span aria-hidden="true" style={{ color: "#D1B969" }}>✓</span> {p}
+              <li key={p} style={{ color: "#EEF1FF", fontSize: "15.5px", display: "flex", gap: "10px" }}>
+                <span aria-hidden="true" style={{ color: "#AEB2E6" }}>✓</span> {p}
               </li>
             ))}
           </ul>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href="/services/group-packages/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25" }}>Group Packages</Link>
+            <Link href="/services/group-packages/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE" }}>Group Packages</Link>
             <a href={waUrl("Salam, I'm a travel agent / group organiser and need a transport quote")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
               <WhatsAppIcon size={17} /> Talk to Us
             </a>
@@ -143,21 +143,21 @@ export function PartnerSection() {
 /** SEO-friendly link clouds to every route and city page. */
 export function LinkCloud() {
   return (
-    <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE" }}>
+    <section className="section-padding" style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE" }}>
       <div className="container">
         <h2 style={{ fontSize: "26px", marginBottom: "18px" }}>The most popular transfers</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "36px" }}>
           {routes.map((r) => (
             <Link key={r.slug} href={`/routes/${r.slug}/`} style={chip}>{routeTitle(r)}</Link>
           ))}
-          <Link href="/routes/" style={{ ...chip, fontWeight: 600, color: "#8F6F25" }}>View all routes →</Link>
+          <Link href="/routes/" style={{ ...chip, fontWeight: 600, color: "#1E73BE" }}>View all routes →</Link>
         </div>
         <h2 style={{ fontSize: "26px", marginBottom: "18px" }}>Where we operate</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           {locations.map((l) => (
             <Link key={l.slug} href={`/locations/${l.slug}/`} style={chip}>Taxi in {l.name}</Link>
           ))}
-          <Link href="/locations/" style={{ ...chip, fontWeight: 600, color: "#8F6F25" }}>View all locations →</Link>
+          <Link href="/locations/" style={{ ...chip, fontWeight: 600, color: "#1E73BE" }}>View all locations →</Link>
         </div>
       </div>
     </section>

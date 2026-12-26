@@ -158,7 +158,7 @@ export async function sendBookingNotificationEmail(
       ${rows
         .map(
           ([label, value]) =>
-            `<tr><td style="font-weight:600;border:1px solid #E3E8EE">${label}</td><td style="border:1px solid #E3E8EE">${escapeHtml(value || "—").replace(/\r?\n/g, "<br/>")}</td></tr>`
+            `<tr><td style="font-weight:600;border:1px solid #E7E9EE">${label}</td><td style="border:1px solid #E7E9EE">${escapeHtml(value || "—").replace(/\r?\n/g, "<br/>")}</td></tr>`
         )
         .join("")}
     </table>
@@ -199,8 +199,8 @@ export async function sendBookingConfirmationEmail({
     <p>Thank you for your booking request with Saudia Cabs. We've received the details below and will follow up on WhatsApp.</p>
     <p><strong>This is a booking request only. Your booking is not confirmed until we approve it.</strong></p>
     <table cellpadding="6" style="border-collapse:collapse">
-      <tr><td style="font-weight:600;border:1px solid #E3E8EE">Service</td><td style="border:1px solid #E3E8EE">${escapeHtml(serviceType)}</td></tr>
-      <tr><td style="font-weight:600;border:1px solid #E3E8EE">Travel Date</td><td style="border:1px solid #E3E8EE">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
+      <tr><td style="font-weight:600;border:1px solid #E7E9EE">Service</td><td style="border:1px solid #E7E9EE">${escapeHtml(serviceType)}</td></tr>
+      <tr><td style="font-weight:600;border:1px solid #E7E9EE">Travel Date</td><td style="border:1px solid #E7E9EE">${escapeHtml(travelDate ?? "To be confirmed")}</td></tr>
     </table>
     <p>If you need to reach us sooner, WhatsApp us anytime at +966 59 894 7503.</p>
     <p>— Saudia Cabs</p>
@@ -230,7 +230,7 @@ export async function sendBookingConfirmedEmail({
   travelDate,
   passengers,
 }: BookingConfirmed) {
-  const cell = "border:1px solid #E3E8EE";
+  const cell = "border:1px solid #E7E9EE";
 
   const html = `
     <p>Assalamu Alaikum ${escapeHtml(fullName)},</p>

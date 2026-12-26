@@ -89,13 +89,13 @@ const inputStyle = {
   boxSizing: "border-box",
   padding: "0 12px",
   fontSize: "15px",
-  border: "1px solid #E3E8EE",
+  border: "1px solid #E7E9EE",
   borderRadius: "4px",
-  color: "#202A35",
+  color: "#14141A",
   backgroundColor: "#fff",
 } as const;
 
-const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color: "#202A35", marginBottom: "6px" } as const;
+const labelStyle = { display: "block", fontSize: "13px", fontWeight: 500, color: "#14141A", marginBottom: "6px" } as const;
 
 /**
  * Quick-quote bar for the hero. There is no backend: it builds a WhatsApp
@@ -150,7 +150,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
     : card
     ? ({ ...inputStyle, height: "50px", borderRadius: "8px", border: "1px solid #CBD3DE", fontSize: "15.5px" } as const)
     : inputStyle;
-  const lbl = glass ? ({ ...labelStyle, color: "#fff" } as const) : card ? ({ ...labelStyle, fontWeight: 600, color: "#102A43" } as const) : labelStyle;
+  const lbl = glass ? ({ ...labelStyle, color: "#fff" } as const) : card ? ({ ...labelStyle, fontWeight: 600, color: "#00008B" } as const) : labelStyle;
 
   const tabStyle = (active: boolean) =>
     ({
@@ -158,9 +158,9 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
       fontSize: "15px",
       fontWeight: 600,
       border: "none",
-      borderBottom: active ? `3px solid ${glass ? "#E2C275" : "#8F6F25"}` : "3px solid transparent",
+      borderBottom: active ? `3px solid ${glass ? "#AEB2E6" : "#1E73BE"}` : "3px solid transparent",
       background: "none",
-      color: glass ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#202A35" : "#5B6577",
+      color: glass ? (active ? "#fff" : "rgba(255,255,255,0.7)") : active ? "#14141A" : "#5B6472",
       cursor: "pointer",
       fontFamily: "inherit",
     }) as const;
@@ -175,21 +175,21 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
           className={glass ? "hero-glass" : undefined}
           style={
             card && !inline
-              ? { textAlign: "start", backgroundColor: "#F3F5F8", border: "1px solid #E3E8EE", borderTop: "4px solid #C6A15B", borderRadius: "14px", boxShadow: "0 18px 50px rgba(0,0,0,0.35)", padding: "8px 24px 24px" }
+              ? { textAlign: "start", backgroundColor: "#F6F7F9", border: "1px solid #E7E9EE", borderTop: "4px solid #1E73BE", borderRadius: "14px", boxShadow: "0 14px 40px rgba(16,24,64,0.12)", padding: "8px 24px 24px" }
               : inline
-              ? { maxWidth: card ? "none" : "920px", margin: card ? "0" : "0 auto 32px", textAlign: "start", backgroundColor: card ? "rgba(8,13,26,0.5)" : "rgba(8,13,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
-              : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
+              ? { maxWidth: card ? "none" : "920px", margin: card ? "0" : "0 auto 32px", textAlign: "start", backgroundColor: card ? "rgba(20,20,26,0.5)" : "rgba(20,20,26,0.4)", WebkitBackdropFilter: "blur(3px)", backdropFilter: "blur(3px)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: "10px", boxShadow: "0 10px 30px rgba(0,0,0,0.25)", padding: "8px 24px 24px" }
+              : { position: "relative", top: "-36px", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "10px", boxShadow: "0 10px 30px rgba(15,42,24,0.12)", padding: "8px 24px 24px", marginBottom: "-12px" }
           }
         >
           {card && (
             <div style={{ padding: "18px 0 20px" }}>
-              <h2 style={{ fontSize: "26px", fontWeight: 800, letterSpacing: "-0.01em", color: glass ? "#fff" : "#102A43", margin: "0 0 6px" }}>Get Your Fixed Quote</h2>
-              <p style={{ fontSize: "15px", color: glass ? "rgba(255,255,255,0.85)" : "#5B6577", margin: 0 }}>Choose your trip and we reply on WhatsApp with the agreed fare.</p>
-              <div aria-hidden="true" style={{ width: "56px", height: "3px", borderRadius: "3px", background: "linear-gradient(90deg,#E2C275,#C6A15B)", margin: "14px 0 0" }} />
+              <h2 style={{ fontSize: "26px", fontWeight: 800, letterSpacing: "-0.01em", color: glass ? "#fff" : "#00008B", margin: "0 0 6px" }}>Get Your Fixed Quote</h2>
+              <p style={{ fontSize: "15px", color: glass ? "rgba(255,255,255,0.85)" : "#5B6472", margin: 0 }}>Choose your trip and we reply on WhatsApp with the agreed fare.</p>
+              <div aria-hidden="true" style={{ width: "56px", height: "3px", borderRadius: "3px", background: "linear-gradient(90deg,#AEB2E6,#1E73BE)", margin: "14px 0 0" }} />
             </div>
           )}
           {!card && (
-          <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: glass ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E3E8EE", marginBottom: "20px" }}>
+          <div role="tablist" aria-label={x.tripType} style={{ display: "flex", gap: "4px", borderBottom: glass ? "1px solid rgba(255,255,255,0.35)" : "1px solid #E7E9EE", marginBottom: "20px" }}>
             <button type="button" role="tab" aria-selected={mode === "transfer"} onClick={() => setMode("transfer")} style={tabStyle(mode === "transfer")}>
               {x.transfer}
             </button>
@@ -317,7 +317,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
               <WhatsAppIcon size={18} /> {x.cta}
             </button>
             {card && (
-              <p style={{ gridColumn: "1 / -1", margin: "2px 0 0", textAlign: "center", fontSize: "13px", color: "#5B6577" }}>
+              <p style={{ gridColumn: "1 / -1", margin: "2px 0 0", textAlign: "center", fontSize: "13px", color: "#5B6472" }}>
                 Fixed fare agreed on WhatsApp before you confirm.
               </p>
             )}
@@ -328,7 +328,7 @@ export default function HeroQuote({ inline = false, card = false, lang = "en" }:
   if (inline || card) return form;
 
   return (
-    <section style={{ backgroundColor: "#F3F5F8", padding: "0 0 8px" }}>
+    <section style={{ backgroundColor: "#F6F7F9", padding: "0 0 8px" }}>
       <div className="container">{form}</div>
     </section>
   );

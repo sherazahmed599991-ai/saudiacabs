@@ -62,10 +62,10 @@ export default function AboutPage() {
                 to serve you.
               </p>
               <p style={{ fontSize: "17px", marginTop: "20px" }}>
-                A common trip starts with an <Link href="/services/airport-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>airport transfer</Link> from
-                Jeddah or Madinah, then moves on to the <Link href="/routes/makkah-to-madinah/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah route</Link> or
-                a <Link href="/services/ziyarat-tours/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tour</Link>. See our <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and{" "}
-                <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or <Link href="/contact/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>contact us</Link> with any question.
+                A common trip starts with an <Link href="/services/airport-transfer/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>airport transfer</Link> from
+                Jeddah or Madinah, then moves on to the <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah route</Link> or
+                a <Link href="/services/ziyarat-tours/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tour</Link>. See our <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>vehicles</Link> and{" "}
+                <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>, or <Link href="/contact/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>contact us</Link> with any question.
               </p>
             </div>
             <div
@@ -112,7 +112,7 @@ export default function AboutPage() {
         </section>
 
         {/* Why Choose Us */}
-        <section className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE" }}>
+        <section className="section-padding" style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "56px" }}>
               <h2 style={{ marginBottom: "16px" }}>Why Choose Us?</h2>
@@ -126,7 +126,7 @@ export default function AboutPage() {
                   key={title}
                   style={{
                     backgroundColor: "#fff",
-                    border: "1px solid #E3E8EE",
+                    border: "1px solid #E7E9EE",
                     borderRadius: "8px",
                     padding: "28px 24px",
                     textAlign: "center",
@@ -136,7 +136,7 @@ export default function AboutPage() {
                     style={{
                       width: "52px",
                       height: "52px",
-                      backgroundColor: "#F3E9D2",
+                      backgroundColor: "#EEF1FF",
                       borderRadius: "50%",
                       display: "flex",
                       alignItems: "center",
@@ -144,10 +144,10 @@ export default function AboutPage() {
                       margin: "0 auto 16px",
                     }}
                   >
-                    <Icon size={24} color="#C6A15B" />
+                    <Icon size={24} color="#1E73BE" />
                   </div>
-                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#202A35" }}>{title}</h3>
-                  <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
+                  <h3 style={{ fontSize: "17px", marginBottom: "10px", color: "#14141A" }}>{title}</h3>
+                  <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.65" }}>{desc}</p>
                 </div>
               ))}
             </div>
@@ -167,8 +167,8 @@ export default function AboutPage() {
                 "Ask about child-seat availability.",
               ].map((point) => (
                 <div key={point} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <CheckCircle size={18} color="#C6A15B" style={{ flexShrink: 0 }} />
-                  <span style={{ fontSize: "15px", color: "#202A35" }}>{point}</span>
+                  <CheckCircle size={18} color="#1E73BE" style={{ flexShrink: 0 }} />
+                  <span style={{ fontSize: "15px", color: "#14141A" }}>{point}</span>
                 </div>
               ))}
             </div>
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 alignItems: "center",
                 gap: "8px",
                 backgroundColor: "#fff",
-                color: "#8F6F25",
+                color: "#1E73BE",
                 fontSize: "16px",
                 fontWeight: "600",
                 padding: "14px 36px",

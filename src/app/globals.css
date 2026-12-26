@@ -7,36 +7,36 @@
 :root {
   /* Core palette */
   --background:      #FFFFFF;   /* white — page background */
-  --surface:         #F3F5F8;   /* soft grey — alternating section bg */
-  --foreground:      #202A35;   /* dark charcoal text */
-  --heading:         #202A35;   /* dark charcoal headings */
-  --muted:           #5B6577;   /* slate — secondary text */
-  --border:          #E3E8EE;   /* neutral border */
+  --surface:         #F6F7F9;   /* soft grey — alternating section bg */
+  --foreground:      #14141A;   /* dark charcoal text */
+  --heading:         #14141A;   /* dark charcoal headings */
+  --muted:           #5B6472;   /* slate — secondary text */
+  --border:          #E7E9EE;   /* neutral border */
 
   /* Brand navy — header, footer, hero bands, CTA blocks */
-  --brand:           #102A43;   /* deep navy — header / footer */
-  --brand-mid:       #1B3A5C;   /* mid navy */
-  --brand-dark:      #0B1F33;   /* darkest navy */
-  --brand-border:    #243B53;   /* border on dark navy surfaces */
+  --brand:           #1C2230;   /* deep navy — header / footer */
+  --brand-mid:       #2A3142;   /* mid navy */
+  --brand-dark:      #14141A;   /* darkest navy */
+  --brand-border:    #3A4256;   /* border on dark navy surfaces */
 
   /* Brand gold — CTAs, links, icon accents */
-  --primary:         #C6A15B;   /* logo gold */
-  --primary-dark:    #8F6F25;   /* gold hover / pressed */
-  --primary-hover:   #8F6F25;
-  --primary-light:   #D1B969;   /* soft gold */
-  --primary-tint:    #F3E9D2;   /* pale gold — icon circle backgrounds */
+  --primary:         #1E73BE;   /* logo gold */
+  --primary-dark:    #1E73BE;   /* gold hover / pressed */
+  --primary-hover:   #1E73BE;
+  --primary-light:   #AEB2E6;   /* soft gold */
+  --primary-tint:    #EEF1FF;   /* pale gold — icon circle backgrounds */
 
   /* Dark navy to charcoal band: page headers, CTA bands (same as the homepage banner) */
-  --brand-gradient:  linear-gradient(110deg, #0B1F33 0%, #102A43 55%, #1B3A5C 100%);
-  --gold-gradient:   linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
+  --brand-gradient:  linear-gradient(110deg, #14141A 0%, #1C2230 55%, #2A3142 100%);
+  --gold-gradient:   linear-gradient(135deg, #2D86D4 0%, #1E73BE 55%, #14248F 100%);
 
   /* WhatsApp green (distinct brand, unchanged) */
   --whatsapp:        #25D366;
   --whatsapp-dark:   #1eba57;
 
   /* Link color */
-  --link:            #102A43;
-  --link-hover:      #C6A15B;
+  --link:            #00008B;
+  --link-hover:      #1E73BE;
 }
 
 @theme inline {
@@ -160,7 +160,7 @@ textarea:focus-visible {
    WCAG AA contrast (4.5:1); the lighter brand gold is for decoration. */
 .btn-primary {
   display: inline-block;
-  background-color: #16866B;      /* emerald */
+  background-color: #00008B;      /* royal blue */
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -173,8 +173,8 @@ textarea:focus-visible {
 }
 
 .btn-primary:hover {
-  background-color: #0F6E57;
-  box-shadow: 0 4px 16px rgba(22, 134, 107, 0.35);
+  background-color: #000063;
+  box-shadow: 0 4px 16px rgba(0, 0, 139, 0.35);
   color: #ffffff;
 }
 
@@ -240,8 +240,8 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #E9D08E 0%, #C9A24B 55%, #A8802F 100%);
-  color: #0B2A14;
+  background: linear-gradient(135deg, #2D86D4 0%, #1E73BE 55%, #14248F 100%);
+  color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   padding: 13px 30px;
@@ -249,13 +249,13 @@ textarea:focus-visible {
   border: none;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(201, 162, 75, 0.35);
+  box-shadow: 0 6px 20px rgba(30,115,190, 0.35);
   transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .btn-gold-solid:hover {
   filter: brightness(1.08);
-  box-shadow: 0 8px 26px rgba(201, 162, 75, 0.5);
-  color: #0B2A14;
+  box-shadow: 0 8px 26px rgba(30,115,190, 0.5);
+  color: #ffffff;
 }
 
 /* See-through gold (hero "Book Now"): glass fill, gold outline */
@@ -263,28 +263,28 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(201, 162, 75, 0.14);
+  background-color: rgba(30,115,190, 0.14);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  color: #F1DDA0;
+  color: #CFD2F2;
   font-size: 16px;
   font-weight: 700;
   padding: 11px 28px;
   border-radius: 42px;
-  border: 2px solid #C6A15B;
+  border: 2px solid #1E73BE;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
 }
 .btn-gold:hover {
-  background-color: rgba(201, 162, 75, 0.32);
+  background-color: rgba(30,115,190, 0.32);
   color: #ffffff;
 }
 
 
 /* Transparent quote card in the hero */
 .hero-glass ::placeholder { color: rgba(255, 255, 255, 0.7); }
-.hero-glass option { color: #202A35; background: #fff; }
+.hero-glass option { color: #14141A; background: #fff; }
 
 /* Hero background photo: shown whole (zoomed out) on wide screens, fading
    into the dark green at the top; cropped to fill on phones. */
@@ -328,23 +328,23 @@ textarea:focus-visible {
 .hero-copy { grid-area: copy; }
 .hero-h1-gold {
   display: block;
-  background: linear-gradient(90deg, #F2D98B 0%, #E2C275 45%, #C6A15B 100%);
+  background: linear-gradient(90deg, #1E73BE 0%, #00008B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #E2C275;
+  color: #1E73BE;
 }
-.hero-rule { width: 84px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #E2C275, #C6A15B); margin: 0 0 22px; }
+.hero-rule { width: 84px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #1E73BE, #00008B); margin: 0 0 22px; }
 .hq-cars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .hq-car {
   display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: start;
-  min-height: 56px; padding: 8px 12px; background: #fff; color: #202A35; font-family: inherit;
+  min-height: 56px; padding: 8px 12px; background: #fff; color: #14141A; font-family: inherit;
   border: 1px solid #CBD3DE; border-radius: 8px; cursor: pointer; line-height: 1.25;
 }
-.hq-car strong { font-size: 13.5px; font-weight: 700; color: #102A43; }
-.hq-car span { font-size: 12px; color: #5B6577; }
-.hq-car:hover { border-color: #C6A15B; }
-.hq-car-on { border-color: #C6A15B; background: #FBF4E2; box-shadow: 0 0 0 2px rgba(198,161,91,0.45); }
+.hq-car strong { font-size: 13.5px; font-weight: 700; color: #00008B; }
+.hq-car span { font-size: 12px; color: #5B6472; }
+.hq-car:hover { border-color: #1E73BE; }
+.hq-car-on { border-color: #1E73BE; background: #EEF1FF; box-shadow: 0 0 0 2px rgba(30,115,190,0.45); }
 @media (max-width: 480px) { .hq-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hero-form { grid-area: form; align-self: stretch; display: flex; }
 .hero-form > form { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -353,9 +353,9 @@ textarea:focus-visible {
 .hero-chips li {
   font-size: 14px;
   font-weight: 500;
-  color: #E9D08E;
-  background: rgba(201, 162, 75, 0.14);
-  border: 1px solid rgba(201, 162, 75, 0.5);
+  color: #00008B;
+  background: #EEF1FF;
+  border: 1px solid #CFD2F2;
   border-radius: 42px;
   padding: 7px 14px;
 }
@@ -502,28 +502,28 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 }
 
 /* Route offer banners (components/offers/OfferBanner.tsx) */
-.offer-banner, .offer-home { background: var(--brand-gradient); border-top: 2px solid var(--primary); border-bottom: 2px solid var(--primary); }
+.offer-banner, .offer-home { background: #F6F7F9; border-top: 1px solid #E7E9EE; border-bottom: 1px solid #E7E9EE; }
 .offer-banner { padding: 16px 0; }
 .offer-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .offer-banner p, .offer-home .offer-tag, .offer-home .offer-note { margin: 0; }
-.offer-banner .offer-tag, .offer-home .offer-tag { color: var(--primary-light); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
-.offer-banner .offer-title { color: #fff; font-size: 21px; font-weight: 700; line-height: 1.3; }
-.offer-banner .offer-note, .offer-home .offer-note { color: rgba(255, 255, 255, 0.78); font-size: 13.5px; margin-top: 4px; }
+.offer-banner .offer-tag, .offer-home .offer-tag { color: #1E73BE; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+.offer-banner .offer-title { color: #14141A; font-size: 21px; font-weight: 700; line-height: 1.3; }
+.offer-banner .offer-note, .offer-home .offer-note { color: #5B6472; font-size: 13.5px; margin-top: 4px; }
 .offer-home { padding: 36px 0; }
-.offer-home h2 { color: #fff; font-size: 26px; line-height: 1.3; margin: 0 0 10px; text-wrap: balance; }
-.offer-home .offer-intro { color: rgba(255, 255, 255, 0.85); font-size: 15px; line-height: 1.6; max-width: 760px; margin: 0 0 20px; }
+.offer-home h2 { color: #14141A; font-size: 26px; line-height: 1.3; margin: 0 0 10px; text-wrap: balance; }
+.offer-home .offer-intro { color: #3A4256; font-size: 15px; line-height: 1.6; max-width: 760px; margin: 0 0 20px; }
 .offer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-.offer-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; }
-.offer-card h3 { color: #fff; font-size: 16px; line-height: 1.4; margin: 0; flex: 1; }
+.offer-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #fff; border: 1px solid #E7E9EE; border-radius: 10px; }
+.offer-card h3 { color: #14141A; font-size: 16px; line-height: 1.4; margin: 0; flex: 1; }
 .offer-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.offer-price { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; text-align: center; color: #202a35; }
+.offer-price { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; text-align: center; color: #14141A; }
 .offer-price:hover, .offer-price:focus-visible { box-shadow: 0 0 0 3px var(--primary-light); }
 .offer-price strong { font-size: 21px; line-height: 1.2; }
 .offer-vehicle { font-size: 12.5px; font-weight: 600; }
-.offer-seats { font-size: 11.5px; color: #5b6577; }
+.offer-seats { font-size: 11.5px; color: #5B6472; }
 .offer-book { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #0f6b54; }
 .offer-banner .offer-prices { min-width: 340px; }
-.offer-more { color: var(--primary-light); font-size: 14px; font-weight: 600; text-decoration: underline; }
+.offer-more { color: #1E73BE; font-size: 14px; font-weight: 600; text-decoration: underline; }
 @media (max-width: 1100px) { .offer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) {
   .offer-banner-inner { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -536,7 +536,7 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 .gcc-title { display: flex; align-items: center; gap: 10px; }
 .gcc-flag { display: inline-flex; flex-shrink: 0; line-height: 0; }
 .gcc-flag svg { display: block; width: 30px; height: 20px; border-radius: 3px; }
-.gcc-type { margin: -4px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 13.5px; }
+.gcc-type { margin: -4px 0 0; color: #5B6472; font-size: 13.5px; }
 .gcc-prices { grid-template-columns: 1fr; }
 .gcc-prices .offer-price { padding: 12px 8px; }
 .gcc-prices .offer-price strong { font-size: 17px; }
@@ -545,7 +545,7 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 @media (min-width: 1101px) { .offer-card .offer-book { font-size: 10.5px; } }
 
 /* Homepage fleet list rows */
-.vlist-row { display: flex; background: #fff; border: 1px solid #E3E8EE; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(16,42,67,0.06); }
+.vlist-row { display: flex; background: #fff; border: 1px solid #E7E9EE; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(28,34,48,0.06); }
 .vlist-img { flex: 0 0 480px; width: 480px; align-self: center; }
 .vlist-body { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 28px 36px; min-width: 0; }
 .vlist-body h3 { font-size: 26px !important; margin-bottom: 10px !important; }
@@ -559,18 +559,28 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 
 /* ── Route page: vehicle cards and booking panel ─────────────────── */
 .route-cars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 14px; }
-.route-car { display: flex; flex-direction: column; background: #fff; border: 1px solid #E3E8EE; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(16, 42, 67, 0.07); }
-.route-car-img { position: relative; aspect-ratio: 2 / 1; background: #F3F5F8; }
+.route-car { display: flex; flex-direction: column; background: #fff; border: 1px solid #E7E9EE; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(28,34,48, 0.07); }
+.route-car-img { position: relative; aspect-ratio: 2 / 1; background: #F6F7F9; }
 .route-car-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 16px; flex: 1; }
-.route-car-body h3 { font-size: 17px; margin: 0; color: #102A43; }
+.route-car-body h3 { font-size: 17px; margin: 0; color: #00008B; }
 .route-car-body p { font-size: 14px; line-height: 1.55; margin: 0; }
-.route-car-body a { margin-top: auto; font-size: 14px; font-weight: 600; color: #8F6F25; text-decoration: underline; }
-.route-car-facts { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; font-weight: 600; color: #202A35; }
+.route-car-body a { margin-top: auto; font-size: 14px; font-weight: 600; color: #1E73BE; text-decoration: underline; }
+.route-car-facts { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; font-weight: 600; color: #14141A; }
 .route-car-facts li { display: inline-flex; align-items: center; gap: 5px; }
-.route-car-facts svg { color: #8F6F25; }
-.route-book { background: linear-gradient(135deg, #102A43 0%, #0B1F33 100%); border-radius: 14px; border-top: 4px solid #C6A15B; padding: 28px 26px; margin: 8px 0 36px; color: #fff; }
-.route-book h2 { color: #fff; font-size: 26px; margin: 0 0 10px; }
-.route-book p { color: rgba(255, 255, 255, 0.88); margin: 0 0 20px; }
+.route-car-facts svg { color: #1E73BE; }
+.route-book { background: #F6F7F9; border: 1px solid #E7E9EE; border-radius: 14px; border-top: 4px solid #1E73BE; padding: 28px 26px; margin: 8px 0 36px; color: #14141A; }
+.route-book h2 { color: #14141A; font-size: 26px; margin: 0 0 10px; }
+.route-book p { color: #3A4256; margin: 0 0 20px; }
 .route-book-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 960px) { .route-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .route-cars { grid-template-columns: minmax(0, 1fr); } .route-book { padding: 22px 18px; } .route-book-actions > * { width: 100%; justify-content: center; } }
+
+/* ── Light page banners: only the header is blue, the rest of the page is white ──
+   Banners without a photo behind them (sections that use the brand gradient inline). */
+section[style*="var(--brand-gradient)"]:not(:has(img)) { background: #ffffff !important; border-bottom: 1px solid #E7E9EE; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) :is(h1, h2, h3, h4):not([class*="btn"]) { color: #14141A !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) :is(p, li, span, a):not([class*="btn"]):not([class*="btn"] *) { color: #3A4256 !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-outline { color: #00008B !important; border-color: #00008B !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-primary { background: #00008B !important; color: #ffffff !important; }
+.route-book .btn-outline { color: #00008B !important; border-color: #00008B !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) a[style*="background"]:not([class*="btn"]) { background: #00008B !important; color: #ffffff !important; border-radius: 42px; }

@@ -88,7 +88,7 @@ const services = [
   },
 ];
 
-const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
 /** The six main services, each pointing at its own page. */
 const mainServices: { title: string; text: string; links: { label: string; href: string }[] }[] = [
@@ -197,14 +197,14 @@ export default function ServicesPage() {
         <section className="section-padding" style={{ paddingBottom: "32px" }}>
           <div className="container">
             <h2 style={{ textAlign: "center", marginBottom: "12px" }}>Our Private Taxi Services</h2>
-            <p style={{ textAlign: "center", fontSize: "17px", color: "#5B6577", maxWidth: "720px", margin: "0 auto 36px" }}>
+            <p style={{ textAlign: "center", fontSize: "17px", color: "#5B6472", maxWidth: "720px", margin: "0 auto 36px" }}>
               Six ways we help you travel in Saudi Arabia. Each links to a page with the details for that service.
             </p>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {mainServices.map(({ title, text, links }) => (
-                <article key={title} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "26px 24px" }}>
-                  <h3 style={{ fontSize: "18px", color: "#202A35", marginBottom: "10px" }}>{title}</h3>
-                  <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#5B6577", marginBottom: "14px" }}>{text}</p>
+                <article key={title} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "26px 24px" }}>
+                  <h3 style={{ fontSize: "18px", color: "#14141A", marginBottom: "10px" }}>{title}</h3>
+                  <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#5B6472", marginBottom: "14px" }}>{text}</p>
                   <p style={{ fontSize: "14.5px", display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
                     {links.map((l) => (
                       <Link key={l.href} href={l.href} style={link}>{l.label}</Link>
@@ -216,17 +216,17 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section id="umrah-taxi" className="section-padding" style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", borderBottom: "1px solid #E3E8EE" }}>
+        <section id="umrah-taxi" className="section-padding" style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", borderBottom: "1px solid #E7E9EE" }}>
           <div className="container" style={{ maxWidth: "920px" }}>
             <h2 style={{ marginBottom: "14px" }}>Umrah Taxi Service: Jeddah, Makkah and Madinah</h2>
-            <p style={{ fontSize: "16.5px", lineHeight: 1.8, color: "#5B6577", marginBottom: "28px" }}>
+            <p style={{ fontSize: "16.5px", lineHeight: 1.8, color: "#5B6472", marginBottom: "28px" }}>
               An Umrah trip usually has the same few legs: landing at the airport with luggage, reaching your hotel in Makkah,
               travelling on to Madinah, and visiting the holy sites. Our Umrah taxi service covers each leg with a private vehicle
               and driver, so your family or group stays together and nobody has to carry bags between buses.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>Jeddah Airport to Makkah</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577", marginBottom: "22px" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Jeddah Airport to Makkah</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
               Most pilgrims fly into Jeddah (KAIA). Your driver takes you to your Makkah hotel on a drive of {routeFacts("jeddah-airport-to-makkah")}.
               Send your flight number, hotel name and number of bags and we confirm the vehicle. See the{" "}
               <Link href="/routes/jeddah-airport-to-makkah/" style={link}>Jeddah Airport to Makkah route</Link>,
@@ -234,8 +234,8 @@ export default function ServicesPage() {
               <Link href="/services/airport-transfer/jeddah/" style={link}>Jeddah Airport transfer service</Link>.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>Makkah to Madinah private taxi</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577", marginBottom: "22px" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Makkah to Madinah private taxi</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
               The road between the two holy cities is {routeFacts("makkah-to-madinah")}. A private taxi leaves when your group is ready and
               takes everyone and their luggage in one vehicle.
               {OFFER_ON && <> A special offer on Makkah ↔ Madinah starts from SAR {offerFromSar}, one way, per vehicle; the pricing page lists the vehicles.</>}{" "}
@@ -244,24 +244,24 @@ export default function ServicesPage() {
               <Link href="/blog/makkah-to-madinah-by-road-guide/" style={link}>road guide</Link>.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>Madinah to Makkah transfers</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577", marginBottom: "22px" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Madinah to Makkah transfers</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
               Going the other way, pilgrims often want to enter Ihram before reaching Makkah. Ask us to stop at the Dhul Hulaifah
               Miqat on the way. Details are on the <Link href="/routes/madinah-to-makkah/" style={link}>Madinah to Makkah taxi</Link> page,
               the <Link href="/services/miqat-transfer/" style={link}>Miqat transfer</Link> page and in our{" "}
               <Link href="/blog/dhul-hulaifah-miqat-guide/" style={link}>Dhul Hulaifah guide</Link>.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>Ziyarat in Makkah and Madinah</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577", marginBottom: "22px" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Ziyarat in Makkah and Madinah</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
               A private Ziyarat vehicle lets you visit the sites at your own pace. See{" "}
               <Link href="/services/ziyarat-tours/makkah/" style={link}>Makkah Ziyarat</Link> and{" "}
               <Link href="/services/ziyarat-tours/madinah/" style={link}>Madinah Ziyarat</Link> for the sites and a sample itinerary
               for each city, or all <Link href="/services/ziyarat-tours/" style={link}>Ziyarat tours</Link>.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "8px" }}>Private family and group transportation</h3>
-            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6577", marginBottom: "22px" }}>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Private family and group transportation</h3>
+            <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
               Families and Umrah groups travel together in one private vehicle, with seating from 4 to 18 passengers. For a larger
               party, we can arrange more than one vehicle. See{" "}
               <Link href="/services/group-packages/" style={link}>group packages</Link>, and our guides on{" "}
@@ -269,11 +269,11 @@ export default function ServicesPage() {
               <Link href="/blog/private-taxi-vs-shared-transport-umrah/" style={link}>private versus shared transport</Link>.
             </p>
 
-            <h3 style={{ fontSize: "20px", color: "#202A35", marginBottom: "10px" }}>Vehicle options</h3>
+            <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "10px" }}>Vehicle options</h3>
             <div style={{ overflowX: "auto", marginBottom: "14px" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "15px", backgroundColor: "#fff", border: "1px solid #E3E8EE" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "15px", backgroundColor: "#fff", border: "1px solid #E7E9EE" }}>
                 <thead>
-                  <tr style={{ backgroundColor: "#102A43", color: "#fff", textAlign: "left" }}>
+                  <tr style={{ backgroundColor: "#00008B", color: "#fff", textAlign: "left" }}>
                     <th style={{ padding: "10px 14px" }}>Vehicle</th>
                     <th style={{ padding: "10px 14px" }}>Passengers</th>
                     <th style={{ padding: "10px 14px" }}>Bags</th>
@@ -282,7 +282,7 @@ export default function ServicesPage() {
                 </thead>
                 <tbody>
                   {fleet.map((v) => (
-                    <tr key={v.slug} style={{ borderTop: "1px solid #E3E8EE" }}>
+                    <tr key={v.slug} style={{ borderTop: "1px solid #E7E9EE" }}>
                       <td style={{ padding: "10px 14px" }}><Link href={`/fleet/${v.slug}/`} style={link}>{v.name}</Link></td>
                       <td style={{ padding: "10px 14px" }}>{v.seats}</td>
                       <td style={{ padding: "10px 14px" }}>{v.luggage}</td>
@@ -292,7 +292,7 @@ export default function ServicesPage() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: "14.5px", color: "#5B6577", marginBottom: "26px" }}>
+            <p style={{ fontSize: "14.5px", color: "#5B6472", marginBottom: "26px" }}>
               Tell us your group size and bags and we confirm the right vehicle. Compare them on the <Link href="/fleet/" style={link}>fleet page</Link>.
             </p>
 
@@ -310,21 +310,21 @@ export default function ServicesPage() {
             <h2 style={{ textAlign: "center", marginBottom: "36px" }}>More Services and Options</h2>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {services.map(({ Icon, title, href, description, features }) => (
-                <div key={title} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "32px 28px" }}>
-                  <div style={{ width: "52px", height: "52px", backgroundColor: "#F3E9D2", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
-                    <Icon size={26} color="#C6A15B" />
+                <div key={title} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "32px 28px" }}>
+                  <div style={{ width: "52px", height: "52px", backgroundColor: "#EEF1FF", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
+                    <Icon size={26} color="#1E73BE" />
                   </div>
-                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#202A35" }}>{title}</h2>
-                  <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5B6577", marginBottom: "20px" }}>{description}</p>
+                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#14141A" }}>{title}</h2>
+                  <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5B6472", marginBottom: "20px" }}>{description}</p>
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px 0" }}>
                     {features.map((f) => (
-                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#202A35", marginBottom: "8px" }}>
-                        <span style={{ width: "6px", height: "6px", backgroundColor: "#8F6F25", borderRadius: "50%", flexShrink: 0 }} />
+                      <li key={f} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "#14141A", marginBottom: "8px" }}>
+                        <span style={{ width: "6px", height: "6px", backgroundColor: "#1E73BE", borderRadius: "50%", flexShrink: 0 }} />
                         {f}
                       </li>
                     ))}
                   </ul>
-                  <Link href={href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#8F6F25", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                  <Link href={href} style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#1E73BE", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
                     Learn more <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -333,29 +333,29 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section style={{ borderTop: "1px solid #E3E8EE", padding: "48px 0" }}>
+        <section style={{ borderTop: "1px solid #E7E9EE", padding: "48px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Taxi Service by City</h2>
-            <p style={{ fontSize: "16px", color: "#5B6577", maxWidth: "640px", margin: "0 auto 20px" }}>
+            <p style={{ fontSize: "16px", color: "#5B6472", maxWidth: "640px", margin: "0 auto 20px" }}>
               Each city page lists the local services, airport details and popular routes from that city.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
               {locations.map((l) => (
-                <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #E3E8EE", borderRadius: "42px", backgroundColor: "#fff", color: "#202A35", fontSize: "14px", textDecoration: "none" }}>
+                <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #E7E9EE", borderRadius: "42px", backgroundColor: "#fff", color: "#14141A", fontSize: "14px", textDecoration: "none" }}>
                   Taxi in {l.name}
                 </Link>
               ))}
-              <Link href="/locations/" style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #C6A15B", borderRadius: "42px", color: "#8F6F25", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>
+              <Link href="/locations/" style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #1E73BE", borderRadius: "42px", color: "#1E73BE", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>
                 All locations
               </Link>
             </div>
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ marginBottom: "16px" }}>Ready to Book?</h2>
-            <p style={{ fontSize: "17px", color: "#5B6577", marginBottom: "32px" }}>Contact us now and we will arrange everything for you.</p>
+            <p style={{ fontSize: "17px", color: "#5B6472", marginBottom: "32px" }}>Contact us now and we will arrange everything for you.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 Book Now <ArrowRight size={18} />
@@ -363,7 +363,7 @@ export default function ServicesPage() {
               <a href={waUrl("Salam, I want a fixed quote")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <WhatsAppIcon size={17} /> Quote on WhatsApp
               </a>
-              <Link href="/fleet/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "transparent", color: "#8F6F25", fontSize: "16px", fontWeight: "500", padding: "13px 35px", borderRadius: "42px", textDecoration: "none", border: "2px solid #C6A15B" }}>
+              <Link href="/fleet/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "transparent", color: "#1E73BE", fontSize: "16px", fontWeight: "500", padding: "13px 35px", borderRadius: "42px", textDecoration: "none", border: "2px solid #1E73BE" }}>
                 View Our Fleet <ArrowRight size={18} />
               </Link>
             </div>

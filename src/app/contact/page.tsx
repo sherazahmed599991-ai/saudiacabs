@@ -43,10 +43,10 @@ export default function ContactPage() {
         <section style={{ paddingTop: "40px" }}>
           <div className="container" style={{ maxWidth: "820px" }}>
             <p style={{ fontSize: "15.5px" }}>
-              Looking for a quick answer? Our <Link href="/faq/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>frequently asked questions</Link> and{" "}
-              <Link href="/pricing/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link> may help. To reserve a car,{" "}
-              <Link href="/book-online/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>book online</Link> or browse our <Link href="/routes/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>popular routes</Link>. You can also
-              learn more <Link href="/about/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>about Saudia Cabs</Link>.
+              Looking for a quick answer? Our <Link href="/faq/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>frequently asked questions</Link> and{" "}
+              <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link> may help. To reserve a car,{" "}
+              <Link href="/book-online/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>book online</Link> or browse our <Link href="/routes/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>popular routes</Link>. You can also
+              learn more <Link href="/about/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>about Saudia Cabs</Link>.
             </p>
           </div>
         </section>

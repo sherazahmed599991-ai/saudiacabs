@@ -90,20 +90,20 @@ export default function MadinahAirportTransferPage() {
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Madinah Airport Transfer Routes</h2>
             <div className="rg-3" style={{ display: "grid", gap: "28px" }}>
               {routes.map((r, i) => (
-                <div key={i} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "28px 24px" }}>
+                <div key={i} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "28px 24px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-                    <MapPin size={20} color="#C6A15B" />
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35" }}>{r.from}</div>
+                    <MapPin size={20} color="#1E73BE" />
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A" }}>{r.from}</div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-                    <ArrowRight size={20} color="#5B6577" />
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35" }}>{r.to}</div>
+                    <ArrowRight size={20} color="#5B6472" />
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A" }}>{r.to}</div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                    <Clock size={15} color="#5B6577" />
-                    <span style={{ fontSize: "14px", color: "#5B6577" }}>Travel time: {r.time}</span>
+                    <Clock size={15} color="#5B6472" />
+                    <span style={{ fontSize: "14px", color: "#5B6472" }}>Travel time: {r.time}</span>
                   </div>
-                  <p style={{ fontSize: "13px", color: "#5B6577" }}>{r.note}</p>
+                  <p style={{ fontSize: "13px", color: "#5B6472" }}>{r.note}</p>
                 </div>
               ))}
             </div>
@@ -111,7 +111,7 @@ export default function MadinahAirportTransferPage() {
         </section>
 
         {/* Features */}
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container">
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>What is Included</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
@@ -124,10 +124,10 @@ export default function MadinahAirportTransferPage() {
                 { title: "Fixed Price", desc: "Price agreed upfront before booking. No meters, no surprises at the end." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
-                  <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", marginBottom: "6px" }}>{title}</div>
-                    <p style={{ fontSize: "14px", color: "#5B6577", lineHeight: "1.65" }}>{desc}</p>
+                    <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", marginBottom: "6px" }}>{title}</div>
+                    <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.65" }}>{desc}</p>
                   </div>
                 </div>
               ))}
@@ -142,9 +142,9 @@ export default function MadinahAirportTransferPage() {
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Frequently Asked Questions</h2>
             {faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "10px" }}>{q}</h3>
-                <p style={{ fontSize: "15px", color: "#5B6577", lineHeight: "1.7" }}>{a}</p>
+              <div key={q} style={{ marginBottom: "28px", paddingBottom: "28px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "10px" }}>{q}</h3>
+                <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: "1.7" }}>{a}</p>
               </div>
             ))}
           </div>
@@ -155,7 +155,7 @@ export default function MadinahAirportTransferPage() {
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Madinah Airport Transfer</h2>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>WhatsApp us your flight details. Contact us for booking confirmation.</p>
-            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#8F6F25", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
+            <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#1E73BE", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
               <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>
           </div>

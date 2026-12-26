@@ -40,20 +40,20 @@ export default function PartnersPage() {
             <div style={{ display: "grid", gap: "12px", marginBottom: "12px" }}>
               {benefits.map((b) => (
                 <div key={b} style={{ display: "flex", gap: "12px" }}>
-                  <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <p style={{ fontSize: "15.5px" }}>{b}</p>
                 </div>
               ))}
             </div>
             <p style={{ marginTop: "20px" }}>
-              Our <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>fleet</Link> runs from sedans to the 18-seat Coaster, and group trips are covered on
-              the <Link href="/services/group-packages/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>group packages</Link> page. We can arrange{" "}
-              <Link href="/services/airport-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>airport transfers</Link>, the{" "}
-              <Link href="/services/makkah-madinah-transfer/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah transfer</Link> and{" "}
-              <Link href="/services/ziyarat-tours/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tours</Link>. For general questions, <Link href="/contact/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>contact us</Link>.
+              Our <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>fleet</Link> runs from sedans to the 18-seat Coaster, and group trips are covered on
+              the <Link href="/services/group-packages/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>group packages</Link> page. We can arrange{" "}
+              <Link href="/services/airport-transfer/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>airport transfers</Link>, the{" "}
+              <Link href="/services/makkah-madinah-transfer/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah transfer</Link> and{" "}
+              <Link href="/services/ziyarat-tours/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Ziyarat tours</Link>. For general questions, <Link href="/contact/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>contact us</Link>.
             </p>
             <p style={{ marginTop: "20px" }}>
-              Looking to drive with us instead? See <Link href="/partners/driver-registration/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>driver registration</Link>.
+              Looking to drive with us instead? See <Link href="/partners/driver-registration/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>driver registration</Link>.
             </p>
           </div>
         </section>

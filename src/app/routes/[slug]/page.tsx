@@ -78,7 +78,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           {photo && (
             <>
               <Image src={photo.src} alt="" fill priority sizes="100vw" className="route-bg" style={{ objectFit: "cover", objectPosition: photo.position, ["--z" as string]: String(photo.zoom ?? 1) }} />
-              <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,13,26,0.72) 0%, rgba(16,42,67,0.5) 50%, rgba(8,13,26,0.85) 100%)" }} />
+              <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,20,26,0.72) 0%, rgba(28,34,48,0.5) 50%, rgba(20,20,26,0.85) 100%)" }} />
             </>
           )}
           <div className="container" style={{ position: "relative" }}>
@@ -118,10 +118,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 { Icon: Clock, label: "Travel time", value: route.duration },
                 { Icon: Car, label: "Price", value: offer ? `Special offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : startSar ? (formatFrom(startSar) ?? "Contact us for the latest quotation") : "Contact us for the latest quotation" },
               ].map(({ Icon, label, value }) => (
-                <div key={label} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F3F5F8" }}>
-                  <Icon size={18} color="#8F6F25" />
-                  <div style={{ fontSize: "13px", color: "#5B6577", margin: "8px 0 2px" }}>{label}</div>
-                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#202A35" }}>{value}</div>
+                <div key={label} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F6F7F9" }}>
+                  <Icon size={18} color="#1E73BE" />
+                  <div style={{ fontSize: "13px", color: "#5B6472", margin: "8px 0 2px" }}>{label}</div>
+                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#14141A" }}>{value}</div>
                 </div>
               ))}
             </div>
@@ -134,7 +134,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <div style={{ display: "grid", gap: "12px", marginBottom: "36px" }}>
               {route.tips.map((t) => (
                 <div key={t} style={{ display: "flex", gap: "12px" }}>
-                  <CheckCircle size={20} color="#8F6F25" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <p style={{ fontSize: "15.5px" }}>{t}</p>
                 </div>
               ))}
@@ -164,14 +164,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 <p style={{ marginBottom: "4px" }}>{extras.vehicleIntro}</p>
                 <RouteVehicleCards slugs={extras.vehicles} blurbs={extras.vehicleBlurbs} route={name} />
                 <p style={{ marginBottom: "36px" }}>
-                  See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> for every vehicle, including the Ford Taurus and the 18-seat Toyota Coaster.
+                  See the <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> for every vehicle, including the Ford Taurus and the 18-seat Toyota Coaster.
                 </p>
               </>
             ) : (
               <>
                 <p style={{ marginBottom: "12px" }}>{route.vehicleAdvice}</p>
                 <p style={{ marginBottom: "36px" }}>
-                  See the <Link href="/fleet/" style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
+                  See the <Link href="/fleet/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>full fleet</Link> and tell us your group size and luggage when you ask for a quote.
                 </p>
               </>
             )}
@@ -188,7 +188,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                       <thead>
                         <tr>
                           {s.table.head.map((h) => (
-                            <th key={h} style={{ textAlign: "left", padding: "10px 12px", backgroundColor: "#102A43", color: "#fff", fontWeight: 600 }}>{h}</th>
+                            <th key={h} style={{ textAlign: "left", padding: "10px 12px", backgroundColor: "#00008B", color: "#fff", fontWeight: 600 }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -196,7 +196,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                         {s.table.rows.map((r) => (
                           <tr key={r[0]}>
                             {r.map((c, i) => (
-                              <td key={i} style={{ padding: "10px 12px", border: "1px solid #E3E8EE", verticalAlign: "top", fontWeight: i === 0 ? 600 : 400, color: i === 0 ? "#202A35" : undefined }}>{c}</td>
+                              <td key={i} style={{ padding: "10px 12px", border: "1px solid #E7E9EE", verticalAlign: "top", fontWeight: i === 0 ? 600 : 400, color: i === 0 ? "#14141A" : undefined }}>{c}</td>
                             ))}
                           </tr>
                         ))}
@@ -237,13 +237,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Related</h2>
                 <ul style={{ paddingLeft: "20px", marginBottom: "12px", display: "grid", gap: "8px" }}>
                   {reverse && (
-                    <li><Link href={`/routes/${reverse.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Return journey: {routeTitle(reverse)} taxi</Link></li>
+                    <li><Link href={`/routes/${reverse.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Return journey: {routeTitle(reverse)} taxi</Link></li>
                   )}
                   {relatedList.map((r) => (
-                    <li key={r.href}><Link href={r.href} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>{r.label}</Link></li>
+                    <li key={r.href}><Link href={r.href} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{r.label}</Link></li>
                   ))}
                   {cities.map((c) => (
-                    <li key={c.slug}><Link href={`/locations/${c.slug}/`} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>Taxi service in {c.name}</Link></li>
+                    <li key={c.slug}><Link href={`/locations/${c.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Taxi service in {c.name}</Link></li>
                   ))}
                 </ul>
               </>
@@ -253,12 +253,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {route.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
@@ -269,7 +269,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book {name}</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with a fixed quote.</p>
-            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25", display: "inline-flex", gap: "8px", alignItems: "center" }}>
+            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE", display: "inline-flex", gap: "8px", alignItems: "center" }}>
               <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
             </a>
           </div>

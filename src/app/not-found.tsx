@@ -15,7 +15,7 @@ export default function NotFound() {
       <main id="main-content" style={{ flex: 1 }}>
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "620px", textAlign: "center" }}>
-            <p style={{ fontSize: "14px", fontWeight: 600, color: "#8F6F25", letterSpacing: "0.08em", marginBottom: "12px" }}>
+            <p style={{ fontSize: "14px", fontWeight: 600, color: "#1E73BE", letterSpacing: "0.08em", marginBottom: "12px" }}>
               ERROR 404
             </p>
             <h1 style={{ marginBottom: "16px" }}>We couldn&apos;t find that page</h1>

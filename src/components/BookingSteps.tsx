@@ -33,14 +33,14 @@ export function BookingSteps({ lang = "en" }: { lang?: Lang }) {
           <li key={s.title} style={{ display: "flex", gap: "14px" }}>
             <span
               aria-hidden="true"
-              style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", backgroundColor: "#102A43", color: "#E2C275", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}
+              style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", backgroundColor: "#00008B", color: "#AEB2E6", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}
             >
               {i + 1}
             </span>
             <p style={{ fontSize: "15.5px", lineHeight: lang === "ar" ? 1.9 : undefined }}>
-              <strong style={{ color: "#202A35" }}>{s.title}.</strong> {s.text}{" "}
+              <strong style={{ color: "#14141A" }}>{s.title}.</strong> {s.text}{" "}
               {i === 0 && (
-                <Link href={hrefFor(lang, "/book-online/")} style={{ color: "#8F6F25", fontWeight: 600, textDecoration: "underline" }}>
+                <Link href={hrefFor(lang, "/book-online/")} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>
                   {x.form}
                 </Link>
               )}
@@ -68,7 +68,7 @@ export function RelatedContent({ places, excludeRoute }: { places: string[]; exc
   const guides = blogPosts.filter((p) => keys.some((k) => p.title.toLowerCase().includes(k))).slice(0, 4);
 
   if (relatedRoutes.length === 0 && guides.length === 0) return null;
-  const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+  const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
   return (
     <section aria-label="Related routes and guides" style={{ marginTop: "8px" }}>
@@ -79,7 +79,7 @@ export function RelatedContent({ places, excludeRoute }: { places: string[]; exc
             {relatedRoutes.map((r) => (
               <li key={r.slug}>
                 <Link href={`/routes/${r.slug}/`} style={link}>{routeTitle(r)}</Link>
-                <span style={{ color: "#5B6577" }}> — {r.distance}, {r.duration}</span>
+                <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>
               </li>
             ))}
           </ul>

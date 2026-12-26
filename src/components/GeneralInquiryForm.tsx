@@ -35,13 +35,13 @@ const TXT = {
 
 const contactInfo = [
   { Icon: WhatsAppIcon, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
-  { Icon: Phone, label: "Phone", value: "+966 59 894 7503", href: "tel:+966598947503", color: "#8F6F25" },
+  { Icon: Phone, label: "Phone", value: "+966 59 894 7503", href: "tel:+966598947503", color: "#1E73BE" },
   { Icon: MapPin, label: "Service Area", value: "Makkah, Madinah & Jeddah", href: null, color: "#fa7b17" },
   { Icon: Clock, label: "Booking enquiries", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
 ];
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#202A35", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E7E9EE", borderRadius: "4px", color: "#14141A" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#14141A", marginBottom: "8px" };
 
 function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: string }) {
   const { pending } = useFormStatus();
@@ -54,7 +54,7 @@ function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: st
         alignItems: "center",
         justifyContent: "center",
         gap: "8px",
-        backgroundColor: pending ? "#B8A878" : "#8F6F25",
+        backgroundColor: pending ? "#AEB2E6" : "#1E73BE",
         color: "#fff",
         fontSize: "16px",
         fontWeight: "600",
@@ -132,7 +132,7 @@ export default function GeneralInquiryForm({
                   padding: "12px 16px",
                   borderRadius: "6px",
                   backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                  color: state.status === "success" ? "#102A43" : "#c0392b",
+                  color: state.status === "success" ? "#00008B" : "#c0392b",
                 }}
               >
                 {state.message}
@@ -140,8 +140,8 @@ export default function GeneralInquiryForm({
             )}
 
             <SubmitButton label={x.send} pendingLabel={x.sending} />
-            <p style={{ fontSize: "12.5px", color: "#5B6577", textAlign: "center" }}>
-              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.terms}</a>.
+            <p style={{ fontSize: "12.5px", color: "#5B6472", textAlign: "center" }}>
+              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
             </p>
           </form>
         </div>
@@ -154,16 +154,16 @@ export default function GeneralInquiryForm({
               const label = x.info[i][0];
               const value = x.info[i][1];
               return (
-              <div key={i} style={{ backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
+              <div key={i} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "20px 24px", display: "flex", alignItems: "center", gap: "16px" }}>
                 <div style={{ width: "44px", height: "44px", backgroundColor: `${color}15`, borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                   <Icon size={22} color={color} />
                 </div>
                 <div>
-                  <div style={{ fontSize: "13px", color: "#5B6577", marginBottom: "4px" }}>{label}</div>
+                  <div style={{ fontSize: "13px", color: "#5B6472", marginBottom: "4px" }}>{label}</div>
                   {href ? (
-                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" dir={value.startsWith("+") ? "ltr" : undefined} style={{ fontSize: "16px", fontWeight: "600", color: "#202A35", textDecoration: "none", unicodeBidi: "isolate" }}>{value}</a>
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" dir={value.startsWith("+") ? "ltr" : undefined} style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", textDecoration: "none", unicodeBidi: "isolate" }}>{value}</a>
                   ) : (
-                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#202A35" }}>{value}</span>
+                    <span style={{ fontSize: "16px", fontWeight: "600", color: "#14141A" }}>{value}</span>
                   )}
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function GeneralInquiryForm({
           <a href={hrefFor(lang, "/book-online/")} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", backgroundColor: "#16866B", color: "#fff", fontSize: "17px", fontWeight: "600", padding: "16px", borderRadius: "8px", textDecoration: "none" }}>
             {x.bookInstead}
           </a>
-          <p style={{ fontSize: "13px", color: "#5B6577", marginTop: "16px", textAlign: "center" }}>{x.respond}</p>
+          <p style={{ fontSize: "13px", color: "#5B6472", marginTop: "16px", textAlign: "center" }}>{x.respond}</p>
         </div>
       </div>
     </section>

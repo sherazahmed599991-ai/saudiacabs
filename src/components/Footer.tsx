@@ -41,7 +41,7 @@ export default function Footer() {
   const { quick: quickLinks, services } = links(lang);
   const arrow = lang === "ar" ? <ChevronLeft size={14} /> : <ChevronRight size={14} />;
   return (
-    <footer style={{ backgroundColor: "#102A43", color: "#FFFFFF", padding: "48px 0 24px" }}>
+    <footer style={{ backgroundColor: "#F6F7F9", color: "#14141A", borderTop: "1px solid #E7E9EE", padding: "48px 0 24px" }}>
       <div className="container">
         <div
           style={{
@@ -62,19 +62,19 @@ export default function Footer() {
                   borderRadius: "50%",
                   overflow: "hidden",
                   flexShrink: 0,
-                  border: "1px solid rgba(255,255,255,0.2)",
+                  border: "1px solid rgba(20,20,26,0.2)",
                 }}
               >
                 <Image src="/logo.jpeg" alt="Saudia Cabs logo" fill style={{ objectFit: "cover" }} sizes="40px" />
               </div>
-              <span style={{ fontSize: "18px", fontWeight: "700", color: "#FFFFFF" }}>
+              <span style={{ fontSize: "18px", fontWeight: "700", color: "#14141A" }}>
                 Saudia Cabs
               </span>
             </div>
 
             <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "12px" }}>
-              <MapPin size={16} color="#A9B7A5" style={{ marginTop: "3px", flexShrink: 0 }} />
-              <p style={{ fontSize: "14px", color: "#A9B7A5", lineHeight: "1.6" }}>
+              <MapPin size={16} color="#5B6472" style={{ marginTop: "3px", flexShrink: 0 }} />
+              <p style={{ fontSize: "14px", color: "#5B6472", lineHeight: "1.6" }}>
                 {t.footerServing}
               </p>
             </div>
@@ -89,7 +89,7 @@ export default function Footer() {
                   alignItems: "center",
                   gap: "6px",
                   backgroundColor: "#16866B",
-                  color: "#fff",
+                  color: "#ffffff",
                   fontSize: "13px",
                   fontWeight: "500",
                   padding: "9px 16px",
@@ -107,7 +107,7 @@ export default function Footer() {
                   alignItems: "center",
                   gap: "6px",
                   backgroundColor: "#16866B",
-                  color: "#fff",
+                  color: "#ffffff",
                   fontSize: "13px",
                   fontWeight: "500",
                   padding: "9px 16px",
@@ -126,7 +126,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={t.facebook}
-                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#fff", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
+                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#14141A", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                   <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.514c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
@@ -138,7 +138,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={t.instagram}
-                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#fff", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
+                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#14141A", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -152,7 +152,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={t.googleProfile}
-                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#fff", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
+                style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #3B5775", color: "#14141A", fontSize: "13px", fontWeight: "500", padding: "8px 14px", borderRadius: "42px", textDecoration: "none" }}
               >
                 <MapPin size={15} />
                 {t.googleProfile}
@@ -162,7 +162,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
+            <h4 style={{ color: "#14141A", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
               {t.quickLinks}
             </h4>
             {quickLinks.map((link) => (
@@ -174,13 +174,13 @@ export default function Footer() {
                   alignItems: "center",
                   gap: "4px",
                   fontSize: "14px",
-                  color: "#A9B7A5",
+                  color: "#5B6472",
                   marginBottom: "10px",
                   textDecoration: "none",
                   transition: "color 0.2s",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#D1B969")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#A9B7A5")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1E73BE")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#5B6472")}
               >
                 {arrow}
                 {link.label}
@@ -190,7 +190,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 style={{ color: "#FFFFFF", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
+            <h4 style={{ color: "#14141A", fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
               {t.services}
             </h4>
             {services.map((service) => (
@@ -202,13 +202,13 @@ export default function Footer() {
                   alignItems: "center",
                   gap: "4px",
                   fontSize: "14px",
-                  color: "#A9B7A5",
+                  color: "#5B6472",
                   marginBottom: "10px",
                   textDecoration: "none",
                   transition: "color 0.2s",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#D1B969")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#A9B7A5")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1E73BE")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#5B6472")}
               >
                 {arrow}
                 {service.label}
@@ -220,7 +220,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           style={{
-            borderTop: "1px solid #243B53",
+            borderTop: "1px solid #D5D9E3",
             paddingTop: "24px",
             display: "flex",
             justifyContent: "space-between",
@@ -229,14 +229,14 @@ export default function Footer() {
             gap: "12px",
           }}
         >
-          <p style={{ fontSize: "13px", color: "#A9B7A5" }}>
+          <p style={{ fontSize: "13px", color: "#5B6472" }}>
             © {new Date().getFullYear()} {lang === "ar" ? "سعودية كابس" : "Saudia Cabs"}. {t.rights}
           </p>
           <nav aria-label="Legal" style={{ display: "flex", gap: "18px", fontSize: "13px" }}>
-            <a href="/terms-conditions/" style={{ color: "#A9B7A5" }}>{t.terms}</a>
-            <a href="/privacy-policy/" style={{ color: "#A9B7A5" }}>{t.privacy}</a>
+            <a href="/terms-conditions/" style={{ color: "#5B6472" }}>{t.terms}</a>
+            <a href="/privacy-policy/" style={{ color: "#5B6472" }}>{t.privacy}</a>
           </nav>
-          <p style={{ fontSize: "13px", color: "#A9B7A5", display: "flex", alignItems: "center", gap: "4px" }}>
+          <p style={{ fontSize: "13px", color: "#5B6472", display: "flex", alignItems: "center", gap: "4px" }}>
             {t.madeFor} <Heart size={13} color="#e8453c" fill="#e8453c" /> {t.madeFor2}
           </p>
         </div>

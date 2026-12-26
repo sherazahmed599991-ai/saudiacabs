@@ -40,7 +40,7 @@ export default function LocationsPage() {
           const items = locations.filter((l) => l.region === region);
           if (items.length === 0) return null;
           return (
-            <section key={region} className="section-padding" style={{ backgroundColor: i % 2 ? "#F3F5F8" : "#ffffff" }}>
+            <section key={region} className="section-padding" style={{ backgroundColor: i % 2 ? "#F6F7F9" : "#ffffff" }}>
               <div className="container">
                 <h2 style={{ marginBottom: "24px" }}>{region} Region</h2>
                 <div className="rg-3" style={{ display: "grid", gap: "20px" }}>
@@ -48,16 +48,16 @@ export default function LocationsPage() {
                     <Link
                       key={l.slug}
                       href={`/locations/${l.slug}/`}
-                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E3E8EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
+                      style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
-                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#202A35" }}>{l.name}</h3>
+                      <h3 style={{ fontSize: "20px", marginBottom: "6px", color: "#14141A" }}>{l.name}</h3>
                       <p style={{ fontSize: "14.5px", marginBottom: "12px" }}>{l.tagline}</p>
                       {l.airport && (
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13.5px", color: "#5B6577", marginBottom: "10px" }}>
-                          <Plane size={14} color="#8F6F25" /> {l.airport.code} · {l.airport.name}
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13.5px", color: "#5B6472", marginBottom: "10px" }}>
+                          <Plane size={14} color="#1E73BE" /> {l.airport.code} · {l.airport.name}
                         </div>
                       )}
-                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#8F6F25" }}>
+                      <div style={{ fontSize: "14px", fontWeight: 600, color: "#1E73BE" }}>
                         View {l.name} <ArrowRight size={14} style={{ verticalAlign: "-2px" }} />
                       </div>
                     </Link>
@@ -74,7 +74,7 @@ export default function LocationsPage() {
             <p style={{ color: "rgba(255,255,255,0.88)", maxWidth: "560px", margin: "0 auto 28px" }}>
               Tell us where you need a ride anywhere in Saudi Arabia and we&apos;ll quote it.
             </p>
-            <Link href="/routes/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25" }}>
+            <Link href="/routes/" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE" }}>
               See Popular Routes
             </Link>
           </div>

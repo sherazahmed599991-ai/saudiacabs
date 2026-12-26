@@ -61,8 +61,8 @@ const SERVICE_OPTIONS: [string, string][] = [
   ["Group Package", "باقة مجموعات"],
 ];
 
-const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E3E8EE", borderRadius: "4px", color: "#202A35" };
-const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#202A35", marginBottom: "8px" };
+const inputStyle = { width: "100%", padding: "11px 14px", fontSize: "15px", border: "1px solid #E7E9EE", borderRadius: "4px", color: "#14141A" };
+const labelStyle = { display: "block", fontSize: "14px", fontWeight: "500", color: "#14141A", marginBottom: "8px" };
 
 function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: string }) {
   const { pending } = useFormStatus();
@@ -75,7 +75,7 @@ function SubmitButton({ label, pendingLabel }: { label: string; pendingLabel: st
         alignItems: "center",
         justifyContent: "center",
         gap: "8px",
-        backgroundColor: pending ? "#B8A878" : "#8F6F25",
+        backgroundColor: pending ? "#AEB2E6" : "#1E73BE",
         color: "#fff",
         fontSize: "16px",
         fontWeight: "600",
@@ -130,7 +130,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
     <section className="section-padding">
       <div className="container" style={{ maxWidth: "600px" }}>
         <h2 style={{ marginBottom: "8px", fontSize: "28px", textAlign: "center" }}>{x.heading}</h2>
-        <p style={{ marginBottom: "32px", fontSize: "15px", color: "#5B6577", textAlign: "center" }}>
+        <p style={{ marginBottom: "32px", fontSize: "15px", color: "#5B6472", textAlign: "center" }}>
           {x.sub}
         </p>
         <form ref={formRef} action={formAction} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -178,7 +178,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
             </div>
           </div>
           {overCapacity && (
-            <p role="status" style={{ fontSize: "13.5px", color: "#8F6F25", marginTop: "-10px" }}>
+            <p role="status" style={{ fontSize: "13.5px", color: "#1E73BE", marginTop: "-10px" }}>
               {x.over.replace("{p}", String(capacity.passengers)).replace("{l}", String(capacity.luggage))}
             </p>
           )}
@@ -210,7 +210,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
                 padding: "12px 16px",
                 borderRadius: "6px",
                 backgroundColor: state.status === "success" ? "#E3EEE5" : "#fde8e8",
-                color: state.status === "success" ? "#102A43" : "#c0392b",
+                color: state.status === "success" ? "#00008B" : "#c0392b",
               }}
             >
               {state.message}
@@ -218,8 +218,8 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
           )}
 
           <SubmitButton label={x.send} pendingLabel={x.sending} />
-            <p style={{ fontSize: "12.5px", color: "#5B6577", textAlign: "center" }}>
-              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#8F6F25", textDecoration: "underline" }}>{x.terms}</a>.
+            <p style={{ fontSize: "12.5px", color: "#5B6472", textAlign: "center" }}>
+              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
             </p>
         </form>
 

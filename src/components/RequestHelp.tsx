@@ -41,7 +41,7 @@ const TXT = {
 export default function RequestHelp({ lang = "en" }: { lang?: Lang }) {
   const x = TXT[lang];
   const faqs = (lang === "ar" ? faqGroupsAr : faqGroups)[0].items;
-  const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+  const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
   return (
     <section style={{ padding: "8px 0 72px" }}>
       <div className="container" style={{ maxWidth: "820px" }}>
@@ -58,8 +58,8 @@ export default function RequestHelp({ lang = "en" }: { lang?: Lang }) {
 
         <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>{x.faqHeading}</h2>
         {faqs.map(({ q, a }) => (
-          <div key={q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E3E8EE" }}>
-            <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+          <div key={q} style={{ marginBottom: "20px", paddingBottom: "20px", borderBottom: "1px solid #E7E9EE" }}>
+            <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
             <p style={{ fontSize: "15.5px", lineHeight: 1.8 }}>{a}</p>
           </div>
         ))}

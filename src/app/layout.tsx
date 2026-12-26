@@ -10,7 +10,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 const BASE_URL = "https://www.saudiacabs.com";
 
 export const viewport: Viewport = {
-  themeColor: "#102A43",
+  themeColor: "#00008B",
 };
 
 export const metadata: Metadata = {

@@ -9,7 +9,7 @@ import { waUrl } from "@/lib/contact";
 import { formatFrom, tripPrices } from "@/lib/pricing";
 import type { ZiyaratCity } from "@/lib/ziyarat";
 
-const link = { color: "#8F6F25", fontWeight: 600, textDecoration: "underline" } as const;
+const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
 /** One Ziyarat page for one city. The layout is shared; every word of content comes from lib/ziyarat.ts. */
 export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
@@ -70,10 +70,10 @@ export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
                 { Icon: MapPin, label: "Places", value: `${data.stops.length} main stops, your choice` },
                 { Icon: Car, label: "Price", value: fromSar ? `Day trips ${formatFrom(fromSar)?.replace("From", "from")}` : "Contact us for the latest quotation" },
               ].map(({ Icon, label, value }) => (
-                <div key={label} style={{ border: "1px solid #E3E8EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F3F5F8" }}>
-                  <Icon size={18} color="#8F6F25" />
-                  <div style={{ fontSize: "13px", color: "#5B6577", margin: "8px 0 2px" }}>{label}</div>
-                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#202A35" }}>{value}</div>
+                <div key={label} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F6F7F9" }}>
+                  <Icon size={18} color="#1E73BE" />
+                  <div style={{ fontSize: "13px", color: "#5B6472", margin: "8px 0 2px" }}>{label}</div>
+                  <div style={{ fontSize: "16px", fontWeight: 600, color: "#14141A" }}>{value}</div>
                 </div>
               ))}
             </div>
@@ -85,9 +85,9 @@ export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
             <div style={{ display: "grid", gap: "18px", marginBottom: "36px" }}>
               {data.stops.map((s) => (
                 <div key={s.name} style={{ display: "flex", gap: "14px" }}>
-                  <CheckCircle size={20} color="#C6A15B" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
-                    <div style={{ fontSize: "16px", fontWeight: 600, color: "#202A35", marginBottom: "4px" }}>{s.name}</div>
+                    <div style={{ fontSize: "16px", fontWeight: 600, color: "#14141A", marginBottom: "4px" }}>{s.name}</div>
                     <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{s.note}</p>
                   </div>
                 </div>
@@ -98,8 +98,8 @@ export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
             <ol style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px", marginBottom: "36px" }}>
               {data.itinerary.map((step, i) => (
                 <li key={step.label} style={{ display: "flex", gap: "14px" }}>
-                  <span aria-hidden="true" style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", backgroundColor: "#102A43", color: "#E2C275", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>{i + 1}</span>
-                  <p style={{ fontSize: "15.5px" }}><strong style={{ color: "#202A35" }}>{step.label}.</strong> {step.text}</p>
+                  <span aria-hidden="true" style={{ flexShrink: 0, width: "30px", height: "30px", borderRadius: "50%", backgroundColor: "#00008B", color: "#AEB2E6", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px" }}>{i + 1}</span>
+                  <p style={{ fontSize: "15.5px" }}><strong style={{ color: "#14141A" }}>{step.label}.</strong> {step.text}</p>
                 </li>
               ))}
             </ol>
@@ -128,12 +128,12 @@ export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
           </div>
         </section>
 
-        <section style={{ backgroundColor: "#F3F5F8", borderTop: "1px solid #E3E8EE", padding: "64px 0" }}>
+        <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container" style={{ maxWidth: "760px", margin: "0 auto" }}>
             <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Frequently Asked Questions</h2>
             {data.faqs.map(({ q, a }) => (
-              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E3E8EE" }}>
-                <h3 style={{ fontSize: "17px", color: "#202A35", marginBottom: "8px" }}>{q}</h3>
+              <div key={q} style={{ marginBottom: "24px", paddingBottom: "24px", borderBottom: "1px solid #E7E9EE" }}>
+                <h3 style={{ fontSize: "17px", color: "#14141A", marginBottom: "8px" }}>{q}</h3>
                 <p style={{ fontSize: "15px", lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
@@ -144,7 +144,7 @@ export default function ZiyaratCityPage({ data }: { data: ZiyaratCity }) {
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book your {data.city} Ziyarat</h2>
             <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Tell us your date, group size and the sites you want, and we will reply with a fixed quote.</p>
-            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#8F6F25", display: "inline-flex", gap: "8px", alignItems: "center" }}>
+            <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE", display: "inline-flex", gap: "8px", alignItems: "center" }}>
               <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
             </a>
           </div>
