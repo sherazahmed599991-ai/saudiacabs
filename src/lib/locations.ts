@@ -29,7 +29,7 @@ export const locations: Location[] = [
       "Makkah is the heart of Umrah. We provide private transfers between your hotel and the Haram area, airport pickups from Jeddah and intercity journeys to Madinah, Taif and beyond.",
     airport: { name: "Jeddah King Abdulaziz International Airport", code: "JED" },
     airportPage: "/services/airport-transfer/jeddah/",
-    highlights: ["Masjid al-Haram hotels", "Jabal Noor and Jabal Thawr Ziyarat", "Miqat stops on the way in", "Mina, Arafat and Muzdalifah visits"],
+    highlights: ["Masjid al-Haram hotels", "Jabal Noor and Jabal Thawr Ziyarat", "Dhul Hulaifah Miqat stop from Madinah to Makkah", "Mina, Arafat and Muzdalifah visits"],
     faqs: [
       { q: "Which airport do I use for Makkah?", a: "Most pilgrims fly into Jeddah (KAIA), about 80 to 95 km from Makkah. We can arrange the pickup there and drive you straight to your hotel." },
       { q: "Can you take us on Ziyarat in Makkah?", a: "Yes. We offer private Ziyarat tours to the main sites in Makkah. See our Ziyarat tours page." },
@@ -45,10 +45,10 @@ export const locations: Location[] = [
       "We provide private airport transfers from Madinah's Prince Mohammad Bin Abdulaziz Airport, hotel transfers near the Prophet's Mosque, Ziyarat tours and onward journeys to Makkah.",
     airport: { name: "Prince Mohammad Bin Abdulaziz Airport", code: "MED" },
     airportPage: "/services/airport-transfer/madinah/",
-    highlights: ["Masjid an-Nabawi hotels", "Quba Mosque and Masjid al-Qiblatayn", "Jabal Uhud", "Dhul Hulaifah Miqat on the way to Makkah"],
+    highlights: ["Masjid an-Nabawi hotels", "Quba Mosque and Masjid al-Qiblatayn", "Jabal Uhud", "Dhul Hulaifah Miqat stop on the way to Makkah"],
     faqs: [
       { q: "Do you pick up from Madinah Airport?", a: "Yes. Send your flight number and we'll arrange a private transfer to your hotel." },
-      { q: "Can you take us from Madinah to Makkah with a Miqat stop?", a: "Yes, we can stop at Dhul Hulaifah so you can enter Ihram, then continue to Makkah." },
+      { q: "Can you take us from Madinah to Makkah with a Miqat stop?", a: "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge." },
     ],
     umrahFocus: true,
   },

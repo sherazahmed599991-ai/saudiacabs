@@ -580,6 +580,10 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) { background: #ffffff !important; border-bottom: 1px solid #E7E9EE; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) :is(h1, h2, h3, h4):not([class*="btn"]) { color: #14141A !important; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) :is(p, li, span, a):not([class*="btn"]):not([class*="btn"] *) { color: #3A4256 !important; }
+/* Bold words and the icon tile in these banners were white for the old dark background. */
+section[style*="var(--brand-gradient)"]:not(:has(img)) strong { color: #14141A !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) div:has(> svg[stroke="#fff"]) { background-color: #EEF1FF !important; }
+section[style*="var(--brand-gradient)"]:not(:has(img)) div > svg[stroke="#fff"] { stroke: #00008B; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-outline { color: #00008B !important; border-color: #00008B !important; }
 section[style*="var(--brand-gradient)"]:not(:has(img)) .btn-primary { background: #00008B !important; color: #ffffff !important; }
 .route-book .btn-outline { color: #00008B !important; border-color: #00008B !important; }

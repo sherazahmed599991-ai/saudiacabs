@@ -210,7 +210,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "Can you arrange a Miqat stop on the way?",
-            "a": "Yes. Tell us when you book."
+            "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge."
       }
     ],
     excerpt: "What to expect landing at Prince Mohammad Bin Abdulaziz Airport (MED) and how to get to your Madinah hotel near Masjid an-Nabawi without hassle.",
@@ -223,7 +223,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Why starting in Madinah appeals to many pilgrims" },
       { type: "p", text: "Beginning your journey in Madinah rather than Makkah lets you visit Masjid an-Nabawi and complete your [Madinah Ziyarat](/blog/madinah-ziyarat-guide/) while you're still fresh, before the longer road transfer and the physical demands of Tawaf and Sa'i in Makkah. It also spreads out the travel days of a multi-city itinerary rather than front-loading everything into Jeddah." },
       { type: "h2", text: "Onward travel to Makkah" },
-      { type: "p", text: "After your time in Madinah, the road transfer to Makkah takes around 4-5 hours. Rather than arranging this separately, most of our pilgrims book both legs together — see our [Madinah to Makkah transfer guide](/blog/makkah-to-madinah-by-road-guide/) for what that journey involves, and your [Miqat stop at Dhul Hulaifah](/blog/dhul-hulaifah-miqat-guide/) along the way." },
+      { type: "p", text: "After your time in Madinah, the road transfer to Makkah takes around 4-5 hours. Rather than arranging this separately, most of our pilgrims book both legs together — see our [Madinah to Makkah transfer guide](/blog/makkah-to-madinah-by-road-guide/) for what that journey involves, and our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/) for the Miqat on that road." },
       { type: "h2", text: "Booking tips" },
       { type: "h2", text: "Onward travel from Madinah Airport" },
       { type: "p", text: "Madinah Prince Mohammad bin Abdulaziz Airport has the code MED. Most pilgrims go straight to a hotel near the Prophet's Mosque, and some continue to Makkah the same day. See our [Madinah Airport transfer](/services/airport-transfer/madinah/) page, the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page, and the [Jeddah Airport to Madinah taxi](/routes/jeddah-airport-to-madinah/) page if you arrive in Jeddah first." },
@@ -290,7 +290,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Before you leave" },
       { type: "ul", items: [
         "Decide whether to stop overnight or travel in one day.",
-        "Tell us if you want a Miqat stop on the way.",
+        "Ask us whether a Miqat stop can be arranged, if you would like one.",
         "Share your group size and luggage so we confirm the vehicle.",
         "Agree your departure and prayer-stop plan before you set off.",
       ] },
@@ -345,7 +345,7 @@ export const blogPosts: BlogPost[] = [
       { type: "ul", items: [
         "Decide whether to stop overnight in Madinah.",
         "Share your group size and luggage when you ask for a quote.",
-        "Tell us if you need a Miqat stop on the way to Makkah.",
+        "Ask us whether a Miqat stop can be arranged on the way to Makkah, if you would like one.",
         "Confirm the pickup point and time before you travel.",
       ] },
       { type: "p", text: "Whichever route you choose, [book your vehicle in advance](/book-online/) so it's waiting when you land, with the right capacity for your luggage and group size — see our [guide to choosing the right vehicle](/blog/choosing-vehicle-umrah-group/) if you're travelling with a larger group." },
@@ -647,7 +647,7 @@ export const blogPosts: BlogPost[] = [
           "Wear comfortable shoes and carry water.",
           "Dress modestly and be considerate of others, particularly at sites with religious significance.",
           "Agree the route and the return time with your driver before you leave.",
-          "If you are heading on to Makkah, ask about a stop at Dhul Hulaifah. See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/)."
+          "If you are heading on to Makkah, tell us when you book if you want the Miqat stop at Dhul Hulaifah (Abyar Ali). See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/)."
         ]
       },
       {
@@ -674,7 +674,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "q": "Can we stop at Dhul Hulaifah on the way to Makkah?",
-        "a": "Yes. Tell us when you book that you want the Miqat stop and how long you need, and we will plan it into the journey."
+        "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge."
       },
       {
         "q": "How do I book a Madinah Ziyarat taxi?",
@@ -813,7 +813,7 @@ export const blogPosts: BlogPost[] = [
   {
     "slug": "makkah-to-madinah-by-road-guide",
     "title": "Makkah to Madinah by Road: Taxi Guide & Journey Times",
-    "metaDescription": "Planning a Makkah Madina taxi? Road distance, journey time, taxi vs Haramain train vs coach, the Miqat stop on the way back and how to choose a vehicle.",
+    "metaDescription": "Planning a Makkah Madina taxi? Road distance, journey time, taxi vs Haramain train vs coach, the Miqat on the way back and how to choose a vehicle.",
     "keywords": [
       "makkah to madinah by road",
       "makkah madina taxi",
@@ -825,7 +825,7 @@ export const blogPosts: BlogPost[] = [
     "publishDate": "2026-08-27",
     "updated": "2026-12-13",
     "readTime": "9 min read",
-    "excerpt": "Distance, journey time, the taxi, train and coach options, the Miqat stop and vehicle choice for the road between Makkah and Madinah.",
+    "excerpt": "Distance, journey time, the taxi, train and coach options, the Miqat and vehicle choice for the road between Makkah and Madinah.",
     "image": {
       "src": "/cities/madinah.jpg",
       "alt": "Masjid an-Nabawi and its courtyard in Madinah at dusk, the destination of the Makkah to Madinah road journey"
@@ -872,11 +872,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "h2",
-        "text": "Madina to Makkah: the Miqat stop"
+        "text": "Madina to Makkah: the Miqat on the road"
       },
       {
         "type": "p",
-        "text": "If you travel from Madinah to Makkah to perform Umrah, you pass the Miqat at Dhul Hulaifah, also called Abyar Ali. Saudi official information puts the mosque there at roughly 14 km from the Prophet's Mosque, though sources vary between about 7 and 18 km depending on where they measure from. Many pilgrims enter Ihram at the Miqat, so a Madina Makkah taxi can be planned around a stop of the length you need. Read our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for the practical side, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page for the route. Questions about Ihram itself are for you and your scholar or group leader."
+        "text": "If you travel from Madinah to Makkah to perform Umrah, you pass the Miqat at Dhul Hulaifah, also called Abyar Ali. Saudi official information puts the mosque there at roughly 14 km from the Prophet's Mosque, though sources vary between about 7 and 18 km depending on where they measure from. We provide a stop there on this route, so tell us when you book if you want it. Read our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for the practical side, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page for the route. Questions about Ihram itself are for you and your scholar or group leader."
       },
       {
         "type": "h2",
@@ -922,7 +922,7 @@ export const blogPosts: BlogPost[] = [
           "Your travel date and the time you want to leave.",
           "The pickup and drop-off hotels, with their names and areas.",
           "The number of passengers, including children, and the number of bags.",
-          "Whether you want a Miqat stop at Dhul Hulaifah.",
+          "Whether you want the Miqat stop at Dhul Hulaifah on the way from Madinah to Makkah.",
           "Whether you need a return journey or an onward transfer to the airport."
         ]
       },
@@ -943,7 +943,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "q": "Can we stop at the Miqat on the way from Madinah to Makkah?",
-        "a": "Yes. Tell us when you book that you want a stop at Dhul Hulaifah (Abyar Ali) and how long you need, and we will plan it into the journey."
+        "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge."
       },
       {
         "q": "Which vehicle suits a family of five with luggage?",
@@ -1018,8 +1018,8 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Midday departures in summer (roughly May-September) mean several hours of driving through peak heat, which is more taxing even inside an air-conditioned vehicle, especially for elderly or unwell travellers. See our tips for [elderly and disabled pilgrims](/blog/tips-for-elderly-disabled-pilgrims/) for more on planning around this." },
       { type: "h2", text: "Weekday vs. weekend travel" },
       { type: "p", text: "Beyond time of day, the day of the week matters too — Thursday evenings and Fridays tend to see heavier traffic on this route as local visitors travel between the two cities for the weekend. If your schedule is flexible, a weekday departure is generally a smoother, faster drive." },
-      { type: "h2", text: "Factoring in your Miqat stop" },
-      { type: "p", text: "Whichever time you choose, build in an unhurried stop at your Miqat point rather than treating it as a quick pause — see our guide on [entering Ihram](/blog/entering-ihram-what-to-know/) for how to prepare so this part of the journey isn't rushed." },
+      { type: "h2", text: "If your plan includes a Miqat stop" },
+      { type: "p", text: "We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book if you want it, and allow extra time for it. See our guide on [entering Ihram](/blog/entering-ihram-what-to-know/) for how to prepare." },
       { type: "h2", text: "How the season changes your plan" },
       { type: "p", text: "The right departure time depends on the month as much as the hour. In the hot months, many travellers move the drive to the early morning or the evening so the longest stretch is not in the strongest afternoon sun. In the cooler months the daytime is more comfortable, so you can leave after breakfast and still arrive with time to settle in before Maghrib. Ramadan and the weeks around Hajj bring heavier road traffic, so allow extra time in those periods instead of planning to the minute." },
       { type: "h2", text: "Build your day around prayer times" },
@@ -1055,7 +1055,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "Can a private taxi stop at the Miqat?",
-            "a": "Yes. Tell us when you book."
+            "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge."
       }
     ],
     excerpt: "Private transfer, shared shuttle, or the Haramain train — here's how the main options between Makkah and Madinah actually compare.",
@@ -1073,17 +1073,17 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "The cheapest option on paper isn't always the cheapest in practice once you add up the connecting taxis to and from train stations or bus terminals on both ends. For a solo traveller with light luggage, the Haramain train can work out well; for anyone else, the door-to-door total often ends up closer than expected." },
       { type: "h2", text: "Our recommendation" },
       { type: "h2", text: "How to choose between the options" },
-      { type: "p", text: "The road is roughly 450 km and takes about 4 to 5 hours by car, while the Haramain train takes roughly two and a half hours depending on the source. The best choice depends on your group, luggage and the stops you want. A private taxi suits a family or group that wants door-to-door travel and a Miqat or prayer stop. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and [Madinah to Makkah taxi](/routes/madinah-to-makkah/) pages list the starting prices." },
+      { type: "p", text: "The road is roughly 450 km and takes about 4 to 5 hours by car, while the Haramain train takes roughly two and a half hours depending on the source. The best choice depends on your group, luggage and the stops you want. A private taxi suits a family or group that wants door-to-door travel and prayer stops on the way. Our [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and [Madinah to Makkah taxi](/routes/madinah-to-makkah/) pages list the starting prices." },
       { type: "h2", text: "Questions to ask yourself" },
       { type: "ul", items: [
         "How many people and bags are travelling?",
-        "Do you want a stop at Dhul Hulaifah?",
+        "Do you want the Miqat stop at Dhul Hulaifah on the way from Madinah to Makkah?",
         "How close are your hotels to the train station?",
         "What is your arrival or departure time?",
       ] },
       { type: "p", text: "See also our [Makkah to Madinah by road guide](/blog/makkah-to-madinah-by-road-guide/)." },
-      { type: "p", text: "For most pilgrims — especially families, groups, or anyone arriving straight off a long flight — a [private Makkah-Madinah transfer](/services/makkah-madinah-transfer/) is worth the difference in cost for the door-to-door convenience alone, particularly when it also means an unhurried [Miqat stop](/blog/miqat-points-explained/) along the way rather than a rushed one on a fixed shuttle schedule." },
-      { type: "p", text: "If a private taxi is your choice, the [Makkah Madina transfer page](/services/makkah-madinah-transfer/) explains what the transfer includes, and the [Madinah to Makkah route](/routes/madinah-to-makkah/) covers the return journey with an optional Miqat stop." },
+      { type: "p", text: "For most pilgrims — especially families, groups, or anyone arriving straight off a long flight — a [private Makkah-Madinah transfer](/services/makkah-madinah-transfer/) is worth the difference in cost for the door-to-door convenience alone." },
+      { type: "p", text: "If a private taxi is your choice, the [Makkah Madina transfer page](/services/makkah-madinah-transfer/) explains what the transfer includes, and the [Madinah to Makkah route](/routes/madinah-to-makkah/) covers the return journey, where a Miqat stop at Dhul Hulaifah is available." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
@@ -1097,7 +1097,7 @@ export const blogPosts: BlogPost[] = [
     slug: "miqat-points-explained",
     title: "Miqat Points Explained: A Complete Guide for Umrah Pilgrims",
     metaDescription:
-      "What is a Miqat, which one applies to your route, and how do you arrange transport to stop there before continuing to Makkah?",
+      "What is a Miqat, which one applies to your route, and what should you ask when you book transport to Makkah?",
     keywords: ["miqat points", "miqat for umrah", "miqat boundary makkah"],
     category: "Miqat & Ihram",
     publishDate: "2026-08-30",
@@ -1110,14 +1110,14 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "Can the driver wait while we change into Ihram?",
-            "a": "Yes. Tell us how long you need when you book."
+            "a": "We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us how long you need so the waiting time can be agreed before you book."
       },
       {
             "q": "Who decides where I should enter Ihram?",
-            "a": "Your scholar or group leader. We help with the transport only."
+            "a": "Your scholar or group leader. We provide transport only."
       }
     ],
-    excerpt: "Understanding which Miqat applies to your journey, and how to plan a comfortable stop there before entering Ihram.",
+    excerpt: "Understanding which Miqat applies to your journey, and what to ask when you book transport.",
     content: [
       { type: "p", text: "One of the practical questions every pilgrim faces before Umrah is: which Miqat applies to my route, and how do I actually stop there? Getting this right matters, and getting the transport logistics right makes the process far less stressful." },
       { type: "h2", text: "What is a Miqat?" },
@@ -1132,11 +1132,11 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What if you're flying directly into Jeddah?" },
       { type: "p", text: "Many airlines now allow passengers flying to Jeddah with the intention of Umrah to enter Ihram before boarding or during the flight, since the flight path crosses the Miqat boundary. Confirm this with your airline and with a knowledgeable scholar ahead of your specific trip, since practices and guidance can vary." },
       { type: "h2", text: "Planning your transport around it" },
-      { type: "p", text: "If you're travelling from Madinah, see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for exactly how that stop works. Wherever your Miqat is, a private transfer means your driver can wait while you change into Ihram and perform the intention, rather than rushing on a fixed shared-transport schedule." },
+      { type: "p", text: "If you're travelling from Madinah, see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for what to expect there. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route; for other routes, ask us before you book." },
       { type: "h2", text: "Which Miqat is on your route" },
       { type: "p", text: "The Miqat you pass depends on where you are travelling from. Pilgrims driving from Madinah to Makkah pass Dhul Hulaifah (Abyar Ali), described in our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/). Pilgrims flying into Jeddah usually enter Ihram before landing or according to their scholar's guidance. Ask your scholar or group leader which applies to you." },
       { type: "h2", text: "Arranging a stop" },
-      { type: "p", text: "If your plan includes a Miqat stop, tell us when you book. Our [Miqat transfer](/services/miqat-transfer/) page explains the service, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the road." },
+      { type: "p", text: "We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book if you want it, and ask whether there is a charge. Our [Miqat transfer](/services/miqat-transfer/) page explains how to book it, and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the road." },
       { type: "p", text: "For more on preparing for the state of Ihram itself, see our guide on [what to know before your Miqat stop](/blog/entering-ihram-what-to-know/), and our [Ihram clothing guide for men and women](/blog/ihram-guide-men-women/) for exactly what to wear." },
     ],
     relatedServices: [
@@ -1164,29 +1164,29 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "How long should I allow for the stop?",
-            "a": "It depends on your group. Tell us when you book and we plan the stop around it."
+            "a": "It depends on your group. Many pilgrims allow 30 to 45 minutes."
       },
       {
             "q": "Can I stop at the Miqat if I take a taxi from Madinah Airport?",
-            "a": "Yes. Tell us your flight and plan, and we arrange the Miqat stop on the way to Makkah."
+            "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge."
       }
     ],
     excerpt: "For pilgrims travelling from Madinah, Dhul Hulaifah (Abyar Ali) is the Miqat stop before continuing to Makkah.",
     content: [
       { type: "p", text: "If your Umrah journey starts in Madinah, Dhul Hulaifah — commonly known as Abyar Ali — is the Miqat point where you'll enter Ihram before the onward journey to Makkah." },
       { type: "h2", text: "Where it is" },
-      { type: "p", text: "It sits a short distance outside Madinah, directly on the route towards Makkah, so it fits naturally into your [Makkah-Madinah transfer](/services/makkah-madinah-transfer/) without a detour — most vehicles reach it within 15-20 minutes of leaving central Madinah." },
+      { type: "p", text: "It sits a short distance outside Madinah, directly on the route towards Makkah, so it is on the road used for a [Makkah-Madinah transfer](/services/makkah-madinah-transfer/) — most vehicles reach it within 15-20 minutes of leaving central Madinah." },
       { type: "h2", text: "What to expect at the stop" },
       { type: "p", text: "There are facilities for ablution and changing into Ihram clothing, along with a large mosque where many pilgrims choose to pray before continuing. Most pilgrims allow 30-45 minutes here to change, pray two rak'ahs, and make the intention before continuing." },
       { type: "h2", text: "What to bring for the stop" },
       { type: "p", text: "Have your Ihram clothing packed somewhere easily accessible rather than at the bottom of your luggage — see our full [Ihram guide for men and women](/blog/ihram-guide-men-women/) for exactly what to prepare, and our [Umrah packing list](/blog/umrah-packing-list/) for everything else worth having on hand." },
-      { type: "h2", text: "Why a private transfer helps here" },
-      { type: "p", text: "On a shared bus or shuttle, this stop is often rushed to keep to a fixed schedule. With a private vehicle, the stop can be planned around the time you need, so there is less pressure to hurry through a moment that deserves your full attention." },
+      { type: "h2", text: "Shared or private transport" },
+      { type: "p", text: "On a shared bus or shuttle, this stop is often rushed to keep to a fixed schedule. If you book a private vehicle with us, we provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. The waiting time is agreed before you book." },
       { type: "h2", text: "A brief history" },
       { type: "p", text: "The site has served as a Miqat point since the earliest days of Islam, and its well (from which 'Abyar Ali', meaning 'wells of Ali', takes its name) remains a point of interest for visitors alongside its practical role as a stopping point." },
       { type: "h2", text: "After Dhul Hulaifah" },
       { type: "h2", text: "Asking for the stop when you book" },
-      { type: "p", text: "A Miqat stop is easiest to arrange when it is part of the booking. Tell us that you are travelling from Madinah to Makkah, that you want to stop at Dhul Hulaifah (Abyar Ali), roughly how long you expect to need and how many people will change. We plan the timing so that you arrive at the stop at a comfortable pace. See the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "p", text: "Ask about a Miqat stop before you book, not on the day. Tell us that you are travelling from Madinah to Makkah, that you would like to stop at Dhul Hulaifah (Abyar Ali), roughly how long you expect to need and how many people will change. We will confirm the waiting time and whether there is a charge for it. See the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) page." },
       { type: "h2", text: "How far the Miqat is from the city" },
       { type: "p", text: "Saudi official information puts the mosque at Dhul Hulaifah roughly 14 km from the Prophet's Mosque, although other sources give different figures. Because the stop is early in the journey, many pilgrims leave the hotel already prepared to change on arrival." },
       { type: "p", text: "Once you're back on the road from Dhul Hulaifah, it's roughly 4-5 hours to Makkah — see our [full Makkah-Madinah road guide](/blog/makkah-to-madinah-by-road-guide/) for the rest of the journey, including rest stops and vehicle options for the remaining distance." },
@@ -1214,7 +1214,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "Can the driver wait while we change?",
-            "a": "Yes. Tell us when you book."
+            "a": "We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us how long you need so the waiting time can be agreed before you book."
       },
       {
             "q": "Can you advise on rulings?",
@@ -1240,9 +1240,9 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Once the intention is made, certain everyday actions are set aside until Umrah is complete — among them cutting hair or nails, using scented products, and hunting. If you're unsure how a specific situation applies to you, it's always best to ask a knowledgeable scholar or your group's guide before your Miqat stop rather than after." },
       { type: "h2", text: "Timing your stop" },
       { type: "h2", text: "Transport and the Ihram stop" },
-      { type: "p", text: "Plan where you will change into Ihram. On the road from Madinah, the stop is at Dhul Hulaifah, described in our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/). Tell us how many people need to change and how long you expect to need, so the stop fits your plan. See our [Miqat transfer](/services/miqat-transfer/) page." },
-      { type: "p", text: "Rulings about entering Ihram are for your scholar or group leader. We help with the timing of the stop." },
-      { type: "p", text: "Build in enough time at your Miqat rather than treating it as a quick pit stop — most pilgrims are glad they weren't rushed. Our drivers wait for as long as you need. See our [Miqat points guide](/blog/miqat-points-explained/) to confirm which stop applies to your route, or our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/) specifically if you're travelling from Madinah." },
+      { type: "p", text: "Plan where you will change into Ihram. On the road from Madinah, the Miqat is at Dhul Hulaifah, described in our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/). If you would like a stop, tell us how many people need to change and how long you expect to need, so the waiting time can be agreed. See our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "p", text: "Rulings about entering Ihram are for your scholar or group leader." },
+      { type: "p", text: "Build in enough time at your Miqat rather than treating it as a quick pit stop — most pilgrims are glad they weren't rushed. See our [Miqat points guide](/blog/miqat-points-explained/) to confirm which stop applies to your route, or our [Dhul Hulaifah guide](/blog/dhul-hulaifah-miqat-guide/) specifically if you're travelling from Madinah." },
     ],
     relatedServices: [
       { label: "Makkah ↔ Madinah Transfer", href: "/services/makkah-madinah-transfer/" },
@@ -1407,7 +1407,7 @@ export const blogPosts: BlogPost[] = [
       { type: "ul", items: [
         "Confirm your visa and flights.",
         "Book your hotels and send the details to your driver.",
-        "Plan the Miqat and Ihram stop.",
+        "Travelling by road from Madinah to Makkah? Tell us if you want the Miqat stop at Dhul Hulaifah.",
         "Allow rest after the flight.",
         "Keep a copy of your driver's WhatsApp number.",
       ] },
@@ -1693,7 +1693,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
             "q": "Can we stop at the Miqat so everyone can enter Ihram?",
-            "a": "Yes. Tell us when you book and how long you need, and we plan the stop."
+            "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. We do not offer a Miqat stop on the Jeddah Airport to Makkah transfer."
       },
       {
             "q": "Should my Ihram clothing be packed in the boot?",
@@ -1722,7 +1722,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "For more on the practical side of your Miqat stop, see our guide on [entering Ihram](/blog/entering-ihram-what-to-know/), and our full [Umrah packing list](/blog/umrah-packing-list/) for everything else to bring alongside your Ihram clothing." },
       { type: "h2", text: "Common mistakes to avoid" },
       { type: "h2", text: "Planning the Ihram stop when you travel by road" },
-      { type: "p", text: "If you enter Ihram at a Miqat on the road, such as Dhul Hulaifah on the way from Madinah to Makkah, plan the clothing and toiletries beforehand and keep them where you can reach them. A private vehicle lets you stop for the time your group needs. Tell us when you book, and we plan the stop into the journey. See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) and our [Miqat transfer](/services/miqat-transfer/) page." },
+      { type: "p", text: "If you enter Ihram at a Miqat on the road, such as Dhul Hulaifah on the way from Madinah to Makkah, plan the clothing and toiletries beforehand and keep them where you can reach them. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route, so tell us when you book if you want it. See our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) and our [Miqat transfer](/services/miqat-transfer/) page." },
       { type: "h2", text: "Keep the essentials in the cabin" },
       { type: "ul", items: [
         "Ihram garments and a spare set, in your hand luggage, not in the boot.",
@@ -1730,7 +1730,7 @@ export const blogPosts: BlogPost[] = [
         "Water and any medicines you take regularly.",
         "A plan for where each person changes, so the stop is efficient.",
       ] },
-      { type: "p", text: "Questions about the rulings of Ihram are for you and your scholar or group leader. A driver can only help with timing and the stop." },
+      { type: "p", text: "Questions about the rulings of Ihram are for you and your scholar or group leader. Our drivers cannot give religious advice." },
       { type: "ul", items: [
         "Wearing scented soap or aftershave after entering Ihram, not just before",
         "Packing only one Ihram cloth for men with no spare",
@@ -1782,7 +1782,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "First-timers often ask whether the whole sequence has to be completed in one sitting. In general, Tawaf and Sa'i are performed as one continuous sequence, but the pace within that — how quickly you walk, how many breaks you take for water — is entirely up to you. There's no time limit, and rushing isn't necessary." },
       { type: "h2", text: "Planning around it" },
       { type: "h2", text: "Planning your transport around the steps" },
-      { type: "p", text: "The rituals follow a set order, so your logistics should too. Most pilgrims arrive, reach their hotel, rest, and then enter Ihram at the right point before Makkah. If you land in Jeddah, the road to Makkah is covered on our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) page. If you start in Madinah, see the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) service." },
+      { type: "p", text: "The rituals follow a set order, so your logistics should too. Most pilgrims arrive, reach their hotel, rest, and then enter Ihram at the right point before Makkah. If you land in Jeddah, the road to Makkah is covered on our [Jeddah Airport to Makkah taxi](/routes/jeddah-airport-to-makkah/) page. If you start in Madinah, see the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page and our [Miqat transfer](/services/miqat-transfer/) page." },
       { type: "h2", text: "Keep a buffer between steps" },
       { type: "ul", items: [
         "Allow rest time after a long flight before Tawaf.",
@@ -2521,7 +2521,7 @@ export const blogPosts: BlogPost[] = [
     slug: "private-taxi-vs-shared-transport-umrah",
     title: "Private Taxi vs Shared Transport for Umrah Pilgrims",
     metaDescription:
-      "Private taxi or shared ride for Umrah in Saudi Arabia? Compare cost, luggage, flexibility and Miqat stops with the Haramain train and coach to choose.",
+      "Private taxi or shared ride for Umrah in Saudi Arabia? Compare cost, luggage and flexibility with the Haramain train and coach to choose.",
     keywords: [
       "umrah taxi service saudi arabia",
       "private taxi vs shared transport umrah",
@@ -2546,7 +2546,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
             "q": "Can a private taxi stop at the Miqat?",
-            "a": "Yes. Tell us when you book that you want a stop at Dhul Hulaifah (Abyar Ali) and how long you need. Questions about Ihram are for you and your scholar or group leader."
+            "a": "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. Questions about Ihram are for you and your scholar or group leader."
       },
       {
             "q": "How do I book an Umrah taxi in Saudi Arabia?",
@@ -2573,18 +2573,18 @@ export const blogPosts: BlogPost[] = [
         "You travel with children, elderly parents or anyone with limited mobility who needs frequent stops and an easy way in and out.",
         "You have more than one suitcase each, or you are carrying Zamzam, dates and gifts on the way home.",
         "You arrive late at night or very early in the morning, when other services run less often.",
-        "You want to stop at the Miqat to enter Ihram on the way from Madinah to Makkah, without depending on another operator's stops.",
+        "You want to agree your stops before you travel, without depending on another operator's schedule.",
         "You are a group of four or more. Because the fare is for the vehicle, it is shared across the group, so compare the total with the combined cost of individual tickets plus transport to and from the stations.",
       ] },
       { type: "h2", text: "When shared transport works well" },
       { type: "p", text: "Shared rides and coaches suit a solo traveller with a single bag, a flexible schedule and a tight budget. They usually have the lowest cost per person. The trade-offs are the ones you would expect: you may wait for the vehicle to fill or for the next departure, you share the journey with other passengers' schedules and drop-offs, luggage space can be limited, and you have much less control over stops. If you plan to enter Ihram at a particular place, ask the operator in advance whether they will stop there." },
       { type: "h2", text: "Haramain train or private taxi?" },
       { type: "p", text: "The train is fast and predictable between its stations, and for one or two travellers with light luggage it can be the better choice. Keep in mind that the stations are not at your hotel door, so you usually need a ride at both ends, and your plans follow the timetable. Times and ticket rules change, so always check the operator's official timetable before you plan around it." },
-      { type: "p", text: "A private taxi takes longer on the road, around four to five hours between Makkah and Madinah, but covers the whole journey in one vehicle. See our pages for the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) for the road, the timings and the Miqat stop in detail." },
+      { type: "p", text: "A private taxi takes longer on the road, around four to five hours between Makkah and Madinah, but covers the whole journey in one vehicle. See our pages for the [Makkah to Madinah taxi](/routes/makkah-to-madinah/) and the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) for the road and the timings in detail." },
       { type: "h2", text: "How group size changes the maths" },
       { type: "p", text: "Our vehicles seat and carry different numbers, so group size and luggage decide the right one. A Toyota Camry takes up to 4 passengers with about 2 bags. A Hyundai Staria takes up to 7 passengers and about 8 bags, which is why it is the usual family choice. A GMC Yukon seats 7 with about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags for larger groups. [Choosing a vehicle for an Umrah group](/blog/choosing-vehicle-umrah-group/) goes into this in more detail." },
       { type: "h2", text: "Ihram, comfort and privacy" },
-      { type: "p", text: "Pilgrims travelling from Madinah to Makkah for Umrah pass the Miqat at Dhul Hulaifah (Abyar Ali). With a private vehicle you decide how long to stop, whether to change into Ihram at your hotel or at the Miqat, and when to continue. Families also value the privacy and control of their own vehicle: your own air conditioning, your own prayer and rest stops and no strangers in the car. Questions about the rulings of Ihram are for you and your scholar or group leader. A driver can only help with the timing and the stop. Our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) explains the practical side." },
+      { type: "p", text: "Pilgrims travelling from Madinah to Makkah for Umrah pass the Miqat at Dhul Hulaifah (Abyar Ali). We provide a stop there, so tell us when you book if you want it. Families value the privacy and control of their own vehicle: your own air conditioning, your own prayer and rest stops and no strangers in the car. Questions about the rulings of Ihram are for you and your scholar or group leader. Our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) explains the practical side." },
       { type: "h2", text: "Questions to ask before you book any transport" },
       { type: "ul", items: [
         "Is the price per vehicle or per seat, and what exactly does it include?",

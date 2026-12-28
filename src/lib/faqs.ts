@@ -26,7 +26,7 @@ export const faqGroups: FaqGroup[] = [
     title: "Umrah services",
     items: [
       { q: "Do you offer Ziyarat tours?", a: "Yes. We provide private Ziyarat tours to the major holy sites in Makkah and Madinah." },
-      { q: "Can we stop at the Miqat to enter Ihram?", a: "Yes. We can stop at the correct Miqat for your route so you can enter Ihram, then continue to Makkah." },
+      { q: "Can we stop at the Miqat to enter Ihram?", a: "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. We do not offer a Miqat stop on the Jeddah Airport to Makkah transfer. For other routes, ask us before you book." },
       { q: "Do you provide Makkah to Madinah transfers?", a: "Yes. It is roughly 450 km and four to five hours by road. WhatsApp us for a fixed quote." },
     ],
   },

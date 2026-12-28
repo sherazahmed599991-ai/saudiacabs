@@ -73,24 +73,24 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "Arriving in Madinah",
       paragraphs: [
-        "Most pilgrims head straight to Masjid an-Nabawi after checking in. The streets around the mosque are crowded at prayer times, so tell us your hotel name and area in advance and we will plan the drop-off. If you plan to visit Quba Mosque, Jabal Uhud and the other sites, see our [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/). Travelling back the other way later? The [Madinah to Makkah taxi](/routes/madinah-to-makkah/) can stop at Dhul Hulaifah (Abyar Ali) so you can enter Ihram on the way.",
+        "Most pilgrims head straight to Masjid an-Nabawi after checking in. The streets around the mosque are crowded at prayer times, so tell us your hotel name and area in advance and we will plan the drop-off. If you plan to visit Quba Mosque, Jabal Uhud and the other sites, see our [Madinah Ziyarat taxi](/services/ziyarat-tours/madinah/). Travelling back the other way later? The [Madinah to Makkah taxi](/routes/madinah-to-makkah/) page covers the return journey, where a Miqat stop at Dhul Hulaifah (Abyar Ali) is available.",
       ],
     },
   ],
 
   "madinah-to-makkah": [
     {
-      heading: "A Madina to Makkah taxi with a stop at the Miqat",
+      heading: "The Miqat on the road from Madina to Makkah",
       paragraphs: [
-        "For pilgrims travelling from Madinah to Makkah to perform Umrah, the Miqat is Dhul Hulaifah, also called Abyar Ali, on the outskirts of Madinah on the road to Makkah. It has a mosque with washing and toilet facilities (see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) and [Miqat transfer service](/services/miqat-transfer/)). A private car lets you stop there for as long as you need, which a scheduled service may not.",
-        "There are two common ways to do it. Some travellers wash and put on Ihram at their Madinah hotel and stop at the Miqat only to pray and make their intention. Others change at the Miqat itself. Both work; tell us which you prefer when you book. Questions about the rulings of Ihram are for you, your scholar or your group leader. We take care of the timing, the stop and the drive.",
+        "For pilgrims travelling from Madinah to Makkah to perform Umrah, the Miqat is Dhul Hulaifah, also called Abyar Ali, on the outskirts of Madinah on the road to Makkah. It has a mosque with washing and toilet facilities (see our [Dhul Hulaifah Miqat guide](/blog/dhul-hulaifah-miqat-guide/) for the practical details). We provide a [Miqat stop at Dhul Hulaifah](/services/miqat-transfer/) on this route. Tell us when you book that you want it, and ask us whether there is a charge.",
+        "There are two common ways to do it. Some travellers wash and put on Ihram at their Madinah hotel and stop at the Miqat only to pray and make their intention. Others change at the Miqat itself. Questions about the rulings of Ihram are for you, your scholar or your group leader.",
         "Allow 30 to 60 minutes at the Miqat, and longer in Ramadan and other busy seasons, when the mosque and its facilities are crowded.",
       ],
     },
     {
-      heading: "From the Miqat to your Makkah hotel",
+      heading: "Arriving at your Makkah hotel",
       paragraphs: [
-        "After the Miqat it is roughly four to five hours to Makkah, depending on traffic and your own stops. Many pilgrims prefer to go to the hotel first, leave their luggage and rest briefly before heading to the Haram for Umrah. Others go straight to the Haram. Tell your driver which you want so the route and the drop-off point are agreed in advance.",
+        "The drive to Makkah takes roughly four to five hours, depending on traffic and your own stops. Many pilgrims prefer to go to the hotel first, leave their luggage and rest briefly before heading to the Haram for Umrah. Others go straight to the Haram. Tell your driver which you want so the route and the drop-off point are agreed in advance.",
         "Expect security checkpoints on the approach to Makkah. Keep each traveller's passport or residence ID and your Umrah permit details somewhere you can reach them, not in the boot. Entry to the central area of Makkah is limited to Muslims, and we cannot take passengers where entry is not permitted.",
       ],
     },
@@ -99,12 +99,12 @@ export const routeSections: Record<string, RouteSection[]> = {
       table: {
         head: ["Option", "Typical time", "Ihram and the Miqat", "Keep in mind"],
         rows: [
-          ["Private taxi", "About 4–5 hours by road, plus the Miqat stop", "A stop at Dhul Hulaifah is planned into the trip", "Slower than the train; fare is per vehicle"],
+          ["Private taxi", "About 4–5 hours by road, plus the Miqat stop if you want it", "A stop at Dhul Hulaifah is available; tell us when you book", "Slower than the train; fare is per vehicle"],
           ["Haramain high-speed train", "Roughly 2 to 2.5 hours station to station", "Ask the operator how your Ihram plans fit the train timetable", "You still need rides to and from the stations"],
           ["Intercity coach", "Longer, with scheduled stops", "Stops are fixed, so ask whether the Miqat is included", "Timetable and departure points are not flexible"],
         ],
       },
-      paragraphs: ["For a family or a group that wants to enter Ihram together and arrive together, a private vehicle is usually the least complicated option."],
+      paragraphs: ["For a family or a group that wants to travel and arrive together, a private vehicle is usually the least complicated option."],
     },
     {
       heading: "Vehicle and luggage tips for this direction",
@@ -118,7 +118,7 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "When to leave Madinah",
       bullets: [
-        "After Fajr: you reach the Miqat in good time and arrive in Makkah around midday.",
+        "After Fajr: you usually arrive in Makkah around midday.",
         "After Dhuhr: you arrive in the evening, and many pilgrims begin Umrah at night when the Haram is less hot. Tell us your expected arrival so your hotel can prepare.",
         "Landing at Madinah Airport (MED) and heading straight to Makkah? We can collect you at the airport and go directly. See our [Madinah Airport taxi](/services/airport-transfer/madinah/) page.",
       ],
@@ -129,7 +129,7 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "Where we pick you up in Jeddah",
       paragraphs: [
-        "A Jeddah to Madinah taxi can start anywhere in the city: a hotel on the Corniche, an apartment, a family home or King Abdulaziz International Airport (KAIA). The journey is about 400 to 430 km and takes four to five hours. If you are arriving by air, send us your flight number and the pickup follows your actual landing time rather than the schedule.",
+        "A Jeddah to Madinah taxi can start anywhere in the city: a hotel on the Corniche, an apartment, a family home or King Abdulaziz International Airport (KAIA). The journey is about 400 to 430 km and takes four to five hours. If you are arriving by air, send us your flight number and message us if your landing time changes.",
       ],
     },
     {
@@ -214,7 +214,7 @@ export const routeSections: Record<string, RouteSection[]> = {
       bullets: [
         "Security checkpoints are normal on the approach roads. Keep each traveller's passport or residence ID and your Umrah permit details to hand, not in the boot.",
         "Entry to the central area of Makkah is limited to Muslims. We cannot take passengers where entry is not permitted.",
-        "If you plan to wear Ihram before reaching Makkah, tell us when you book so we can plan the stop. See our [Miqat transfer service](/services/miqat-transfer/) for details.",
+        "Thinking about a Miqat stop? [Ask us before you book](/services/miqat-transfer/) whether it can be arranged. We do not offer one on the transfer from Jeddah Airport to Makkah.",
         "Send your hotel name and area. Roads near the Haram are often closed or restricted, and we agree the nearest accessible drop-off point with you in advance.",
       ],
     },
@@ -270,7 +270,7 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "Starting in Jeddah",
       bullets: [
-        "We collect you from a hotel, apartment, home or King Abdulaziz Airport (KAIA). Landing from abroad and going straight to Riyadh? Send your flight number and the pickup follows your arrival.",
+        "We collect you from a hotel, apartment, home or King Abdulaziz Airport (KAIA). Landing from abroad and going straight to Riyadh? Send your flight number and tell us if your arrival time changes.",
         "Leave early so the longest hours of driving fall in daylight. Ask about overnight departures when you book.",
         "Tell us if you need extra breaks, child seats or room for large luggage.",
       ],
@@ -291,6 +291,115 @@ export const routeSections: Record<string, RouteSection[]> = {
       heading: "Price",
       paragraphs: [
         "The fare depends on the vehicle, the group and the pickup point, and it is not necessarily the same as the fare in the opposite direction. Contact us for the latest quotation and we will confirm a fixed price on WhatsApp before you book.",
+      ],
+    },
+  ],
+
+  "jeddah-airport-to-makkah": [
+    {
+      heading: "From landing at KAIA to your Makkah hotel",
+      paragraphs: [
+        "Your pickup point and fare are agreed on WhatsApp when you book, so there is nothing to negotiate at the terminal. Message us once you have landed, or as soon as you hear of a delay, and let us know if the passport queue is slow.",
+        "Most delays on this route build up in the last few kilometres near the Haram, mainly around prayer times, on Fridays and in Ramadan. Vehicles cannot always reach the hotel door, so send us the hotel name and area and we will agree the nearest accessible drop-off point.",
+      ],
+    },
+    {
+      heading: "Private taxi or Haramain train from the airport?",
+      table: {
+        head: ["Option", "Typical time", "Best for", "Keep in mind"],
+        rows: [
+          ["Private taxi", "About 60–90 minutes by road", "Families, groups, heavy luggage, elderly travellers", "Traffic near the Haram can add time; the fare is per vehicle"],
+          ["Haramain high-speed train", "Roughly 45 minutes from the airport station", "Light luggage and flexible arrival plans", "You still need a ride from the Makkah station to your hotel, and seats follow the timetable"],
+        ],
+      },
+      paragraphs: ["Train times and tickets change, so check the operator's official timetable. For more on arrivals and what to prepare, read the [Jeddah Airport to Makkah guide](/blog/jeddah-airport-to-makkah-transfer-guide/)."],
+    },
+    {
+      heading: "What to send us before you fly",
+      bullets: [
+        "Flight number, arrival date and expected landing time.",
+        "Makkah hotel name and area.",
+        "Number of passengers and bags. A Camry takes about 2 bags, a Staria about 8 and a Hiace about 12.",
+        "Any later journeys, such as [Makkah to Madinah](/routes/makkah-to-madinah/) or the [return to Jeddah Airport](/routes/makkah-to-jeddah-airport/), so we can quote them together.",
+      ],
+    },
+  ],
+
+  "jeddah-airport-to-madinah": [
+    {
+      heading: "Going to Madinah first after landing in Jeddah",
+      paragraphs: [
+        "Some pilgrims visit Madinah first and travel to Makkah afterwards. If that is your plan, ask us to quote the [Madinah to Makkah taxi](/routes/madinah-to-makkah/) at the same time.",
+        "The road from the airport is about 400 to 430 km. After a long flight, four to five hours in a car is a real part of the day, so plan a light evening in Madinah rather than a fixed appointment.",
+      ],
+    },
+    {
+      heading: "Road, train or a flight to Madinah",
+      table: {
+        head: ["Option", "Good to know", "Best for"],
+        rows: [
+          ["Private taxi from KAIA", "One vehicle from the airport to your hotel, with stops when you need them", "Families, groups, heavy luggage, late arrivals"],
+          ["Haramain high-speed train", "Leaves from the airport station; faster on the rails, with a ride needed at the Madinah end", "Light travellers whose landing time fits the timetable"],
+          ["Flying into Madinah (MED)", "Avoids the long road journey if your airline serves it", "Anyone who has not booked flights yet"],
+        ],
+      },
+      paragraphs: ["If you can still choose your flights, compare landing at [Madinah Airport](/services/airport-transfer/madinah/), which is much closer to the Prophet's Mosque. Check the train operator's timetable before you rely on a connection."],
+    },
+    {
+      heading: "Making the long drive comfortable",
+      bullets: [
+        "Ask for one longer stop for prayer and food, and more if you travel with children or older relatives.",
+        "Choose the vehicle by bags as well as seats: a Staria seats 7 with about 8 bags, while a Yukon seats 7 with about 4.",
+        "Keep medicines, chargers and a warm layer in the cabin.",
+      ],
+    },
+  ],
+
+  "madinah-to-jeddah": [
+    {
+      heading: "Flying home from Jeddah after Madinah",
+      paragraphs: [
+        "Many Umrah trips end in Madinah while the flight home leaves from Jeddah. The drive to King Abdulaziz Airport is about 400 to 430 km and takes four to five hours before stops, so work backwards from your airline's check-in time, not from the departure time.",
+      ],
+      bullets: [
+        "Start with the check-in time your airline gives you.",
+        "Take off four to five hours for the road, plus time for a prayer and fuel stop.",
+        "Add a margin for traffic around Jeddah and for busy seasons such as Ramadan.",
+      ],
+    },
+    {
+      heading: "Staying in Jeddah before you leave",
+      paragraphs: [
+        "If your flight is early in the morning, a night in Jeddah is often easier than an overnight drive. We can take you to a hotel or family home in the city, and a separate [Jeddah hotel to airport transfer](/routes/jeddah-hotel-to-jeddah-airport/) covers the last short journey. Ask for both in one quote.",
+      ],
+    },
+    {
+      heading: "Luggage on the way home",
+      paragraphs: [
+        "Bags are usually heavier at the end of the trip, with dates, gifts and Zamzam. Count them again before you book: a Camry takes about 2 bags and a Staria about 8. Airlines set their own rules for carrying Zamzam, so check with yours before you pack.",
+        "Travelling light? The Haramain train also links Madinah with Jeddah and the airport station. A private car is simpler with a family and suitcases, because it runs from your hotel to the terminal without a change.",
+      ],
+    },
+  ],
+
+  "makkah-to-jeddah-airport": [
+    {
+      heading: "Planning your pickup time from Makkah",
+      paragraphs: [
+        "Getting out of the Haram area can take longer than you expect, especially straight after a prayer. Avoid a pickup time that falls just as a congregational prayer ends, and allow for a slow walk back to the hotel if you are with older relatives or children.",
+        "If you plan a last visit to the Haram, finish it and collect your bags before the pickup time rather than fitting it in between. Staying close to the Haram? Ask your hotel about help with bags, in case the car has to wait at the nearest accessible point.",
+      ],
+    },
+    {
+      heading: "Check before you leave the hotel",
+      bullets: [
+        "Passports, tickets and phones are in your hand luggage, not in the boot.",
+        "You know your terminal. King Abdulaziz Airport has more than one, and your airline can confirm which you need.",
+        "Your bags fit the vehicle you booked. Tell us if you have more than you expected.",
+        "You have checked your airline's rules for Zamzam.",
+      ],
+      paragraphs: [
+        "Not going to the airport? For a hotel or home in the city, use the [Makkah to Jeddah taxi](/routes/makkah-to-jeddah/) page.",
       ],
     },
   ],

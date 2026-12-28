@@ -12,7 +12,7 @@ import { waUrl } from "@/lib/contact";
 export const metadata: Metadata = buildMetadata({
   title: "FAQ — Booking, Airport & Umrah Transport",
   description:
-    "Answers about booking, fixed quotes, airport pickups, Ziyarat and Miqat stops, vehicles and coverage across Saudi Arabia. Ask on WhatsApp for anything else.",
+    "Answers about booking, fixed quotes, airport pickups, Ziyarat, Miqat questions, vehicles and coverage across Saudi Arabia. Ask on WhatsApp for anything else.",
   path: "/faq/",
 });
 

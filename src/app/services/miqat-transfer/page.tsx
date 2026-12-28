@@ -8,9 +8,9 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Miqat Transfer — Private Taxi to the Miqat",
+  title: "Miqat Transfer — Madinah to Makkah Taxi",
   description:
-    "Private transfer to your Miqat before Ihram, then straight on to Makkah. Your driver waits while you change. Book on WhatsApp +966 59 894 7503.",
+    "Private Madinah to Makkah taxi with a Miqat stop at Dhul Hulaifah (Abyar Ali). Tell us when you book and ask about any charge. WhatsApp +966 59 894 7503.",
   path: "/services/miqat-transfer/",
   keywords: [
     "miqat transfer",
@@ -34,10 +34,10 @@ const miqatPoints = [
 
 const faqs = [
   { q: "What is a Miqat?", a: "The Miqat is a designated boundary point where pilgrims must enter the state of Ihram before continuing their journey into Makkah for Umrah or Hajj. There are five main Miqat points around Makkah, each corresponding to the direction pilgrims are travelling from." },
-  { q: "Do you stop at the Miqat on the way to Makkah?", a: "Yes. If you are travelling from Madinah or an airport before your Miqat, we stop at the correct Miqat point so you can change into Ihram, then continue directly to Makkah." },
-  { q: "Can I request a specific Miqat point?", a: "Yes. Tell us your travel route on WhatsApp and we will confirm the correct Miqat for your journey, or accommodate a specific point you request." },
-  { q: "How long does the stop take?", a: "We wait as long as you need to change into Ihram and perform your Niyyah — waiting arrangements are agreed with your booking." },
-  { q: "How do I book a Miqat transfer?", a: "WhatsApp us at +966 59 894 7503 with your travel route, date and number of passengers — we will confirm the vehicle and a fixed price." },
+  { q: "Can you stop at a Miqat on the way to Makkah?", a: "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. We do not offer a Miqat stop on the Jeddah Airport to Makkah transfer. For other routes, ask us before you book." },
+  { q: "Can I request a specific Miqat point?", a: "You can ask. Send your route and the Miqat you have in mind on WhatsApp, and we will tell you whether we can arrange it." },
+  { q: "How long does the stop take?", a: "The waiting time is agreed with you before you book." },
+  { q: "How do I book a Miqat stop?", a: "WhatsApp us at +966 59 894 7503 with your travel route, date and number of passengers. We will reply with the price and tell you whether there is a charge for the stop." },
 ];
 
 export default function MiqatTransferPage() {
@@ -45,7 +45,7 @@ export default function MiqatTransferPage() {
     <>
       <ServiceSchema
         name="Miqat Transfer Service"
-        description="Private taxi transfer to the Miqat boundary point before entering Ihram, continuing directly to Makkah."
+        description="Private road transfer from Madinah to Makkah with a Miqat stop available at Dhul Hulaifah (Abyar Ali)."
         url="/services/miqat-transfer/"
       />
       <BreadcrumbSchema items={[
@@ -73,12 +73,12 @@ export default function MiqatTransferPage() {
               <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Miqat Transfer Service</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
-              A private stop at your Miqat boundary point to enter Ihram, then a direct transfer
-              on to Makkah — no rushing.
+              We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you
+              want it, and ask us whether there is a charge.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "4px", textDecoration: "none" }}>
-                <WhatsAppIcon size={17} /> Book on WhatsApp
+                <WhatsAppIcon size={17} /> Ask on WhatsApp
               </a>
               <Link href="/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "rgba(255,255,255,0.15)", color: "#fff", fontSize: "15px", fontWeight: "500", padding: "12px 28px", borderRadius: "42px", textDecoration: "none", border: "1px solid rgba(255,255,255,0.4)" }}>
                 Book Online <ArrowRight size={17} />
@@ -90,14 +90,14 @@ export default function MiqatTransferPage() {
         {/* Miqat points */}
         <section className="section-padding">
           <div className="container">
-            <h2 style={{ textAlign: "center", marginBottom: "14px" }}>Miqat Points We Cover</h2>
+            <h2 style={{ textAlign: "center", marginBottom: "14px" }}>The Five Miqat Points</h2>
             <p style={{ fontSize: "16px", color: "#5B6472", textAlign: "center", maxWidth: "620px", margin: "0 auto 48px" }}>
-              We stop at the Miqat that matches your travel route, so you can enter Ihram at the correct point before continuing to Makkah.
+              This list is general information, not a list of places we serve. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. For other routes, ask us before you book.
             </p>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {miqatPoints.map(({ name, desc }) => (
                 <div key={name} style={{ display: "flex", gap: "14px", padding: "20px", border: "1px solid #E7E9EE", borderRadius: "8px", backgroundColor: "#fff" }}>
-                  <CheckCircle size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
+                  <Compass size={20} color="#1E73BE" style={{ flexShrink: 0, marginTop: "2px" }} />
                   <div>
                     <div style={{ fontSize: "16px", fontWeight: "600", color: "#14141A", marginBottom: "4px" }}>{name}</div>
                     <p style={{ fontSize: "13.5px", color: "#5B6472", lineHeight: "1.6" }}>{desc}</p>
@@ -111,14 +111,14 @@ export default function MiqatTransferPage() {
         {/* Features */}
         <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "64px 0" }}>
           <div className="container">
-            <h2 style={{ textAlign: "center", marginBottom: "48px" }}>What is Included</h2>
+            <h2 style={{ textAlign: "center", marginBottom: "48px" }}>Before You Book</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {[
-                { title: "Correct Miqat Stop", desc: "We identify and stop at the Miqat that matches your travel route." },
-                { title: "No Rush", desc: "Your driver waits while you change into Ihram and perform your Niyyah. Waiting arrangements are agreed with your booking." },
-                { title: "Direct to Makkah", desc: "After the Miqat, we continue directly to your hotel in Makkah." },
-                { title: "Experienced Drivers", desc: "Drivers familiar with Miqat locations and pilgrim travel." },
-                { title: "Fixed Price", desc: "Price agreed upfront before booking. No hidden charges." },
+                { title: "Madinah to Makkah", desc: "A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on this route. Tell us when you book that you want it." },
+                { title: "Other Routes", desc: "Ask us before you book whether a stop can be arranged." },
+                { title: "Jeddah Airport to Makkah", desc: "This is a direct transfer. A Miqat stop is not offered on it." },
+                { title: "Passengers and Luggage", desc: "Send the number of passengers and bags so we can suggest a vehicle." },
+                { title: "Price Agreed First", desc: "We confirm the fare, and any charge for a stop, before you book." },
                 { title: "24/7 Booking Enquiries", desc: "Send your enquiry on WhatsApp at any hour and tell us your itinerary." },
               ].map(({ title, desc }) => (
                 <div key={title} style={{ display: "flex", gap: "14px" }}>
@@ -149,8 +149,8 @@ export default function MiqatTransferPage() {
         {/* CTA */}
         <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
-            <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book Your Miqat Transfer</h2>
-            <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>Tell us your travel route on WhatsApp and we will confirm your Miqat stop and fare.</p>
+            <h2 style={{ color: "#fff", marginBottom: "16px" }}>Book a Miqat Stop</h2>
+            <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "17px", marginBottom: "32px" }}>Tell us your travel route on WhatsApp and we will confirm the fare and whether there is a charge for the stop.</p>
             <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#fff", color: "#1E73BE", fontSize: "16px", fontWeight: "700", padding: "14px 40px", borderRadius: "42px", textDecoration: "none" }}>
               <WhatsAppIcon size={18} /> +966 59 894 7503
             </a>

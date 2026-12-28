@@ -81,7 +81,7 @@ export default function ZiyaratToursPage() {
               <div style={{ width: "56px", height: "56px", backgroundColor: "rgba(255,255,255,0.15)", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <MapPin size={28} color="#fff" />
               </div>
-              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Ziyarat Tours</h1>
+              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Ziyarat Taxi in Makkah &amp; Madinah</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
               Private guided tours to all major holy sites in <strong style={{ color: "#fff" }}>Makkah</strong> and

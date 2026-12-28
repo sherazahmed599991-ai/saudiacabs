@@ -227,7 +227,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
           href="https://wa.me/966598947503"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "20px", color: "#25D366", fontSize: "14.5px", fontWeight: "600", textDecoration: "none" }}
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "20px", color: "#16866B", fontSize: "14.5px", fontWeight: "600", textDecoration: "none" }}
         >
           <WhatsAppIcon size={17} /> {x.prefer}
         </a>

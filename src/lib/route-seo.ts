@@ -30,7 +30,7 @@ const SEO: Record<string, RouteSeo> = {
   "madinah-to-makkah": {
     title: "Madinah to Makkah Taxi | Madina Makkah Private Car",
     description:
-      "Private taxi from Madinah (Medina) to Makkah (Mecca) with an optional Miqat stop at Dhul Hulaifah to enter Ihram. About 450 km, 4–5 hours. WhatsApp 24/7.",
+      "Private taxi from Madinah (Medina) to Makkah (Mecca) with a Miqat stop available at Dhul Hulaifah. About 450 km, 4–5 hours. WhatsApp 24/7.",
   },
   "jeddah-to-madinah": {
     title: "Jeddah to Madinah Taxi | Jeddah to Medina Private Car",

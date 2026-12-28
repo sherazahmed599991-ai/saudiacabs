@@ -64,7 +64,7 @@ export const tripPrices: PriceRow[] = [
   { key: "airport", label: "Airport transfers", detail: "Pickup or drop-off at Jeddah, Madinah, Riyadh, AlUla or Taif airport.", fromSar: 200, href: "/services/airport-transfer/" },
   ...madinahOfferRows(),
   { key: "ziyarat", label: "Ziyarat day trip", detail: "A private guided tour of the holy sites in Makkah or Madinah.", fromSar: 175, href: "/services/ziyarat-tours/" },
-  { key: "miqat", label: "Miqat transfer", detail: "A stop at your Miqat so you can enter Ihram, then on to Makkah.", fromSar: undefined, href: "/services/miqat-transfer/" },
+  { key: "miqat", label: "Miqat transfer", detail: "A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on the Madinah to Makkah route. Ask us whether there is a charge.", fromSar: undefined, href: "/services/miqat-transfer/" },
   { key: "riyadh-jeddah", label: "Riyadh to Jeddah", detail: "A private road transfer between the capital and Jeddah.", fromSar: 1099, href: "/routes/riyadh-to-jeddah/" },
   { key: "riyadh-madinah", label: "Riyadh to Madinah", detail: "A private road transfer from Riyadh to Madinah.", fromSar: 999, href: "/routes/" },
   { key: "intercity", label: "Other intercity routes", detail: "Taif, AlUla and other cities across Saudi Arabia.", fromSar: undefined, href: "/routes/" },

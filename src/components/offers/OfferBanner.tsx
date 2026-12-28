@@ -31,8 +31,8 @@ function Prices({ offer, lang }: { offer: RouteOffer; lang: Lang }) {
 }
 
 const NOTE = {
-  en: "One way, price per vehicle. Your booking is confirmed once we approve it.",
-  ar: "رحلة باتجاه واحد، والسعر للسيارة. يتأكد الحجز بعد موافقتنا عليه.",
+  en: "One way, price per vehicle. Ziyarat is not included; it is a separate service with a separate charge. Your booking is confirmed once we approve it.",
+  ar: "رحلة باتجاه واحد، والسعر للسيارة. لا يشمل السعر جولات الزيارة، فهي خدمة منفصلة برسوم منفصلة. يتأكد الحجز بعد موافقتنا عليه.",
 };
 
 /** Strip at the top of a route page that has an offer. */
@@ -59,12 +59,12 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
     <section className="offer-home" aria-labelledby="offers-heading">
       <div className="container">
         <h2 id="offers-heading">
-          {ar ? "عروض خاصة للتنقل إلى المدينة المنورة – سيارات خاصة من المدينة وإليها" : "Umrah Taxi & Private Transfers Between Jeddah, Makkah & Madinah"}
+          {ar ? "تاكسي العمرة والتوصيل الخاص بين جدة ومكة المكرمة والمدينة المنورة" : "Umrah Taxi & Private Transfers Between Jeddah, Makkah & Madinah"}
         </h2>
         <p className="offer-intro">
           {ar
-            ? "استمتع بتنقل خاص مريح وموثوق وبأسعار مناسبة بين المدينة المنورة وجدة ومكة المكرمة ووجهات في أنحاء المملكة. احجز سيارتك الخاصة تويوتا كامري أو هيونداي ستاريا اليوم."
-            : "Book comfortable and affordable private Umrah transport across Saudi Arabia. Enjoy convenient taxi transfers between Jeddah, Makkah and Madinah, including airport pickups, hotel transfers and Ziyarat trips. Choose from our Toyota Camry and Hyundai Staria for your journey."}
+            ? "احجز نقلًا خاصًا مريحًا وبأسعار مناسبة للعمرة في أنحاء المملكة العربية السعودية. استمتع بتنقل سهل بسيارة أجرة بين جدة ومكة المكرمة والمدينة المنورة، بما في ذلك الاستقبال من المطار والتوصيل إلى الفنادق. اختر تويوتا كامري أو هيونداي ستاريا لرحلتك."
+            : "Book comfortable and affordable private Umrah transport across Saudi Arabia. Enjoy convenient taxi transfers between Jeddah, Makkah and Madinah, including airport pickups and hotel transfers. Choose from our Toyota Camry and Hyundai Staria for your journey."}
         </p>
         <div className="offer-grid">
           {ROUTE_OFFERS.map((o) => (
@@ -74,7 +74,7 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
               {/* Route pages exist in English only. */}
               {!ar && (
                 <Link href={`/routes/${o.slug}/`} className="offer-more">
-                  Route details
+                  {o.from} to {o.to} taxi details
                 </Link>
               )}
             </div>

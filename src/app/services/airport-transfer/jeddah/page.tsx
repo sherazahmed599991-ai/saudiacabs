@@ -38,7 +38,7 @@ const faqs = [
   { q: "How will I find my driver at Jeddah Airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send your flight number and tell us if your arrival time changes." },
   { q: "How do I book a Jeddah Airport transfer?", a: "WhatsApp us at +966 59 894 7503 with your flight number, arrival date, number of passengers and destination. Contact us for booking confirmation." },
   { q: "Which vehicle should I book for my group and luggage?", a: "The Toyota Camry takes 4 passengers and 2 bags, the Hyundai Staria 7 passengers and 8 bags, the GMC Yukon 7 passengers and 4 bags, the Toyota Hiace 11 passengers and 12 bags, and the Toyota Coaster 18 passengers and 20 bags. Tell us how many people and bags you have and we recommend the right one." },
-  { q: "Can I stop to enter Ihram on the way to Makkah?", a: "Yes. Tell us when you book and we plan the stop into the journey, so the driver knows before you land." },
+  { q: "Is a Miqat stop available between Jeddah Airport and Makkah?", a: "No. This is a direct transfer from the airport to your Makkah hotel." },
   { q: "Can I book my return transfer to Jeddah Airport at the same time?", a: "Yes. Tell us your departure flight time and where you are staying in Makkah, Madinah or Jeddah, and we schedule the pickup so you reach the airport with time to spare." },
 ];
 
@@ -145,7 +145,7 @@ export default function JeddahAirportTransferPage() {
           airport="Jeddah Airport (KAIA)"
           intro="King Abdulaziz International Airport (KAIA) is a common arrival point for Umrah travellers. Each journey below has its own page with the distance, travel time, route advice and booking details."
           transfers={[
-            { title: "KAIA to Makkah", href: "/routes/jeddah-airport-to-makkah/", detail: "About 80–95 km and 60–90 minutes to your Makkah hotel, with an optional stop to enter Ihram if you tell us when you book." },
+            { title: "KAIA to Makkah", href: "/routes/jeddah-airport-to-makkah/", detail: "About 80–95 km and 60–90 minutes by direct transfer to your Makkah hotel." },
             { title: "KAIA to Madinah", href: "/routes/jeddah-airport-to-madinah/", detail: "About 400–430 km and 4–5 hours with prayer stops. Suits travellers who start their trip in Madinah." },
             { title: "Makkah hotel to KAIA", href: "/routes/makkah-to-jeddah-airport/", detail: "A departure transfer timed around your flight, about 80–95 km and 60–90 minutes." },
             { title: "Jeddah hotel to KAIA", href: "/routes/jeddah-hotel-to-jeddah-airport/", detail: "Leaving from a hotel or home in Jeddah? A private pickup to the airport, about 30–60 minutes." },

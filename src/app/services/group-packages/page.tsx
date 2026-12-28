@@ -36,7 +36,7 @@ const faqs = [
   { q: "Can I get a quote for my group?", a: "Yes. Group rates are quoted on request. Send your group size, dates and route on WhatsApp and we will reply with a quote." },
   { q: "Can a group get a dedicated vehicle for the entire Umrah stay?", a: "Yes. We offer dedicated vehicle packages where the same vehicle and driver are assigned to your group for the duration of your stay in Makkah or Madinah." },
   { q: "Can you help plan the schedule for a group?", a: "Send your group size, dates and route on WhatsApp and we will help plan the vehicles and timings." },
-  { q: "Can you arrange both Makkah and Madinah transport for a group?", a: "Yes. We handle the full journey — airport pickup in Jeddah, Ziyarat in Makkah, intercity transfer to Madinah, Ziyarat in Madinah, and departure from Madinah airport." },
+  { q: "Can you arrange both Makkah and Madinah transport for a group?", a: "Yes. We handle the full journey — airport pickup in Jeddah, Ziyarat in Makkah, intercity transfer to Madinah, Ziyarat in Madinah, and departure from Madinah airport. Ziyarat is a separate service with a separate charge." },
 ];
 
 export default function GroupPackagesPage() {
@@ -68,10 +68,10 @@ export default function GroupPackagesPage() {
               <div style={{ width: "56px", height: "56px", backgroundColor: "rgba(255,255,255,0.15)", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <Users size={28} color="#fff" />
               </div>
-              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Group Umrah Packages</h1>
+              <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Umrah Transport for Families &amp; Groups</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
-              Special transport packages for <strong style={{ color: "#fff" }}>families and large groups</strong> — airport pickup, Ziyarat tours, intercity transfers, all in one.
+              Special transport packages for <strong style={{ color: "#fff" }}>families and large groups</strong> — airport pickup and intercity transfers, with Ziyarat tours as a separate service.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>
               <a href="https://wa.me/966598947503" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: "600", padding: "12px 28px", borderRadius: "42px", textDecoration: "none" }}>
@@ -99,11 +99,11 @@ export default function GroupPackagesPage() {
               ))}
             </div>
 
-            <h2 style={{ marginBottom: "32px", textAlign: "center" }}>What is Included in Group Packages</h2>
+            <h2 style={{ marginBottom: "32px", textAlign: "center" }}>Services Available for Groups</h2>
             <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
               {[
                 { title: "Airport Pickup", desc: "Group pickup from Jeddah KAIA or Madinah MED on arrival." },
-                { title: "Ziyarat Tours", desc: "Group Ziyarat in Makkah and Madinah at your preferred schedule." },
+                { title: "Ziyarat Tours", desc: "Group Ziyarat in Makkah and Madinah: a separate service with a separate charge." },
                 { title: "Makkah–Madinah Transfer", desc: "Intercity transfer for the whole group in one or more vehicles." },
                 { title: "Dedicated Vehicle", desc: "Vehicle assigned exclusively to your group for the whole stay." },
                 { title: "Group Quotes", desc: "Tell us your group size, dates and route and we send a quote for the whole group." },

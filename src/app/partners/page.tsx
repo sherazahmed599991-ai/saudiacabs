@@ -20,7 +20,8 @@ const benefits = [
   "Vehicles from a 4-seat sedan to an 18-seat Coaster, with multiple vehicles for larger groups",
   "A single WhatsApp contact before and during the trip",
   "Quotes for repeat bookings and multi-day itineraries on request",
-  "Airport pickups, Makkah–Madinah transfers, Ziyarat and Miqat stops",
+  "Airport pickups, Makkah–Madinah transfers and Ziyarat",
+  "A Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route",
 ];
 
 export default function PartnersPage() {

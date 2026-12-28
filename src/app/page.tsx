@@ -82,12 +82,12 @@ const airports = [
 ];
 
 const umrahServices = [
-  { title: "Jeddah Airport to Makkah", desc: "Arrival transfer straight to your Makkah hotel.", href: "/services/airport-transfer/jeddah/" },
+  { title: "Jeddah Airport to Makkah", desc: "Arrival transfer straight to your Makkah hotel.", href: "/routes/jeddah-airport-to-makkah/" },
   { title: "Makkah to Madinah", desc: "Direct intercity transfer between the two holy cities.", href: "/routes/makkah-to-madinah/" },
   { title: "Madinah to Makkah", desc: "Direct intercity transfer, either direction.", href: "/routes/madinah-to-makkah/" },
   { title: "Makkah Ziyarat", desc: "Guided visits to Jabal Noor, Jabal Thawr and more.", href: "/services/ziyarat-tours/makkah/" },
   { title: "Madinah Ziyarat", desc: "Guided visits to Jabal Uhud, Quba Mosque and more.", href: "/services/ziyarat-tours/madinah/" },
-  { title: "Miqat Transfers", desc: "A stop at your Miqat to enter Ihram, then on to Makkah.", href: "/services/miqat-transfer/" },
+  { title: "Miqat Transfers", desc: "A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on the Madinah to Makkah route.", href: "/services/miqat-transfer/" },
 ];
 
 const fleet = [
@@ -115,7 +115,7 @@ const bookingSteps = [
 ];
 
 const tips = [
-  { slug: "jeddah-airport-to-makkah-transfer-guide", title: "Jeddah Airport to Makkah: What Pilgrims Should Know", category: "Pilgrim Guide", readTime: "3 min read", desc: "Where to wear Ihram, perform Niyyah, and handle immigration efficiently at KAIA terminal." },
+  { slug: "jeddah-airport-to-makkah-transfer-guide", title: "Jeddah Airport to Makkah: What Pilgrims Should Know", category: "Pilgrim Guide", readTime: "3 min read", desc: "Distance, journey time, taxi or train, and what to arrange before you land at KAIA." },
   { slug: "makkah-to-madinah-by-road-guide", title: "Makkah to Madinah Taxi Guide", category: "Route Guide", readTime: "3 min read", desc: "What to expect on the intercity journey, travel time, and how to book a direct transfer." },
   { slug: "choosing-vehicle-umrah-group", title: "Choosing the Right Taxi for Your Umrah Group", category: "Fleet Tips", readTime: "2 min read", desc: "A comparison guide between our vehicles depending on group size and baggage." },
 ];
@@ -127,7 +127,7 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
   { q: "How do I book a taxi on WhatsApp?", a: "Click any 'Get Quote' or 'Book Now' button on our site to open a direct WhatsApp chat. Share your pickup location, destination, travel date and preferred vehicle — Contact us for booking confirmation. No credit card required.", related: { label: "Visit our booking page", href: "/book-online/" } },
   { q: "Can I choose my vehicle?", a: "Yes. Tell us your group size and preference and we'll confirm availability — from a 4-seater Camry to an 18-seater Coaster.", related: { label: "See our full fleet", href: "/fleet/" } },
   { q: "Do you provide Ziyarat taxi services?", a: "Yes. Private guided Ziyarat tours to the major holy sites in both Makkah and Madinah, with drivers who know every location.", related: { label: "Explore our Ziyarat tours", href: "/services/ziyarat-tours/" } },
-  { q: "Do you provide Miqat transfers?", a: "Yes. We stop at the correct Miqat boundary point for your route so you can enter Ihram, then continue directly to Makkah. Waiting arrangements are agreed with your booking.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
+  { q: "Do you provide a Miqat stop?", a: "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. We do not offer a Miqat stop on the Jeddah Airport to Makkah transfer. For other routes, ask us before you book.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
   { q: "How do I meet my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send us your flight number and tell us as soon as you can if your arrival time changes." },
   { q: "Are your prices fixed?", a: "Yes. All our rates are agreed and fixed during booking — you know the fare before you confirm." },
   { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. We handle transfers from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
@@ -332,8 +332,12 @@ export default function Home() {
         <section className="section-padding" style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", borderBottom: "1px solid #E7E9EE" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <h2 style={{ marginBottom: "14px" }}>Umrah Taxi Services</h2>
-              <p style={{ fontSize: "17px", color: "#5B6472" }}>Everything your Umrah journey needs, in one place.</p>
+              <h2 style={{ marginBottom: "14px" }}>Umrah Transport Services in Jeddah, Makkah and Madinah</h2>
+              <p style={{ fontSize: "17px", color: "#5B6472", maxWidth: "700px", margin: "0 auto" }}>
+                Private airport pickups and Makkah–Madinah transfers, with Ziyarat available as a separate service. See how our{" "}
+                <Link href="/services/#umrah-taxi" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Umrah taxi service</Link>{" "}
+                covers each part of the journey.
+              </p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "20px" }}>
               {umrahServices.map(({ title, desc, href }) => (
@@ -375,7 +379,7 @@ export default function Home() {
             <div className="rg-3" style={{ display: "grid", gap: "30px", marginBottom: "40px" }}>
               {bookingSteps.map(({ step, title, desc }) => (
                 <div key={step} style={{ backgroundColor: "#ffffff", padding: "32px", borderRadius: "8px", border: "1px solid #E7E9EE", position: "relative" }}>
-                  <span style={{ position: "absolute", top: "24px", right: "24px", fontSize: "36px", fontWeight: "800", color: "rgba(30,115,190, 0.15)" }}>{step}</span>
+                  <span style={{ position: "absolute", top: "28px", right: "24px", fontSize: "28px", lineHeight: 1, fontWeight: "800", color: "#1E73BE" }}>{step}</span>
                   <h3 style={{ fontSize: "18px", color: "#14141A", marginBottom: "12px" }}>{title}</h3>
                   <p style={{ fontSize: "14.5px", color: "#5B6472", lineHeight: "1.6" }}>{desc}</p>
                 </div>
@@ -419,7 +423,7 @@ export default function Home() {
                     <Link href={`/blog/${slug}/`} style={{ fontSize: "13.5px", color: "#1E73BE", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", marginBottom: "10px" }}>
                       Read the guide <ArrowRight size={14} />
                     </Link>
-                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20know%20more%20about:%20${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#25D366", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}>
+                    <a href={`https://wa.me/966598947503?text=Salam,%20I%20want%20to%20know%20more%20about:%20${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: "13.5px", color: "#16866B", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "4px", textDecoration: "none" }}>
                       <WhatsAppIcon size={14} /> Ask on WhatsApp <ArrowRight size={14} />
                     </a>
                   </div>

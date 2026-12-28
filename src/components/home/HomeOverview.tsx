@@ -48,7 +48,7 @@ export default function HomeOverview() {
     <section className="section-padding" style={{ backgroundColor: "#ffffff" }} aria-labelledby="home-overview-h2">
       <div className="container">
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
-          <h2 id="home-overview-h2" style={{ marginBottom: "14px" }}>Private Taxi Service in Saudi Arabia for Umrah, Airports &amp; Intercity Travel</h2>
+          <h2 id="home-overview-h2" style={{ marginBottom: "14px" }}>How Our Private Taxi Service Works Across Saudi Arabia</h2>
           <p style={{ fontSize: "17px", color: "#5B6472", maxWidth: "760px", margin: "0 auto" }}>
             Saudia Cabs arranges private taxis and a private chauffeur service for pilgrims, families and business travellers.
             Each trip is a private vehicle with your own driver, not a shared shuttle, and you agree the fare with us on WhatsApp before you confirm.
@@ -61,8 +61,8 @@ export default function HomeOverview() {
             <h3 style={{ fontSize: "19px", color: "#14141A", marginBottom: "10px" }}>Umrah Taxi: Makkah &amp; Madinah (Madina)</h3>
             <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: 1.7, marginBottom: "14px" }}>
               The road between Makkah (Mecca) and Madinah (Medina) is a long journey by road, so many pilgrims book a private taxi
-              for the whole group and their luggage. We run it in both directions. Travelling from Madinah, we can stop at the
-              Dhul Hulaifah Miqat so you can enter Ihram, then drive on to Makkah.
+              for the whole group and their luggage. We run it in both directions. A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on the
+              Madinah to Makkah route; tell us when you book if you want it.
             </p>
             {OFFER_ON && (
               <p style={{ fontSize: "14px", color: "#1E73BE", fontWeight: 600, marginBottom: "12px" }}>
@@ -153,7 +153,7 @@ export default function HomeOverview() {
           >
             <WhatsAppIcon size={18} /> Get a Quotation
           </a>
-          <Link href="/book-online/" className="btn-gold">
+          <Link href="/book-online/" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
             Book Online <ArrowRight size={18} />
           </Link>
         </div>

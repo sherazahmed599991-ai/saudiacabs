@@ -62,8 +62,8 @@ const services = [
     Icon: Compass,
     title: "Miqat Transfer",
     href: "/services/miqat-transfer/",
-    description: "A private stop at your Miqat boundary point to enter Ihram, then a direct transfer on to Makkah — no rushing.",
-    features: ["Correct Miqat for your route", "No time pressure", "Direct to Makkah after", "Experienced drivers"],
+    description: "We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. For other routes, ask us before you book.",
+    features: ["Available on Madinah to Makkah", "Tell us when you book", "Price agreed before booking", "Not offered from Jeddah Airport to Makkah"],
   },
   {
     Icon: Clock,
@@ -103,7 +103,7 @@ const mainServices: { title: string; text: string; links: { label: string; href:
   },
   {
     title: "Umrah Transportation",
-    text: "Airport pickups, Makkah and Madinah transfers, Miqat stops and Ziyarat for pilgrims. The Umrah taxi service is described in detail below.",
+    text: "Airport pickups, Makkah and Madinah transfers and Ziyarat for pilgrims. The Umrah taxi service is described in detail below.",
     links: [
       { label: "Makkah to Madinah taxi", href: "/routes/makkah-to-madinah/" },
       { label: "Miqat transfers", href: "/services/miqat-transfer/" },
@@ -179,7 +179,7 @@ export default function ServicesPage() {
               <span style={{ color: "rgba(255,255,255,0.5)", fontSize: "14px" }}>/</span>
               <span style={{ color: "#fff", fontSize: "14px" }}>Services</span>
             </div>
-            <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Private Taxi &amp; Umrah Transportation Services in Saudi Arabia</h1>
+            <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>Umrah Taxi &amp; Private Transport Services in Saudi Arabia</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "680px", lineHeight: "1.7", marginBottom: "24px" }}>
               Umrah taxi service, airport transfers, Ziyarat tours and intercity private transfers across Saudi Arabia. Send your trip details and we reply with a fixed quote.
             </p>
@@ -246,8 +246,8 @@ export default function ServicesPage() {
 
             <h3 style={{ fontSize: "20px", color: "#14141A", marginBottom: "8px" }}>Madinah to Makkah transfers</h3>
             <p style={{ fontSize: "15.5px", lineHeight: 1.75, color: "#5B6472", marginBottom: "22px" }}>
-              Going the other way, pilgrims often want to enter Ihram before reaching Makkah. Ask us to stop at the Dhul Hulaifah
-              Miqat on the way. Details are on the <Link href="/routes/madinah-to-makkah/" style={link}>Madinah to Makkah taxi</Link> page,
+              Going the other way, we provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on this
+              route, so tell us when you book if you want it. Details are on the <Link href="/routes/madinah-to-makkah/" style={link}>Madinah to Makkah taxi</Link> page,
               the <Link href="/services/miqat-transfer/" style={link}>Miqat transfer</Link> page and in our{" "}
               <Link href="/blog/dhul-hulaifah-miqat-guide/" style={link}>Dhul Hulaifah guide</Link>.
             </p>
@@ -314,7 +314,7 @@ export default function ServicesPage() {
                   <div style={{ width: "52px", height: "52px", backgroundColor: "#EEF1FF", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
                     <Icon size={26} color="#1E73BE" />
                   </div>
-                  <h2 style={{ fontSize: "20px", marginBottom: "12px", color: "#14141A" }}>{title}</h2>
+                  <h3 style={{ fontSize: "20px", marginBottom: "12px", color: "#14141A" }}>{title}</h3>
                   <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#5B6472", marginBottom: "20px" }}>{description}</p>
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px 0" }}>
                     {features.map((f) => (

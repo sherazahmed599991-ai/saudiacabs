@@ -85,7 +85,7 @@ export default function MakkahMadinahTransferPage() {
         <section className="section-padding">
           <div className="container">
             <p style={{ maxWidth: "820px", margin: "0 auto 36px", textAlign: "center", fontSize: "16px", color: "#5B6472", lineHeight: 1.75 }}>
-              This page is an overview of the Makkah–Madinah journey in both directions: what the transfer includes, how to choose a vehicle and how to book. For the details of one direction, open <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> or <Link href="/routes/madinah-to-makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Madinah to Makkah</Link> (with an optional Miqat stop). Starting from the coast? See <Link href="/routes/jeddah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Jeddah to Madinah</Link>.
+              This page is an overview of the Makkah–Madinah journey in both directions: what the transfer includes, how to choose a vehicle and how to book. For the details of one direction, open <Link href="/routes/makkah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Makkah to Madinah</Link> or <Link href="/routes/madinah-to-makkah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Madinah to Makkah</Link> (with a Miqat stop available at Dhul Hulaifah). Starting from the coast? See <Link href="/routes/jeddah-to-madinah/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Jeddah to Madinah</Link>.
             </p>
             <div className="rg-2" style={{ display: "grid", gap: "28px", marginBottom: "56px" }}>
               {[
@@ -143,12 +143,12 @@ export default function MakkahMadinahTransferPage() {
           <div className="container" style={{ maxWidth: "860px" }}>
             <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>Plan your Makkah and Madinah journey</h2>
             <p style={{ marginBottom: "16px" }}>
-              Each direction has its own page with the road, timing and vehicle advice for that trip, including the Dhul Hulaifah Miqat stop on the way to Makkah.
+              Each direction has its own page with the road, timing and vehicle advice for that trip.
             </p>
             <ul style={{ paddingLeft: "22px", listStyle: "disc", display: "grid", gap: "8px", marginBottom: "12px" }}>
               {[
                 ["/routes/makkah-to-madinah/", "Makkah to Madinah taxi (Mecca to Medina)"],
-                ["/routes/madinah-to-makkah/", "Madinah to Makkah taxi, with an optional Miqat stop"],
+                ["/routes/madinah-to-makkah/", "Madinah to Makkah taxi, with a Miqat stop at Dhul Hulaifah available"],
                 ["/services/miqat-transfer/", "Miqat transfer service"],
                 ["/services/ziyarat-tours/makkah/", "Makkah Ziyarat taxi"],
                 ["/services/ziyarat-tours/madinah/", "Madinah Ziyarat taxi"],
