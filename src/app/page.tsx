@@ -230,8 +230,8 @@ export default function Home() {
                 >
                   <WhatsAppIcon size={18} /> WhatsApp Enquiry
                 </a>
-                <Link href="/book-online/" style={{ color: "#00008B", fontWeight: 600, textDecoration: "underline", fontSize: "15px" }}>
-                  Full booking page
+                <Link href="/book-online/" className="btn-primary" style={{ fontSize: "16px", fontWeight: 700, padding: "13px 30px" }}>
+                  Book Ride Now
                 </Link>
               </div>
               <ul className="hero-chips" aria-label="Popular services and destinations">
