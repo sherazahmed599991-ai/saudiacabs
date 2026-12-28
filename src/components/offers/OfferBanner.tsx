@@ -59,12 +59,12 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
     <section className="offer-home" aria-labelledby="offers-heading">
       <div className="container">
         <h2 id="offers-heading">
-          {ar ? "عروض خاصة للتنقل إلى المدينة المنورة – سيارات خاصة من المدينة وإليها" : "Special Madinah Transfer Offers – Private Taxi Services to and from Madinah"}
+          {ar ? "عروض خاصة للتنقل إلى المدينة المنورة – سيارات خاصة من المدينة وإليها" : "Umrah Taxi & Private Transfers Between Jeddah, Makkah & Madinah"}
         </h2>
         <p className="offer-intro">
           {ar
             ? "استمتع بتنقل خاص مريح وموثوق وبأسعار مناسبة بين المدينة المنورة وجدة ومكة المكرمة ووجهات في أنحاء المملكة. احجز سيارتك الخاصة تويوتا كامري أو هيونداي ستاريا اليوم."
-            : "Enjoy comfortable, reliable and affordable private transfers between Madinah and Jeddah, Makkah and destinations across Saudi Arabia. Book your private Toyota Camry or Hyundai Staria today."}
+            : "Book comfortable and affordable private Umrah transport across Saudi Arabia. Enjoy convenient taxi transfers between Jeddah, Makkah and Madinah, including airport pickups, hotel transfers and Ziyarat trips. Choose from our Toyota Camry and Hyundai Staria for your journey."}
         </p>
         <div className="offer-grid">
           {ROUTE_OFFERS.map((o) => (
