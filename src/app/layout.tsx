@@ -6,11 +6,14 @@ import "@fontsource/roboto/latin-500.css";
 import "@fontsource/roboto/latin-700.css";
 import "./globals.css";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import MobileActionBar from "@/components/MobileActionBar";
 
 const BASE_URL = "https://www.saudiacabs.com";
 
 export const viewport: Viewport = {
   themeColor: "#00008B",
+  // Lets the fixed bottom bar clear the iPhone home indicator (env(safe-area-inset-bottom)).
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -107,6 +110,7 @@ export default function RootLayout({
         </a>
         {children}
         <FloatingWhatsApp />
+        <MobileActionBar />
       </body>
     </html>
   );

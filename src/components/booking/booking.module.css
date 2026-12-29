@@ -64,5 +64,10 @@
   .card { padding: 16px; }
   .services { grid-template-columns: 1fr 1fr; }
   .vehicles { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  /* Date + time and passengers + bags sit side by side; everything else is full width. */
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .photo { aspect-ratio: 2 / 1; }
+  .phoneFull { grid-column: 1 / -1; }
+  input[type="date"].input, input[type="time"].input { -webkit-appearance: none; appearance: none; padding-inline: 10px; }
+  .whatsapp { min-height: 48px; }
 }

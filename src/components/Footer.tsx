@@ -245,9 +245,11 @@ export default function Footer() {
       <style>{`
         @media (max-width: 768px) {
           footer .container > div:first-child {
-            grid-template-columns: 1fr !important;
-            gap: 32px !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 24px 16px !important;
+            margin-bottom: 24px !important;
           }
+          footer .container > div:first-child > div:first-child { grid-column: 1 / -1; }
         }
       `}</style>
     </footer>

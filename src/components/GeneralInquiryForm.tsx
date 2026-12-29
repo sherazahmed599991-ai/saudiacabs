@@ -25,10 +25,10 @@ const TXT = {
     honey: "اترك هذا الحقل فارغًا", name: "الاسم الكامل", namePh: "اكتب اسمك الكامل", phone: "الهاتف / واتساب",
     send: "إرسال الرسالة", sending: "جارٍ الإرسال...",
     agree1: "بإرسال هذا النموذج فإنك توافق على", privacy: "سياسة الخصوصية", and: "و", terms: "الشروط",
-    reach: "تواصل معنا مباشرة", chat: "تحدث معنا عبر واتساب", bookInstead: "ترغب في حجز رحلة بدلًا من ذلك؟",
+    reach: "تواصل معنا مباشرة", chat: "تحدث معنا عبر واتساب", bookInstead: "هل ترغب في حجز رحلة؟",
     respond: "راسلنا على واتساب وسنرد عليك.",
     info: [
-      ["واتساب", "+966 59 894 7503"], ["الهاتف", "+966 59 894 7503"], ["منطقة الخدمة", "مكة المكرمة والمدينة المنورة وجدة"], ["استفسارات الحجز", "24 ساعة / 7 أيام في الأسبوع"],
+      ["واتساب", "+966 59 894 7503"], ["الهاتف", "+966 59 894 7503"], ["منطقة الخدمة", "مكة المكرمة والمدينة المنورة وجدة"], ["استفسارات الحجز", "على مدار الساعة طوال أيام الأسبوع"],
     ],
   },
 } as const;
@@ -141,7 +141,7 @@ export default function GeneralInquiryForm({
 
             <SubmitButton label={x.send} pendingLabel={x.sending} />
             <p style={{ fontSize: "12.5px", color: "#5B6472", textAlign: "center" }}>
-              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
+              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and}{lang === "ar" ? "" : " "}<a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
             </p>
           </form>
         </div>

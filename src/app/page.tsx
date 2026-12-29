@@ -141,7 +141,7 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
     <article className="vlist-row">
       <Link href="/fleet/" aria-label={`${car.name} details`} className="vlist-img" style={{ display: "block" }}>
         <div style={{ position: "relative", ...boxSize(car.src, "250px"), backgroundColor: "#F6F7F9" }}>
-          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 480px" />
+          <Image src={car.src} alt={`${car.name} — Umrah taxi in Saudi Arabia`} fill style={{ objectFit: "cover" }} sizes="(max-width: 640px) 50vw, (max-width: 768px) 100vw, 480px" />
         </div>
       </Link>
       <div className="vlist-body">
@@ -182,7 +182,7 @@ export default function Home() {
       <WebsiteSchema />
       <FAQSchema faqs={faqs} />
       <Header />
-      <main id="main-content" className="home-compact" style={{ flex: 1 }}>
+      <main id="main-content" className="home-compact home-m" style={{ flex: 1 }}>
 
         {/* 1. Hero */}
         <section
@@ -221,7 +221,7 @@ export default function Home() {
                 <li><Landmark size={20} aria-hidden="true" /> Umrah &amp; Intercity Transfers</li>
                 <li><MapPin size={20} aria-hidden="true" /> GCC Private Transfers</li>
               </ul>
-              <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", margin: "20px 0 0" }}>
+              <div className="hero-actions" style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", margin: "20px 0 0" }}>
                 <a
                   href="https://wa.me/966598947503?text=Salam,%20I%20want%20to%20get%20a%20fixed%20quote%20for%20a%20private%20taxi"
                   target="_blank"
@@ -245,7 +245,7 @@ export default function Home() {
 
         {/* Stats */}
         <section style={{ backgroundColor: "#F6F7F9", padding: "48px 0", borderBottom: "1px solid #E7E9EE" }}>
-          <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
+          <div className="container rg-4 mob-2" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
             {stats.map((stat) => (
               <div key={stat.label}>
                 <div style={{ fontSize: "36px", fontWeight: "700", color: "#1E73BE", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
@@ -266,7 +266,7 @@ export default function Home() {
               <h2 style={{ marginBottom: "14px" }}>Choose the Right Vehicle for Your Journey</h2>
               <p style={{ fontSize: "17px", color: "#5B6472" }}>Select the vehicle that matches your group size and luggage.</p>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "1120px", margin: "0 auto" }}>
+            <div className="m-cars" style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "1120px", margin: "0 auto" }}>
               {fleet.map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
@@ -286,7 +286,7 @@ export default function Home() {
                 We combine years of local experience with a modern fleet to provide the ultimate Umrah travel convenience.
               </p>
             </div>
-            <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
+            <div className="rg-3 m-row" style={{ display: "grid", gap: "24px" }}>
               {trustPoints.map(({ Icon, title, desc }) => (
                 <div key={title} style={{ padding: "24px", border: "1px solid #E7E9EE", borderRadius: "8px", backgroundColor: "#F6F7F9" }}>
                   <div style={{ width: "40px", height: "40px", backgroundColor: "#EEF1FF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
@@ -314,7 +314,7 @@ export default function Home() {
                 destinations across the Kingdom.
               </p>
             </div>
-            <div className="rg-4" style={{ display: "grid", gap: "20px" }}>
+            <div className="rg-4 mob-2" style={{ display: "grid", gap: "20px" }}>
               {airports.map(({ Icon, name, href }) => (
                 <Link key={name} href={href} style={{ backgroundColor: "#F6F7F9", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "24px 20px", textDecoration: "none", display: "block", textAlign: "center" }}>
                   <div style={{ width: "44px", height: "44px", backgroundColor: "#EEF1FF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>

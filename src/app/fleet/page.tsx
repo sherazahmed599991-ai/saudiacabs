@@ -32,11 +32,11 @@ export const metadata: Metadata = buildMetadata({
 const cars = fleet.map((f) => ({ ...f, seats: `${f.seats} Seater` }));
 
 const tagColors: Record<string, string> = {
-  Economy: "#34a853",
+  Economy: "#1E7E3A",
   Premium: "#1E73BE",
   Luxury: "#9334e6",
-  Group: "#fa7b17",
-  "Large Group": "#e8453c",
+  Group: "#B45309",
+  "Large Group": "#C5221F",
 };
 
 export default function FleetPage() {

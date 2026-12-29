@@ -30,7 +30,7 @@ export function PopularRoutes() {
             Distance and travel time for our most requested journeys. Open a route for tips and a fixed WhatsApp quote.
           </p>
         </div>
-        <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
+        <div className="rg-4 mob-2" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
           {featured.map((r) => (
             <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
               <h3 style={{ fontSize: "16.5px", color: "#14141A", marginBottom: "10px" }}>{routeTitle(r)}</h3>
@@ -72,7 +72,7 @@ export function ExploreLocations() {
               <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9", textDecoration: "none", display: "block" }}>
                 {photo && (
                   <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
-                    <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
+                    <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
                   </div>
                 )}
                 <div style={{ padding: "22px" }}>

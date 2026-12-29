@@ -223,11 +223,11 @@ export default function BookingExperience() {
             <div className={s.card}>
               <h2 className={s.legend}><span className={s.step}>4</span> Your contact details</h2>
               <div className={s.grid2}>
-                <div>
+                <div className={s.phoneFull}>
                   <label className={s.label} htmlFor="fullName">Full name</label>
                   <input id="fullName" name="fullName" className={s.input} autoComplete="name" required maxLength={100} value={f.name} onChange={set("name")} />
                 </div>
-                <div>
+                <div className={s.phoneFull}>
                   <label className={s.label} htmlFor="phone">Phone / WhatsApp</label>
                   <input id="phone" name="phone" type="tel" className={s.input} autoComplete="tel" required maxLength={25} placeholder="+966 5x xxx xxxx" value={f.phone} onChange={set("phone")} />
                 </div>

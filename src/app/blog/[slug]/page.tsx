@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     href={`/blog/${r.slug}/`}
                     style={{ display: "flex", flexDirection: "column", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                   >
-                    <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#1E73BE", marginBottom: "8px" }}>{r.category}</span>
+                    <span className="blog-badge" style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", color: "#1E73BE", marginBottom: "8px" }}>{r.category}</span>
                     <h3 style={{ fontSize: "16px", color: "#14141A", marginBottom: "8px", lineHeight: "1.4" }}>{r.title}</h3>
                     <span style={{ display: "flex", alignItems: "center", gap: "6px", color: "#1E73BE", fontSize: "13px", fontWeight: 600, marginTop: "auto" }}>
                       Read Guide <ArrowRight size={12} />

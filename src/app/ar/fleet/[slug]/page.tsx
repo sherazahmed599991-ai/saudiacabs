@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: `${a.name} (${seatsAr(v.seats)}) للإيجار`,
     absoluteTitle: `${a.name} (${seatsAr(v.seats)}) للإيجار مع سائق | سعودية كابس`,
-    description: `${a.name} خاصة بـ ${seatsAr(v.seats)} للعمرة والتنقل في السعودية. مكيفة ونظيفة والسائق مشمول. اطلب عرض سعر ثابت عبر واتساب.`,
+    description: `${a.name} خاصة بـ ${seatsAr(v.seats)} للعمرة والتنقل في السعودية. مكيفة ونظيفة ومع سائق. اطلب عرض سعر ثابت عبر واتساب.`,
     path: `/ar/fleet/${v.slug}/`,
   });
 }
@@ -119,7 +119,7 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
               </>
             )}
 
-            <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>قارن مع سياراتنا الأخرى</h2>
+            <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>قارنها بسياراتنا الأخرى</h2>
             <ul style={{ paddingInlineStart: "20px", display: "grid", gap: "10px", marginBottom: "36px" }}>
               {fleet.filter((o) => o.slug !== v.slug).map((o) => (
                 <li key={o.slug}>

@@ -47,7 +47,7 @@ const trustPoints = [
   { Icon: ShieldCheck, title: "سائقك وتفضيلاتك", desc: "يمكن مناقشة تفضيلات لغة السائق عند الحجز." },
   { Icon: Wind, title: "سيارة تناسب كل مجموعة", desc: "من كامري بأربعة مقاعد إلى كوستر بثمانية عشر مقعدًا، لتسافر مجموعتك معًا." },
   { Icon: DollarSign, title: "أسعار ثابتة", desc: "تعرف الأجرة المتفق عليها قبل التأكيد — بلا عدّاد وبلا رسوم خفية." },
-  { Icon: WhatsAppIcon, title: "الحجز عبر واتساب", desc: "أرسل تفاصيل رحلتك واحصل على عرض سعر ثابت عبر واتساب. تواصل معنا لتأكيد الحجز. دون الحاجة لتحميل تطبيق." },
+  { Icon: WhatsAppIcon, title: "الحجز عبر واتساب", desc: "أرسل تفاصيل رحلتك واحصل على عرض سعر ثابت عبر واتساب. تواصل معنا لتأكيد الحجز. لا حاجة إلى تحميل أي تطبيق." },
 ];
 
 const stats = [
@@ -86,7 +86,7 @@ const fleet = [
 const whyUs = [
   { title: "مركبة خاصة", desc: "تسافر مجموعتك معًا دون توقفات مشتركة." },
   { title: "خدمة من الباب إلى الباب", desc: "استقبال من المطار أو الفندق أو أي موقع آخر متفق عليه." },
-  { title: "سائقون محترفون", desc: "سائقون ذوو خبرة يعرفون طرق المملكة ورحلات المعتمرين." },
+  { title: "سائقون يعرفون الطرق", desc: "سائقون على دراية بطرق المملكة ورحلات المعتمرين." },
   { title: "تسعير واضح", desc: "تعرف الأجرة المتفق عليها قبل التأكيد." },
   { title: "دعم عبر واتساب", desc: "تواصل سهل قبل رحلتك وأثناءها." },
   { title: "استفسارات الحجز على مدار الساعة", desc: "أرسل استفسارك عبر واتساب في أي وقت." },
@@ -95,26 +95,26 @@ const whyUs = [
 const bookingSteps = [
   { step: "01", title: "أرسل تفاصيل رحلتك", desc: "موقع الانطلاق والوجهة والتاريخ والوقت وعدد الركاب والسيارة المفضلة." },
   { step: "02", title: "احصل على عرض السعر", desc: "نؤكد لك السيارة والأجرة المتفق عليها عبر واتساب." },
-  { step: "03", title: "قابل سائقك", desc: "يصل السائق إلى نقطة الاستقبال المتفق عليها ويأخذك مباشرة إلى وجهتك." },
+  { step: "03", title: "يصل سائقك", desc: "يصل السائق إلى نقطة الاستقبال المتفق عليها وينقلك مباشرة إلى وجهتك." },
 ];
 
 const tips = [
-  { title: "من مطار جدة إلى مكة: ما يجب أن يعرفه الحجاج", category: "دليل الحاج", readTime: "3 دقائق قراءة", desc: "المسافة ومدة الرحلة، وسيارة الأجرة أو القطار، وما ينبغي ترتيبه قبل الوصول إلى مطار KAIA." },
-  { title: "دليل سيارات الأجرة من مكة إلى المدينة", category: "دليل المسار", readTime: "3 دقائق قراءة", desc: "ما يمكن توقعه في الرحلة بين المدينتين ومدتها وكيفية حجز توصيل مباشر." },
-  { title: "اختيار السيارة المناسبة لمجموعة العمرة", category: "نصائح الأسطول", readTime: "دقيقتان قراءة", desc: "دليل مقارنة بين سياراتنا حسب حجم المجموعة والأمتعة." },
+  { title: "من مطار جدة إلى مكة: ما يجب أن يعرفه المعتمرون", category: "دليل المعتمر", readTime: "قراءة في 3 دقائق", desc: "المسافة ومدة الرحلة، وسيارة الأجرة أو القطار، وما ينبغي ترتيبه قبل الوصول إلى مطار جدة (KAIA)." },
+  { title: "دليل سيارات الأجرة من مكة إلى المدينة", category: "دليل المسار", readTime: "قراءة في 3 دقائق", desc: "ما يمكن توقعه في الرحلة بين المدينتين ومدتها وكيفية حجز توصيل مباشر." },
+  { title: "اختيار السيارة المناسبة لمجموعة العمرة", category: "نصائح اختيار السيارة", readTime: "قراءة في دقيقتين", desc: "دليل مقارنة بين سياراتنا حسب حجم المجموعة والأمتعة." },
 ];
 
 const faqs: { q: string; a: string; related?: { label: string; href: string } }[] = [
-  { q: "كم تبلغ أجرة سيارة أجرة خاصة من مطار جدة إلى مكة؟", a: "تعتمد الأجرة على السيارة التي تختارها وحجم المجموعة. نقدم أسعارًا ثابتة وشاملة بلا رسوم خفية — راسلنا على واتساب لعرض سعر.", related: { label: "اطّلع على خدمة التوصيل من مطار جدة", href: "/services/airport-transfer/jeddah/" } },
-  { q: "هل تقدمون رحلات خاصة بين مكة والمدينة؟", a: "نعم. رحلات خاصة ومباشرة بين مكة المكرمة والمدينة المنورة، وتستغرق نحو 4–5 ساعات بالسيارة. راسلنا على واتساب للحصول على عرض سعر ثابت.", related: { label: "خدمة التوصيل بين مكة والمدينة", href: "/services/makkah-madinah-transfer/" } },
+  { q: "كم تكلفة سيارة أجرة خاصة من مطار جدة إلى مكة؟", a: "تعتمد الأجرة على السيارة التي تختارها وحجم المجموعة. نقدم أسعارًا ثابتة وشاملة بلا رسوم خفية — راسلنا على واتساب للحصول على عرض سعر.", related: { label: "اطّلع على خدمة التوصيل من مطار جدة", href: "/services/airport-transfer/jeddah/" } },
+  { q: "هل تقدمون رحلات خاصة بين مكة والمدينة؟", a: "نعم. رحلات خاصة ومباشرة بين مكة المكرمة والمدينة المنورة، وتستغرق من أربع إلى خمس ساعات بالسيارة. راسلنا على واتساب للحصول على عرض سعر ثابت.", related: { label: "خدمة التوصيل بين مكة والمدينة", href: "/services/makkah-madinah-transfer/" } },
   { q: "هل يمكنني حجز سيارة من مطار المدينة المنورة؟", a: "نعم. نوفر التوصيل من مطار الأمير محمد بن عبدالعزيز (MED) مباشرة إلى فندقك في المدينة المنورة، ثم إلى مكة المكرمة إن لزم.", related: { label: "اكتشف خدمة التوصيل من مطار المدينة", href: "/services/airport-transfer/madinah/" } },
-  { q: "كيف أحجز سيارة أجرة عبر واتساب؟", a: "اضغط على أي زر «اطلب عرض سعر» أو «احجز الآن» في موقعنا لفتح محادثة واتساب مباشرة. أرسل موقع الانطلاق والوجهة وتاريخ السفر والسيارة المفضلة — تواصل معنا لتأكيد الحجز. لا حاجة لبطاقة ائتمان.", related: { label: "زر صفحة الحجز", href: "/book-online/" } },
+  { q: "كيف أحجز سيارة أجرة عبر واتساب؟", a: "اضغط على أي زر «اطلب عرض سعر» أو «احجز الآن» في موقعنا لفتح محادثة واتساب مباشرة. أرسل موقع الانطلاق والوجهة وتاريخ السفر والسيارة المفضلة، ثم تواصل معنا لتأكيد الحجز. لا حاجة إلى بطاقة ائتمان.", related: { label: "انتقل إلى صفحة الحجز", href: "/book-online/" } },
   { q: "هل يمكنني اختيار السيارة؟", a: "نعم. أخبرنا بعدد الركاب وما تفضله وسنؤكد التوفر — من كامري بأربعة مقاعد إلى كوستر بثمانية عشر مقعدًا.", related: { label: "اطّلع على أسطولنا كاملًا", href: "/fleet/" } },
   { q: "هل تقدمون جولات زيارة بسيارة أجرة؟", a: "نعم. جولات زيارة خاصة إلى أبرز المعالم الدينية في مكة المكرمة والمدينة المنورة، مع سائقين يعرفون كل موقع.", related: { label: "اكتشف جولات الزيارة", href: "/services/ziyarat-tours/" } },
   { q: "هل توفرون التوقف عند الميقات؟", a: "نعم، نوفر التوقف عند ميقات ذي الحليفة (أبيار علي) في مسار المدينة المنورة إلى مكة المكرمة. أخبرنا عند الحجز برغبتك في التوقف، واسألنا عما إذا كانت له رسوم. ولا نوفر التوقف عند الميقات في رحلة مطار جدة إلى مكة المكرمة. وللمسارات الأخرى، يرجى سؤالنا قبل الحجز.", related: { label: "تعرّف على التوصيل إلى الميقات", href: "/services/miqat-transfer/" } },
   { q: "كيف ألتقي بالسائق في المطار؟", a: "نؤكد معك نقطة الاستقبال عبر واتساب عند الحجز. أرسل رقم رحلتك وأخبرنا بأسرع وقت إذا تغيّر موعد وصولك." },
-  { q: "هل أسعاركم ثابتة؟", a: "نعم. تُتفق جميع الأسعار وتُثبَّت عند الحجز — وتعرف الأجرة قبل أن تؤكد الحجز." },
-  { q: "ما المدن والمطارات التي تخدمونها؟", a: "نقل المعتمرين في مكة المكرمة والمدينة المنورة وجدة هو تركيزنا الأساسي، لكننا نقدم خدمة سيارات الأجرة الخاصة في أنحاء المملكة العربية السعودية — ومنها الرياض وأبها وتبوك والعلا والطائف. نتولى التوصيل من مطارات جدة (KAIA) والمدينة (MED) والرياض والعلا والطائف، ويمكننا تقديم عرض سعر لأي مدينة أخرى عند الطلب.", related: { label: "اطّلع على جميع خيارات التوصيل من المطارات", href: "/services/airport-transfer/" } },
+  { q: "هل أسعاركم ثابتة؟", a: "نعم. يُتفق على جميع الأسعار وتُثبَّت عند الحجز، فتعرف الأجرة قبل أن تؤكد حجزك." },
+  { q: "ما المدن والمطارات التي تخدمونها؟", a: "نركّز أساسًا على نقل المعتمرين في مكة المكرمة والمدينة المنورة وجدة، كما نقدم خدمة سيارات الأجرة الخاصة في أنحاء المملكة العربية السعودية — ومنها الرياض وأبها وتبوك والعلا والطائف. نتولى التوصيل من مطارات جدة (KAIA) والمدينة (MED) والرياض والعلا والطائف، ويمكننا تقديم عرض سعر لأي مدينة أخرى عند الطلب.", related: { label: "اطّلع على جميع خيارات التوصيل من المطارات", href: "/services/airport-transfer/" } },
 ];
 
 const cardLink = { textDecoration: "none", display: "block" } as const;
@@ -128,7 +128,7 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
     <article className="vlist-row">
       <Link href={h("/fleet/")} aria-label={`تفاصيل ${car.name}`} className="vlist-img" style={{ display: "block" }}>
         <div style={{ position: "relative", ...boxSize(car.src, "250px"), backgroundColor: "#F6F7F9" }}>
-          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="(max-width: 768px) 100vw, 480px" />
+          <Image src={car.src} alt={`${car.name} — سيارة أجرة في المملكة العربية السعودية`} fill style={{ objectFit: "cover" }} sizes="(max-width: 640px) 50vw, (max-width: 768px) 100vw, 480px" />
         </div>
       </Link>
       <div className="vlist-body">
@@ -142,7 +142,7 @@ function VehicleBox({ car }: { car: (typeof fleet)[number] }) {
           </div>
         )}
         <p style={{ fontSize: "14px", color: "#5B6472", marginBottom: "14px" }}>الأنسب لـ: {car.bestFor}</p>
-        <div style={{ fontSize: "12px", color: "#5B6472" }}>السعر يبدأ من</div>
+        <div style={{ fontSize: "12px", color: "#5B6472" }}>السعر</div>
         <div style={{ fontSize: "22px", fontWeight: 700, color: "#1E73BE", marginBottom: "18px" }}>{price ?? "اطلب عرض سعر"}</div>
         <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginTop: "auto" }}>
           <a
@@ -171,7 +171,7 @@ export default function ArabicHome() {
       <WebsiteSchema />
       <FAQSchema faqs={faqs} />
       <Header />
-      <main id="main-content" style={{ flex: 1 }}>
+      <main id="main-content" className="home-m" style={{ flex: 1 }}>
         {/* 1. Hero */}
         <section
           className="hero-section"
@@ -194,7 +194,7 @@ export default function ArabicHome() {
             <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "18px", maxWidth: "700px", margin: "0 auto 30px", lineHeight: "1.9", textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}>
               استمتع بنقل خاص فاخر في جميع أنحاء المملكة العربية السعودية. نوفر سائقين محترفين وخدمات سيارات أجرة موثوقة
               وتوصيلًا من المطارات ونقلًا مريحًا وفاخرًا في الرياض وجدة ومكة المكرمة والمدينة المنورة والدمام،
-              ونقلًا عبر حدود دول الخليج وما بعدها.
+              ورحلات عبر الحدود إلى دول الخليج وما بعدها.
             </p>
             <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", justifyContent: "center", marginBottom: "22px" }}>
               <Link href={h("/book-online/")} className="btn-gold">
@@ -235,7 +235,7 @@ export default function ArabicHome() {
 
         {/* Stats */}
         <section style={{ backgroundColor: "#F6F7F9", padding: "48px 0", borderBottom: "1px solid #E7E9EE" }}>
-          <div className="container rg-4" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
+          <div className="container rg-4 mob-2" style={{ display: "grid", gap: "32px", textAlign: "center" }}>
             {stats.map((stat) => (
               <div key={stat.label}>
                 <div dir="ltr" style={{ fontSize: "36px", fontWeight: "700", color: "#1E73BE", lineHeight: "1", marginBottom: "8px" }}>{stat.number}</div>
@@ -252,7 +252,7 @@ export default function ArabicHome() {
               <h2 style={{ marginBottom: "14px" }}>اختر السيارة المناسبة لرحلتك</h2>
               <p style={{ fontSize: "17px", color: "#5B6472" }}>اختر السيارة التي تناسب حجم مجموعتك وأمتعتك.</p>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "1120px", margin: "0 auto" }}>
+            <div className="m-cars" style={{ display: "flex", flexDirection: "column", gap: "22px", maxWidth: "1120px", margin: "0 auto" }}>
               {fleet.map((car) => <VehicleBox key={car.name} car={car} />)}
             </div>
           </div>
@@ -267,7 +267,7 @@ export default function ArabicHome() {
                 نجمع بين المعرفة المحلية وتنوّع المركبات لنقدم لك الراحة في رحلتك.
               </p>
             </div>
-            <div className="rg-3" style={{ display: "grid", gap: "24px" }}>
+            <div className="rg-3 m-row" style={{ display: "grid", gap: "24px" }}>
               {trustPoints.map(({ Icon, title, desc }) => (
                 <div key={title} style={{ padding: "24px", border: "1px solid #E7E9EE", borderRadius: "8px", backgroundColor: "#F6F7F9" }}>
                   <div style={{ width: "40px", height: "40px", backgroundColor: "#EEF1FF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px" }}>
@@ -287,10 +287,10 @@ export default function ArabicHome() {
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>أشهر مسارات التوصيل الخاصة</h2>
               <p style={{ fontSize: "17px", maxWidth: "600px", margin: "0 auto", lineHeight: 1.9 }}>
-                المسافة والمدة لأكثر رحلاتنا طلبًا. افتح أي مسار لتعرف النصائح وتحصل على عرض سعر ثابت عبر واتساب.
+                المسافة والمدة لأكثر رحلاتنا طلبًا. افتح أي مسار للاطلاع على النصائح والحصول على عرض سعر ثابت عبر واتساب.
               </p>
             </div>
-            <div className="rg-4" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
+            <div className="rg-4 mob-2" style={{ display: "grid", gap: "20px", marginBottom: "32px" }}>
               {featuredRoutes.map((r) => (
                 <Link key={r.slug} href={h(`/routes/${r.slug}/`)} style={{ backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none", display: "block" }}>
                   <h3 style={{ fontSize: "16.5px", color: "#14141A", marginBottom: "10px" }}>{routeLabel("ar", r.from, r.to)}</h3>
@@ -313,11 +313,11 @@ export default function ArabicHome() {
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>التوصيل الخاص من المطارات في المملكة</h2>
               <p style={{ fontSize: "17px", color: "#5B6472", maxWidth: "700px", margin: "0 auto", lineHeight: 1.9 }}>
-                وصلت إلى المملكة؟ احجز توصيلًا خاصًا من المطار بمركبة وسائق مخصصين. نوفر توصيلًا من الباب إلى الباب
+                هل أنت قادم إلى المملكة؟ احجز توصيلًا خاصًا من المطار بمركبة وسائق مخصصين. نوفر توصيلًا من الباب إلى الباب
                 من مطارات جدة والمدينة المنورة وغيرها من المطارات الرئيسية إلى الفنادق والوجهات في أنحاء المملكة.
               </p>
             </div>
-            <div className="rg-4" style={{ display: "grid", gap: "20px" }}>
+            <div className="rg-4 mob-2" style={{ display: "grid", gap: "20px" }}>
               {airports.map(({ Icon, name, href }) => (
                 <Link key={name} href={h(href)} style={{ backgroundColor: "#F6F7F9", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "24px 20px", textAlign: "center", ...cardLink }}>
                   <div style={{ width: "44px", height: "44px", backgroundColor: "#EEF1FF", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
@@ -336,7 +336,7 @@ export default function ArabicHome() {
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <h2 style={{ marginBottom: "14px" }}>خدمات النقل للعمرة</h2>
-              <p style={{ fontSize: "17px", color: "#5B6472" }}>كل ما تحتاجه رحلة العمرة في مكان واحد.</p>
+              <p style={{ fontSize: "17px", color: "#5B6472" }}>استقبال خاص من المطار وتوصيل بين مكة المكرمة والمدينة المنورة، وتتوفر جولات الزيارة كخدمة منفصلة.</p>
             </div>
             <div className="rg-3" style={{ display: "grid", gap: "20px" }}>
               {umrahServices.map(({ title, desc, href }) => (

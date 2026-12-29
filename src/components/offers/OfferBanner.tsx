@@ -8,7 +8,7 @@ type Vehicle = (typeof OFFER_VEHICLES)[number];
 
 function message(o: RouteOffer, v: Vehicle, lang: Lang) {
   return lang === "ar"
-    ? `السلام عليكم، أريد عرض الرحلة من ${o.fromAr} إلى ${o.toAr} بسيارة ${v.nameAr} بسعر ${v.sar} ر.س.`
+    ? `السلام عليكم، أرغب في حجز عرض الرحلة من ${o.fromAr} إلى ${o.toAr} بسيارة ${v.nameAr} بسعر ${v.sar} ر.س.`
     : `Salam, I would like the offer: ${o.from} to ${o.to}, ${v.name}, SAR ${v.sar}.`;
 }
 
@@ -32,7 +32,7 @@ function Prices({ offer, lang }: { offer: RouteOffer; lang: Lang }) {
 
 const NOTE = {
   en: "One way, price per vehicle. Ziyarat is not included; it is a separate service with a separate charge. Your booking is confirmed once we approve it.",
-  ar: "رحلة باتجاه واحد، والسعر للسيارة. لا يشمل السعر جولات الزيارة، فهي خدمة منفصلة برسوم منفصلة. يتأكد الحجز بعد موافقتنا عليه.",
+  ar: "رحلة في اتجاه واحد، والسعر للسيارة الواحدة. لا يشمل السعر جولات الزيارة، فهي خدمة منفصلة برسوم منفصلة. يُؤكَّد الحجز بعد موافقتنا عليه.",
 };
 
 /** Strip at the top of a route page that has an offer. */
@@ -63,7 +63,7 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
         </h2>
         <p className="offer-intro">
           {ar
-            ? "احجز نقلًا خاصًا مريحًا وبأسعار مناسبة للعمرة في أنحاء المملكة العربية السعودية. استمتع بتنقل سهل بسيارة أجرة بين جدة ومكة المكرمة والمدينة المنورة، بما في ذلك الاستقبال من المطار والتوصيل إلى الفنادق. اختر تويوتا كامري أو هيونداي ستاريا لرحلتك."
+            ? "احجز نقلًا خاصًا للعمرة، مريحًا وبأسعار مناسبة، في أنحاء المملكة العربية السعودية. استمتع بتنقل سهل بسيارة أجرة بين جدة ومكة المكرمة والمدينة المنورة، بما في ذلك الاستقبال من المطار والتوصيل إلى الفنادق. اختر تويوتا كامري أو هيونداي ستاريا لرحلتك."
             : "Book comfortable and affordable private Umrah transport across Saudi Arabia. Enjoy convenient taxi transfers between Jeddah, Makkah and Madinah, including airport pickups and hotel transfers. Choose from our Toyota Camry and Hyundai Staria for your journey."}
         </p>
         <div className="offer-grid">

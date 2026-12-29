@@ -33,12 +33,12 @@ const PLACE_OPTIONS = [
 
 // Vehicle choice instead of a passenger count. [value sent to WhatsApp, Arabic label]
 export const VEHICLE_OPTIONS: [string, string][] = [
-  ["Toyota Camry (1–4 passengers, luggage 2)", "تويوتا كامري (1–4 ركاب، الأمتعة: حقيبتان)"],
-  ["Ford Taurus 2026 (1–4 passengers, luggage 2)", "فورد توروس 2026 (1–4 ركاب، الأمتعة: حقيبتان)"],
-  ["Hyundai Staria (1–7 passengers, luggage 8)", "هيونداي ستاريا (1–7 ركاب، الأمتعة: 8 حقائب)"],
-  ["GMC Yukon (1–7 passengers, luggage 4)", "جي إم سي يوكن (1–7 ركاب، الأمتعة: 4 حقائب)"],
-  ["Toyota Hiace (1–11 passengers, luggage 12)", "تويوتا هايس (1–11 راكبًا، الأمتعة: 12 حقيبة)"],
-  ["Toyota Coaster (1–18 passengers, luggage 20)", "تويوتا كوستر (1–18 راكبًا، الأمتعة: 20 حقيبة)"],
+  ["Toyota Camry (1–4 passengers, luggage 2)", "تويوتا كامري (حتى 4 ركاب، الأمتعة: حقيبتان)"],
+  ["Ford Taurus 2026 (1–4 passengers, luggage 2)", "فورد توروس 2026 (حتى 4 ركاب، الأمتعة: حقيبتان)"],
+  ["Hyundai Staria (1–7 passengers, luggage 8)", "هيونداي ستاريا (حتى 7 ركاب، الأمتعة: 8 حقائب)"],
+  ["GMC Yukon (1–7 passengers, luggage 4)", "جي إم سي يوكن (حتى 7 ركاب، الأمتعة: 4 حقائب)"],
+  ["Toyota Hiace (1–11 passengers, luggage 12)", "تويوتا هايس (حتى 11 راكبًا، الأمتعة: 12 حقيبة)"],
+  ["Toyota Coaster (1–18 passengers, luggage 20)", "تويوتا كوستر (حتى 18 راكبًا، الأمتعة: 20 حقيبة)"],
 ];
 
 const CAR_ORDER = ["GMC Yukon", "Ford Taurus 2026", "Hyundai Staria", "Toyota Camry", "Toyota Hiace", "Toyota Coaster"];
@@ -74,7 +74,7 @@ const TXT = {
     pickupPh: "اكتب موقع الانطلاق", dropPh: "اكتب موقع الوصول", pickupAria: "موقع الانطلاق", dropAria: "موقع الوصول",
     paxCount: "عدد الركاب", bags: "عدد الحقائب",
     cta: "اطلب عرض سعر عبر واتساب", aria: "عرض سعر سريع", tripType: "نوع الرحلة",
-    msgTransfer: "السلام عليكم، أحتاج عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج عرض سعر لرحلة يومية / جولة زيارة.",
+    msgTransfer: "السلام عليكم، أحتاج إلى عرض سعر لرحلة توصيل خاصة.", msgTrip: "السلام عليكم، أحتاج إلى عرض سعر لرحلة يومية / جولة زيارة.",
     mFrom: "من", mTo: "إلى", mTour: "الجولة", mDate: "التاريخ", mPax: "السيارة",
     other: "أخرى (اكتب بنفسك)", customTour: "أخرى / جولة مخصصة",
     dayPickup: "موقع الاستقبال (فندق / منطقة)", dayPickupPh: "مثال: فندق أو حي في مكة", mPickup: "الاستقبال",

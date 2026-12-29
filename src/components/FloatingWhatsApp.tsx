@@ -53,7 +53,7 @@ export default function FloatingWhatsApp() {
   } as const;
 
   return (
-    <div style={wrap}>
+    <div className="wa-float" style={wrap}>
       {/* On the booking page the bubble would cover the quote button. */}
       {showGreeting && !pathname.startsWith("/book-online") && (
         <div

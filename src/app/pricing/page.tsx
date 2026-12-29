@@ -27,7 +27,7 @@ const pricingFaqs = [faqGroups[0].items[1], faqGroups[0].items[2], faqGroups[4].
 function Row({ row }: { row: PriceRow }) {
   const from = formatFrom(row.fromSar);
   return (
-    <div style={{ display: "flex", gap: "16px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "20px 24px", borderBottom: "1px solid #E7E9EE" }}>
+    <div className="price-row" style={{ display: "flex", gap: "16px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", padding: "20px 24px", borderBottom: "1px solid #E7E9EE" }}>
       <div style={{ flex: "1 1 280px", minWidth: 0, display: "flex", alignItems: "center", gap: "16px" }}>
         {row.image && (
           <Link href={row.href} aria-hidden="true" tabIndex={-1} style={{ flexShrink: 0 }}>

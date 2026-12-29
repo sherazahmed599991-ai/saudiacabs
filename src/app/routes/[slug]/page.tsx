@@ -74,10 +74,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
         {offer && <RouteOfferBanner offer={offer} />}
-        <section style={{ background: "var(--brand-gradient)", padding: photo ? "96px 0 80px" : "64px 0 56px", position: "relative", overflow: "hidden" }}>
+        <section className={photo ? "route-hero" : undefined} style={{ background: "var(--brand-gradient)", padding: photo ? "96px 0 80px" : "64px 0 56px", position: "relative", overflow: "hidden" }}>
           {photo && (
             <>
-              <Image src={photo.src} alt="" fill priority sizes="100vw" className="route-bg" style={{ objectFit: "cover", objectPosition: photo.position, ["--z" as string]: String(photo.zoom ?? 1) }} />
+              <Image src={photo.src} alt="" fill priority sizes="(max-width: 700px) 150vw, 100vw" className="route-bg" style={{ objectFit: "cover", objectPosition: photo.position, ["--z" as string]: String(photo.zoom ?? 1) }} />
               <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,20,26,0.72) 0%, rgba(28,34,48,0.5) 50%, rgba(20,20,26,0.85) 100%)" }} />
             </>
           )}
@@ -112,7 +112,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div className="rg-3" style={{ display: "grid", gap: "16px", marginBottom: "40px" }}>
+            <div className="rg-3 route-facts" style={{ display: "grid", gap: "16px", marginBottom: "40px" }}>
               {[
                 { Icon: MapPin, label: "Distance", value: route.distance },
                 { Icon: Clock, label: "Travel time", value: route.duration },

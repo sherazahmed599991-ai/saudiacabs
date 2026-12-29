@@ -9,9 +9,9 @@ import { LocalBusinessSchema, BreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
   title: "اتصل بنا",
-  absoluteTitle: "اتصل بنا — دعم النقل | سعودية كابس",
+  absoluteTitle: "اتصل بنا — نقل المعتمرين | سعودية كابس",
   description:
-    "لديك سؤال عن خدمات النقل؟ تواصل مع سعودية كابس عبر واتساب +966 59 894 7503 أو بالهاتف أو أرسل لنا رسالة. يمكنك مراسلتنا على واتساب في أي وقت.",
+    "لديك سؤال عن خدمات النقل؟ تواصل مع سعودية كابس عبر واتساب \u2066+966 59 894 7503\u2069 أو بالهاتف أو أرسل لنا رسالة. يمكنك مراسلتنا على واتساب في أي وقت.",
   path: "/ar/contact/",
 });
 
@@ -31,7 +31,7 @@ export default function ArabicContactPage() {
             </div>
             <h1 style={{ color: "#fff", fontSize: "42px", fontWeight: "700", marginBottom: "16px" }}>اتصل بنا</h1>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "560px", lineHeight: "1.9" }}>
-              لديك أسئلة عن خدماتنا أو أسطولنا أو مناطق التغطية؟ أرسل لنا رسالة أو تواصل معنا مباشرة — أرسل لنا رسالة وسنرد عليك.
+              لديك أسئلة عن خدماتنا أو أسطولنا أو مناطق التغطية؟ أرسل لنا رسالة أو تواصل معنا مباشرة وسنرد عليك.
             </p>
           </div>
         </section>

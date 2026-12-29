@@ -456,8 +456,8 @@ textarea:focus-visible {
 @media (max-width: 700px) {
   .route-bg {
     object-position: 45% 67% !important;
-    transform-origin: 45% 67%;
-    transform: scale(2.4);
+    transform-origin: 45% 100%;
+    transform: scale(1.75);
   }
 }
 
@@ -710,4 +710,110 @@ input.hb-date::-webkit-datetime-edit { padding: 0; }
 @media (max-width: 560px) {
   .hero-tagline { font-size: 32px; }
   .home-compact .hero-section { padding: 16px 0 22px !important; }
+}
+
+/* ════════════════════════════════════════════════
+   Phones
+   ════════════════════════════════════════════════ */
+
+/* Fixed Call / WhatsApp / Book bar (components/MobileActionBar.tsx). It replaces the
+   round WhatsApp button, which covered text and form fields on small screens. */
+.m-bar { display: none; }
+@media (max-width: 768px) {
+  .wa-float { display: none !important; }
+  .m-bar {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
+    display: flex; gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid #D5D9E3; box-shadow: 0 -4px 16px rgba(16,24,64,0.12);
+  }
+  .m-bar[dir="rtl"] { font-family: "Noto Sans Arabic", Roboto, "Segoe UI", Tahoma, sans-serif; }
+  .m-bar a {
+    flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 0 6px; border-radius: 10px; font-size: 14px; font-weight: 700; line-height: 1.15; text-align: center; white-space: nowrap;
+  }
+  .m-bar svg { flex: none; }
+  .m-bar .m-bar-call { background: #EEF1FF; color: #00008B; border: 1px solid #CFD2F2; }
+  .m-bar .m-bar-wa { flex-grow: 1.25; background: #16866B; color: #fff; font-size: 15px; }
+  .m-bar .m-bar-book { flex-grow: 1.15; background: #00008B; color: #fff; }
+  body:has(> .m-bar) { padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
+  /* Out of the way while someone is typing. */
+  body:has(main :is(input:not([type="radio"], [type="checkbox"]), select, textarea):focus) > .m-bar { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* 16px stops iPhones zooming in when a field is tapped. */
+  #main-content :is(input:not([type="radio"], [type="checkbox"], [type="hidden"]), select, textarea) { font-size: 16px !important; min-height: 48px; }
+
+  /* Tap areas of about 44px. The negative margin keeps the visible spacing the same. */
+  #main-content :is(div, article, section, h3) > a:not([class], [style*="padding"], [style*="border"], :has(> :is(div, h3, img, p))) { padding-block: 11px; margin-block: -11px; }
+  #main-content :is(.offer-more, .route-car-body a) { padding-block: 11px; margin-block: -7px; }
+  #main-content :is(.btn-primary, .btn-outline, .btn-whatsapp, .btn-gold, .btn-gold-solid) { min-height: 46px; }
+  #main-content .hb-link { min-height: 44px; }
+  /* Links in lists stay part of the sentence instead of breaking onto their own line. */
+  main li > a { display: inline; padding-block: 11px; }
+  main li:has(> a) { padding-block: 5px; }
+  footer a { min-height: 44px; margin-bottom: 0 !important; }
+
+  .offer-seats, .offer-card .offer-book, .offer-book { font-size: 12.5px; }
+  .blog-badge { font-size: 12.5px !important; }
+  .offer-banner .offer-note, .offer-home .offer-note { font-size: 14px; }
+
+  /* Route pages */
+  .route-hero { padding: 40px 0 36px !important; }
+  .route-facts { gap: 10px !important; margin-bottom: 24px !important; }
+  .route-facts > div { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; padding: 13px 14px !important; }
+  .route-facts > div > div { margin: 0 !important; }
+  .route-facts > div > div:last-child { text-align: end; font-size: 15px !important; }
+
+  /* Pricing rows: room for the words next to the picture */
+  .price-row { padding: 16px 14px !important; gap: 12px !important; }
+  .price-row > div:first-child { gap: 12px !important; flex-basis: 100% !important; }
+  .price-row > div:last-child { width: 100%; justify-content: space-between; }
+  .price-row > div:first-child > a > div { width: 116px !important; height: 58px !important; }
+
+  /* Homepages (English and Arabic) */
+  .home-m .rg-4.mob-2, .gcc-home .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .home-m .rg-4.mob-2 > a { padding: 14px 12px !important; }
+  .home-m .rg-4.mob-2 > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .home-m .container.mob-2 { row-gap: 22px !important; }
+  .home-m .rg-4.mob-2 h3 { font-size: 15px !important; overflow-wrap: anywhere; }
+  .gcc-home .offer-card { padding: 12px 10px; gap: 8px; }
+  .gcc-home .offer-card h3 { font-size: 15px !important; gap: 7px; }
+  .gcc-home .gcc-type { display: none; }
+  .gcc-home .gcc-prices .offer-price strong { font-size: 15px; }
+  .home-m .rg-3 { gap: 10px !important; }
+  .home-m .rg-3 > :is(div, a) { padding: 16px !important; }
+  .home-m .rg-3 > div:has(> div > a) { padding: 0 !important; }
+  .home-m .rg-3 > div > div:has(> a) { padding: 16px !important; }
+  .home-m .rg-3.m-row > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .home-m .rg-3.m-row > div > div { grid-row: 1 / span 2; margin: 0 !important; }
+  .home-m .rg-3.m-row h3 { margin-bottom: 4px !important; }
+  .home-m .rg-3 p { font-size: 14.5px !important; }
+  .home-m .rg-3 > div > span[style*="absolute"] { top: 14px !important; font-size: 22px !important; }
+  .home-m .hero-actions { gap: 10px !important; }
+  .home-m .hero-actions > a { flex: 1 1 0; justify-content: center; text-align: center; padding: 13px 8px !important; font-size: 15px !important; white-space: nowrap; }
+
+  /* Vehicles: two cards per row, whole car visible */
+  .home-m .m-cars { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; }
+  .home-m .vlist-row { flex-direction: column; }
+  .home-m .vlist-img { flex: none; width: 100%; }
+  .home-m .vlist-body { padding: 10px 10px 12px; }
+  .home-m .vlist-body h3 { font-size: 16px !important; margin-bottom: 4px !important; }
+  .home-m .vlist-body p, .home-m .vlist-body a:not(.btn-whatsapp) { display: none; }
+  .home-m .vlist-body div { font-size: 13px !important; }
+  .home-m .vlist-body [style*="font-weight:700"] { font-size: 18px !important; margin-bottom: 10px !important; }
+  .home-m .vlist-body .btn-whatsapp { width: 100%; justify-content: center; padding: 10px 6px !important; font-size: 14px !important; }
+
+  /* Booking card: date + vehicle and passengers + bags side by side */
+  .hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hb-grid > div:nth-of-type(-n + 2), .hb-grid > div:nth-of-type(n + 7) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 385px) {
+  .m-bar { gap: 6px; padding-inline: 8px; }
+  .m-bar a { font-size: 13px; gap: 5px; padding: 0 4px; }
+  .m-bar .m-bar-wa { font-size: 14px; flex-grow: 1.1; }
+  .m-bar .m-bar-book { flex-grow: 1.25; }
+  .hb-grid select { padding-inline: 8px 2px; }
 }

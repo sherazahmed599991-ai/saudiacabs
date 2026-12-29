@@ -5,11 +5,14 @@ export default function ArUnits({ text }: { text: string }) {
     .replace(/plus border/g, "بالإضافة إلى الحدود")
     .replace(/\bkm\b/g, "كم")
     .replace(/\bmin\b/g, "دقيقة")
+    // Arabic counting: 3 to 10 take the plural, everything else the singular.
+    .replace(/(\d+(?:\.\d+)?)(\+?\s*)hours\b/g, (_, n, gap) => `${n}${gap}${Number(n) >= 3 && Number(n) <= 10 ? "ساعات" : "ساعة"}`)
     .replace(/\bhours\b/g, "ساعات")
     .replace(/\bhour\b/g, "ساعة");
+  // One wrapping span: the callers are flex boxes, which would otherwise split the words apart.
   return (
-    <>
-      {words.split(/(\d[\d,]*(?:[–-]\d[\d,]*)?)/).map((part, i) =>
+    <span>
+      {words.split(/(\d[\d,]*(?:\.\d+)?(?:[–-]\d[\d,]*(?:\.\d+)?)?)/).map((part, i) =>
         /^\d/.test(part) ? (
           <bdi key={i} dir="ltr">
             {part}
@@ -18,6 +21,6 @@ export default function ArUnits({ text }: { text: string }) {
           part
         )
       )}
-    </>
+    </span>
   );
 }

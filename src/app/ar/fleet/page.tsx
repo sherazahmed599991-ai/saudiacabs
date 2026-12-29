@@ -21,11 +21,11 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const tagColors: Record<string, string> = {
-  economy: "#34a853",
+  economy: "#1E7E3A",
   premium: "#1E73BE",
   luxury: "#9334e6",
-  group: "#fa7b17",
-  "large group": "#e8453c",
+  group: "#B45309",
+  "large group": "#C5221F",
 };
 
 function Card({ slug }: { slug: string }) {
@@ -108,7 +108,7 @@ export default function ArabicFleetPage() {
             <h2 style={{ marginBottom: "16px" }}>لست متأكدًا من السيارة المناسبة؟</h2>
             <p style={{ fontSize: "17px", color: "#5B6472", marginBottom: "32px", lineHeight: 1.9 }}>راسلنا على واتساب وسنرشح لك أنسب سيارة لحجم مجموعتك.</p>
             <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={waUrl("السلام عليكم، أحتاج مساعدة في اختيار السيارة المناسبة لمجموعتي")} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href={waUrl("السلام عليكم، أحتاج إلى مساعدة في اختيار السيارة المناسبة لمجموعتي")} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>
                 <WhatsAppIcon size={18} /> اسأل عبر واتساب
               </a>
               <Link href="/ar/book-online/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", backgroundColor: "#16866B", color: "#fff", fontSize: "16px", fontWeight: "600", padding: "14px 36px", borderRadius: "42px", textDecoration: "none" }}>

@@ -47,7 +47,7 @@ export default function ArabicFaqPage() {
         </section>
         <section style={{ backgroundColor: "#F6F7F9", borderTop: "1px solid #E7E9EE", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
-            <h2 style={{ marginBottom: "14px" }}>ما زال لديك سؤال؟</h2>
+            <h2 style={{ marginBottom: "14px" }}>هل ما زال لديك سؤال؟</h2>
             <p style={{ marginBottom: "26px" }}>راسلنا على واتساب وسنرد عليك.</p>
             <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
               <a href={waUrl("السلام عليكم، لدي سؤال")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">

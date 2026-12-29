@@ -247,13 +247,13 @@ export default function Header() {
 
           {/* Mobile: language switch + hamburger */}
           <div className="show-mobile" style={{ display: "none", alignItems: "center", gap: "6px" }}>
-            {switcher({ padding: "5px 10px", fontSize: "13px" })}
+            {switcher({ padding: "0 12px", minHeight: "44px", fontSize: "13.5px" })}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? t.closeMenu : t.openMenu}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              style={{ background: "none", border: "none", cursor: "pointer", padding: "8px", color: "#FFFFFF" }}
+              style={{ background: "none", border: "none", cursor: "pointer", width: "44px", height: "44px", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}
             >
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -262,7 +262,7 @@ export default function Header() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div id="mobile-menu" style={{ backgroundColor: "#00008B", borderTop: "1px solid #00008B", padding: "8px 24px 20px", maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}>
+          <div id="mobile-menu" style={{ backgroundColor: "#00008B", borderTop: "1px solid #00008B", padding: "8px 24px 20px", maxHeight: "calc(100dvh - 64px)", overflowY: "auto" }}>
             <Link
               href={homeHref}
               aria-current={isActive(homeHref) ? "page" : undefined}
@@ -294,11 +294,11 @@ export default function Header() {
                   {open && (
                     <div style={{ paddingBottom: "10px" }}>
                       {m.items.map((item) => (
-                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", color: "#EEF1FF", textDecoration: "none" }}>
+                        <Link key={item.href} href={item.href} style={{ display: "block", padding: "11px 0", paddingInlineStart: "14px", fontSize: "15px", color: "#EEF1FF", textDecoration: "none" }}>
                           {item.label}
                         </Link>
                       ))}
-                      <Link href={m.viewAll.href} style={{ display: "block", padding: "8px 0", paddingInlineStart: "14px", fontSize: "15px", fontWeight: 600, color: "#AEB2E6", textDecoration: "none" }}>
+                      <Link href={m.viewAll.href} style={{ display: "block", padding: "11px 0", paddingInlineStart: "14px", fontSize: "15px", fontWeight: 600, color: "#AEB2E6", textDecoration: "none" }}>
                         {m.viewAll.label} {lang === "ar" ? "←" : "→"}
                       </Link>
                     </div>
@@ -307,10 +307,10 @@ export default function Header() {
               );
             })}
             <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
-              <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href={waUrl()} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: 600, minHeight: "48px", padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <WhatsAppIcon size={16} /> {t.whatsapp}
               </a>
-              <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "14px", fontWeight: 500, padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
+              <a href="tel:+966598947503" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", backgroundColor: "#16866B", color: "#fff", fontSize: "15px", fontWeight: 600, minHeight: "48px", padding: "11px", borderRadius: "42px", textDecoration: "none" }}>
                 <Phone size={16} /> {t.callUs}
               </a>
             </div>

@@ -34,12 +34,12 @@ const TXT = {
     name: "الاسم الكامل", namePh: "اكتب اسمك الكامل", phone: "الهاتف / واتساب", email: "البريد الإلكتروني (اختياري)",
     pax: "نوع السيارة", paxSel: "اختر", otherVehicle: "أخرى (اكتب طلبك)", vehiclePh: "اكتب السيارة أو حجم المجموعة المطلوب",
     service: "نوع الخدمة", serviceSel: "اختر الخدمة",
-    paxCount: "عدد الركاب", bags: "عدد الحقائب", over: "تتسع هذه السيارة حتى {p} ركاب و{l} حقائب. اختر سيارة أكبر أو اكتب لنا في الرسالة.",
+    paxCount: "عدد الركاب", bags: "عدد الحقائب", over: "الحد الأقصى لهذه السيارة — الركاب: {p}، الحقائب: {l}. اختر سيارة أكبر أو اكتب لنا في خانة الرسالة.",
     date: "تاريخ السفر", message: "رسالة (اختياري)", messagePh: "موقع الانطلاق، رقم الرحلة، طلبات خاصة...",
     vehicle: "السيارة المفضلة",
     send: "إرسال طلب الحجز", sending: "جارٍ الإرسال...",
     agree1: "بإرسال هذا النموذج فإنك توافق على", privacy: "سياسة الخصوصية", and: "و", terms: "الشروط",
-    prefer: "تفضّل واتساب؟ تواصل معنا مباشرة",
+    prefer: "هل تفضّل واتساب؟ تواصل معنا مباشرة",
   },
 } as const;
 
@@ -219,7 +219,7 @@ export default function BookingForm({ lang = "en" }: { lang?: Lang }) {
 
           <SubmitButton label={x.send} pendingLabel={x.sending} />
             <p style={{ fontSize: "12.5px", color: "#5B6472", textAlign: "center" }}>
-              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and} <a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
+              {x.agree1} <a href={hrefFor(lang, "/privacy-policy/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.privacy}</a> {x.and}{lang === "ar" ? "" : " "}<a href={hrefFor(lang, "/terms-conditions/")} style={{ color: "#1E73BE", textDecoration: "underline" }}>{x.terms}</a>.
             </p>
         </form>
 
