@@ -10,6 +10,7 @@ import path from "node:path";
 /** Photo descriptions that differ from the default "Private taxi in <city>". */
 export const CITY_IMAGE_ALT: Record<string, string> = {
   dammam: "Water tower on the Gulf coast in the Eastern Province of Saudi Arabia, with display jets overhead",
+  tabuk: "I love Tabuk sign lit up at night in front of a modern building in Tabuk, Saudi Arabia",
 };
 
 export function cityImage(slug: string): string | null {
