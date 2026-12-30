@@ -102,7 +102,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
                   {routes.map((r) => (
                     <li key={r.slug}>
                       <Link href={`/routes/${r.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{routeTitle(r)}</Link>
-                      <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>
+                      {r.distance && <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>}
                     </li>
                   ))}
                 </ul>

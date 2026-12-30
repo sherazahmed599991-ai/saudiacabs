@@ -10,7 +10,8 @@
 //    King Abdulaziz Airport, King Abdullah Economic City, Madinah); Makkah to
 //    Madinah about two to two and a half hours station to station. Times vary by
 //    service, so the text always points to the operator's timetable.
-//  - Riyadh to Jeddah: about 950 km, mostly Highway 40; no direct train.
+//  - Riyadh to Jeddah: mostly Highway 40; no direct train.
+//  - Riyadh to Makkah, Jeddah and Madinah, Jeddah to Riyadh and the Dammam routes: no distance or time until the owner confirms them.
 //  - No prices are written here. Prices come from the pricing page only.
 
 export type RouteSection = {
@@ -148,11 +149,163 @@ export const routeSections: Record<string, RouteSection[]> = {
     },
   ],
 
+  "riyadh-to-makkah": [
+    {
+      heading: "What the road from Riyadh to Makkah is like",
+      paragraphs: [
+        "Most of the journey follows Highway 40 west across the central plateau. The road is long and open at first, then reaches the mountains around Taif before the final part down towards Makkah. That last section is slower than the distance suggests, so an estimate based on kilometres alone is usually too short.",
+        "Fuel, prayers and meals add to the driving time, so leave a generous margin before anything fixed in Makkah.",
+      ],
+    },
+    {
+      heading: "Road or flight to Makkah?",
+      table: {
+        head: ["Option", "What the day looks like", "Suits"],
+        rows: [
+          ["Private car from Riyadh", "One vehicle from your door to your Makkah hotel, stopping when you need to", "Families, groups, wheelchairs and heavy luggage"],
+          ["Flight to Jeddah, then a car", "About 90 minutes in the air plus airports, then 60–90 minutes by road", "One or two travellers short of time"],
+        ],
+      },
+      paragraphs: ["Makkah has no airport of its own, so flying always means a second transfer. If you choose to fly, we can meet you on the other side: see [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/). For a longer comparison, read our [Riyadh to Makkah guide](/blog/riyadh-to-makkah-transfer-guide/)."],
+    },
+    {
+      heading: "What to send for your fare",
+      bullets: [
+        "Travel date and the hour you would like to leave.",
+        "Pickup address in Riyadh, or your flight number if you are landing at RUH.",
+        "Hotel name in Makkah.",
+        "Number of adults, children and bags.",
+        "Any extra stop you need, so it is agreed before you book.",
+      ],
+    },
+  ],
+
+  "riyadh-to-madinah": [
+    {
+      heading: "The drive north-west to Madinah",
+      paragraphs: [
+        "The usual road leaves Riyadh towards the Qassim region and then turns west to Madinah. It does not pass through Makkah or Jeddah, so there is no need to route a Madinah trip through the west coast.",
+      ],
+    },
+    {
+      heading: "When a private car suits this route",
+      bullets: [
+        "Families in Riyadh spending a weekend or school holiday in Madinah.",
+        "Visitors who land in Riyadh and want to begin their trip in Madinah.",
+        "Groups who would need several taxis at each end if they flew.",
+        "Travellers with elderly parents who prefer their own seat and their own breaks.",
+      ],
+    },
+    {
+      heading: "After you arrive",
+      paragraphs: [
+        "Travelling on to Makkah afterwards? The [Madinah to Makkah transfer](/routes/madinah-to-makkah/) is a separate booking, and a [Madinah Ziyarat tour](/services/ziyarat-tours/madinah/) is a separate paid service. Tell us the full plan and we confirm each part on its own.",
+      ],
+    },
+  ],
+
+  "riyadh-to-dammam": [
+    {
+      heading: "Where we drop you in Dammam",
+      bullets: [
+        "At the address you give us in Dammam. A map pin avoids confusion between streets with similar names.",
+        "At King Fahd International Airport (DMM). Send the flight details; see [Dammam Airport taxi](/services/airport-transfer/dammam/).",
+        "If you have more than one stop, list them when you request the fare.",
+        "For a destination outside Dammam, ask us first. Do not assume it is covered.",
+      ],
+    },
+    {
+      heading: "A working day in Dammam",
+      paragraphs: [
+        "For a morning meeting, travelling the day before is easier. If you would like the car to wait or bring you back, ask in your message and we confirm whether it can be arranged.",
+        "Deciding between the car, the train and a flight? Our [Riyadh to Dammam guide](/blog/riyadh-to-dammam-taxi-guide/) compares the three.",
+      ],
+    },
+  ],
+
+  "dammam-to-riyadh": [
+    {
+      heading: "Pickup in Dammam or at the airport",
+      paragraphs: [
+        "Send a map pin and a phone number that works on WhatsApp, and we confirm the pickup point and time with you when you book. Landing first? Send the flight number and see our [Dammam Airport taxi](/services/airport-transfer/dammam/) page.",
+      ],
+    },
+    {
+      heading: "Arriving in Riyadh",
+      bullets: [
+        "The highway reaches Riyadh from the east. Districts on the far west or north of the city can take a good deal longer in the evening.",
+        "Going directly to King Khalid International Airport (RUH)? It is north of the city, so say this when you request the fare.",
+        "Staying a few days? See [taxi service in Riyadh](/locations/riyadh/) for rides inside the city.",
+      ],
+    },
+    {
+      heading: "Travelling beyond Riyadh",
+      paragraphs: [
+        "The road west to the holy cities also passes the Riyadh area. If your real destination is the holy cities, ask for the whole journey instead: [Dammam to Makkah](/routes/dammam-to-makkah/) or [Dammam to Madinah](/routes/dammam-to-madinah/).",
+      ],
+    },
+  ],
+
+  "dammam-to-makkah": [
+    {
+      heading: "Understanding the journey",
+      paragraphs: [
+        "This route crosses almost the full width of Saudi Arabia. In practice it has two parts: Dammam to Riyadh, then the longer stretch from Riyadh to Makkah.",
+        "Fuel, prayers, meals and rest all add to the driving time, which is why the plan matters as much as the vehicle.",
+      ],
+    },
+    {
+      heading: "Three ways to plan it",
+      table: {
+        head: ["Plan", "How it works", "Consider"],
+        rows: [
+          ["One long journey", "Leave Dammam early and drive with regular breaks", "Tiring for small children and elderly travellers"],
+          ["Break in or near Riyadh", "Drive the first part, rest, and continue the next day", "Overnight stops must be agreed before booking"],
+          ["Fly to Jeddah", "Take a flight from Dammam, then a car to Makkah", "Fastest, with luggage limits and two transfers"],
+        ],
+      },
+    },
+    {
+      heading: "Before you ask for a fare",
+      bullets: [
+        "Decide whether you want one way or a return.",
+        "Count the bags as well as the people: a full vehicle feels small on a long drive.",
+        "Send the Makkah hotel name, because streets near the Haram can be closed to cars at busy times.",
+        "Tell us if you are also planning Madinah, so the order of the trip makes sense.",
+      ],
+    },
+  ],
+
+  "dammam-to-madinah": [
+    {
+      heading: "The route across the Kingdom",
+      paragraphs: [
+        "From Dammam the road runs west to the Riyadh area, continues through the Qassim region and then on to Madinah. You do not need to go to Makkah or Jeddah first.",
+        "It is a very long drive, so consider an early departure, or ask us about splitting it over two days.",
+      ],
+    },
+    {
+      heading: "Car or direct flight?",
+      paragraphs: [
+        "A direct flight is faster, so for one or two people it usually makes more sense. The comparison changes with five or more travellers, with a lot of baggage, or when someone in the family cannot fly. A private vehicle is quoted for the whole group, not per seat.",
+      ],
+    },
+    {
+      heading: "Making a long day easier",
+      bullets: [
+        "Agree the main stops before you leave, including one longer meal break.",
+        "Seat elderly passengers where getting in and out is easiest.",
+        "Bring light layers: the car is air-conditioned and desert nights can be cool in winter.",
+        "Save the hotel's phone number in case you arrive late.",
+      ],
+    },
+  ],
+
   "riyadh-to-jeddah": [
     {
-      heading: "Riyadh to Jeddah by road: the facts",
+      heading: "Riyadh to Jeddah by road: what to expect",
       paragraphs: [
-        "The road distance is about 950 km, mostly on Highway 40. Most estimates put the driving time at nine to ten hours without stops, and ten to twelve hours once you add fuel, prayers and meals. The route climbs and descends: from the central plateau around Riyadh across the western mountains and down to the Red Sea coast at Jeddah, so the last part of the drive is busier and more winding than the first.",
+        "This is a long drive across the country, mostly on Highway 40, and stops for fuel, prayers and meals add to it. The route climbs and descends: from the central plateau around Riyadh across the western mountains and down to the Red Sea coast at Jeddah, so the last part of the drive is busier and more winding than the first.",
         "A private transfer (see also [Jeddah to Riyadh](/routes/jeddah-to-riyadh/) for the return) is a good fit for families, groups and business travellers who want to travel together with their luggage, and for anyone who prefers one door-to-door journey to a flight with airport transfers at both ends.",
       ],
     },
@@ -161,7 +314,7 @@ export const routeSections: Record<string, RouteSection[]> = {
       table: {
         head: ["Option", "Typical time", "Best for", "Keep in mind"],
         rows: [
-          ["Private taxi", "About 9–10 hours of driving, 10–12 with stops", "Families, groups, heavy luggage, door to door", "The longest option for one or two travellers; a fare is per vehicle"],
+          ["Private taxi", "A long drive; depends on traffic and stops", "Families, groups, heavy luggage, door to door", "The longest option for one or two travellers; a fare is per vehicle"],
           ["Domestic flight", "Under two hours in the air; roughly three to three and a half hours door to door", "One or two travellers who want speed", "Airport transfers at both ends, baggage limits and fixed schedules"],
           ["Intercity coach", "Longer than driving, with scheduled stops", "Solo travellers on a budget", "Fixed timetable; the least flexible"],
         ],
@@ -180,7 +333,7 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "How to plan the day",
       bullets: [
-        "Start early. Leaving before dawn means you reach Jeddah in the evening with daylight for most of the drive.",
+        "Start early, so that more of the drive is in daylight.",
         "Expect a stop every two to three hours for fuel, prayers and a stretch. Tell us if you need more frequent breaks.",
         "If you do not want one long day, an overnight stop is possible. Tell us when you book so we can plan the route.",
         "Share your luggage and passenger count so we choose the right vehicle: a Staria seats 7 with about 8 bags, a Yukon seats 7 with about 4, a Hiace seats 11 with about 12.",
@@ -264,7 +417,7 @@ export const routeSections: Record<string, RouteSection[]> = {
     {
       heading: "A Jeddah to Riyadh taxi for the long way home",
       paragraphs: [
-        "The drive from Jeddah to Riyadh is about 950 km and takes nine to ten hours of driving, more with stops. It climbs from the Red Sea coast over the western mountains onto the central plateau, so the first part of the journey is the winding one and the second is long and straight. Residents of Riyadh returning after Umrah, families moving between the two cities and business travellers choose a private car when they want to travel together and avoid a connection. The [Riyadh to Jeddah taxi](/routes/riyadh-to-jeddah/) page covers the same road in the other direction.",
+        "The drive from Jeddah to Riyadh is a long one. It climbs from the Red Sea coast over the western mountains onto the central plateau, so the first part of the journey is the winding one and the second is long and straight. Residents of Riyadh returning after Umrah, families moving between the two cities and business travellers choose a private car when they want to travel together and avoid a connection. The [Riyadh to Jeddah taxi](/routes/riyadh-to-jeddah/) page covers the same road in the other direction.",
       ],
     },
     {
@@ -280,7 +433,7 @@ export const routeSections: Record<string, RouteSection[]> = {
       table: {
         head: ["Option", "Typical time", "Best for", "Keep in mind"],
         rows: [
-          ["Private taxi", "About 9–10 hours of driving, 10–12 with stops", "Families, groups, heavy luggage, door to door", "Long for one traveller; the fare is per vehicle"],
+          ["Private taxi", "A long drive; depends on traffic and stops", "Families, groups, heavy luggage, door to door", "Long for one traveller; the fare is per vehicle"],
           ["Domestic flight", "Under two hours in the air, around three to three and a half hours door to door", "One or two travellers", "Airport transfers at both ends and baggage limits"],
           ["Intercity coach", "Longer than driving, with scheduled stops", "Solo travellers on a budget", "Fixed timetable"],
         ],

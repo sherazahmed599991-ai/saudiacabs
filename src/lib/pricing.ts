@@ -14,6 +14,8 @@ export type PriceRow = {
   detail: string;
   /** Starting price in SAR. Leave undefined to show "Get a quote". */
   fromSar?: number;
+  /** Riyadh and Dammam services: show "Fare on Request" and a pre-filled WhatsApp message. */
+  onRequest?: boolean;
   href: string;
   /** Optional picture shown beside the row (vehicles). */
   image?: string;
@@ -61,12 +63,19 @@ function madinahOfferRows(): PriceRow[] {
 
 /** Starting price per kind of trip. */
 export const tripPrices: PriceRow[] = [
-  { key: "airport", label: "Airport transfers", detail: "Pickup or drop-off at Jeddah, Madinah, Riyadh, AlUla or Taif airport.", fromSar: 200, href: "/services/airport-transfer/" },
+  { key: "airport", label: "Airport transfers", detail: "Pickup or drop-off at Jeddah, Madinah, AlUla or Taif airport.", fromSar: 200, href: "/services/airport-transfer/" },
   ...madinahOfferRows(),
   { key: "ziyarat", label: "Ziyarat day trip", detail: "A private guided tour of the holy sites in Makkah or Madinah.", fromSar: 175, href: "/services/ziyarat-tours/" },
   { key: "miqat", label: "Miqat transfer", detail: "A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on the Madinah to Makkah route. Ask us whether there is a charge.", fromSar: undefined, href: "/services/miqat-transfer/" },
-  { key: "riyadh-jeddah", label: "Riyadh to Jeddah", detail: "A private road transfer between the capital and Jeddah.", fromSar: 1099, href: "/routes/riyadh-to-jeddah/" },
-  { key: "riyadh-madinah", label: "Riyadh to Madinah", detail: "A private road transfer from Riyadh to Madinah.", fromSar: 999, href: "/routes/" },
+  { key: "airport-riyadh", label: "Riyadh Airport transfers", detail: "Pickup or drop-off at King Khalid International Airport (RUH).", onRequest: true, href: "/services/airport-transfer/riyadh/" },
+  { key: "airport-dammam", label: "Dammam Airport transfers", detail: "Pickup or drop-off at King Fahd International Airport (DMM).", onRequest: true, href: "/services/airport-transfer/dammam/" },
+  { key: "riyadh-makkah", label: "Riyadh to Makkah", detail: "A private road transfer from the capital to Makkah.", onRequest: true, href: "/routes/riyadh-to-makkah/" },
+  { key: "riyadh-madinah", label: "Riyadh to Madinah", detail: "A private road transfer from Riyadh to Madinah.", onRequest: true, href: "/routes/riyadh-to-madinah/" },
+  { key: "riyadh-jeddah", label: "Riyadh to Jeddah", detail: "A private road transfer between the capital and Jeddah.", onRequest: true, href: "/routes/riyadh-to-jeddah/" },
+  { key: "riyadh-dammam", label: "Riyadh to Dammam", detail: "A private road transfer from the capital to Dammam.", onRequest: true, href: "/routes/riyadh-to-dammam/" },
+  { key: "dammam-riyadh", label: "Dammam to Riyadh", detail: "A private road transfer from Dammam to the capital.", onRequest: true, href: "/routes/dammam-to-riyadh/" },
+  { key: "dammam-makkah", label: "Dammam to Makkah", detail: "A private long-distance transfer from Dammam to Makkah.", onRequest: true, href: "/routes/dammam-to-makkah/" },
+  { key: "dammam-madinah", label: "Dammam to Madinah", detail: "A private long-distance transfer from Dammam to Madinah.", onRequest: true, href: "/routes/dammam-to-madinah/" },
   { key: "intercity", label: "Other intercity routes", detail: "Taif, AlUla and other cities across Saudi Arabia.", fromSar: undefined, href: "/routes/" },
   { key: "gcc", label: "Cross-border trips", detail: "UAE, Qatar, Bahrain and Kuwait by road, arranged on request.", fromSar: undefined, href: "/routes/" },
 ];

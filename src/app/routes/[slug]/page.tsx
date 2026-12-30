@@ -17,10 +17,12 @@ import { RouteOfferBanner } from "@/components/offers/OfferBanner";
 import { offerFor, offerFromSar } from "@/lib/offers";
 import { routeSeo } from "@/lib/route-seo";
 import { routeSections } from "@/lib/route-content";
-import { renderInline } from "@/components/blog/RichText";
+import ContentSections from "@/components/ContentSections";
 import { formatFrom, routeFromSar } from "@/lib/pricing";
 import { routeExtras } from "@/lib/route-extras";
 import RouteVehicleCards from "@/components/RouteVehicleCards";
+import FareRequest from "@/components/FareRequest";
+import { FARE_ON_REQUEST_ROUTES, FARE_TXT, fareMessage } from "@/lib/fare-request";
 
 export const dynamicParams = false;
 
@@ -54,7 +56,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const startSar = routeFromSar(route.slug);
   const seo = routeSeo(route);
   const offer = offerFor(route.slug);
-  const quoteMsg = `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
+  const onRequest = FARE_ON_REQUEST_ROUTES.includes(route.slug);
+  const quoteMsg = onRequest
+    ? fareMessage("en", `${name} (private taxi)`)
+    : `Salam, I need a quote for a private transfer from ${route.from} to ${route.to}.`;
   // Return journey, when we publish one (e.g. Makkah to Madinah <-> Madinah to Makkah).
   const reverse = routes.find((r) => r.from === route.to && r.to === route.from);
   const relatedList = (route.related ?? []).filter((r) => r.href !== `/routes/${reverse?.slug}/`);
@@ -95,7 +100,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </p>
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
               <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                <WhatsAppIcon size={17} /> Get a Fixed Quote
+                <WhatsAppIcon size={17} /> {onRequest ? FARE_TXT.en.button : "Get a Fixed Quote"}
               </a>
               <Link href="/book-online/" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
                 Book Online
@@ -112,12 +117,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "860px" }}>
-            <div className="rg-3 route-facts" style={{ display: "grid", gap: "16px", marginBottom: "40px" }}>
+            {(route.distance || !onRequest) && (
+            <div className={route.distance ? "rg-3 route-facts" : "route-facts"} style={{ display: "grid", gap: "16px", marginBottom: "40px" }}>
               {[
                 { Icon: MapPin, label: "Distance", value: route.distance },
                 { Icon: Clock, label: "Travel time", value: route.duration },
-                { Icon: Car, label: "Price", value: offer ? `Special offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : startSar ? (formatFrom(startSar) ?? "Contact us for the latest quotation") : "Contact us for the latest quotation" },
-              ].map(({ Icon, label, value }) => (
+                { Icon: Car, label: "Price", value: onRequest ? FARE_TXT.en.price : offer ? `Special offer from SAR ${offerFromSar}` : route.fromPrice ? `From ${route.fromPrice}` : startSar ? (formatFrom(startSar) ?? "Contact us for the latest quotation") : "Contact us for the latest quotation" },
+              ].filter((x) => x.value).map(({ Icon, label, value }) => (
                 <div key={label} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "18px", backgroundColor: "#F6F7F9" }}>
                   <Icon size={18} color="#1E73BE" />
                   <div style={{ fontSize: "13px", color: "#5B6472", margin: "8px 0 2px" }}>{label}</div>
@@ -125,10 +131,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 </div>
               ))}
             </div>
+            )}
+            {onRequest && <FareRequest message={quoteMsg} />}
+            {route.distance && (
             <p style={{ fontSize: "13.5px", marginBottom: "36px" }}>
               Distances and times are approximate road figures and vary with traffic, season and the exact pickup and drop-off points.
               {extras && " Border waiting time is additional and variable, so actual travel time also depends on border conditions."}
             </p>
+            )}
 
             <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Tips for this journey</h2>
             <div style={{ display: "grid", gap: "12px", marginBottom: "36px" }}>
@@ -176,43 +186,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               </>
             )}
 
-            {(routeSections[route.slug] ?? []).map((s) => (
-              <section key={s.heading} style={{ marginBottom: "36px" }}>
-                <h2 style={{ fontSize: "26px", marginBottom: "12px" }}>{s.heading}</h2>
-                {s.paragraphs?.map((p) => (
-                  <p key={p} style={{ marginBottom: "12px" }}>{renderInline(p)}</p>
-                ))}
-                {s.table && (
-                  <div style={{ overflowX: "auto", margin: "16px 0" }}>
-                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14.5px", minWidth: "560px" }}>
-                      <thead>
-                        <tr>
-                          {s.table.head.map((h) => (
-                            <th key={h} style={{ textAlign: "left", padding: "10px 12px", backgroundColor: "#00008B", color: "#fff", fontWeight: 600 }}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {s.table.rows.map((r) => (
-                          <tr key={r[0]}>
-                            {r.map((c, i) => (
-                              <td key={i} style={{ padding: "10px 12px", border: "1px solid #E7E9EE", verticalAlign: "top", fontWeight: i === 0 ? 600 : 400, color: i === 0 ? "#14141A" : undefined }}>{c}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-                {s.bullets && (
-                  <ul style={{ paddingLeft: "22px", listStyle: "disc", display: "grid", gap: "8px" }}>
-                    {s.bullets.map((b) => (
-                      <li key={b}>{renderInline(b)}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
+            <ContentSections sections={routeSections[route.slug] ?? []} />
 
             <BookingSteps />
 
@@ -243,7 +217,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                     <li key={r.href}><Link href={r.href} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{r.label}</Link></li>
                   ))}
                   {cities.map((c) => (
-                    <li key={c.slug}><Link href={`/locations/${c.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Taxi service in {c.name}</Link></li>
+                    <li key={c.slug}><Link href={`/locations/${c.slug}/`} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{c.slug === "dammam" ? "Taxi from Dammam" : `Taxi service in ${c.name}`}</Link></li>
                   ))}
                 </ul>
               </>
@@ -268,9 +242,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book {name}</h2>
-            <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with a fixed quote.</p>
+            <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your date, passengers and luggage and we&apos;ll reply with {onRequest ? "the fare for your trip" : "a fixed quote"}.</p>
             <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE", display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
+              <WhatsAppIcon size={18} /> {onRequest ? FARE_TXT.en.button : "WhatsApp +966 59 894 7503"}
             </a>
           </div>
         </section>

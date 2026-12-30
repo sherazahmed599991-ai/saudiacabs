@@ -70,9 +70,14 @@ export function ExploreLocations() {
             const photo = cityImage(l.slug);
             return (
               <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9", textDecoration: "none", display: "block" }}>
-                {photo && (
+                {photo ? (
                   <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
                     <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
+                  </div>
+                ) : (
+                  // No photo of this city yet: a plain brand panel keeps the cards level.
+                  <div aria-hidden="true" style={{ aspectRatio: "4 / 3", display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(135deg, #00008B 0%, #1E73BE 100%)" }}>
+                    <MapPin size={44} color="#fff" />
                   </div>
                 )}
                 <div style={{ padding: "22px" }}>
@@ -155,7 +160,7 @@ export function LinkCloud() {
         <h2 style={{ fontSize: "26px", marginBottom: "18px" }}>Where we operate</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
           {locations.map((l) => (
-            <Link key={l.slug} href={`/locations/${l.slug}/`} style={chip}>Taxi in {l.name}</Link>
+            <Link key={l.slug} href={`/locations/${l.slug}/`} style={chip}>Taxi {l.slug === "dammam" ? "from" : "in"} {l.name}</Link>
           ))}
           <Link href="/locations/" style={{ ...chip, fontWeight: 600, color: "#1E73BE" }}>View all locations →</Link>
         </div>

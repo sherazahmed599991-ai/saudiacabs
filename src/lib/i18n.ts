@@ -126,7 +126,7 @@ export const UI = {
     facebook: "Facebook",
     instagram: "Instagram",
     googleProfile: "Google Business",
-    footerServing: "Serving Makkah, Madinah & Jeddah — Kingdom of Saudi Arabia",
+    footerServing: "Serving Makkah, Madinah, Jeddah, Riyadh & Dammam — Kingdom of Saudi Arabia",
     rights: "All rights reserved.",
     terms: "Terms & Conditions",
     privacy: "Privacy Policy",

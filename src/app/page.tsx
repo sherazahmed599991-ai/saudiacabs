@@ -76,7 +76,8 @@ const stats = [
 const airports = [
   { Icon: Plane, name: "Jeddah Airport (KAIA)", href: "/services/airport-transfer/jeddah/" },
   { Icon: Plane, name: "Madinah Airport (MED)", href: "/services/airport-transfer/madinah/" },
-  { Icon: Landmark, name: "Riyadh Airport", href: "/services/airport-transfer/riyadh/" },
+  { Icon: Landmark, name: "Riyadh Airport (RUH)", href: "/services/airport-transfer/riyadh/" },
+  { Icon: Plane, name: "Dammam Airport (DMM)", href: "/services/airport-transfer/dammam/" },
   { Icon: Mountain, name: "AlUla Airport", href: "/services/airport-transfer/alula/" },
   { Icon: MapPin, name: "Taif Airport", href: "/services/airport-transfer/taif/" },
 ];
@@ -130,7 +131,7 @@ const faqs: { q: string; a: string; related?: { label: string; href: string } }[
   { q: "Do you provide a Miqat stop?", a: "Yes. We provide a Miqat stop at Dhul Hulaifah (Abyar Ali) on the Madinah to Makkah route. Tell us when you book that you want it, and ask us whether there is a charge. We do not offer a Miqat stop on the Jeddah Airport to Makkah transfer. For other routes, ask us before you book.", related: { label: "Learn more about Miqat transfers", href: "/services/miqat-transfer/" } },
   { q: "How do I meet my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send us your flight number and tell us as soon as you can if your arrival time changes." },
   { q: "Are your prices fixed?", a: "Yes. All our rates are agreed and fixed during booking — you know the fare before you confirm." },
-  { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. We handle transfers from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
+  { q: "Which cities and airports do you serve?", a: "Umrah transport in Makkah, Madinah and Jeddah is our main focus, but we provide private taxi service all over Saudi Arabia — including Riyadh, Abha, Tabuk, AlUla and Taif. In Dammam we offer airport transfers and trips to Riyadh, Makkah and Madinah. We handle transfers from Jeddah (KAIA), Madinah (MED), Riyadh (RUH), Dammam (DMM), AlUla and Taif airports, and can quote for any other city on request.", related: { label: "See all airport transfer options", href: "/services/airport-transfer/" } },
 ];
 
 

@@ -9,7 +9,7 @@ import { CheckCircle, Star, Car, Shield, Clock, ArrowRight } from "lucide-react"
 export const metadata: Metadata = buildMetadata({
   title: "About Us — Private Umrah Transport",
   description:
-    "Saudia Cabs provides private Umrah taxi and transport in Makkah, Madinah and Jeddah, with drivers across Saudi Arabia. Learn about our team and fleet.",
+    "Saudia Cabs provides private Umrah taxi and transport in Makkah, Madinah and Jeddah, plus private taxis in Riyadh and Dammam airport transfers. About our team.",
   path: "/about/",
 });
 
@@ -60,6 +60,11 @@ export default function AboutPage() {
                 With a fleet of 50+ vehicles ranging from 4-seater sedans to 18-seater coaches,
                 and experienced drivers who know every corner of Makkah and Madinah, we are ready
                 to serve you.
+              </p>
+              <p style={{ fontSize: "17px", marginTop: "20px" }}>
+                Umrah transport in Makkah, Madinah and Jeddah is our main work. We also provide private taxis
+                in <Link href="/locations/riyadh/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Riyadh</Link>, and airport pickup and drop-off
+                in <Link href="/locations/dammam/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>Dammam</Link> with intercity trips to Riyadh, Makkah and Madinah.
               </p>
               <p style={{ fontSize: "17px", marginTop: "20px" }}>
                 A common trip starts with an <Link href="/services/airport-transfer/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>airport transfer</Link> from

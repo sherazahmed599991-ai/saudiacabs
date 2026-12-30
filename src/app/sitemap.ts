@@ -119,6 +119,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
+      url: `${BASE_URL}/services/airport-transfer/dammam/`,
+      lastModified: lm("/services/airport-transfer/dammam/"),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
       url: `${BASE_URL}/services/airport-transfer/alula/`,
       lastModified: lm("/services/airport-transfer/alula/"),
       changeFrequency: "monthly",

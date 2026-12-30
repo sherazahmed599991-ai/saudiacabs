@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { faqGroups } from "@/lib/faqs";
 import { formatFrom, tripPrices, vehiclePrices, type PriceRow } from "@/lib/pricing";
 import { waUrl } from "@/lib/contact";
+import { FARE_TXT, fareMessage } from "@/lib/fare-request";
 
 export const metadata: Metadata = buildMetadata({
   title: "Pricing — Starting Prices for Transfers",
@@ -50,10 +51,10 @@ function Row({ row }: { row: PriceRow }) {
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
         <span style={{ fontSize: "18px", fontWeight: 700, color: from ? "#1E73BE" : "#5B6472", whiteSpace: "nowrap" }}>
-          {from ?? "Get a quote"}
+          {from ?? (row.onRequest ? FARE_TXT.en.price : "Get a quote")}
         </span>
         <a
-          href={waUrl(`Salam, I would like a quote for: ${row.label}`)}
+          href={waUrl(row.onRequest ? fareMessage("en", row.label) : `Salam, I would like a quote for: ${row.label}`)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-whatsapp"
@@ -112,6 +113,7 @@ export default function PricingPage() {
                 <li>Prices shown are starting prices. The final fare depends on the route, the vehicle and the size of your group.</li>
                 <li>We agree the fare with you on WhatsApp before you confirm, with no meters and no hidden charges.</li>
                 <li>Payment terms are agreed with you when your booking is confirmed.</li>
+                <li>Riyadh and Dammam services are Fare on Request. Send your trip on WhatsApp and we reply with the fare.</li>
                 <li>Cross-border trips are arranged on request, so send your dates and the nationality of each traveller.</li>
               </ul>
             </section>

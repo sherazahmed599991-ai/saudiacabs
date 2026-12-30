@@ -7,20 +7,21 @@ import Footer from "@/components/Footer";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { routes, routeGroups, routeTitle } from "@/lib/routes";
+import { FARE_ON_REQUEST_ROUTES, FARE_TXT } from "@/lib/fare-request";
 import { waUrl } from "@/lib/contact";
 
 export const metadata: Metadata = buildMetadata({
   title: "Private Taxi Routes Across Saudi Arabia",
   absoluteTitle: "Private Taxi Routes Across Saudi Arabia | Saudia Cabs",
   description:
-    "Popular private transfer routes: Jeddah Airport to Makkah, Makkah to Madinah, Taif, AlUla, Riyadh and cross-border trips. Distance, time and fixed quotes.",
+    "Popular private transfer routes: Jeddah Airport to Makkah, Makkah to Madinah, Riyadh, Dammam, AlUla and cross-border trips. Distance, time and fixed quotes.",
   path: "/routes/",
 });
 
 const groupBlurb: Record<string, string> = {
   Umrah: "The journeys most pilgrims book: airport arrivals and the Makkah–Madinah run.",
   Intercity: "Shorter trips between cities in the western region.",
-  "Long-distance": "Full-day road transfers for groups, families and business travellers.",
+  "Long-distance": "Longer road transfers for groups, families and business travellers.",
   GCC: "Cross-border chauffeur trips arranged on request.",
 };
 
@@ -59,12 +60,12 @@ export default function RoutesPage() {
                       style={{ display: "block", backgroundColor: "#fff", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "22px", textDecoration: "none" }}
                     >
                       <h3 style={{ fontSize: "18px", marginBottom: "10px", color: "#14141A" }}>{routeTitle(r)}</h3>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5B6472", marginBottom: "12px" }}>
+                      {r.distance && <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "14px", color: "#5B6472", marginBottom: "12px" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><MapPin size={14} color="#1E73BE" /> {r.distance}</span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Clock size={14} color="#1E73BE" /> {r.duration}</span>
-                      </div>
+                      </div>}
                       <div style={{ fontSize: "14px", fontWeight: 600, color: "#1E73BE" }}>
-                        {r.fromPrice ? `From ${r.fromPrice}` : "Get a quote"} <ArrowRight size={14} style={{ verticalAlign: "-2px" }} />
+                        {r.fromPrice ? `From ${r.fromPrice}` : FARE_ON_REQUEST_ROUTES.includes(r.slug) ? FARE_TXT.en.price : "Get a quote"} <ArrowRight size={14} style={{ verticalAlign: "-2px" }} />
                       </div>
                     </Link>
                   ))}

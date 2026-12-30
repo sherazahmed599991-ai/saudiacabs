@@ -62,8 +62,11 @@ function firstWord(place: string): string {
  */
 export function RelatedContent({ places, excludeRoute }: { places: string[]; excludeRoute?: string }) {
   const keys = places.map(firstWord).filter(Boolean);
+  const crossBorder = routes.find((r) => r.slug === excludeRoute)?.group === "GCC";
   const relatedRoutes = routes
     .filter((r) => r.slug !== excludeRoute && keys.some((k) => `${r.from} ${r.to}`.toLowerCase().includes(k)))
+    // Cross-border pages list the other cross-border routes first.
+    .sort((a, b) => (crossBorder ? Number(b.group === "GCC") - Number(a.group === "GCC") : 0))
     .slice(0, 6);
   const guides = blogPosts.filter((p) => keys.some((k) => p.title.toLowerCase().includes(k))).slice(0, 4);
 
@@ -79,7 +82,7 @@ export function RelatedContent({ places, excludeRoute }: { places: string[]; exc
             {relatedRoutes.map((r) => (
               <li key={r.slug}>
                 <Link href={`/routes/${r.slug}/`} style={link}>{routeTitle(r)}</Link>
-                <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>
+                {r.distance && <span style={{ color: "#5B6472" }}> — {r.distance}, {r.duration}</span>}
               </li>
             ))}
           </ul>

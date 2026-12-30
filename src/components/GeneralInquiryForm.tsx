@@ -18,7 +18,7 @@ const TXT = {
     reach: "Reach Us Directly", chat: "Chat on WhatsApp", bookInstead: "Looking to book a ride instead?",
     respond: "Message us on WhatsApp and we will reply.",
     info: [
-      ["WhatsApp", "+966 59 894 7503"], ["Phone", "+966 59 894 7503"], ["Service Area", "Makkah, Madinah & Jeddah"], ["Booking enquiries", "24 hours / 7 days a week"],
+      ["WhatsApp", "+966 59 894 7503"], ["Phone", "+966 59 894 7503"], ["Service Area", "Makkah, Madinah, Jeddah, Riyadh & Dammam"], ["Booking enquiries", "24 hours / 7 days a week"],
     ],
   },
   ar: {
@@ -36,7 +36,7 @@ const TXT = {
 const contactInfo = [
   { Icon: WhatsAppIcon, label: "WhatsApp", value: "+966 59 894 7503", href: "https://wa.me/966598947503", color: "#25D366" },
   { Icon: Phone, label: "Phone", value: "+966 59 894 7503", href: "tel:+966598947503", color: "#1E73BE" },
-  { Icon: MapPin, label: "Service Area", value: "Makkah, Madinah & Jeddah", href: null, color: "#fa7b17" },
+  { Icon: MapPin, label: "Service Area", value: "Makkah, Madinah, Jeddah, Riyadh & Dammam", href: null, color: "#fa7b17" },
   { Icon: Clock, label: "Booking enquiries", value: "24 hours / 7 days a week", href: null, color: "#34a853" },
 ];
 

@@ -10,6 +10,7 @@ export type Route = {
   from: string;
   to: string;
   group: RouteGroup;
+  /** Leave distance and duration empty ("") until the owner has confirmed them; pages then hide them. */
   distance: string;
   duration: string;
   /** Only set where a price is already published on the site. */
@@ -367,30 +368,36 @@ export const routes: Route[] = [
     from: "Riyadh",
     to: "Makkah",
     group: "Long-distance",
-    distance: "≈ 870 km",
-    duration: "≈ 8–9 hours",
+    distance: "",
+    duration: "",
     summary:
       "A long private taxi ride from the capital to Makkah (Mecca), for travellers who prefer one overland journey to a connecting flight.",
     tips: [
-      "Plan for a full travel day with several rest stops.",
+      "Plan for a long drive with several rest stops.",
       "Choose a larger, comfortable vehicle for the legroom.",
       "Compare with a short domestic flight to Jeddah plus a transfer.",
     ],
     vehicleAdvice: "On a journey this long, comfort matters most: a Yukon or Staria for families, a Hiace or Coaster for groups.",
     faqs: [
-      { q: "How far is Riyadh from Makkah?", a: "Roughly 870 km by road, about eight to nine hours of driving." },
       { q: "Is it better to fly?", a: "A domestic flight to Jeddah is faster, but a road transfer can suit groups and heavy luggage." },
+      { q: "How much is a taxi from Riyadh to Makkah?", a: "It is Fare on Request. Send your travel date, passengers, bags and pickup address on WhatsApp and we give you the fare before you book." },
+      { q: "Can you pick us up from Riyadh Airport and drive to Makkah?", a: "Yes. Send your flight number and arrival time, and tell us if the time changes." },
+      { q: "Is a Miqat stop included?", a: "Do not assume it is included on this route. Ask us before you book and we confirm on WhatsApp what can be arranged." },
     ],
     locationSlugs: ["riyadh", "makkah"],
-    related: [{ label: "Riyadh to Makkah guide", href: "/blog/riyadh-to-makkah-transfer-guide/" }],
+    related: [
+      { label: "Riyadh to Makkah guide: road or flight", href: "/blog/riyadh-to-makkah-transfer-guide/" },
+      { label: "Riyadh to Madinah taxi", href: "/routes/riyadh-to-madinah/" },
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+    ],
   },
   {
     slug: "riyadh-to-jeddah",
     from: "Riyadh",
     to: "Jeddah",
     group: "Long-distance",
-    distance: "≈ 950 km",
-    duration: "≈ 9–10 hours",
+    distance: "",
+    duration: "",
     summary:
       "A cross-country private transfer between Riyadh and Jeddah for groups, families and business travellers who prefer the road.",
     tips: [
@@ -400,9 +407,7 @@ export const routes: Route[] = [
     ],
     vehicleAdvice: "Pick comfort and luggage space over the lowest price.",
     faqs: [
-      { q: "How long is the road from Riyadh to Jeddah?", a: "Roughly 950 km, about nine to ten hours of driving." },
-      { q: "Can you quote a one-way trip?", a: "Yes. WhatsApp us your date and passenger count for a fixed quote." },
-      { q: "How long does Riyadh to Jeddah take by car, including stops?", a: "Most estimates put the driving time at nine to ten hours, and ten to twelve hours once you add fuel, prayers and meals." },
+      { q: "Can you quote a one-way trip?", a: "Yes. This route is Fare on Request: WhatsApp us your date, passengers and bags and we reply with the fare before you book." },
       { q: "Is there a train from Riyadh to Jeddah?", a: "Not at the time of writing. The Haramain railway links Makkah, Jeddah and Madinah only, so the choices are a flight, a coach or a private car." },
       { q: "Is a taxi cheaper than flying for a family?", a: "It can be for a group, because the fare covers the vehicle rather than each seat. Compare it with flight prices for everyone in your party and the cost of airport transfers at both ends." },
       { q: "Can we break the journey overnight?", a: "Yes. Tell us when you book and we will plan the route and the stop." },
@@ -421,8 +426,8 @@ export const routes: Route[] = [
     from: "Jeddah",
     to: "Riyadh",
     group: "Long-distance",
-    distance: "≈ 950 km",
-    duration: "≈ 9–10 hours",
+    distance: "",
+    duration: "",
     summary:
       "A long-distance private taxi from Jeddah to Riyadh for families, groups and business travellers who want to travel door to door with their luggage.",
     tips: [
@@ -432,7 +437,6 @@ export const routes: Route[] = [
     ],
     vehicleAdvice: "On a drive this long, space matters more than price: a Hyundai Staria (7 passengers, about 8 bags) or a GMC Yukon (7 passengers, about 4 bags) for families, a Hiace for larger groups.",
     faqs: [
-      { q: "How long does Jeddah to Riyadh take by car?", a: "Roughly nine to ten hours of driving over about 950 km, and ten to twelve hours once you add fuel, prayers and meals." },
       { q: "Is Jeddah to Riyadh priced the same as Riyadh to Jeddah?", a: "Not necessarily. Contact us for the latest quotation and we will confirm a fixed price on WhatsApp before you book." },
       { q: "Can you collect us from King Abdulaziz Airport?", a: "Yes. We collect from hotels, homes and the airport. Send your flight number and tell us if your arrival time changes." },
       { q: "Is there a direct train from Jeddah to Riyadh?", a: "Not at the time of writing. The Haramain railway runs between Makkah, Jeddah and Madinah only." },
@@ -444,6 +448,143 @@ export const routes: Route[] = [
       { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
       { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
       { label: "Long-distance private taxi travel in Saudi Arabia", href: "/blog/long-distance-private-taxi-saudi-arabia/" },
+    ],
+  },
+  {
+    slug: "riyadh-to-madinah",
+    from: "Riyadh",
+    to: "Madinah",
+    group: "Long-distance",
+    distance: "",
+    duration: "",
+    summary:
+      "A private car from your door in Riyadh to your hotel in Madinah (Medina), for families and groups who want to travel together at their own pace.",
+    tips: [
+      "Leave early in the morning if you want to reach Madinah before night.",
+      "Send the name of your Madinah hotel, so the drop-off point can be agreed in advance.",
+      "Staying in Madinah and then going on to Makkah? Mention both legs in one message.",
+    ],
+    vehicleAdvice: "A Hyundai Staria takes up to 7 passengers and about 8 bags, which leaves room for a family with luggage. Larger groups can ask for a Toyota Hiace (11 passengers, about 12 bags) or a Toyota Coaster (18 passengers, about 20 bags).",
+    faqs: [
+      { q: "How much is a taxi from Riyadh to Madinah?", a: "The fare is on request. Send your date, passengers and bags on WhatsApp and we reply with the fare for your trip before you book." },
+      { q: "Is there a train from Riyadh to Madinah?", a: "There is no direct train at the time of writing. The choices are a private car, a coach or a domestic flight." },
+      { q: "Can you drop us at our hotel near the Prophet's Mosque?", a: "Yes, we drop off at your hotel or at the nearest point vehicles can reach. Send the hotel name when you ask for the fare." },
+      { q: "Can we continue from Madinah to Makkah with you later?", a: "Yes. Madinah to Makkah is booked as a separate transfer. Tell us both dates and we confirm each one." },
+    ],
+    locationSlugs: ["riyadh", "madinah"],
+    related: [
+      { label: "Madinah to Makkah taxi", href: "/routes/madinah-to-makkah/" },
+      { label: "Riyadh to Makkah taxi", href: "/routes/riyadh-to-makkah/" },
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+    ],
+  },
+  {
+    slug: "riyadh-to-dammam",
+    from: "Riyadh",
+    to: "Dammam",
+    group: "Long-distance",
+    distance: "",
+    duration: "",
+    summary:
+      "A direct private car from Riyadh to Dammam on the Gulf coast: collected at your address, dropped at your address in Dammam or at Dammam Airport.",
+    tips: [
+      "Give both addresses: crossing Riyadh and Dammam at busy hours can add noticeable time.",
+      "For a same-day return, tell us how long you need in Dammam.",
+    ],
+    vehicleAdvice: "For one to three people with light bags a Toyota Camry (4 seats, about 2 bags) is enough. Choose a GMC Yukon for more room, or a Hyundai Staria if you have more luggage.",
+    faqs: [
+      { q: "Can you drop me at Dammam Airport?", a: "Yes. Send your flight number and departure time with your request, and we agree the pickup time in Riyadh with you." },
+      { q: "What is the fare from Riyadh to Dammam?", a: "This route is Fare on Request. Tell us the date, vehicle or group size and both addresses on WhatsApp, and we send the fare before you confirm." },
+      { q: "Can I book a return trip on the same day?", a: "Ask when you request the fare. Tell us how long you will stay in Dammam and we confirm whether it can be arranged." },
+    ],
+    locationSlugs: ["riyadh", "dammam"],
+    related: [
+      { label: "Dammam Airport taxi", href: "/services/airport-transfer/dammam/" },
+      { label: "Riyadh to Dammam guide: car, train or flight", href: "/blog/riyadh-to-dammam-taxi-guide/" },
+    ],
+  },
+  {
+    slug: "dammam-to-riyadh",
+    from: "Dammam",
+    to: "Riyadh",
+    group: "Long-distance",
+    distance: "",
+    duration: "",
+    summary:
+      "Private pickup at your address in Dammam or at Dammam Airport (DMM), and a direct drive to your address in Riyadh.",
+    tips: [
+      "Send a map pin for your pickup address in Dammam, or your flight number for an airport pickup.",
+      "Name the district in Riyadh: the capital is large and it changes the arrival time.",
+      "Tell us about any fixed appointment in Riyadh, so the departure time can be discussed.",
+    ],
+    vehicleAdvice: "A Toyota Camry or Ford Taurus (4 seats, about 2 bags) suits one to three people with light bags. For a family with suitcases, a Hyundai Staria (7 passengers, about 8 bags) leaves more space.",
+    faqs: [
+      { q: "Do you pick up in Dammam?", a: "Yes, for this trip we pick up at your address in Dammam or at King Fahd International Airport (DMM). Send the location or flight number on WhatsApp when you request the fare." },
+      { q: "How much does a taxi from Dammam to Riyadh cost?", a: "We quote it per trip. Message us on WhatsApp with your date, pickup address, passengers and bags to receive the fare." },
+      { q: "Which vehicle can I book from Dammam?", a: "Tell us your passengers and bags and we recommend a size. We confirm on WhatsApp which vehicle is available for your date." },
+    ],
+    locationSlugs: ["dammam", "riyadh"],
+    related: [
+      { label: "Riyadh Airport taxi", href: "/services/airport-transfer/riyadh/" },
+      { label: "Dammam Airport taxi", href: "/services/airport-transfer/dammam/" },
+      { label: "Dammam to Makkah taxi", href: "/routes/dammam-to-makkah/" },
+    ],
+  },
+  {
+    slug: "dammam-to-makkah",
+    from: "Dammam",
+    to: "Makkah",
+    group: "Long-distance",
+    distance: "",
+    duration: "",
+    summary:
+      "A coast-to-coast private transfer from Dammam to Makkah (Mecca), for families and groups who would rather make one road journey than fly and change vehicles.",
+    tips: [
+      "This is a very long drive across the Kingdom, so agree the rest stops before you book.",
+      "If you want to sleep on the way, say so when you ask for the fare, so the stop can be discussed first.",
+      "Keep medicines, chargers, water and children's items in the cabin, not in the luggage.",
+    ],
+    vehicleAdvice: "Space matters more here than on any other route we list inside the Kingdom. A Hyundai Staria or GMC Yukon gives a family more room; for bigger groups ask about a Toyota Hiace or Coaster.",
+    faqs: [
+      { q: "Can you collect us from Dammam Airport and drive to Makkah?", a: "Yes. Send your flight number, arrival time and the name of your Makkah hotel when you request the fare." },
+      { q: "What is the taxi fare from Dammam to Makkah?", a: "Fare on Request. It depends on the vehicle, your group and your stops, so send the details on WhatsApp and we reply with the fare." },
+      { q: "Is it better to fly from Dammam?", a: "Flying to Jeddah is faster, and you then need a car from Jeddah Airport to Makkah. The road suits groups with a lot of luggage or people who prefer not to fly." },
+      { q: "Can we stop overnight on the way?", a: "Tell us before you book. We confirm on WhatsApp whether an overnight stop can be arranged and what it means for the fare." },
+      { q: "Can the driver stop at a Miqat?", a: "Ask us before you book. A Miqat stop is not automatically part of this transfer, and we confirm on WhatsApp what can be arranged." },
+    ],
+    locationSlugs: ["dammam", "makkah"],
+    related: [
+      { label: "Dammam to Madinah taxi", href: "/routes/dammam-to-madinah/" },
+      { label: "Riyadh to Makkah taxi", href: "/routes/riyadh-to-makkah/" },
+      { label: "Jeddah Airport to Makkah taxi", href: "/routes/jeddah-airport-to-makkah/" },
+    ],
+  },
+  {
+    slug: "dammam-to-madinah",
+    from: "Dammam",
+    to: "Madinah",
+    group: "Long-distance",
+    distance: "",
+    duration: "",
+    summary:
+      "A private long-distance car from Dammam to Madinah (Medina), crossing the Kingdom from the Gulf coast to the Prophet's city in one vehicle.",
+    tips: [
+      "Share the ages of children and any mobility needs, so enough breaks are allowed for.",
+      "Check your hotel's check-in time in Madinah before choosing a departure hour.",
+      "If you will also visit Makkah, starting in Madinah and going on afterwards avoids doubling back.",
+    ],
+    vehicleAdvice: "Pick one size larger than you would for a city trip. A Hyundai Staria works well for up to 5 or 6 people with suitcases, and a Toyota Hiace for a larger family.",
+    faqs: [
+      { q: "Do you pick up at Dammam Airport for Madinah?", a: "Yes. Share the flight number and landing time together with your Madinah hotel, and we confirm the meeting point on WhatsApp." },
+      { q: "How do I get the fare for Dammam to Madinah?", a: "Use the WhatsApp button on this page. The message is already started: add your date, passengers, bags and pickup address, and we reply with the fare." },
+      { q: "Are there flights between Dammam and Madinah?", a: "Yes, direct flights operate at the time of writing. Check the airline schedule, then compare the total for your whole group with one private vehicle." },
+      { q: "Can we stop overnight between Dammam and Madinah?", a: "Ask us before you book. We confirm on WhatsApp whether an overnight stop can be arranged and what it means for the fare." },
+    ],
+    locationSlugs: ["dammam", "madinah"],
+    related: [
+      { label: "Dammam to Makkah taxi", href: "/routes/dammam-to-makkah/" },
+      { label: "Riyadh to Madinah taxi", href: "/routes/riyadh-to-madinah/" },
+      { label: "Madinah to Makkah taxi", href: "/routes/madinah-to-makkah/" },
     ],
   },
   {

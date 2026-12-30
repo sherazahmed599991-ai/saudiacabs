@@ -32,7 +32,7 @@ function RouteLine({ slug, label }: { slug: string; label: string }) {
   return (
     <li style={{ fontSize: "14.5px", color: "#5B6472" }}>
       <Link href={`/routes/${slug}/`} style={link}>{label}</Link>
-      {r ? <span> · {r.distance}, {r.duration}</span> : null}
+      {r?.distance ? <span> · {r.distance}, {r.duration}</span> : null}
     </li>
   );
 }
@@ -83,7 +83,7 @@ export default function HomeOverview() {
             <h3 style={{ fontSize: "19px", color: "#14141A", marginBottom: "10px" }}>Airport Transfers in Saudi Arabia</h3>
             <p style={{ fontSize: "15px", color: "#5B6472", lineHeight: 1.7, marginBottom: "14px" }}>
               Landing at Jeddah (KAIA) or Madinah (MED)? Send your flight number on WhatsApp and we arrange a private pickup to
-              your hotel, whether that is in Jeddah, Makkah or Madinah. We also cover Riyadh, AlUla and Taif airports.
+              your hotel, whether that is in Jeddah, Makkah or Madinah. We also cover Riyadh, Dammam, AlUla and Taif airports.
             </p>
             <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "8px", marginBottom: "16px" }}>
               <RouteLine slug="jeddah-to-makkah" label="Jeddah to Makkah taxi" />

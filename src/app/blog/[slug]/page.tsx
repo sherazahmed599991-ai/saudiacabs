@@ -46,6 +46,10 @@ function formatDate(iso: string) {
 
 /** Two route links that fit the article's topic, so the closing paragraph is not the same on every post. */
 function plannerLinks(slug: string): [string, string][] {
+  if (/dammam/.test(slug))
+    return [["Riyadh to Dammam", "/routes/riyadh-to-dammam/"], ["Dammam to Riyadh", "/routes/dammam-to-riyadh/"]];
+  if (slug === "riyadh-to-makkah-transfer-guide")
+    return [["Riyadh to Makkah", "/routes/riyadh-to-makkah/"], ["Riyadh to Madinah", "/routes/riyadh-to-madinah/"]];
   if (/riyadh|dubai|doha|qatar|abu-dhabi|dammam|long-distance/.test(slug))
     return [["Riyadh Airport taxi", "/services/airport-transfer/riyadh/"], ["Riyadh to Jeddah", "/routes/riyadh-to-jeddah/"]];
   if (/madinah|medina|miqat|quba|uhud/.test(slug) && !/makkah-to-madinah|makkah-madinah/.test(slug))

@@ -247,19 +247,15 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "riyadh-to-makkah-transfer-guide",
-    title: "Riyadh to Makkah: Transfer Options & Travel Time",
+    title: "Riyadh to Makkah: Road, Flight & Transfer Options",
     metaDescription:
-      "Flying into Riyadh before Umrah? Compare travel options from Riyadh to Makkah — distance, drive time, and why most pilgrims choose Jeddah instead.",
-    keywords: ["riyadh to makkah transfer", "riyadh airport to makkah", "riyadh to makkah distance"],
+      "Riyadh to Makkah compared: a private car the whole way, or a flight to Jeddah and a short drive. Who each option suits, with planning tips.",
+    keywords: ["riyadh to makkah by road", "riyadh to makkah taxi or flight", "riyadh to makkah transfer"],
     category: "Airport Transfers",
     publishDate: "2026-08-20",
     readTime: "6 min read",
-    updated: "2026-12-13",
+    updated: "2026-12-30",
     faqs: [
-      {
-            "q": "How long is the drive from Riyadh to Makkah?",
-            "a": "Roughly 870 km, usually 8 to 9 hours before stops."
-      },
       {
             "q": "Can we stop for prayers and meals?",
             "a": "Yes. Tell us what you need and we plan the stops into the journey."
@@ -272,10 +268,10 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Riyadh isn't the usual gateway for Umrah, but if your flight lands there, here's what the onward journey to Makkah actually involves.",
     content: [
       { type: "p", text: "Riyadh is Saudi Arabia's capital and a major international hub, but it isn't on the west coast like Jeddah or Madinah — so the road journey onward to Makkah is significantly longer than the more common routes." },
-      { type: "h2", text: "How far is it?" },
-      { type: "p", text: "The distance from Riyadh to Makkah by road is roughly 870 km, which typically takes 8-9 hours to drive depending on stops and traffic. It's a doable journey in a comfortable vehicle, but most pilgrims flying into Riyadh choose to take a short domestic connecting flight to Jeddah instead, then transfer by road from there." },
+      { type: "h2", text: "Is it practical by road?" },
+      { type: "p", text: "It's a long but doable journey in a comfortable vehicle, and the time depends on stops and traffic. Even so, most pilgrims flying into Riyadh choose to take a short domestic connecting flight to Jeddah instead, then transfer by road from there." },
       { type: "h2", text: "Connecting flight vs. a direct road transfer" },
-      { type: "p", text: "A domestic flight from Riyadh to Jeddah takes roughly 90 minutes, plus airport time on both ends — usually 3-4 hours door-to-door once you factor in check-in and the [short Jeddah-to-Makkah leg](/blog/jeddah-airport-to-makkah-transfer-guide/). Compare that to 8-9 hours of straight driving, and for most travellers the connecting flight is the more comfortable option, even with the extra airport stop." },
+      { type: "p", text: "A domestic flight from Riyadh to Jeddah takes roughly 90 minutes, plus airport time on both ends — usually 3-4 hours door-to-door once you factor in check-in and the [short Jeddah-to-Makkah leg](/blog/jeddah-airport-to-makkah-transfer-guide/). The drive from Riyadh is much longer, so for most travellers the connecting flight is the more comfortable option, even with the extra airport stop." },
       { type: "h2", text: "When a direct road transfer makes sense" },
       { type: "ul", items: [
         "You already have business or family reasons to land in Riyadh",
@@ -283,10 +279,9 @@ export const blogPosts: BlogPost[] = [
         "You're combining Umrah with sightseeing in central Saudi Arabia",
         "You'd rather avoid a second security and boarding process on the same travel day",
       ] },
-      { type: "p", text: "For a long-distance transfer like this, comfort matters — we recommend a Mercedes S-Class or GMC Yukon for the extra legroom and smoother ride on a multi-hour drive. Check our [full fleet](/fleet/) for options, and plan for at least one rest stop for Salah and stretching along the way." },
-      { type: "h2", text: "The more common route" },
+      { type: "p", text: "For a long-distance transfer like this, comfort matters — we recommend a GMC Yukon or Hyundai Staria for the extra space on a multi-hour drive. Check our [full fleet](/fleet/) for options, and plan for at least one rest stop for Salah and stretching along the way." },
       { type: "h2", text: "Planning a long road trip from Riyadh" },
-      { type: "p", text: "Riyadh to Makkah is roughly 870 km, which is about 8 to 9 hours on the road before stops. For a family or group with luggage, a private taxi lets you choose the departure time and the breaks. Our [Riyadh to Makkah taxi](/routes/riyadh-to-makkah/) page gives the details, and our [long-distance private taxi guide](/blog/long-distance-private-taxi-saudi-arabia/) explains how to plan a long drive." },
+      { type: "p", text: "Riyadh to Makkah is a long drive, so plan the stops before you set off. For a family or group with luggage, a private taxi lets you choose the departure time and the breaks. Our [Riyadh to Makkah taxi](/routes/riyadh-to-makkah/) page gives the details, and our [long-distance private taxi guide](/blog/long-distance-private-taxi-saudi-arabia/) explains how to plan a long drive." },
       { type: "h2", text: "Before you leave" },
       { type: "ul", items: [
         "Decide whether to stop overnight or travel in one day.",
@@ -294,8 +289,9 @@ export const blogPosts: BlogPost[] = [
         "Share your group size and luggage so we confirm the vehicle.",
         "Agree your departure and prayer-stop plan before you set off.",
       ] },
+      { type: "h2", text: "The more common route" },
       { type: "p", text: "Prefer to fly? Many travellers fly Riyadh to Jeddah and take a taxi to Makkah. See [Jeddah Airport to Makkah](/routes/jeddah-airport-to-makkah/)." },
-      { type: "p", text: "If flexibility allows, flying into Jeddah and taking the much shorter [Jeddah Airport to Makkah transfer](/blog/jeddah-airport-to-makkah-transfer-guide/) (around 80-95 km) saves most of a day of travel — see also how it [compares to other Makkah-Madinah transport options](/blog/makkah-madinah-distance-transport-compared/) if your itinerary includes both cities." },
+      { type: "p", text: "If flexibility allows, flying into Jeddah and taking the much shorter [Jeddah Airport to Makkah transfer](/blog/jeddah-airport-to-makkah-transfer-guide/) (around 80-95 km) means far less time on the road — see also how it [compares to other Makkah-Madinah transport options](/blog/makkah-madinah-distance-transport-compared/) if your itinerary includes both cities." },
     ],
     relatedServices: [
       { label: "Riyadh Airport Transfer", href: "/services/airport-transfer/riyadh/" },
@@ -2609,7 +2605,7 @@ export const blogPosts: BlogPost[] = [
     slug: "long-distance-private-taxi-saudi-arabia",
     title: "Long-Distance Private Taxi Travel in Saudi Arabia",
     metaDescription:
-      "Private taxi across Saudi Arabia: distances, journey times and planning tips for long trips such as a Jeddah to Riyadh taxi, plus taxi vs flight vs coach.",
+      "Private taxi across Saudi Arabia: planning tips for long trips such as a Jeddah to Riyadh taxi, plus taxi vs flight vs coach.",
     keywords: [
       "long distance taxi saudi arabia",
       "private taxi across saudi arabia",
@@ -2620,14 +2616,10 @@ export const blogPosts: BlogPost[] = [
     category: "Umrah Planning",
     publishDate: "2026-12-12",
     readTime: "9 min read",
-    updated: "2026-12-13",
+    updated: "2026-12-30",
     image: {"src":"/cities/riyadh.jpg","alt":"Riyadh skyline at night with the Kingdom Centre tower, the starting point of many long-distance road transfers across Saudi Arabia"},
     whatsappText: "Salam, I want a quote for a long-distance private taxi. Route: , date: , passengers: , bags: ",
     faqs: [
-      {
-            "q": "How long is a Jeddah to Riyadh taxi ride?",
-            "a": "About 950 km, which is around 9 to 10 hours of driving, mostly on Highway 40. Plan for breaks on top of that."
-      },
       {
             "q": "Is a private taxi from Riyadh to Jeddah better than flying?",
             "a": "For one or two travellers a flight is faster. For families and groups with heavy luggage a private taxi can suit better, because you leave from your door and arrive without changing vehicles."
@@ -2648,7 +2640,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Distances, journey times, planning tips and honest comparisons with flights and coaches for private taxi trips between Saudi Arabia's cities.",
     content: [
       { type: "p", text: "Saudi Arabia is large, and its main cities are far apart. Many visitors and residents therefore ask the same question: is a long private taxi ride in Saudi Arabia a sensible way to travel, or should I fly? The answer depends on your group, your luggage and what you want from the journey. This guide covers the distances, how to plan a long road trip and how to decide between a taxi, a flight and a coach." },
-      { type: "h2", text: "Distances and journey times between the main cities" },
+      { type: "h2", text: "Distances and journey times on common routes" },
       { type: "p", text: "These are approximate road figures. Real times depend on traffic, the season, the exact pickup and drop-off points and the breaks you take." },
       { type: "ul", items: [
         "Jeddah to Makkah: about 75 to 95 km, around 1 to 1.5 hours.",
@@ -2656,13 +2648,11 @@ export const blogPosts: BlogPost[] = [
         "Jeddah to Madinah: about 400 to 430 km, around 4 to 5 hours.",
         "Jeddah to Taif: about 160 to 170 km, around 2 to 2.5 hours.",
         "Madinah to AlUla: about 350 to 400 km, around 4 to 5 hours.",
-        "Riyadh to Makkah: about 870 km, around 8 to 9 hours.",
-        "Riyadh to Jeddah: about 950 km, around 9 to 10 hours of driving, mostly on Highway 40.",
       ] },
-      { type: "p", text: "Pages for each of these routes give the details: [Riyadh to Jeddah](/routes/riyadh-to-jeddah/), [Jeddah to Riyadh](/routes/jeddah-to-riyadh/), [Riyadh to Makkah](/routes/riyadh-to-makkah/), [Makkah to Madinah](/routes/makkah-to-madinah/) and [Madinah to AlUla](/routes/madinah-to-alula/)." },
+      { type: "p", text: "Our route pages give the details for these and other trips: [Riyadh to Jeddah](/routes/riyadh-to-jeddah/), [Jeddah to Riyadh](/routes/jeddah-to-riyadh/), [Riyadh to Makkah](/routes/riyadh-to-makkah/), [Makkah to Madinah](/routes/makkah-to-madinah/) and [Madinah to AlUla](/routes/madinah-to-alula/)." },
       { type: "h2", text: "How to plan a long road trip" },
       { type: "ul", items: [
-        "Start early. On a drive of nine hours or more, leaving before dawn means most of the driving is in daylight and you arrive with time to rest.",
+        "Start early. On a long drive, an early departure means more of the driving is in daylight.",
         "Plan breaks every two to three hours for fuel, prayers and a stretch. Tell your driver if you need more frequent stops for children or elderly passengers.",
         "Carry water and light snacks in the cabin. Summer temperatures are high across much of the country, even in the early evening.",
         "Keep passports, medicines and valuables with you in the cabin, not in the boot.",
@@ -2702,48 +2692,35 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "riyadh-to-dammam-taxi-guide",
-    title: "Riyadh to Dammam Private Taxi: Distance, Time and Booking Guide",
+    title: "Riyadh to Dammam: Private Taxi, Train or Flight?",
     metaDescription:
-      "Riyadh to Dammam by private taxi: about 400 km, 4 to 5 hours on Highway 40. Compare taxi, train and flight, choose a vehicle and book a fixed fare on WhatsApp.",
+      "Riyadh to Dammam by private taxi, train or flight: a plain comparison, with vehicle sizes, luggage advice and tips for the drive. Fare on request.",
     keywords: [
-      "riyadh to dammam taxi",
+      "riyadh to dammam by road",
+      "riyadh to dammam train or taxi",
       "riyadh to dammam private taxi",
-      "riyadh to dammam distance",
-      "dammam taxi",
-      "riyadh to khobar taxi",
     ],
     category: "Intercity Travel",
     publishDate: "2026-12-21",
     readTime: "7 min read",
-    image: {"src":"/cities/riyadh.jpg","alt":"Riyadh skyline at night with the Kingdom Centre tower, where a private taxi to Dammam and the Eastern Province begins"},
+    updated: "2026-12-30",
+    image: {"src":"/cities/riyadh.jpg","alt":"Riyadh skyline at night with the Kingdom Centre tower, where the road to Dammam begins"},
     whatsappText: "Salam, I want a quote for a private taxi from Riyadh to Dammam. Date: , passengers: , bags: ",
     faqs: [
       {
-        q: "How far is Riyadh from Dammam by road?",
-        a: "About 400 km, which is roughly 4 to 5 hours of driving, mostly on the Riyadh to Dammam highway (Highway 40). Add time for fuel, prayers and meals."
-      },
-      {
-        q: "Can I take a private taxi from Riyadh to Dammam and Khobar?",
-        a: "Yes. Tell us your pickup point in Riyadh and where you are going in the Eastern Province, such as Dammam, Khobar or Dhahran, and we agree the fare on WhatsApp before you confirm."
+        q: "Can I take a private taxi from Riyadh to Dammam?",
+        a: "Yes. Tell us your pickup point in Riyadh and your address in Dammam, and we agree the fare on WhatsApp before you confirm."
       },
       {
         q: "Is a private taxi from Riyadh to Dammam cheaper than flying?",
         a: "It depends on your group. A flight is priced per seat and a taxi is priced per vehicle, so a family or group with luggage can find the taxi easier. We do not publish a fixed starting price for this route, so ask us for a quotation."
-      },
-      {
-        q: "Do you take passengers to Dammam Airport?",
-        a: "Yes, we can arrange a transfer to or from King Fahd International Airport at Dammam. Send the flight details when you book."
-      },
-      {
-        q: "Can you go on to Bahrain from Dammam?",
-        a: "On request. The King Fahd Causeway links the Eastern Province with Bahrain, and travellers need valid passports and the right entry permissions. Send your dates and each traveller's nationality early."
       }
     ],
-    excerpt: "Distance, journey time, taxi vs train vs flight and how to book a private car from Riyadh to Dammam, Khobar and the Eastern Province.",
+    excerpt: "How a private car compares with the train and a flight between Riyadh and Dammam.",
     content: [
-      { type: "p", text: "Riyadh and Dammam are two of the busiest cities in the Kingdom, and the road between them is one of its most travelled. Business travellers, families, workers and visitors going to the Eastern Province all ask the same thing: how long does it take, and what is the easiest way to get there with luggage? This guide covers the journey by private taxi and how it compares with the train and a flight." },
-      { type: "h2", text: "How far is Riyadh from Dammam?" },
-      { type: "p", text: "The road distance is about 400 km, and the drive takes roughly 4 to 5 hours in normal conditions, mostly on Highway 40 across the desert plateau. The exact time depends on your pickup point in Riyadh, your drop-off in Dammam, Khobar or Dhahran, traffic at each end and the breaks you take." },
+      { type: "p", text: "Riyadh and Dammam are two of the busiest cities in the Kingdom, and the road between them is one of its most travelled. Business travellers, families, workers and visitors all ask the same thing: what is the easiest way to get there with luggage? This guide covers the drive and how a private car compares with the train and a flight. To arrange a car, go to our [Riyadh to Dammam taxi](/routes/riyadh-to-dammam/) page." },
+      { type: "h2", text: "What the drive depends on" },
+      { type: "p", text: "The route runs mostly on Highway 40 across the desert plateau. The time it takes depends on your pickup point in Riyadh, your drop-off in Dammam, traffic at each end and the breaks you take." },
       { type: "h2", text: "Taxi, train or flight?" },
       { type: "ul", items: [
         "Private taxi: you leave from your door and arrive at your hotel, office or home without changing vehicles. The fare covers the vehicle, not each seat, which often suits families and groups with luggage.",
@@ -2752,7 +2729,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "p", text: "None of these is best for everyone. A single traveller with one bag may prefer the train or a flight. A group with several bags, or anyone who wants a direct door-to-door ride, usually finds a private car easier." },
       { type: "h2", text: "Choosing a vehicle" },
-      { type: "p", text: "On a journey of four to five hours, space and comfort matter. A Hyundai Staria takes up to 7 passengers and about 8 bags, and a GMC Yukon up to 7 passengers and about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags. A Toyota Camry takes up to 4 passengers but only about 2 bags, which suits one to three travellers with light luggage. See the [fleet page](/fleet/) for the full details." },
+      { type: "p", text: "On an intercity drive, space and comfort matter. A Hyundai Staria takes up to 7 passengers and about 8 bags, and a GMC Yukon up to 7 passengers and about 4 bags. A Toyota Hiace takes up to 11 passengers and about 12 bags, and a Toyota Coaster up to 18 passengers and about 20 bags. A Toyota Camry takes up to 4 passengers but only about 2 bags, which suits one to three travellers with light luggage. See the [fleet page](/fleet/) for the full details." },
       { type: "h2", text: "Tips for the drive" },
       { type: "ul", items: [
         "Start early or avoid the hottest part of the day in summer.",
@@ -2760,22 +2737,21 @@ export const blogPosts: BlogPost[] = [
         "Keep passports, medicines and valuables in the cabin.",
         "Tell us how many passengers and bags you have so the vehicle is the right size.",
       ] },
-      { type: "h2", text: "Going to Dammam Airport, Khobar or Bahrain" },
-      { type: "p", text: "Many trips end at King Fahd International Airport in Dammam, or at a hotel or office in Khobar, Dhahran or Dammam itself. Send us the exact address or the flight details when you book. We also arrange trips on to Bahrain by road on request, using the King Fahd Causeway. Each traveller needs a valid passport and the right entry permissions, so send your dates and nationalities early. See [Riyadh to Bahrain](/routes/riyadh-to-bahrain/) for the details." },
       { type: "h2", text: "What affects the price" },
       { type: "ul", items: [
         "The vehicle you choose and the size of your group.",
         "One way or return, and any extra stops.",
         "Your pickup and drop-off points and the season.",
       ] },
-      { type: "p", text: "We do not publish a fixed starting price for Riyadh to Dammam, so we will not guess one here. Message us for a quotation and we agree the fare for the vehicle with you on WhatsApp before you confirm. For other routes, see our [pricing page](/pricing/)." },
-      { type: "h2", text: "Making the booking" },
-      { type: "p", text: "Message us on WhatsApp or use the [online booking form](/book-online/) with your date, pickup point, destination, passengers and luggage. If you are arriving in Riyadh first, see our [Riyadh Airport taxi](/services/airport-transfer/riyadh/) page, and for other long road trips read our [long-distance taxi guide](/blog/long-distance-private-taxi-saudi-arabia/)." },
+      { type: "p", text: "We do not publish a fixed starting price for Riyadh to Dammam, so we will not guess one here. The fare is on request: the [Riyadh to Dammam taxi](/routes/riyadh-to-dammam/) page has a WhatsApp message ready for you to complete. For other routes, see our [pricing page](/pricing/)." },
+      { type: "h2", text: "Useful pages for this journey" },
+      { type: "p", text: "Starting in Dammam instead? See [Dammam to Riyadh](/routes/dammam-to-riyadh/) or our [Dammam taxi](/locations/dammam/) page. Landing in Riyadh first? See the [Riyadh Airport taxi](/services/airport-transfer/riyadh/) page. Flying from or to Dammam? See the [Dammam Airport taxi](/services/airport-transfer/dammam/) page. For other long road trips, read our [long-distance taxi guide](/blog/long-distance-private-taxi-saudi-arabia/)." },
     ],
     relatedServices: [
+      { label: "Riyadh to Dammam Taxi", href: "/routes/riyadh-to-dammam/" },
+      { label: "Dammam to Riyadh Taxi", href: "/routes/dammam-to-riyadh/" },
       { label: "Riyadh to Bahrain Taxi", href: "/routes/riyadh-to-bahrain/" },
       { label: "Riyadh Airport Taxi", href: "/services/airport-transfer/riyadh/" },
-      { label: "Pricing", href: "/pricing/" },
     ],
     relatedPosts: ["long-distance-private-taxi-saudi-arabia", "riyadh-to-makkah-transfer-guide", "riyadh-to-qatar-chauffeur-service-guide", "choosing-vehicle-umrah-group"],
   },

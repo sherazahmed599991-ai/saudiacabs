@@ -19,7 +19,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { q: "How do I meet my driver at the airport?", a: "We confirm the pickup point with you on WhatsApp when you book. Send us your flight number and tell us as soon as you can if your arrival time changes." },
       { q: "Do I need to send my flight number?", a: "Yes. Share your flight number when you book and tell us if your arrival time changes. We do not guarantee flight monitoring." },
-      { q: "Which airports do you serve?", a: "Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif have dedicated pages, and we can arrange pickups from other airports such as Abha and Tabuk on request." },
+      { q: "Which airports do you serve?", a: "Jeddah (KAIA), Madinah (MED), Riyadh (RUH), Dammam (DMM), AlUla and Taif have dedicated pages, and we can arrange pickups from other airports such as Abha and Tabuk on request." },
     ],
   },
   {
@@ -41,7 +41,7 @@ export const faqGroups: FaqGroup[] = [
   {
     title: "Coverage, payment & changes",
     items: [
-      { q: "Which cities do you cover?", a: "Our focus is Umrah transport in Makkah, Madinah and Jeddah, and we also provide private taxi service across Saudi Arabia, including Riyadh, Abha, Tabuk, AlUla and Taif." },
+      { q: "Which cities do you cover?", a: "Our focus is Umrah transport in Makkah, Madinah and Jeddah, and we also provide private taxi service across Saudi Arabia, including Riyadh, Abha, Tabuk, AlUla and Taif. In Dammam we offer airport transfers and trips to Riyadh, Makkah and Madinah." },
       { q: "Do you do cross-border trips?", a: "Cross-border trips, for example to the UAE or Qatar, are arranged on request. Entry rules depend on your nationality, so check them before you travel." },
       { q: "How does payment work?", a: "Payment terms are agreed with you when your booking is confirmed on WhatsApp." },
       { q: "Can I change or cancel a booking?", a: "Contact us as early as possible. Change and cancellation terms are confirmed with your booking; see our terms for details." },

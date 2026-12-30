@@ -5,12 +5,16 @@ import { CheckCircle, Clock, MapPin, Plane } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+import { BreadcrumbSchema, CityServiceSchema, FAQSchema } from "@/components/JsonLd";
 import { BookingSteps, RelatedContent } from "@/components/BookingSteps";
 import { buildMetadata } from "@/lib/seo";
 import { getLocation, locations } from "@/lib/locations";
 import { getRoutesForLocation, routeTitle } from "@/lib/routes";
 import { waUrl } from "@/lib/contact";
+import { FARE_ON_REQUEST_CITIES, FARE_TXT, fareMessage } from "@/lib/fare-request";
+import { locationContent } from "@/lib/location-content";
+import FareRequest from "@/components/FareRequest";
+import ContentSections from "@/components/ContentSections";
 
 export const dynamicParams = false;
 
@@ -33,6 +37,17 @@ const CITY_SERVICES: Record<string, { label: string; href: string }[]> = {
     { label: "Umrah taxi service", href: "/services/#umrah-taxi" },
     { label: "Group packages", href: "/services/group-packages/" },
   ],
+  riyadh: [
+    { label: "Riyadh Airport (RUH) taxi", href: "/services/airport-transfer/riyadh/" },
+    { label: "Riyadh to Makkah", href: "/routes/riyadh-to-makkah/" },
+    { label: "Riyadh to Dammam", href: "/routes/riyadh-to-dammam/" },
+  ],
+  dammam: [
+    { label: "Dammam Airport (DMM) taxi", href: "/services/airport-transfer/dammam/" },
+    { label: "Dammam to Riyadh", href: "/routes/dammam-to-riyadh/" },
+    { label: "Dammam to Makkah", href: "/routes/dammam-to-makkah/" },
+    { label: "Dammam to Madinah", href: "/routes/dammam-to-madinah/" },
+  ],
 };
 const DEFAULT_SERVICES = [
   { label: "All taxi services", href: "/services/" },
@@ -48,10 +63,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const loc = getLocation(slug);
   if (!loc) return {};
+  const content = locationContent[loc.slug];
 
   return buildMetadata({
-    title: `Taxi Service in ${loc.name}`,
-    description: `Private taxi and chauffeur service in ${loc.name}${loc.airport ? `, including ${loc.airport.code} airport pickups` : ""}. Fixed quotes on WhatsApp, enquiries 24/7.`,
+    title: content?.title ?? `Taxi Service in ${loc.name}`,
+    description: content?.description ?? `Private taxi and chauffeur service in ${loc.name}${loc.airport ? `, including ${loc.airport.code} airport pickups` : ""}. Fixed quotes on WhatsApp, enquiries 24/7.`,
     path: `/locations/${loc.slug}/`,
     keywords: [`taxi ${loc.name.toLowerCase()}`, `private taxi ${loc.name.toLowerCase()}`, `${loc.name.toLowerCase()} chauffeur`],
   });
@@ -64,9 +80,14 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   const related = getRoutesForLocation(loc.slug);
   // Neighbouring cities (next four in the list, wrapping round), so every city page is linked from a few others.
-  const at = locations.findIndex((l) => l.slug === loc.slug);
-  const otherCities = [1, 2, 3, 4].map((n) => locations[(at + n) % locations.length]).filter((l) => l.slug !== loc.slug);
-  const quoteMsg = `Salam, I need a private taxi in ${loc.name}.`;
+  // Dammam has airport and intercity transfers but no local city rides, so it is left out of these lists.
+  const pickupOnly = loc.slug === "dammam";
+  const served = locations.filter((l) => l.slug !== "dammam");
+  const at = served.findIndex((l) => l.slug === loc.slug);
+  const otherCities = pickupOnly ? [] : [1, 2, 3, 4].map((n) => served[(at + n) % served.length]).filter((l) => l.slug !== loc.slug);
+  const content = locationContent[loc.slug];
+  const onRequest = FARE_ON_REQUEST_CITIES.includes(loc.slug);
+  const quoteMsg = onRequest ? fareMessage("en", `private taxi ${pickupOnly ? "from" : "in"} ${loc.name}\nDestination: `) : `Salam, I need a private taxi in ${loc.name}.`;
 
   return (
     <>
@@ -76,6 +97,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         { name: loc.name, url: `/locations/${loc.slug}/` },
       ]} />
       <FAQSchema faqs={loc.faqs} />
+      {content && (
+        <CityServiceSchema name={`${loc.name} taxi`} description={content.description} url={`/locations/${loc.slug}/`} city={loc.name} serviceType={pickupOnly ? "Airport and intercity transfers" : "Private taxi service"} />
+      )}
       <Header />
       <main id="main-content" style={{ flex: 1 }}>
         <section style={{ background: "var(--brand-gradient)", padding: "64px 0 56px" }}>
@@ -87,13 +111,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               <span style={{ color: "rgba(255,255,255,0.5)" }}>/</span>
               <span style={{ color: "#fff" }}>{loc.name}</span>
             </div>
-            <h1 style={{ color: "#fff", marginBottom: "16px" }}>Taxi Service in {loc.name}</h1>
+            <h1 style={{ color: "#fff", marginBottom: "16px" }}>{content?.h1 ?? `Taxi Service in ${loc.name}`}</h1>
             <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "18px", maxWidth: "680px", lineHeight: 1.75, marginBottom: "24px" }}>
               {loc.summary}
             </p>
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
               <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                <WhatsAppIcon size={17} /> Get a Fixed Quote
+                <WhatsAppIcon size={17} /> {onRequest ? FARE_TXT.en.button : "Get a Fixed Quote"}
               </a>
               <Link href="/book-online/" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.7)" }}>
                 Book Online
@@ -119,14 +143,16 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               </div>
             )}
 
+            {onRequest && <FareRequest message={quoteMsg} />}
+
             <p style={{ fontSize: "15px", marginBottom: "28px", display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
-              <strong style={{ color: "#14141A" }}>Services in {loc.name}:</strong>
+              <strong style={{ color: "#14141A" }}>{pickupOnly ? "Trips from" : "Services in"} {loc.name}:</strong>
               {[...(CITY_SERVICES[loc.slug] ?? DEFAULT_SERVICES), { label: "All services", href: "/services/" }].map((l) => (
                 <Link key={l.href + l.label} href={l.href} style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>{l.label}</Link>
               ))}
             </p>
 
-            <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>What we cover in {loc.name}</h2>
+            <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>{pickupOnly ? "What we offer from" : "What we cover in"} {loc.name}</h2>
             <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "40px" }}>
               {loc.highlights.map((h) => (
                 <div key={h} style={{ display: "flex", gap: "12px" }}>
@@ -136,17 +162,19 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               ))}
             </div>
 
+            {content && <ContentSections sections={content.sections} />}
+
             {related.length > 0 && (
               <>
-                <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>Popular routes from {loc.name}</h2>
+                <h2 style={{ fontSize: "26px", marginBottom: "16px" }}>{onRequest ? "Routes to and from" : "Popular routes from"} {loc.name}</h2>
                 <div className="rg-2" style={{ display: "grid", gap: "14px", marginBottom: "24px" }}>
                   {related.map((r) => (
                     <Link key={r.slug} href={`/routes/${r.slug}/`} style={{ display: "block", border: "1px solid #E7E9EE", borderRadius: "8px", padding: "16px", textDecoration: "none", backgroundColor: "#fff" }}>
                       <div style={{ fontWeight: 600, color: "#14141A", marginBottom: "6px" }}>{routeTitle(r)}</div>
-                      <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6472", flexWrap: "wrap" }}>
+                      {r.distance && <div style={{ display: "flex", gap: "14px", fontSize: "13.5px", color: "#5B6472", flexWrap: "wrap" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} color="#1E73BE" /> {r.distance}</span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} color="#1E73BE" /> {r.duration}</span>
-                      </div>
+                      </div>}
                     </Link>
                   ))}
                 </div>
@@ -157,6 +185,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
         <section className="section-padding" style={{ paddingBottom: "24px" }}>
           <div className="container" style={{ maxWidth: "860px" }}>
+            {otherCities.length > 0 && (
             <p style={{ fontSize: "15px", marginBottom: "28px" }}>
               Travelling on from {loc.name}? We also run private transfers in{" "}
               {otherCities.map((c, i) => (
@@ -167,6 +196,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               ))}
               . See <Link href="/routes/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>all routes</Link> or <Link href="/pricing/" style={{ color: "#1E73BE", fontWeight: 600, textDecoration: "underline" }}>starting prices</Link>.
             </p>
+            )}
             <BookingSteps />
             <RelatedContent places={[loc.name]} />
           </div>
@@ -186,10 +216,10 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
         <section style={{ background: "var(--brand-gradient)", padding: "56px 0" }}>
           <div className="container" style={{ textAlign: "center" }}>
-            <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book a Taxi in {loc.name}</h2>
-            <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your pickup, destination and date and we&apos;ll reply with a fixed quote.</p>
+            <h2 style={{ color: "#fff", marginBottom: "14px" }}>Book a Taxi {pickupOnly ? "from" : "in"} {loc.name}</h2>
+            <p style={{ color: "rgba(255,255,255,0.88)", marginBottom: "28px" }}>Send your pickup, destination and date and we&apos;ll reply with {onRequest ? "the fare for your trip" : "a fixed quote"}.</p>
             <a href={waUrl(quoteMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ backgroundColor: "#fff", color: "#1E73BE", display: "inline-flex", gap: "8px", alignItems: "center" }}>
-              <WhatsAppIcon size={18} /> WhatsApp +966 59 894 7503
+              <WhatsAppIcon size={18} /> {onRequest ? FARE_TXT.en.button : "WhatsApp +966 59 894 7503"}
             </a>
           </div>
         </section>

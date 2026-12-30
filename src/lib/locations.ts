@@ -1,7 +1,7 @@
 // City data drives /locations/, /locations/[slug]/, the header menu, the
 // homepage city cards and the sitemap.
 
-export type Region = "Western" | "Central" | "Southern" | "Northern";
+export type Region = "Western" | "Central" | "Eastern" | "Southern" | "Northern";
 
 export type Location = {
   slug: string;
@@ -74,13 +74,34 @@ export const locations: Location[] = [
     region: "Central",
     tagline: "Capital city, airport and long-distance routes",
     summary:
-      "We provide private taxi and chauffeur service in Riyadh: airport pickups from King Khalid International, city transfers, and long-distance trips to Makkah, Jeddah and across the Gulf.",
+      "We provide private taxi and chauffeur service in Riyadh: airport pickups from King Khalid International, city transfers, and long-distance trips to Makkah, Madinah, Jeddah, Dammam and across the Gulf.",
     airport: { name: "King Khalid International Airport", code: "RUH" },
     airportPage: "/services/airport-transfer/riyadh/",
-    highlights: ["King Khalid International Airport pickups", "Diriyah (UNESCO site)", "Business and executive transfers", "Cross-border trips on request"],
+    highlights: ["King Khalid International Airport pickups", "Diriyah (UNESCO site)", "Business and executive transfers", "Long-distance trips to Makkah, Madinah, Jeddah and Dammam", "Cross-border trips on request"],
     faqs: [
       { q: "Do you serve Riyadh Airport?", a: "Yes. We provide private transfers from Riyadh Airport to your hotel or destination in the city." },
-      { q: "Can you drive us from Riyadh to Makkah?", a: "Yes. It is about 870 km and eight to nine hours. See our Riyadh to Makkah route page." },
+      { q: "Can you drive us from Riyadh to Makkah?", a: "Yes, as a private transfer with the fare on request. See our Riyadh to Makkah route page." },
+      { q: "How much is a private taxi in Riyadh?", a: "Riyadh rides are Fare on Request. Tell us the pickup, the destination, the time and the number of passengers on WhatsApp, and we send the fare before you confirm." },
+      { q: "Can I book a car for several stops in one day?", a: "Send the list of stops and the hours you need. We confirm on WhatsApp whether it can be arranged and what the fare is." },
+      { q: "Which cars can I book in Riyadh?", a: "From a 4-seat Toyota Camry for one to three people with light bags, up to an 18-seat Toyota Coaster for groups. We confirm availability for your date." },
+    ],
+    umrahFocus: false,
+  },
+  {
+    slug: "dammam",
+    name: "Dammam",
+    region: "Eastern",
+    tagline: "Airport transfers and intercity trips",
+    summary:
+      "Private transfers in Dammam: pickup and drop-off at King Fahd International Airport, and direct cars to Riyadh, Makkah and Madinah.",
+    airport: { name: "King Fahd International Airport", code: "DMM" },
+    airportPage: "/services/airport-transfer/dammam/",
+    highlights: ["Dammam Airport (DMM) pickup and drop-off", "Dammam to Riyadh", "Dammam to Makkah", "Dammam to Madinah"],
+    faqs: [
+      { q: "What services do you offer in Dammam?", a: "Airport pickup and drop-off at King Fahd International Airport (DMM), and private intercity trips from Dammam to Riyadh, Makkah and Madinah. Riyadh to Dammam is available too." },
+      { q: "Do you offer local rides within Dammam?", a: "No. We do not offer general local rides inside the city. Our Dammam services are airport transfers and the listed intercity routes." },
+      { q: "How do I find out the fare from Dammam?", a: "Every Dammam transfer is Fare on Request. Send the pickup point, destination, date, passengers and bags on WhatsApp and we reply with the fare." },
+      { q: "Can you collect me from the airport and drive to another city?", a: "Yes, to Riyadh, Makkah or Madinah. Send your flight number and arrival time with your request." },
     ],
     umrahFocus: false,
   },
@@ -152,4 +173,4 @@ export function getLocation(slug: string): Location | undefined {
   return locations.find((l) => l.slug === slug);
 }
 
-export const regions: Region[] = ["Western", "Central", "Southern", "Northern"];
+export const regions: Region[] = ["Western", "Central", "Eastern", "Southern", "Northern"];

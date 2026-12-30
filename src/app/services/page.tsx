@@ -41,7 +41,7 @@ const services = [
     Icon: Plane,
     title: "Airport Transfer",
     href: "/services/airport-transfer/",
-    description: "Private airport pickup and drop-off at Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports. Send us your flight number when you book.",
+    description: "Private airport pickup and drop-off at Jeddah (KAIA), Madinah (MED), Riyadh (RUH), Dammam (DMM), AlUla and Taif airports. Send us your flight number when you book.",
     features: ["Flight number on booking", "Pickup point confirmed at booking", "Enquiries at any hour", "Fixed quote"],
   },
   {
@@ -111,11 +111,13 @@ const mainServices: { title: string; text: string; links: { label: string; href:
   },
   {
     title: "Airport Taxi in Saudi Arabia",
-    text: "Private pickups from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports to your hotel or onward destination.",
+    text: "Private pickups from Jeddah (KAIA), Madinah (MED), Riyadh (RUH), Dammam (DMM), AlUla and Taif airports to your hotel or onward destination.",
     links: [
       { label: "All airport transfers", href: "/services/airport-transfer/" },
       { label: "Jeddah Airport", href: "/services/airport-transfer/jeddah/" },
       { label: "Madinah Airport", href: "/services/airport-transfer/madinah/" },
+      { label: "Riyadh Airport", href: "/services/airport-transfer/riyadh/" },
+      { label: "Dammam Airport", href: "/services/airport-transfer/dammam/" },
     ],
   },
   {
@@ -140,6 +142,7 @@ const mainServices: { title: string; text: string; links: { label: string; href:
     text: "Long road journeys such as Riyadh to Jeddah or Riyadh to Makkah in a private vehicle, with departure time and stops agreed with your driver.",
     links: [
       { label: "Riyadh to Jeddah", href: "/routes/riyadh-to-jeddah/" },
+      { label: "Riyadh to Dammam", href: "/routes/riyadh-to-dammam/" },
       { label: "Jeddah to Riyadh", href: "/routes/jeddah-to-riyadh/" },
       { label: "Long-distance guide", href: "/blog/long-distance-private-taxi-saudi-arabia/" },
     ],
@@ -148,7 +151,7 @@ const mainServices: { title: string; text: string; links: { label: string; href:
 
 function routeFacts(slug: string): string {
   const r = getRoute(slug);
-  return r ? `about ${r.distance.replace("≈ ", "")}, around ${r.duration.replace("≈ ", "")}` : "";
+  return r?.distance ? `about ${r.distance.replace("≈ ", "")}, around ${r.duration.replace("≈ ", "")}` : "";
 }
 
 export default function ServicesPage() {
@@ -342,7 +345,7 @@ export default function ServicesPage() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
               {locations.map((l) => (
                 <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #E7E9EE", borderRadius: "42px", backgroundColor: "#fff", color: "#14141A", fontSize: "14px", textDecoration: "none" }}>
-                  Taxi in {l.name}
+                  Taxi {l.slug === "dammam" ? "from" : "in"} {l.name}
                 </Link>
               ))}
               <Link href="/locations/" style={{ display: "inline-block", padding: "8px 16px", border: "1px solid #1E73BE", borderRadius: "42px", color: "#1E73BE", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>

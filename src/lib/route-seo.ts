@@ -60,7 +60,7 @@ const SEO: Record<string, RouteSeo> = {
   "jeddah-to-riyadh": {
     title: "Jeddah to Riyadh Taxi | Private Car Across the Kingdom",
     description:
-      "Private taxi from Jeddah to Riyadh: about 950 km, 9–10 hours of driving, for families, groups and business travellers. Contact us for the latest quotation.",
+      "Private taxi from Jeddah to Riyadh, door to door with your luggage, for families, groups and business travellers. Contact us for the latest quotation.",
   },
   "makkah-to-taif": {
     title: "Makkah to Taif Taxi | Private Car from Mecca to Taif",
@@ -80,12 +80,37 @@ const SEO: Record<string, RouteSeo> = {
   "riyadh-to-makkah": {
     title: "Riyadh to Makkah Private Taxi | Riyadh to Mecca",
     description:
-      "Private taxi from Riyadh to Makkah (Mecca): about 870 km, 8–9 hours by road with prayer and rest stops. Roomy vehicles for families and groups. WhatsApp 24/7.",
+      "Private taxi from Riyadh to Makkah (Mecca), direct from your address to your hotel with prayer and rest stops. Fare on request on WhatsApp, 24/7.",
   },
   "riyadh-to-jeddah": {
     title: "Riyadh to Jeddah Taxi | Private Car, Door to Door",
     description:
-      "Private taxi from Riyadh to Jeddah: about 950 km, 9–10 hours by road. {price}Final fare agreed on WhatsApp before you book. Enquiries 24/7.",
+      "Private taxi from Riyadh to Jeddah, door to door with your luggage. Fare on request, agreed on WhatsApp before you book. Enquiries 24/7.",
+  },
+  "riyadh-to-madinah": {
+    title: "Riyadh to Madinah Taxi | Private Car to Medina",
+    description:
+      "Private taxi from Riyadh to Madinah (Medina), door to door from your address to your hotel, for families and groups. Request your fare on WhatsApp, 24/7.",
+  },
+  "riyadh-to-dammam": {
+    title: "Riyadh to Dammam Taxi | Private Car, Direct",
+    description:
+      "Private taxi from Riyadh to Dammam, direct to your address or Dammam Airport (DMM). Request your fare on WhatsApp.",
+  },
+  "dammam-to-riyadh": {
+    title: "Dammam to Riyadh Taxi | Private Car, Direct Pickup",
+    description:
+      "Private taxi from Dammam to Riyadh with pickup at your address in Dammam or at Dammam Airport (DMM). Request your fare on WhatsApp.",
+  },
+  "dammam-to-makkah": {
+    title: "Dammam to Makkah Taxi | Private Car to Mecca",
+    description:
+      "Private taxi from Dammam to Makkah (Mecca) with pickup at your address or Dammam Airport, for families and groups. Ask for your fare on WhatsApp.",
+  },
+  "dammam-to-madinah": {
+    title: "Dammam to Madinah Taxi | Private Car to Medina",
+    description:
+      "Private taxi from Dammam to Madinah (Medina): one vehicle from your address or Dammam Airport to your hotel. Ask for your fare on WhatsApp, 24/7.",
   },
   "abu-dhabi-to-riyadh": {
     title: "Abu Dhabi to Riyadh Taxi | Private Transfer – Saudia Cabs",

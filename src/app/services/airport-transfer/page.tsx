@@ -11,13 +11,14 @@ import { ServiceSchema, BreadcrumbSchema, FAQSchema } from "@/components/JsonLd"
 export const metadata: Metadata = buildMetadata({
   title: "Saudi Arabia Airport Transfer",
   description:
-    "Private airport transfer in Saudi Arabia: Jeddah, Madinah, Riyadh, AlUla, Taif. Book before you fly, on WhatsApp +966 59 894 7503.",
+    "Private airport transfer in Saudi Arabia: Jeddah, Madinah, Riyadh, Dammam, AlUla, Taif. Book before you fly, on WhatsApp +966 59 894 7503.",
   path: "/services/airport-transfer/",
   keywords: [
     "airport transfer saudi arabia",
     "jeddah airport to makkah transfer",
     "madinah airport transfer",
     "riyadh airport taxi",
+    "dammam airport taxi",
     "alula airport taxi",
     "taif airport taxi",
     "umrah airport pickup",
@@ -28,13 +29,14 @@ export const metadata: Metadata = buildMetadata({
 const airports = [
   { Icon: Plane, name: "Jeddah Airport (KAIA)", desc: "Transfers to Makkah and Madinah", href: "/services/airport-transfer/jeddah/" },
   { Icon: Plane, name: "Madinah Airport (MED)", desc: "Transfers to Madinah city and Makkah", href: "/services/airport-transfer/madinah/" },
-  { Icon: Landmark, name: "Riyadh Airport", desc: "Private city transfers", href: "/services/airport-transfer/riyadh/" },
+  { Icon: Landmark, name: "Riyadh Airport (RUH)", desc: "City transfers and long-distance rides", href: "/services/airport-transfer/riyadh/" },
+  { Icon: Plane, name: "Dammam Airport (DMM)", desc: "Airport pickup, drop-off and rides to Riyadh", href: "/services/airport-transfer/dammam/" },
   { Icon: Mountain, name: "AlUla Airport", desc: "Private city transfers", href: "/services/airport-transfer/alula/" },
   { Icon: MapPin, name: "Taif Airport", desc: "Private city transfers", href: "/services/airport-transfer/taif/" },
 ];
 
 const faqs = [
-  { q: "Which airports do you serve?", a: "We provide private transfers from Jeddah (KAIA), Madinah (MED), Riyadh, AlUla and Taif airports. See each airport's page for its specific routes and journey times." },
+  { q: "Which airports do you serve?", a: "We provide private transfers from Jeddah (KAIA), Madinah (MED), Riyadh (RUH), Dammam (DMM), AlUla and Taif airports. See each airport's page for its specific routes and journey times." },
   { q: "Do you provide airport transfer from Jeddah Airport (KAIA) to Makkah?", a: "Yes. We provide airport transfers, with booking enquiries open 24/7, from King Abdulaziz International Airport (KAIA) in Jeddah directly to your hotel in Makkah. The journey typically takes 1–1.5 hours depending on traffic." },
   { q: "Do you pick up from Madinah Airport (MED)?", a: "Yes. We offer transfers from Prince Mohammad Bin Abdulaziz Airport (MED) in Madinah directly to your hotel in Madinah city. Journey time is approximately 30–45 minutes." },
   { q: "What happens if my flight is delayed?", a: "Send us your flight number when you book and message us on WhatsApp if your arrival time changes. Waiting arrangements are agreed with your booking." },
@@ -47,7 +49,7 @@ export default function AirportTransferPage() {
     <>
       <ServiceSchema
         name="Airport Transfers in Saudi Arabia"
-        description="Private airport transfers from Jeddah, Madinah, Riyadh, AlUla and Taif airports for Umrah pilgrims and travellers."
+        description="Private airport transfers from Jeddah, Madinah, Riyadh, Dammam, AlUla and Taif airports for Umrah pilgrims and travellers."
         url="/services/airport-transfer/"
       />
       <BreadcrumbSchema items={[
@@ -75,7 +77,7 @@ export default function AirportTransferPage() {
               <h1 style={{ color: "#fff", fontSize: "40px", fontWeight: "700" }}>Airport Transfers in Saudi Arabia</h1>
             </div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "18px", maxWidth: "640px", lineHeight: "1.75" }}>
-              Private airport pickups across <strong style={{ color: "#fff" }}>Jeddah, Madinah, Riyadh, AlUla and Taif</strong>.
+              Private airport pickups across <strong style={{ color: "#fff" }}>Jeddah, Madinah, Riyadh, Dammam, AlUla and Taif</strong>.
               All vehicle sizes.
             </p>
             <div style={{ display: "flex", gap: "12px", marginTop: "28px", flexWrap: "wrap" }}>

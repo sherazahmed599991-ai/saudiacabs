@@ -109,10 +109,10 @@ export default async function ArabicVehiclePage({ params }: { params: Promise<{ 
                   {routes.map((r) => (
                     <li key={r.slug}>
                       <Link href={hrefFor("ar", `/routes/${r.slug}/`)} style={link}>{routeLabel("ar", r.from, r.to)}</Link>
-                      <span style={{ color: "#5B6472", display: "inline-flex", gap: "12px", marginInlineStart: "10px", flexWrap: "wrap" }}>
+                      {r.distance && <span style={{ color: "#5B6472", display: "inline-flex", gap: "12px", marginInlineStart: "10px", flexWrap: "wrap" }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} /> <ArUnits text={r.distance} /></span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={13} /> <ArUnits text={r.duration} /></span>
-                      </span>
+                      </span>}
                     </li>
                   ))}
                 </ul>
