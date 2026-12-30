@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { cityImage } from "@/lib/city-images";
+import { CITY_IMAGE_ALT, cityImage } from "@/lib/city-images";
 import { ArrowRight, Clock, MapPin, Plane } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
@@ -72,7 +72,7 @@ export function ExploreLocations() {
               <Link key={l.slug} href={`/locations/${l.slug}/`} style={{ border: "1px solid #E7E9EE", borderRadius: "8px", overflow: "hidden", backgroundColor: "#F6F7F9", textDecoration: "none", display: "block" }}>
                 {photo ? (
                   <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
-                    <Image src={photo} alt={`Private taxi in ${l.name}`} fill sizes="(max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
+                    <Image src={photo} alt={CITY_IMAGE_ALT[l.slug] ?? `Private taxi in ${l.name}`} fill sizes="(max-width: 1024px) 50vw, 300px" style={{ objectFit: "cover" }} />
                   </div>
                 ) : (
                   // No photo of this city yet: a plain brand panel keeps the cards level.

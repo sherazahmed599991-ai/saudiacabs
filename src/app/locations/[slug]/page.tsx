@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle, Clock, MapPin, Plane } from "lucide-react";
@@ -11,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getLocation, locations } from "@/lib/locations";
 import { getRoutesForLocation, routeTitle } from "@/lib/routes";
 import { waUrl } from "@/lib/contact";
+import { CITY_IMAGE_ALT, cityImage } from "@/lib/city-images";
 import { FARE_ON_REQUEST_CITIES, FARE_TXT, fareMessage } from "@/lib/fare-request";
 import { locationContent } from "@/lib/location-content";
 import FareRequest from "@/components/FareRequest";
@@ -86,6 +88,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   const at = served.findIndex((l) => l.slug === loc.slug);
   const otherCities = pickupOnly ? [] : [1, 2, 3, 4].map((n) => served[(at + n) % served.length]).filter((l) => l.slug !== loc.slug);
   const content = locationContent[loc.slug];
+  const photo = cityImage(loc.slug);
   const onRequest = FARE_ON_REQUEST_CITIES.includes(loc.slug);
   const quoteMsg = onRequest ? fareMessage("en", `private taxi ${pickupOnly ? "from" : "in"} ${loc.name}\nDestination: `) : `Salam, I need a private taxi in ${loc.name}.`;
 
@@ -128,6 +131,11 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "900px" }}>
+            {pickupOnly && photo && (
+              <div style={{ position: "relative", aspectRatio: "2 / 1", borderRadius: "8px", overflow: "hidden", marginBottom: "32px" }}>
+                <Image src={photo} alt={CITY_IMAGE_ALT[loc.slug] ?? loc.name} fill sizes="(max-width: 900px) 100vw, 860px" style={{ objectFit: "cover", objectPosition: "50% 0%" }} />
+              </div>
+            )}
             {loc.airport && (
               <div style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "20px", backgroundColor: "#F6F7F9", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
                 <Plane size={22} color="#1E73BE" />
