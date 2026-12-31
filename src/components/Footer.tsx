@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { todayInRiyadh } from "@/lib/format";
 import { Phone, MapPin, Heart, ChevronRight, ChevronLeft } from "lucide-react";
 import { FACEBOOK_URL, GOOGLE_BUSINESS_URL, INSTAGRAM_URL } from "@/lib/contact";
 import { usePathname } from "next/navigation";
@@ -229,8 +230,9 @@ export default function Footer() {
             gap: "12px",
           }}
         >
-          <p style={{ fontSize: "13px", color: "#5B6472" }}>
-            © {new Date().getFullYear()} {lang === "ar" ? "سعودية كابس" : "Saudia Cabs"}. {t.rights}
+          {/* Pages built last year keep showing that year; without the flag React re-renders the whole page. */}
+          <p suppressHydrationWarning style={{ fontSize: "13px", color: "#5B6472" }}>
+            © {todayInRiyadh().slice(0, 4)} {lang === "ar" ? "سعودية كابس" : "Saudia Cabs"}. {t.rights}
           </p>
           <nav aria-label="Legal" style={{ display: "flex", gap: "18px", fontSize: "13px" }}>
             <a href="/terms-conditions/" style={{ color: "#5B6472" }}>{t.terms}</a>
