@@ -7,7 +7,7 @@ export const OFFER_ON = true;
 
 export const OFFER_VEHICLES = [
   { name: "Toyota Camry", nameAr: "تويوتا كامري", sar: 375, seats: 4 },
-  { name: "Hyundai Staria", nameAr: "هيونداي ستاريا", sar: 450, seats: 7 },
+  { name: "Hyundai Staria", nameAr: "هيونداي ستاريا", sar: 500, seats: 7 },
 ];
 
 export type RouteOffer = { slug: string; from: string; to: string; fromAr: string; toAr: string };
