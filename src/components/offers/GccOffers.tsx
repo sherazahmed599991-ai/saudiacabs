@@ -69,7 +69,7 @@ export default function GccOffers() {
       <div className="container">
         <h2 id="gcc-heading">Special GCC Transfer Offers</h2>
         <p className="offer-intro">
-          Planning a journey from Riyadh to a GCC country? Book a comfortable private transfer with Saudia Cabs. Contact us
+          Planning a journey from Riyadh to a GCC country, or from a GCC country to Riyadh? Book a comfortable private transfer with Saudia Cabs. Contact us
           for a special quote for your journey.
         </p>
 
@@ -90,21 +90,24 @@ export default function GccOffers() {
                 <span className="gcc-flag" role="img" aria-label={`${flagName} flag`}>
                   <Flag />
                 </span>
-                Riyadh → {name}
+                Riyadh ⇄ {name}
               </h3>
               <p className="gcc-type">Private transfer</p>
               <div className="offer-prices gcc-prices">
-                <a
-                  className="offer-price"
-                  href={waUrl(`Hello Saudia Cabs, I would like a special transfer quote from Riyadh to ${name}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <strong>Get Special Quote</strong>
-                  <span className="offer-book">
-                    <WhatsAppIcon size={14} /> Book on WhatsApp
-                  </span>
-                </a>
+                {[["Riyadh", name], [name, "Riyadh"]].map(([from, to]) => (
+                  <a
+                    key={from}
+                    className="offer-price"
+                    href={waUrl(`Hello Saudia Cabs, I would like a special transfer quote from ${from} to ${to}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <strong>{from} → {to}</strong>
+                    <span className="offer-book">
+                      <WhatsAppIcon size={14} /> Get Special Quote
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
           ))}

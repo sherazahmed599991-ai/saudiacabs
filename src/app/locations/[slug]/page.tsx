@@ -13,6 +13,7 @@ import { getLocation, locations } from "@/lib/locations";
 import { getRoutesForLocation, routeTitle } from "@/lib/routes";
 import { waUrl } from "@/lib/contact";
 import { CITY_IMAGE_ALT, cityImage } from "@/lib/city-images";
+import PhotoCredit from "@/components/PhotoCredit";
 import { FARE_ON_REQUEST_CITIES, FARE_TXT, fareMessage } from "@/lib/fare-request";
 import { locationContent } from "@/lib/location-content";
 import FareRequest from "@/components/FareRequest";
@@ -132,10 +133,11 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         <section className="section-padding">
           <div className="container" style={{ maxWidth: "900px" }}>
             {pickupOnly && photo && (
-              <div style={{ position: "relative", aspectRatio: "2 / 1", borderRadius: "8px", overflow: "hidden", marginBottom: "32px" }}>
+              <div style={{ position: "relative", aspectRatio: "2 / 1", borderRadius: "8px", overflow: "hidden", marginBottom: "10px" }}>
                 <Image src={photo} alt={CITY_IMAGE_ALT[loc.slug] ?? loc.name} fill sizes="(max-width: 900px) 100vw, 860px" style={{ objectFit: "cover", objectPosition: "50% 0%" }} />
               </div>
             )}
+            {pickupOnly && photo && <PhotoCredit slugs={[loc.slug]} />}
             {loc.airport && (
               <div style={{ border: "1px solid #E7E9EE", borderRadius: "8px", padding: "20px", backgroundColor: "#F6F7F9", display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap", marginBottom: "40px" }}>
                 <Plane size={22} color="#1E73BE" />

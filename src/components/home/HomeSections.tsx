@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CITY_IMAGE_ALT, cityImage } from "@/lib/city-images";
+import PhotoCredit from "@/components/PhotoCredit";
 import { ArrowRight, Clock, MapPin, Plane } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { locations } from "@/lib/locations";
@@ -93,6 +94,7 @@ export function ExploreLocations() {
             );
           })}
         </div>
+        <PhotoCredit slugs={locations.map((l) => l.slug)} align="center" />
         <p style={{ textAlign: "center", fontSize: "15px", marginBottom: "20px" }}>
           Another city? Tell us your pickup and destination anywhere in Saudi Arabia and we&apos;ll send a fixed quote on WhatsApp.
         </p>

@@ -9,8 +9,27 @@ import path from "node:path";
  */
 /** Photo descriptions that differ from the default "Private taxi in <city>". */
 export const CITY_IMAGE_ALT: Record<string, string> = {
-  dammam: "Water tower on the Gulf coast in the Eastern Province of Saudi Arabia, with display jets overhead",
-  tabuk: "I love Tabuk sign lit up at night in front of a modern building in Tabuk, Saudi Arabia",
+  dammam: "White spiral tower and palm trees on the Dammam Corniche, Saudi Arabia",
+  tabuk: "Red morning sky over a palm-lined road in Tabuk, Saudi Arabia",
+};
+
+/** Photos whose licence requires a visible credit. Shown by <PhotoCredit>. */
+export const CITY_IMAGE_CREDIT: Record<string, { title: string; author: string; source: string; license: string; licenseUrl: string }> = {
+  dammam: {
+    title: "Dammam Corniche",
+    author: "King Eliot",
+    source: "https://commons.wikimedia.org/wiki/File:Dammam_Corniche.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  tabuk: {
+    title: "Tabuk Morning",
+    author: "Atozxyz",
+    source: "https://commons.wikimedia.org/wiki/File:Tabuk_Morning.JPG",
+    license: "GNU Free Documentation License",
+    // The GFDL asks for a copy of the licence to travel with the work.
+    licenseUrl: "/licenses/gfdl-1.3.txt",
+  },
 };
 
 export function cityImage(slug: string): string | null {
