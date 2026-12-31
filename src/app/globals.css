@@ -521,6 +521,7 @@ input.hq-date::-webkit-datetime-edit { padding: 0; }
 .offer-price strong { font-size: 21px; line-height: 1.2; }
 .offer-vehicle { font-size: 12.5px; font-weight: 600; }
 .offer-seats { font-size: 11.5px; color: #5B6472; }
+.offer-home .offer-vehicle { font-size: 15px; font-weight: 700; line-height: 1.3; }
 .offer-book { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #0f6b54; }
 .offer-banner .offer-prices { min-width: 340px; }
 .offer-more { color: #1E73BE; font-size: 14px; font-weight: 600; text-decoration: underline; }

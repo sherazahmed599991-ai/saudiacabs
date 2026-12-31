@@ -3,7 +3,6 @@ import { ArrowRight, Plane, Route as RouteIcon, ArrowLeftRight } from "lucide-re
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { waUrl } from "@/lib/contact";
 import { getRoute } from "@/lib/routes";
-import { OFFER_ON, offerFromSar } from "@/lib/offers";
 
 const link = { color: "#1E73BE", fontWeight: 600, textDecoration: "underline" } as const;
 
@@ -41,7 +40,7 @@ function RouteLine({ slug, label }: { slug: string; label: string }) {
  * Homepage overview: what the service is, the three kinds of trip we cover, the
  * vehicles and how booking works. Every fact here is already stated elsewhere on
  * the site (route data, fleet page, offer settings). No prices are written into
- * the text; the offer line reads its figure from src/lib/offers.ts.
+ * the text.
  */
 export default function HomeOverview() {
   return (
@@ -64,11 +63,6 @@ export default function HomeOverview() {
               for the whole group and their luggage. We run it in both directions. A Miqat stop at Dhul Hulaifah (Abyar Ali) is available on the
               Madinah to Makkah route; tell us when you book if you want it.
             </p>
-            {OFFER_ON && (
-              <p style={{ fontSize: "14px", color: "#1E73BE", fontWeight: 600, marginBottom: "12px" }}>
-                Special offer on Makkah ↔ Madinah from SAR {offerFromSar}, one way, per vehicle.
-              </p>
-            )}
             <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "8px", marginBottom: "16px" }}>
               <RouteLine slug="makkah-to-madinah" label="Makkah to Madinah taxi" />
               <RouteLine slug="madinah-to-makkah" label="Madinah to Makkah taxi" />

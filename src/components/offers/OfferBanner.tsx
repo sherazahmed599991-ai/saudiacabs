@@ -6,20 +6,25 @@ import { OFFER_ON, OFFER_VEHICLES, ROUTE_OFFERS, type RouteOffer } from "@/lib/o
 type Lang = "en" | "ar";
 type Vehicle = (typeof OFFER_VEHICLES)[number];
 
-function message(o: RouteOffer, v: Vehicle, lang: Lang) {
+function message(o: RouteOffer, v: Vehicle, lang: Lang, showPrice: boolean) {
+  if (!showPrice) {
+    return lang === "ar"
+      ? `السلام عليكم، أرغب في حجز عرض الرحلة من ${o.fromAr} إلى ${o.toAr} بسيارة ${v.nameAr}.`
+      : `Salam, I would like a quote: ${o.from} to ${o.to}, ${v.name}.`;
+  }
   return lang === "ar"
     ? `السلام عليكم، أرغب في حجز عرض الرحلة من ${o.fromAr} إلى ${o.toAr} بسيارة ${v.nameAr} بسعر ${v.sar} ر.س.`
     : `Salam, I would like the offer: ${o.from} to ${o.to}, ${v.name}, SAR ${v.sar}.`;
 }
 
-function Prices({ offer, lang }: { offer: RouteOffer; lang: Lang }) {
+function Prices({ offer, lang, showPrice = true }: { offer: RouteOffer; lang: Lang; showPrice?: boolean }) {
   const ar = lang === "ar";
   return (
     <div className="offer-prices">
       {OFFER_VEHICLES.map((v) => (
-        <a key={v.name} className="offer-price" href={waUrl(message(offer, v, lang))} target="_blank" rel="noopener noreferrer">
+        <a key={v.name} className="offer-price" href={waUrl(message(offer, v, lang, showPrice))} target="_blank" rel="noopener noreferrer">
           <span className="offer-vehicle">{ar ? v.nameAr : v.name}</span>
-          <strong>{ar ? `${v.sar} ر.س` : `SAR ${v.sar}`}</strong>
+          {showPrice && <strong>{ar ? `${v.sar} ر.س` : `SAR ${v.sar}`}</strong>}
           <span className="offer-seats">{ar ? `حتى ${v.seats} ركاب` : `Up to ${v.seats} passengers`}</span>
           <span className="offer-book">
             <WhatsAppIcon size={14} /> {ar ? "احجز عبر واتساب" : "Book on WhatsApp"}
@@ -51,7 +56,7 @@ export function RouteOfferBanner({ offer, title }: { offer: RouteOffer; title?: 
   );
 }
 
-/** All offers, for the homepage. */
+/** All offers, for the homepage. Fares are left out here (owner's request); the route and pricing pages show them. */
 export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
   if (!OFFER_ON) return null;
   const ar = lang === "ar";
@@ -70,7 +75,7 @@ export function HomeOffers({ lang = "en" }: { lang?: Lang }) {
           {ROUTE_OFFERS.map((o) => (
             <div key={o.slug} className="offer-card">
               <h3>{ar ? `${o.fromAr} ← ${o.toAr}` : `${o.from} → ${o.to}`}</h3>
-              <Prices offer={o} lang={lang} />
+              <Prices offer={o} lang={lang} showPrice={false} />
               {/* Route pages exist in English only. */}
               {!ar && (
                 <Link href={`/routes/${o.slug}/`} className="offer-more">
